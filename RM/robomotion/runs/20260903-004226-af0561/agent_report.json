@@ -1,0 +1,184 @@
+{
+  "agent_version": "0.1.0",
+  "llm_enabled": false,
+  "blender_binary": "",
+  "task": {
+    "task_id": "20260903-004226-af0561",
+    "prompt": "机械臂转台旋转展示产品，推拉镜头，8秒",
+    "robot": "demo_robot",
+    "urdf_path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\examples\\demo_robot.urdf",
+    "options": {
+      "template": "turntable",
+      "camera_style": "dolly",
+      "duration_seconds": 8.0,
+      "fps": 30.0,
+      "render": true
+    },
+    "status": "exporting",
+    "status_label": "导出运动程序",
+    "progress": 90,
+    "steps": [
+      {
+        "status": "understanding",
+        "status_label": "理解需求",
+        "message": "解析用户需求",
+        "detail": "",
+        "at": "2026-09-03T00:42:26.421933+00:00"
+      },
+      {
+        "status": "understanding",
+        "status_label": "理解需求",
+        "message": "意图解析完成（explicit）",
+        "detail": "按用户显式选择执行：模板 turntable，镜头 dolly",
+        "at": "2026-09-03T00:42:26.423939+00:00"
+      },
+      {
+        "status": "planning",
+        "status_label": "规划动作与镜头",
+        "message": "生成动作与镜头规划",
+        "detail": "",
+        "at": "2026-09-03T00:42:26.423939+00:00"
+      },
+      {
+        "status": "planning",
+        "status_label": "规划动作与镜头",
+        "message": "规划完成：模板 turntable，镜头 dolly，时长 8.0s",
+        "detail": "",
+        "at": "2026-09-03T00:42:26.423939+00:00"
+      },
+      {
+        "status": "compiling",
+        "status_label": "编译场景（Blender）",
+        "message": "编译 SceneSpec 与 Blender 脚本",
+        "detail": "未检测到 Blender，输出可移植渲染脚本",
+        "at": "2026-09-03T00:42:26.423939+00:00"
+      },
+      {
+        "status": "qa",
+        "status_label": "数值质检",
+        "message": "数值质检：限位 / 导数 / 碰撞",
+        "detail": "",
+        "at": "2026-09-03T00:42:26.598954+00:00"
+      },
+      {
+        "status": "qa",
+        "status_label": "数值质检",
+        "message": "质检通过",
+        "detail": "最大速度 1.41 rad/s；最大加速度 4.06 rad/s²；警告 1 项",
+        "at": "2026-09-03T00:42:26.598954+00:00"
+      },
+      {
+        "status": "exporting",
+        "status_label": "导出运动程序",
+        "message": "导出 ROS / UR / KUKA / ABB 运动程序",
+        "detail": "",
+        "at": "2026-09-03T00:42:26.598954+00:00"
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "build_scene.py",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/build_scene.py",
+        "size_bytes": 19783,
+        "description": "Blender 自包含脚本（本地 Blender 可直接执行）"
+      },
+      {
+        "name": "scene_spec.json",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/scene_spec.json",
+        "size_bytes": 454941,
+        "description": "场景中间表示（来源可追溯）"
+      },
+      {
+        "name": "qa_report.json",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/qa_report.json",
+        "size_bytes": 1278,
+        "description": "数值质检报告"
+      },
+      {
+        "name": "manifest.json",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/manifest.json",
+        "size_bytes": 1200,
+        "description": "构建清单（哈希校验）"
+      },
+      {
+        "name": "motion_program_ros.json",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/motion_program_ros.json",
+        "size_bytes": 78752,
+        "description": "ROS JointTrajectory 程序"
+      },
+      {
+        "name": "motion_program_ur.script",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/motion_program_ur.script",
+        "size_bytes": 553,
+        "description": "UR Script 运动程序"
+      },
+      {
+        "name": "motion_program_krl.src",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/motion_program_krl.src",
+        "size_bytes": 552,
+        "description": "KUKA KRL 运动程序"
+      },
+      {
+        "name": "motion_program_rapid.mod",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/motion_program_rapid.mod",
+        "size_bytes": 858,
+        "description": "ABB RAPID 运动程序"
+      },
+      {
+        "name": "motion_program.csv",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/motion_program.csv",
+        "size_bytes": 11315,
+        "description": "逐帧轨迹 CSV"
+      },
+      {
+        "name": "motion_program_sheet.md",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/motion_program_sheet.md",
+        "size_bytes": 1272,
+        "description": "运动程序交付单"
+      },
+      {
+        "name": "trajectory_plot.png",
+        "url": "/api/tasks/20260903-004226-af0561/artifacts/trajectory_plot.png",
+        "size_bytes": 163138,
+        "description": "关节轨迹图（位置/速度/加速度）"
+      }
+    ],
+    "plan": {
+      "template": "turntable",
+      "camera_style": "dolly",
+      "duration_seconds": 8.0,
+      "fps": null,
+      "summary": "按用户显式选择执行：模板 turntable，镜头 dolly",
+      "method": "explicit",
+      "confidence": 0.7,
+      "joints": [
+        {
+          "name": "shoulder_joint",
+          "type": "revolute"
+        },
+        {
+          "name": "elbow_joint",
+          "type": "revolute"
+        }
+      ]
+    },
+    "result": {
+      "summary": "按用户显式选择执行：模板 turntable，镜头 dolly",
+      "plan_method": "explicit",
+      "template_used": "turntable",
+      "camera_style": "dolly",
+      "duration_seconds": 8.0,
+      "fps": 30.0,
+      "qa_passed": true,
+      "qa_detail": "最大速度 1.41 rad/s；最大加速度 4.06 rad/s²；警告 1 项",
+      "waypoints": 4,
+      "blender_status": "skipped_no_blender",
+      "rendered_video": false,
+      "output_dir": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-004226-af0561"
+    },
+    "error": null,
+    "warnings": [],
+    "created_at": "2026-09-03T00:42:26.420929+00:00",
+    "updated_at": "2026-09-03T00:42:26.598954+00:00"
+  }
+}

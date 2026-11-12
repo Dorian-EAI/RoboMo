@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoboMotion Agent — 机器人运动程序生产台</title>
+<style>
+  :root {
+    --bg: #05080f;
+    --panel: #0b1220;
+    --panel-2: #0e1729;
+    --border: #1c2a44;
+    --text-1: #e2e8f0;
+    --text-2: #8fa3c0;
+    --text-3: #5a6d8a;
+    --primary: #22d3ee;
+    --primary-dim: rgba(34, 211, 238, 0.12);
+    --accent: #a78bfa;
+    --pink: #f472b6;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(34, 211, 238, 0.07), transparent),
+      radial-gradient(900px 500px at 10% 110%, rgba(167, 139, 250, 0.06), transparent),
+      var(--bg);
+    color: var(--text-1);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 28px; border-bottom: 1px solid var(--border);
+    background: rgba(11, 18, 32, 0.85); backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .logo { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+  .logo span { color: var(--primary); }
+  .badge {
+    font-size: 11px; padding: 3px 10px; border-radius: 999px;
+    background: var(--primary-dim); color: var(--primary);
+    border: 1px solid rgba(34, 211, 238, 0.3); font-family: var(--mono);
+  }
+  .header-right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .env-dot { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); font-family: var(--mono); }
+  .env-dot i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); display: inline-block; }
+  .env-dot.on i { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .env-dot.off i { background: var(--amber); }
+
+  .layout {
+    display: grid; grid-template-columns: 400px 1fr; gap: 20px;
+    padding: 22px 28px; max-width: 1500px; margin: 0 auto;
+  }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px;
+  }
+  .panel h2 {
+    font-size: 14px; color: var(--text-2); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel h2::before { content: ""; width: 3px; height: 14px; background: var(--primary); border-radius: 2px; }
+
+  label.field-label {
+    display: block; font-size: 12px; color: var(--text-2); margin: 14px 0 6px;
+  }
+  textarea, select, input[type="text"], input[type="number"] {
+    width: 100%; background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text-1); padding: 10px 12px;
+    font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  textarea:focus, select:focus, input:focus { border-color: var(--primary); }
+  select option { background: var(--panel-2); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text-2);
+    transition: all 0.15s; user-select: none;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--text-1); }
+  .chip.active {
+    background: var(--primary-dim); border-color: var(--primary); color: var(--primary);
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .submit-btn {
+    width: 100%; margin-top: 20px; padding: 13px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #06b6d4, #0891b2); color: white;
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(6, 182, 212, 0.35); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .upload-zone {
+    margin-top: 14px; padding: 12px; border: 1px dashed var(--border); border-radius: 10px;
+    text-align: center; font-size: 12px; color: var(--text-3); cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .upload-zone:hover { border-color: var(--primary); color: var(--text-2); }
+
+  .workspace { display: flex; flex-direction: column; gap: 20px; }
+  .empty-state {
+    text-align: center; padding: 60px 20px; color: var(--text-3);
+  }
+  .empty-state .icon { font-size: 44px; margin-bottom: 16px; }
+  .empty-state h3 { color: var(--text-2); font-size: 16px; margin-bottom: 8px; }
+  .empty-state p { font-size: 13px; line-height: 1.8; }
+  .empty-state .flow {
+    display: flex; gap: 8px; justify-content: center; margin-top: 24px; flex-wrap: wrap;
+  }
+  .flow-step {
+    font-size: 12px; padding: 8px 14px; border-radius: 10px;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text-2);
+    font-family: var(--mono);
+  }
+  .flow-step b { color: var(--primary); font-weight: 600; }
+  .flow-arrow { align-self: center; color: var(--text-3); }
+
+  .progress-wrap { margin-bottom: 6px; }
+  .progress-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .status-label { font-size: 15px; font-weight: 600; }
+  .status-label.running { color: var(--primary); }
+  .status-label.done { color: var(--green); }
+  .status-label.failed { color: var(--red); }
+  .progress-pct { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+  .progress-bar {
+    height: 8px; background: var(--panel-2); border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #06b6d4, #22d3ee);
+    border-radius: 4px; transition: width 0.6s ease;
+  }
+  .progress-fill.failed { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .progress-fill.done { background: linear-gradient(90deg, #059669, #34d399); }
+
+  .steps { display: flex; flex-direction: column; gap: 0; margin-top: 16px; }
+  .step {
+    display: grid; grid-template-columns: 26px 1fr; gap: 12px; position: relative;
+    padding-bottom: 18px;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step::before {
+    content: ""; position: absolute; left: 12px; top: 26px; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .step:last-child::before { display: none; }
+  .step-dot {
+    width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border);
+    background: var(--panel-2); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--text-3); z-index: 1;
+  }
+  .step.active .step-dot { border-color: var(--primary); color: var(--primary); animation: pulse 1.5s infinite; }
+  .step.passed .step-dot { border-color: var(--green); background: rgba(52, 211, 153, 0.12); color: var(--green); }
+  .step.active .step-dot::after { content: "◉"; }
+  .step.passed .step-dot::after { content: "✓"; }
+  .step.idle .step-dot::after { content: "○"; }
+  .step.fail .step-dot { border-color: var(--red); color: var(--red); }
+  .step.fail .step-dot::after { content: "✕"; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0); }
+  }
+  .step-body { padding-top: 3px; }
+  .step-title { font-size: 13.5px; font-weight: 600; color: var(--text-3); }
+  .step.active .step-title { color: var(--primary); }
+  .step.passed .step-title { color: var(--text-1); }
+  .step.fail .step-title { color: var(--red); }
+  .step-detail { font-size: 12px; color: var(--text-3); margin-top: 3px; line-height: 1.6; word-break: break-all; }
+  .step-detail.mono { font-family: var(--mono); font-size: 11px; }
+
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; text-align: center;
+  }
+  .stat .v { font-size: 20px; font-weight: 700; font-family: var(--mono); }
+  .stat .v.cyan { color: var(--primary); }
+  .stat .v.green { color: var(--green); }
+  .stat .v.purple { color: var(--accent); }
+  .stat .v.pink { color: var(--pink); }
+  .stat .k { font-size: 11px; color: var(--text-3); margin-top: 4px; }
+
+  .traj-img {
+    width: 100%; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--panel-2); display: block;
+  }
+
+  .artifact-group { margin-top: 6px; }
+  .artifact-group h4 {
+    font-size: 12px; color: var(--text-2); margin: 14px 0 8px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .artifact-list { display: flex; flex-direction: column; gap: 6px; }
+  .artifact {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+    text-decoration: none; color: var(--text-1); transition: all 0.15s;
+  }
+  .artifact:hover { border-color: var(--primary); transform: translateX(2px); }
+  .artifact .icon { font-size: 16px; }
+  .artifact .name { font-family: var(--mono); font-size: 12.5px; flex: 1; }
+  .artifact .desc { font-size: 11.5px; color: var(--text-3); }
+  .artifact .size { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+  .artifact .dl { color: var(--primary); font-size: 12px; font-weight: 600; }
+
+  .warn-box {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 12.5px;
+    background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.25);
+    color: var(--amber); line-height: 1.7;
+  }
+  .error-box {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 12.5px;
+    background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.3);
+    color: var(--red); font-family: var(--mono); line-height: 1.6; word-break: break-all;
+  }
+
+  .history-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border-radius: 10px; cursor: pointer; border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .history-item:hover { background: var(--panel-2); border-color: var(--border); }
+  .history-item .st {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .history-item .st.done { background: var(--green); }
+  .history-item .st.failed { background: var(--red); }
+  .history-item .st.running { background: var(--primary); animation: pulse 1.2s infinite; }
+  .history-item .txt { flex: 1; min-width: 0; }
+  .history-item .p { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .history-item .t { font-size: 11px; color: var(--text-3); font-family: var(--mono); margin-top: 2px; }
+
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+    padding: 10px 22px; border-radius: 10px; font-size: 13px; z-index: 100;
+    background: var(--panel-2); border: 1px solid var(--primary); color: var(--text-1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5); opacity: 0; transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  .toast.err { border-color: var(--red); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🤖 RoboMotion <span>Agent</span></div>
+  <span class="badge">Agent 编排 · Blender 编译 · 运动程序交付</span>
+  <div class="header-right">
+    <div class="env-dot" id="env-blender"><i></i><span>Blender</span></div>
+    <div class="env-dot" id="env-llm"><i></i><span>LLM</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- ==================== LEFT: submit ==================== -->
+  <section class="panel">
+    <h2>提交需求</h2>
+
+    <label class="field-label">机器人（URDF）</label>
+    <select id="robot-select"></select>
+    <div class="upload-zone" id="upload-zone">📎 上传自定义 URDF 文件（点击选择）</div>
+    <input type="file" id="urdf-file" accept=".urdf" class="hidden">
+
+    <label class="field-label">需求描述（自然语言）</label>
+    <textarea id="prompt" placeholder="例如：机械臂挥手打招呼，镜头环绕展示，8 秒，展示末端轨迹……&#10;也可以留空，直接选下方模板。"></textarea>
+
+    <label class="field-label">动作模板</label>
+    <div class="chips" id="template-chips"></div>
+
+    <label class="field-label">镜头风格</label>
+    <div class="chips" id="camera-chips"></div>
+
+    <div class="row" style="margin-top: 14px;">
+      <div>
+        <label class="field-label">时长（秒，可选）</label>
+        <input type="number" id="duration" min="1" max="60" step="1" placeholder="自动">
+      </div>
+      <div>
+        <label class="field-label">帧率 FPS</label>
+        <select id="fps">
+          <option value="24">24</option>
+          <option value="30" selected>30</option>
+          <option value="60">60</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn">⚡ 交给 Agent 生成</button>
+    <p style="font-size: 11.5px; color: var(--text-3); margin-top: 12px; line-height: 1.7;">
+      Agent 将：理解需求 → 规划动作与镜头 → 编译 SceneSpec → 驱动 Blender → 数值质检 → 导出
+      ROS / UR / KUKA / ABB 运动程序
+    </p>
+  </section>
+
+  <!-- ==================== RIGHT: workspace ==================== -->
+  <section class="workspace">
+    <div class="panel" id="task-panel">
+      <div class="empty-state" id="empty-state">
+        <div class="icon">🎬</div>
+        <h3>Agent 工作台</h3>
+        <p>左侧提交需求，Agent 自动完成从意图理解到运动程序交付的全流程。<br>
+           检测到本地 Blender 时自动真实渲染；未安装则交付可移植 Blender 脚本。</p>
+        <div class="flow">
+          <div class="flow-step"><b>1</b> 理解需求</div><span class="flow-arrow">→</span>
+          <div class="flow-step"><b>2</b> 规划动作镜头</div><span class="flow-arrow">→</span>
+          <div class="flow-step"><b>3</b> Blender 编译</div><span class="flow-arrow">→</span>
+          <div class="flow-step"><b>4</b> 数值质检</div><span class="flow-arrow">→</span>
+          <div class="flow-step"><b>5</b> 运动程序</div>
+        </div>
+      </div>
+
+      <div id="task-view" class="hidden">
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span class="status-label" id="status-label">排队中</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="steps" id="steps"></div>
+
+        <div id="result-section" class="hidden">
+          <div class="result-grid" id="result-stats" style="margin-top: 18px;"></div>
+          <div id="warn-box" class="warn-box hidden"></div>
+          <div id="error-box" class="error-box hidden"></div>
+          <div id="traj-section" class="artifact-group">
+            <h4>轨迹分析</h4>
+            <img class="traj-img" id="traj-img" alt="关节轨迹图">
+          </div>
+          <div class="artifact-group">
+            <h4>运动程序（可直接下发机器人）</h4>
+            <div class="artifact-list" id="art-programs"></div>
+          </div>
+          <div class="artifact-group">
+            <h4>渲染与场景</h4>
+            <div class="artifact-list" id="art-renders"></div>
+          </div>
+          <div class="artifact-group">
+            <h4>工程数据</h4>
+            <div class="artifact-list" id="art-data"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>任务历史</h2>
+      <div id="history"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '';
+let meta = { templates: [], camera_styles: [] };
+let selectedTemplate = null;
+let selectedCamera = null;
+let currentTaskId = null;
+let pollTimer = null;
+
+const STEP_ORDER = ['understanding', 'planning', 'compiling', 'qa', 'exporting', 'done'];
+const STEP_TITLES = {
+  understanding: '理解需求', planning: '规划动作与镜头', compiling: '编译场景（Blender）',
+  qa: '数值质检', exporting: '导出运动程序', done: '任务完成'
+};
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg, isErr = false) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isErr ? ' err' : '');
+  setTimeout(() => el.className = 'toast', 2600);
+}
+
+async function fetchJSON(url, options) {
+  const res = await fetch(API + url, options);
+  if (!res.ok) {
+    let detail = res.statusText;
+    try { detail = (await res.json()).detail || detail; } catch (e) {}
+    throw new Error(detail);
+  }
+  return res.json();
+}
+
+function fmtSize(bytes) {
+  if (bytes == null) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1048576).toFixed(1) + ' MB';
+}
+
+// ---------- init ----------
+async function init() {
+  const [health, robots, m] = await Promise.all([
+    fetchJSON('/api/health'), fetchJSON('/api/robots'), fetchJSON('/api/meta')
+  ]);
+  meta = m;
+
+  const blenderDot = $('env-blender');
+  blenderDot.className = 'env-dot ' + (health.blender ? 'on' : 'off');
+  blenderDot.title = health.blender ? 'Blender: ' + health.blender : '未检测到本地 Blender（交付可移植脚本）';
+  const llmDot = $('env-llm');
+  llmDot.className = 'env-dot ' + (health.llm_enabled ? 'on' : 'off');
+  llmDot.title = health.llm_enabled ? 'LLM 意图理解已启用' : 'LLM 未配置（ROBOMOTION_LLM_API_KEY），使用规则引擎';
+
+  const robotSel = $('robot-select');
+  robots.forEach(r => {
+    const opt = document.createElement('option');
+    opt.value = r.id; opt.textContent = `🦾 ${r.name}（${r.source}）`;
+    robotSel.appendChild(opt);
+  });
+
+  const tplBox = $('template-chips');
+  meta.templates.forEach(t => {
+    const chip = document.createElement('div');
+    chip.className = 'chip'; chip.dataset.value = t.id;
+    chip.textContent = t.name;
+    chip.onclick = () => {
+      selectedTemplate = selectedTemplate === t.id ? null : t.id;
+      [...tplBox.children].forEach(c => c.classList.toggle('active', c.dataset.value === selectedTemplate));
+    };
+    tplBox.appendChild(chip);
+  });
+
+  const camBox = $('camera-chips');
+  meta.camera_styles.forEach(c => {
+    const chip = document.createElement('div');
+    chip.className = 'chip'; chip.dataset.value = c.id;
+    chip.textContent = c.name;
+    chip.onclick = () => {
+      selectedCamera = selectedCamera === c.id ? null : c.id;
+      [...camBox.children].forEach(c => c.classList.toggle('active', c.dataset.value === selectedCamera));
+    };
+    camBox.appendChild(chip);
+  });
+
+  refreshHistory();
+  setInterval(refreshHistory, 5000);
+}
+
+// ---------- submit ----------
+$('submit-btn').onclick = async () => {
+  const body = {
+    prompt: $('prompt').value.trim(),
+    robot: $('robot-select').value || 'demo_robot',
+    template: selectedTemplate,
+    camera_style: selectedCamera,
+    fps: parseFloat($('fps').value),
+    render: true,
+  };
+  const dur = parseFloat($('duration').value);
+  if (!isNaN(dur) && dur > 0) body.duration_seconds = dur;
+
+  $('submit-btn').disabled = true;
+  try {
+    const task = await fetchJSON('/api/tasks', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    currentTaskId = task.task_id;
+    $('empty-state').classList.add('hidden');
+    $('task-view').classList.remove('hidden');
+    $('result-section').classList.add('hidden');
+    $('steps').innerHTML = '';
+    renderSteps({ status: 'queued', steps: [] });
+    startPolling();
+    toast('任务已提交，Agent 开始工作');
+  } catch (e) {
+    toast('提交失败: ' + e.message, true);
+  } finally {
+    $('submit-btn').disabled = false;
+  }
+};
+
+// ---------- URDF upload ----------
+$('upload-zone').onclick = () => $('urdf-file').click();
+$('urdf-file').onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const content = await file.text();
+  const name = file.name.replace(/\.urdf$/i, '');
+  try {
+    const robot = await fetchJSON('/api/robots', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, content }),
+    });
+    const opt = document.createElement('option');
+    opt.value = robot.id; opt.textContent = `🦾 ${robot.name}（上传）`;
+    $('robot-select').appendChild(opt);
+    $('robot-select').value = robot.id;
+    toast(`机器人 ${robot.name} 已上传并选用`);
+  } catch (err) {
+    toast('上传失败: ' + err.message, true);
+  }
+  e.target.value = '';
+};
+
+// ---------- polling & render ----------
+function startPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    try {
+      const task = await fetchJSON(`/api/tasks/${currentTaskId}`);
+      renderTask(task);
+      if (task.status === 'done' || task.status === 'failed') {
+        clearInterval(pollTimer); pollTimer = null;
+        refreshHistory();
+      }
+    } catch (e) { /* transient */ }
+  }, 800);
+}
+
+function renderSteps(task) {
+  const box = $('steps');
+  const reached = new Set(task.steps.map(s => s.status));
+  const failed = task.status === 'failed';
+  let currentIdx = -1;
+  STEP_ORDER.forEach((st, i) => { if (reached.has(st)) currentIdx = i; });
+  if (failed) currentIdx = STEP_ORDER.indexOf(task.steps[task.steps.length - 1]?.status) || currentIdx;
+
+  const stepData = {};
+  task.steps.forEach(s => {
+    if (!stepData[s.status] || s.status !== 'understanding') stepData[s.status] = s;
+    else stepData[s.status] = s;
+  });
+
+  box.innerHTML = '';
+  STEP_ORDER.forEach((st, i) => {
+    const div = document.createElement('div');
+    let cls = 'idle';
+    if (failed && i === currentIdx) cls = 'fail';
+    else if (i < currentIdx) cls = 'passed';
+    else if (i === currentIdx && !failed) cls = 'active';
+    if (task.status === 'done') cls = i <= currentIdx ? 'passed' : 'idle';
+    div.className = 'step ' + cls;
+
+    const info = stepData[st];
+    const detail = info ? info.detail || info.message : '';
+    div.innerHTML = `
+      <div class="step-dot"></div>
+      <div class="step-body">
+        <div class="step-title">${STEP_TITLES[st]}</div>
+        ${detail ? `<div class="step-detail">${escapeHtml(detail)}</div>` : ''}
+      </div>`;
+    box.appendChild(div);
+  });
+}
+
+function renderTask(task) {
+  const label = $('status-label');
+  label.textContent = task.status_label;
+  label.className = 'status-label ' + (task.status === 'done' ? 'done' : task.status === 'failed' ? 'failed' : 'running');
+  $('progress-pct').textContent = task.progress + '%';
+  const fill = $('progress-fill');
+  fill.style.width = task.progress + '%';
+  fill.className = 'progress-fill ' + (task.status === 'done' ? 'done' : task.status === 'failed' ? 'failed' : '');
+  renderSteps(task);
+
+  if (task.status === 'done' && task.result) {
+    $('result-section').classList.remove('hidden');
+    renderResult(task);
+  } else if (task.status === 'failed') {
+    $('result-section').classList.remove('hidden');
+    $('result-stats').innerHTML = '';
+    const box = $('error-box');
+    box.classList.remove('hidden');
+    box.textContent = task.error || '未知错误';
+  }
+}
+
+function renderResult(task) {
+  const r = task.result;
+  const stats = [
+    { v: r.template_used || '静态', k: '动作模板', c: 'cyan' },
+    { v: r.camera_style || 'static', k: '镜头', c: 'purple' },
+    { v: r.duration_seconds.toFixed(1) + 's', k: '时长', c: 'cyan' },
+    { v: r.waypoints, k: '路径点', c: 'pink' },
+    { v: r.qa_passed ? '通过' : '告警', k: '数值质检', c: r.qa_passed ? 'green' : 'purple' },
+    { v: r.rendered_video ? 'MP4' : '脚本', k: '渲染交付', c: 'green' },
+  ];
+  $('result-stats').innerHTML = stats.map(s =>
+    `<div class="stat"><div class="v ${s.c}">${escapeHtml(String(s.v))}</div><div class="k">${s.k}</div></div>`
+  ).join('');
+
+  if (task.warnings && task.warnings.length) {
+    const box = $('warn-box');
+    box.classList.remove('hidden');
+    box.innerHTML = '⚠ ' + task.warnings.map(escapeHtml).join('<br>⚠ ');
+  } else {
+    $('warn-box').classList.add('hidden');
+  }
+  $('error-box').classList.add('hidden');
+
+  const groups = {
+    'art-programs': ['motion_program_ros.json', 'motion_program_ur.script', 'motion_program_krl.src', 'motion_program_rapid.mod', 'motion_program.csv', 'motion_program_sheet.md'],
+    'art-renders': ['preview.mp4', 'build_scene.py'],
+    'art-data': ['scene_spec.json', 'qa_report.json', 'manifest.json', 'agent_report.json', 'trajectory_plot.png'],
+  };
+  const icons = {
+    'motion_program_ros.json': '🤖', 'motion_program_ur.script': '🟠',
+    'motion_program_krl.src': '🔵', 'motion_program_rapid.mod': '🔴',
+    'motion_program.csv': '📊', 'motion_program_sheet.md': '📋',
+    'preview.mp4': '🎬', 'build_scene.py': '🎨',
+    'scene_spec.json': '🧬', 'qa_report.json': '✅',
+    'manifest.json': '📦', 'agent_report.json': '🤖', 'trajectory_plot.png': '📈',
+  };
+  Object.entries(groups).forEach(([boxId, names]) => {
+    const box = $(boxId);
+    box.innerHTML = '';
+    names.forEach(name => {
+      const art = task.artifacts.find(a => a.name === name);
+      if (!art) return;
+      const a = document.createElement('a');
+      a.className = 'artifact'; a.href = art.url; a.download = name;
+      a.innerHTML = `<span class="icon">${icons[name] || '📄'}</span>
+        <span class="name">${name}</span>
+        <span class="desc">${escapeHtml(art.description)}</span>
+        <span class="size">${fmtSize(art.size_bytes)}</span>
+        <span class="dl">下载 ↓</span>`;
+      box.appendChild(a);
+    });
+  });
+
+  const hasTraj = task.artifacts.some(a => a.name === 'trajectory_plot.png');
+  $('traj-section').classList.toggle('hidden', !hasTraj);
+  if (hasTraj) {
+    $('traj-img').src = `/api/tasks/${task.task_id}/artifacts/trajectory_plot.png?t=` + Date.now();
+  }
+}
+
+// ---------- history ----------
+async function refreshHistory() {
+  try {
+    const tasks = await fetchJSON('/api/tasks');
+    const box = $('history');
+    if (!tasks.length) {
+      box.innerHTML = '<div style="color:var(--text-3);font-size:13px;padding:8px 4px;">暂无历史任务</div>';
+      return;
+    }
+    box.innerHTML = '';
+    tasks.slice().reverse().slice(0, 12).forEach(t => {
+      const div = document.createElement('div');
+      div.className = 'history-item';
+      const st = t.status === 'done' ? 'done' : t.status === 'failed' ? 'failed' : 'running';
+      div.innerHTML = `<span class="st ${st}"></span>
+        <div class="txt">
+          <div class="p">${escapeHtml(t.prompt || '(默认动作)')}</div>
+          <div class="t">${t.task_id} · ${t.status_label} · ${t.robot}</div>
+        </div>`;
+      div.onclick = () => {
+        currentTaskId = t.task_id;
+        $('empty-state').classList.add('hidden');
+        $('task-view').classList.remove('hidden');
+        renderTask(t);
+        if (t.status !== 'done' && t.status !== 'failed') startPolling();
+      };
+      box.appendChild(div);
+    });
+  } catch (e) { /* ignore */ }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+init().catch(e => toast('初始化失败: ' + e.message, true));
+</script>
+</body>
+</html>

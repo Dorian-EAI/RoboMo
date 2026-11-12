@@ -1,0 +1,2736 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboMo v4.1 — 机器人公司的 AI 视频生产工具</title>
+    <style id="theme-vars">
+/* RoboMo v4.1 — Cyber Glass Dual Theme (light/dark)
+   Same cyber palette (cyan + violet + pink) as source page */
+
+:root {
+  /* Brand — electric cyan */
+  --rm-primary: #06b6d4;
+  --rm-primary-dark: #0891b2;
+  --rm-primary-mid: #22d3ee;
+  --rm-primary-light: #cffafe;
+  --rm-primary-glow: rgba(6, 182, 212, 0.3);
+  --rm-primary-subtle: rgba(6, 182, 212, 0.08);
+
+  /* Accent — cyber violet */
+  --rm-accent: #8b5cf6;
+  --rm-accent-dark: #7c3aed;
+  --rm-accent-mid: #a78bfa;
+  --rm-accent-light: #ede9fe;
+  --rm-accent-glow: rgba(139, 92, 246, 0.25);
+
+  /* Pink — gradient accent */
+  --rm-pink: #ec4899;
+  --rm-pink-soft: rgba(236, 72, 153, 0.15);
+  --rm-pink-glow: rgba(236, 72, 153, 0.2);
+
+  /* Background — light */
+  --rm-background: #f5f8ff;
+  --rm-body-bg: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #fdf2f8 100%);
+  --rm-bg-elevated: #ffffff;
+  --rm-foreground: #0f172a;
+
+  /* Neumorphic light source — cool bright */
+  --rm-neu-light: #ffffff;
+  --rm-neu-dark: #cbd5e1;
+  --rm-neu-highlight: rgba(255, 255, 255, 0.8);
+
+  /* Surface */
+  --rm-card: rgba(255, 255, 255, 0.65);
+  --rm-card-foreground: #0f172a;
+  --rm-popover: #ffffff;
+  --rm-popover-foreground: #0f172a;
+  --rm-muted: #f1f5f9;
+  --rm-muted-foreground: #64748b;
+
+  /* Text */
+  --rm-text-1: #0f172a;
+  --rm-text-2: #64748b;
+  --rm-text-3: #94a3b8;
+  --rm-text-inverse: #050810;
+
+  /* Border & input */
+  --rm-border: rgba(6, 182, 212, 0.1);
+  --rm-input: rgba(6, 182, 212, 0.08);
+  --rm-ring: #06b6d4;
+
+  /* Semantic aliases */
+  --rm-primary-foreground: #ffffff;
+  --rm-radius-small: 12px;
+  --rm-radius-medium: 19px;
+  --rm-radius-large: 26px;
+
+  /* State tokens */
+  --rm-state-success: #10b981;
+  --rm-state-warning: #f59e0b;
+  --rm-state-error: #ef4444;
+  --rm-state-info: #3b82f6;
+
+  /* Glassmorphism surfaces */
+  --rm-glass-base: rgba(255, 255, 255, 0.4);
+  --rm-glass-panel: rgba(255, 255, 255, 0.65);
+  --rm-glass-strong: rgba(255, 255, 255, 0.8);
+  --rm-glass-border: rgba(6, 182, 212, 0.18);
+  --rm-glass-highlight: rgba(139, 92, 246, 0.15);
+  --rm-blur-sm: blur(8px);
+  --rm-blur-md: blur(16px) saturate(120%);
+  --rm-blur-lg: blur(28px);
+
+  /* Neumorphism */
+  --rm-neu-raised-sm: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.08);
+  --rm-neu-raised-md: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.1);
+  --rm-neu-raised-lg: 10px 10px 24px var(--rm-neu-dark), -10px -10px 24px var(--rm-neu-light), 0 0 0 1px rgba(139, 92, 246, 0.1);
+  --rm-neu-pressed: inset 4px 4px 8px var(--rm-neu-dark), inset -4px -4px 8px var(--rm-neu-light);
+  --rm-neu-pressed-deep: inset 5px 5px 10px var(--rm-neu-dark), inset -5px -5px 10px var(--rm-neu-light);
+
+  /* Spacing */
+  --rm-space-1: 4px;
+  --rm-space-2: 8px;
+  --rm-space-3: 12px;
+  --rm-space-4: 16px;
+  --rm-space-5: 24px;
+  --rm-space-6: 32px;
+  --rm-space-7: 48px;
+  --rm-space-8: 64px;
+  --rm-space-9: 96px;
+  --rm-space-10: 128px;
+
+  /* Typography */
+  --rm-font-display: 'Cormorant Garamond', 'Noto Serif SC', 'STSong', Georgia, serif;
+  --rm-font-body: 'Noto Serif SC', 'Cormorant Garamond', 'STSong', Georgia, serif;
+  --rm-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+
+  --rm-text-xs: 12px;
+  --rm-text-sm: 14px;
+  --rm-text-base: 16px;
+  --rm-text-lg: 18px;
+  --rm-text-xl: 22px;
+  --rm-text-2xl: 28px;
+  --rm-text-3xl: clamp(32px, 4vw, 52px);
+  --rm-text-4xl: clamp(40px, 6vw, 72px);
+
+  /* Transitions */
+  --rm-transition-fast: 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --rm-transition-base: 240ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Gradient text */
+  --rm-gradient-text: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
+}
+
+/* Dark mode — toggled by .dark class on <html> */
+html.dark {
+  --rm-background: #050810;
+  --rm-body-bg: linear-gradient(135deg, #050810 0%, #0a0f1e 50%, #1a0b2e 100%);
+  --rm-bg-elevated: #0f1629;
+  --rm-foreground: #e6edf7;
+
+  --rm-neu-light: rgba(255, 255, 255, 0.04);
+  --rm-neu-dark: rgba(0, 0, 0, 0.5);
+  --rm-neu-highlight: rgba(6, 182, 212, 0.06);
+
+  --rm-card: rgba(15, 22, 41, 0.6);
+  --rm-card-foreground: #e6edf7;
+  --rm-popover: rgba(10, 15, 30, 0.92);
+  --rm-popover-foreground: #e6edf7;
+  --rm-muted: rgba(255, 255, 255, 0.04);
+  --rm-muted-foreground: #7c89a3;
+
+  --rm-text-1: #f0f4ff;
+  --rm-text-2: #9aa5c0;
+  --rm-text-3: #5a6580;
+  --rm-text-inverse: #050810;
+
+  --rm-border: rgba(6, 182, 212, 0.1);
+  --rm-input: rgba(6, 182, 212, 0.08);
+
+  --rm-glass-base: rgba(15, 22, 41, 0.4);
+  --rm-glass-panel: rgba(15, 22, 41, 0.55);
+  --rm-glass-strong: rgba(15, 22, 41, 0.7);
+  --rm-glass-border: rgba(6, 182, 212, 0.15);
+  --rm-glass-highlight: rgba(139, 92, 246, 0.1);
+
+  --rm-neu-raised-sm: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --rm-neu-raised-md: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --rm-neu-raised-lg: 10px 10px 24px var(--rm-neu-dark), -10px -10px 24px var(--rm-neu-light), 0 0 0 1px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --rm-neu-pressed: inset 4px 4px 8px var(--rm-neu-dark), inset -4px -4px 8px var(--rm-neu-light);
+  --rm-neu-pressed-deep: inset 5px 5px 10px var(--rm-neu-dark), inset -5px -5px 10px var(--rm-neu-light);
+
+  --rm-primary-foreground: #050810;
+}
+
+html.dark .rm-hero-blob { opacity: 0.25; }
+html.dark .rm-radial-glow {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 5%, rgba(6, 182, 212, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 15%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(236, 72, 153, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 40% at 20% 75%, rgba(6, 182, 212, 0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 80% 85%, rgba(139, 92, 246, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(236, 72, 153, 0.1) 0%, transparent 70%),
+    var(--rm-body-bg) !important;
+}
+html.dark .rm-warm-dark-grid {
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+}
+
+/* Typography utility classes */
+.rm-font-display { font-family: var(--rm-font-display); }
+.rm-font-body { font-family: var(--rm-font-body); }
+.rm-font-mono { font-family: var(--rm-font-mono); }
+
+.rm-text-display { font-family: var(--rm-font-display); font-size: var(--rm-text-4xl); line-height: 1.05; font-weight: 300; letter-spacing: -0.02em; }
+.rm-text-hero { font-family: var(--rm-font-display); font-size: var(--rm-text-3xl); line-height: 1.12; font-weight: 500; letter-spacing: -0.01em; }
+.rm-text-headline { font-family: var(--rm-font-display); font-size: var(--rm-text-2xl); line-height: 1.2; font-weight: 500; }
+.rm-text-subhead { font-family: var(--rm-font-body); font-size: var(--rm-text-xl); line-height: 1.3; font-weight: 600; }
+.rm-text-body { font-family: var(--rm-font-body); font-size: var(--rm-text-base); line-height: 1.65; }
+.rm-text-caption { font-family: var(--rm-font-body); font-size: var(--rm-text-sm); line-height: 1.5; color: var(--rm-muted-foreground); }
+.rm-text-kicker { font-family: var(--rm-font-body); font-size: var(--rm-text-xs); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rm-primary); }
+
+.rm-gradient-text {
+  background: var(--rm-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--rm-background);
+    --color-foreground: var(--rm-foreground);
+    --color-card: var(--rm-card);
+    --color-card-foreground: var(--rm-card-foreground);
+    --color-popover: var(--rm-popover);
+    --color-popover-foreground: var(--rm-popover-foreground);
+    --color-primary: var(--rm-primary);
+    --color-primary-foreground: var(--rm-primary-foreground);
+    --color-muted: var(--rm-muted);
+    --color-muted-foreground: var(--rm-muted-foreground);
+    --color-border: var(--rm-border);
+    --color-input: var(--rm-input);
+    --color-ring: var(--rm-ring);
+    --radius-sm: var(--rm-radius-small);
+    --radius-md: var(--rm-radius-medium);
+    --radius-lg: var(--rm-radius-large);
+  }
+  @layer base {
+    body { background: var(--rm-background); color: var(--rm-foreground); font-family: var(--rm-font-body); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--rm-background); }
+      .text-background { color: var(--rm-background); }
+      .border-background { border-color: var(--rm-background); }
+      .ring-background { --tw-ring-color: var(--rm-background); }
+      .bg-foreground { background-color: var(--rm-foreground); }
+      .text-foreground { color: var(--rm-foreground); }
+      .border-foreground { border-color: var(--rm-foreground); }
+      .ring-foreground { --tw-ring-color: var(--rm-foreground); }
+      .bg-card { background-color: var(--rm-card); }
+      .text-card { color: var(--rm-card); }
+      .border-card { border-color: var(--rm-card); }
+      .ring-card { --tw-ring-color: var(--rm-card); }
+      .bg-card-foreground { background-color: var(--rm-card-foreground); }
+      .text-card-foreground { color: var(--rm-card-foreground); }
+      .border-card-foreground { border-color: var(--rm-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--rm-card-foreground); }
+      .bg-popover { background-color: var(--rm-popover); }
+      .text-popover { color: var(--rm-popover); }
+      .border-popover { border-color: var(--rm-popover); }
+      .ring-popover { --tw-ring-color: var(--rm-popover); }
+      .bg-popover-foreground { background-color: var(--rm-popover-foreground); }
+      .text-popover-foreground { color: var(--rm-popover-foreground); }
+      .border-popover-foreground { border-color: var(--rm-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--rm-popover-foreground); }
+      .bg-primary { background-color: var(--rm-primary); }
+      .text-primary { color: var(--rm-primary); }
+      .border-primary { border-color: var(--rm-primary); }
+      .ring-primary { --tw-ring-color: var(--rm-primary); }
+      .bg-primary-foreground { background-color: var(--rm-primary-foreground); }
+      .text-primary-foreground { color: var(--rm-primary-foreground); }
+      .border-primary-foreground { border-color: var(--rm-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--rm-primary-foreground); }
+      .bg-muted { background-color: var(--rm-muted); }
+      .text-muted { color: var(--rm-muted); }
+      .border-muted { border-color: var(--rm-muted); }
+      .ring-muted { --tw-ring-color: var(--rm-muted); }
+      .bg-muted-foreground { background-color: var(--rm-muted-foreground); }
+      .text-muted-foreground { color: var(--rm-muted-foreground); }
+      .border-muted-foreground { border-color: var(--rm-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--rm-muted-foreground); }
+      .bg-border { background-color: var(--rm-border); }
+      .text-border { color: var(--rm-border); }
+      .border-border { border-color: var(--rm-border); }
+      .ring-border { --tw-ring-color: var(--rm-border); }
+      .bg-input { background-color: var(--rm-input); }
+      .text-input { color: var(--rm-input); }
+      .border-input { border-color: var(--rm-input); }
+      .ring-input { --tw-ring-color: var(--rm-input); }
+      .bg-ring { background-color: var(--rm-ring); }
+      .text-ring { color: var(--rm-ring); }
+      .border-ring { border-color: var(--rm-ring); }
+      .ring-ring { --tw-ring-color: var(--rm-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+    <style id="critical-layout">
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap');
+
+        /* Cyber grid */
+        .rm-cyber-grid {
+            background-image:
+                linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Radial glow — full-page coverage */
+        .rm-radial-glow {
+            background:
+                radial-gradient(ellipse 80% 50% at 15% 5%, rgba(34, 211, 238, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 45% at 85% 15%, rgba(167, 139, 250, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 50% 40%, rgba(236, 72, 153, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 70% 40% at 20% 75%, rgba(6, 182, 212, 0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 65% 45% at 80% 85%, rgba(139, 92, 246, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 30% at 50% 100%, rgba(236, 72, 153, 0.08) 0%, transparent 70%),
+                var(--rm-body-bg);
+        }
+        body.rm-radial-glow { background-color: transparent !important; }
+
+        /* Glass card */
+        .rm-glass {
+            background: var(--rm-glass-panel);
+            backdrop-filter: var(--rm-blur-md);
+            -webkit-backdrop-filter: var(--rm-blur-md);
+            border: 1px solid var(--rm-glass-border);
+            border-radius: var(--rm-radius-large);
+            box-shadow: var(--rm-neu-raised-md);
+        }
+        .rm-glass-strong {
+            background: var(--rm-glass-strong);
+            backdrop-filter: var(--rm-blur-lg);
+            -webkit-backdrop-filter: var(--rm-blur-lg);
+            border: 1px solid var(--rm-glass-highlight);
+            border-radius: var(--rm-radius-large);
+            box-shadow: var(--rm-neu-raised-lg);
+        }
+
+        /* HUD corner brackets */
+        .rm-hud-brackets::before,
+        .rm-hud-brackets::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid var(--rm-primary);
+            opacity: 0.5;
+        }
+        .rm-hud-brackets::before {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+        .rm-hud-brackets::after {
+            top: 10px;
+            right: 10px;
+            border-left: none;
+            border-bottom: none;
+        }
+        .rm-hud-brackets .hud-bl,
+        .rm-hud-brackets .hud-br {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid var(--rm-accent);
+            opacity: 0.45;
+            bottom: 10px;
+        }
+        .rm-hud-brackets .hud-bl {
+            left: 10px;
+            border-right: none;
+            border-top: none;
+        }
+        .rm-hud-brackets .hud-br {
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Neumorphic buttons */
+        .rm-neu-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--rm-bg-elevated);
+            color: var(--rm-text-1);
+            border: 0.5px solid var(--rm-glass-border);
+            border-radius: 9999px;
+            box-shadow: var(--rm-neu-raised-sm);
+            transition: transform var(--rm-transition-fast) var(--rm-transition-base), box-shadow var(--rm-transition-fast);
+            cursor: pointer;
+            font-family: var(--rm-font-body);
+            font-weight: 500;
+        }
+        .rm-neu-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 22px var(--rm-primary-glow);
+        }
+        .rm-neu-btn:active {
+            transform: scale(0.94);
+            box-shadow: var(--rm-neu-pressed);
+        }
+        .rm-neu-btn-primary {
+            background: linear-gradient(135deg, var(--rm-primary) 0%, var(--rm-accent-mid) 100%);
+            color: var(--rm-text-inverse);
+            box-shadow: var(--rm-neu-raised-sm), 0 0 18px var(--rm-primary-glow);
+            border: none;
+        }
+        .rm-neu-btn-primary:hover {
+            box-shadow: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 30px var(--rm-accent-glow);
+        }
+
+        /* Inset panel */
+        .rm-neu-inset {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: var(--rm-neu-pressed);
+            border: 0.5px solid var(--rm-glass-border);
+            border-radius: var(--rm-radius-medium);
+        }
+        html.dark .rm-neu-inset {
+            background: rgba(15, 22, 41, 0.3);
+        }
+
+        /* Icon chip */
+        .rm-icon-chip {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--rm-background);
+            box-shadow: var(--rm-neu-raised-sm), inset 0 1.5px 2px var(--rm-neu-highlight);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rm-primary);
+            transition: all var(--rm-transition-fast);
+        }
+        .rm-icon-chip:active {
+            box-shadow: var(--rm-neu-pressed);
+        }
+
+        /* Ambient blobs */
+        .rm-hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Step line */
+        .rm-step-line {
+            position: absolute;
+            left: 23px;
+            top: 48px;
+            bottom: -24px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--rm-primary-mid), var(--rm-accent-mid), transparent);
+            opacity: 0.5;
+        }
+
+        /* Badge */
+        .rm-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: rgba(6, 182, 212, 0.06);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            color: var(--rm-primary-dark);
+            font-size: 12px;
+            font-weight: 500;
+            font-family: var(--rm-font-body);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--rm-neu-raised-sm);
+        }
+        html.dark .rm-badge {
+            color: var(--rm-primary-mid);
+        }
+
+        /* Scan lines effect */
+        .rm-scan-lines {
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(6, 182, 212, 0.015) 2px,
+                rgba(6, 182, 212, 0.015) 4px
+            );
+        }
+
+        /* Floating animation */
+        @keyframes rm-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .rm-float { animation: rm-float 6s ease-in-out infinite; }
+        .rm-float-delayed { animation: rm-float 6s ease-in-out infinite; animation-delay: -3s; }
+
+        /* Glow pulse */
+        @keyframes rm-glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px var(--rm-primary-glow); }
+            50% { box-shadow: 0 0 40px var(--rm-accent-glow); }
+        }
+        .rm-glow-pulse { animation: rm-glow-pulse 4s ease-in-out infinite; }
+
+        /* Hover lift for cards */
+        .rm-card-hover {
+            transition: transform var(--rm-transition-base), box-shadow var(--rm-transition-base);
+        }
+        .rm-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--rm-neu-raised-lg);
+        }
+
+        /* Pricing highlight border */
+        .rm-pricing-highlight {
+            position: relative;
+            border: 2px solid transparent;
+            background:
+                var(--rm-glass-panel) padding-box,
+                linear-gradient(135deg, var(--rm-primary), var(--rm-accent), var(--rm-pink)) border-box;
+        }
+
+        /* Code / terminal style */
+        .rm-code-panel {
+            font-family: var(--rm-font-mono);
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--rm-text-2);
+        }
+        .rm-code-panel .code-key { color: var(--rm-primary); }
+        .rm-code-panel .code-string { color: var(--rm-accent-mid); }
+        .rm-code-panel .code-number { color: var(--rm-pink); }
+        .rm-code-panel .code-comment { color: var(--rm-text-3); font-style: italic; }
+        .rm-code-panel .code-bracket { color: var(--rm-primary-dark); }
+
+        @media (max-width: 768px) {
+            .rm-hero-blob { width: 240px !important; height: 240px !important; }
+        }
+
+        /* ===== v4.1 Design Enhancement — New CSS Classes ===== */
+
+        /* Section divider — cyan->violet->pink gradient separator */
+        .rm-section-divider {
+            height: 1px;
+            border: none;
+            margin: 0;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--rm-primary) 20%,
+                var(--rm-accent) 50%,
+                var(--rm-pink) 80%,
+                transparent 100%);
+            opacity: 0.25;
+        }
+        .rm-section-divider-wrap {
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .rm-section-divider-wrap::before,
+        .rm-section-divider-wrap::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 80px;
+            height: 1px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, var(--rm-primary), transparent);
+            opacity: 0.3;
+        }
+        .rm-section-divider-wrap::after {
+            right: 0;
+            background: linear-gradient(270deg, var(--rm-pink), transparent);
+        }
+
+        /* Glow border effect */
+        .rm-glow-border {
+            position: relative;
+        }
+        .rm-glow-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent), var(--rm-pink));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Featured card — elevated & highlighted */
+        .rm-card-featured {
+            transform: translateY(-4px);
+            box-shadow: var(--rm-neu-raised-lg), 0 0 30px var(--rm-primary-glow);
+            border-radius: calc(var(--rm-radius-large) + 6px);
+        }
+        .rm-card-featured:hover {
+            transform: translateY(-8px);
+            box-shadow: 12px 12px 28px var(--rm-neu-dark), -12px -12px 28px var(--rm-neu-light),
+                        0 0 40px var(--rm-accent-glow);
+        }
+
+        /* Pulse dot animation */
+        @keyframes rm-pulse-dot {
+            0%, 100% {
+                box-shadow: 0 0 0 0 var(--rm-primary-glow),
+                            0 0 6px 2px var(--rm-primary-glow);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(6, 182, 212, 0),
+                            0 0 12px 4px var(--rm-accent-glow);
+                transform: scale(1.2);
+            }
+        }
+        .rm-pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--rm-primary);
+            animation: rm-pulse-dot 2s ease-in-out infinite;
+        }
+        .rm-pulse-dot--accent {
+            background: var(--rm-accent);
+            animation-name: rm-pulse-dot-accent;
+        }
+        @keyframes rm-pulse-dot-accent {
+            0%, 100% {
+                box-shadow: 0 0 0 0 var(--rm-accent-glow),
+                            0 0 6px 2px var(--rm-accent-glow);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(139, 92, 246, 0),
+                            0 0 12px 4px var(--rm-pink-glow);
+                transform: scale(1.2);
+            }
+        }
+        .rm-pulse-dot--pink {
+            background: var(--rm-pink);
+            animation-name: rm-pulse-dot-pink;
+        }
+        @keyframes rm-pulse-dot-pink {
+            0%, 100% {
+                box-shadow: 0 0 0 0 var(--rm-pink-glow),
+                            0 0 6px 2px var(--rm-pink-glow);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(236, 72, 153, 0),
+                            0 0 12px 4px var(--rm-primary-glow);
+                transform: scale(1.2);
+            }
+        }
+        .rm-pulse-dot--success {
+            background: var(--rm-state-success);
+            animation-name: rm-pulse-dot-success;
+        }
+        @keyframes rm-pulse-dot-success {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4),
+                            0 0 6px 2px rgba(16, 185, 129, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0),
+                            0 0 12px 4px rgba(16, 185, 129, 0.2);
+                transform: scale(1.2);
+            }
+        }
+
+        /* Gradient border utility */
+        .rm-gradient-border {
+            position: relative;
+            border: 2px solid transparent;
+            background:
+                var(--rm-glass-panel) padding-box,
+                linear-gradient(135deg, var(--rm-primary), var(--rm-accent), var(--rm-pink)) border-box;
+        }
+        .rm-gradient-border:hover {
+            background:
+                var(--rm-glass-panel) padding-box,
+                linear-gradient(135deg, var(--rm-primary-mid), var(--rm-accent-mid), var(--rm-pink)) border-box;
+            box-shadow: 0 0 24px var(--rm-primary-glow), 0 0 48px var(--rm-accent-glow);
+        }
+
+        /* Number badge */
+        .rm-number-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-family: var(--rm-font-display);
+            font-size: 16px;
+            font-weight: 600;
+            background: var(--rm-bg-elevated);
+            color: var(--rm-primary);
+            box-shadow: var(--rm-neu-raised-sm), 0 0 12px var(--rm-primary-glow);
+            border: 1px solid var(--rm-glass-border);
+        }
+        .rm-number-badge--accent { color: var(--rm-accent); box-shadow: var(--rm-neu-raised-sm), 0 0 12px var(--rm-accent-glow); }
+        .rm-number-badge--pink { color: var(--rm-pink); box-shadow: var(--rm-neu-raised-sm), 0 0 12px var(--rm-pink-glow); }
+
+        /* Enhanced card hover — smoother + glow */
+        .rm-card-hover {
+            transition: transform var(--rm-transition-base),
+                        box-shadow var(--rm-transition-base),
+                        border-color var(--rm-transition-base);
+        }
+        .rm-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--rm-neu-raised-lg), 0 0 20px var(--rm-primary-glow);
+            border-color: var(--rm-primary);
+        }
+
+        /* Animated gradient text */
+        @keyframes rm-gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .rm-gradient-text--animated {
+            background-size: 200% 200%;
+            animation: rm-gradient-shift 4s ease infinite;
+        }
+
+        /* Badge pulse animation */
+        @keyframes rm-badge-pulse {
+            0%, 100% {
+                box-shadow: var(--rm-neu-raised-sm), 0 0 8px var(--rm-primary-glow);
+            }
+            50% {
+                box-shadow: var(--rm-neu-raised-sm), 0 0 20px var(--rm-primary-glow), 0 0 32px var(--rm-accent-glow);
+            }
+        }
+        .rm-badge--pulse {
+            animation: rm-badge-pulse 3s ease-in-out infinite;
+        }
+
+        /* Hero glass panel — multi-layer shadow + gradient border */
+        .rm-hero-panel {
+            position: relative;
+            border-radius: 32px;
+        }
+        .rm-hero-panel::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--rm-primary-mid), var(--rm-accent-mid), var(--rm-pink));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .rm-hero-panel-inner {
+            box-shadow:
+                0 20px 60px rgba(6, 182, 212, 0.15),
+                0 8px 24px rgba(139, 92, 246, 0.1),
+                var(--rm-neu-raised-lg);
+        }
+
+        /* Floating data chip — with icon & status dot */
+        .rm-data-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .rm-data-chip-icon {
+            width: 14px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Primary CTA — gradient border glow + hover scale */
+        .rm-cta-glow {
+            position: relative;
+            overflow: visible;
+        }
+        .rm-cta-glow::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent), var(--rm-pink));
+            opacity: 0;
+            filter: blur(8px);
+            transition: opacity var(--rm-transition-base);
+            z-index: -1;
+        }
+        .rm-cta-glow:hover::after {
+            opacity: 0.6;
+        }
+        .rm-cta-glow:hover {
+            transform: scale(1.03);
+        }
+
+        /* Comparison evolution arrows */
+        .rm-evolution-arrow {
+            position: absolute;
+            top: 50%;
+            right: -24px;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rm-primary);
+            opacity: 0.6;
+            z-index: 10;
+        }
+        @media (max-width: 768px) {
+            .rm-evolution-arrow { display: none; }
+        }
+
+        /* SceneSpec core visual */
+        .rm-scenespec-core {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rm-scenespec-core::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--rm-primary), var(--rm-accent), var(--rm-pink), var(--rm-primary));
+            filter: blur(20px);
+            opacity: 0.5;
+            animation: rm-spin 8s linear infinite;
+        }
+        .rm-scenespec-core-inner {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--rm-glass-strong);
+            backdrop-filter: var(--rm-blur-lg);
+            -webkit-backdrop-filter: var(--rm-blur-lg);
+            border: 1px solid var(--rm-glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--rm-neu-raised-md), 0 0 30px var(--rm-primary-glow);
+        }
+        .rm-scenespec-core-text {
+            font-family: var(--rm-font-display);
+            font-size: 18px;
+            font-weight: 600;
+            background: var(--rm-gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @keyframes rm-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Pipeline connector (QC section) */
+        .rm-pipeline-connector {
+            position: absolute;
+            left: 50%;
+            bottom: -24px;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 24px;
+            background: linear-gradient(180deg, var(--rm-primary-mid), var(--rm-accent-mid));
+            opacity: 0.5;
+        }
+        .rm-pipeline-connector::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            border-right: 2px solid var(--rm-accent-mid);
+            border-bottom: 2px solid var(--rm-accent-mid);
+            transform: translateX(-50%) rotate(45deg);
+            opacity: 0.6;
+        }
+
+        /* QC status indicator */
+        .rm-qc-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 500;
+            font-family: var(--rm-font-mono);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--rm-state-success);
+        }
+
+        /* Layer tag — top-right corner */
+        .rm-layer-tag {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 500;
+            font-family: var(--rm-font-mono);
+            letter-spacing: 0.05em;
+            background: var(--rm-bg-elevated);
+            border: 1px solid var(--rm-glass-border);
+            box-shadow: var(--rm-neu-raised-sm);
+            z-index: 5;
+        }
+        .rm-layer-tag--live { color: var(--rm-state-success); }
+        .rm-layer-tag--beta { color: var(--rm-state-warning); }
+
+        /* Feasibility progress bar */
+        .rm-progress-bar {
+            position: relative;
+            height: 6px;
+            border-radius: 9999px;
+            background: var(--rm-muted);
+            overflow: hidden;
+        }
+        .rm-progress-bar-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, var(--rm-primary), var(--rm-accent));
+        }
+        .rm-progress-bar-fill--success {
+            background: linear-gradient(90deg, var(--rm-state-success), #34d399);
+        }
+        .rm-progress-bar-fill--warning {
+            background: linear-gradient(90deg, var(--rm-state-warning), #fbbf24);
+        }
+        .rm-progress-bar-fill--info {
+            background: linear-gradient(90deg, var(--rm-state-info), #60a5fa);
+        }
+
+        /* CTA section — enhanced depth */
+        .rm-cta-enhanced {
+            position: relative;
+        }
+        .rm-cta-enhanced::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 32px;
+            background:
+                radial-gradient(ellipse 60% 40% at 30% 20%, var(--rm-primary-glow), transparent 70%),
+                radial-gradient(ellipse 50% 35% at 70% 80%, var(--rm-pink-glow), transparent 70%);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Social icons row */
+        .rm-social-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .rm-social-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--rm-background);
+            box-shadow: var(--rm-neu-raised-sm);
+            color: var(--rm-text-2);
+            transition: all var(--rm-transition-fast);
+        }
+        .rm-social-icon:hover {
+            color: var(--rm-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--rm-neu-raised-md), 0 0 12px var(--rm-primary-glow);
+        }
+
+        /* Compare symbol colors */
+        .rm-sym-check { color: var(--rm-state-success) !important; }
+        .rm-sym-cross { color: var(--rm-state-error) !important; }
+        .rm-sym-dash { color: var(--rm-text-3) !important; }
+        .rm-sym-warn { color: var(--rm-state-warning) !important; }
+    </style>
+</head>
+<body class="min-h-screen antialiased rm-cyber-grid rm-radial-glow rm-scan-lines" style="color: var(--rm-foreground); font-family: var(--rm-font-body); transition: background 0.4s ease, color 0.3s ease;">
+
+    <!-- Ambient blobs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;">
+        <div class="rm-hero-blob" style="width: 500px; height: 500px; top: -180px; left: -120px; background: var(--rm-primary);"></div>
+        <div class="rm-hero-blob" style="width: 450px; height: 450px; top: 25%; right: -100px; background: var(--rm-accent);"></div>
+        <div class="rm-hero-blob" style="width: 380px; height: 380px; bottom: -120px; left: 25%; background: var(--rm-pink); opacity: 0.15;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50" style="background: var(--rm-glass-panel); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); border-bottom: 0.5px solid var(--rm-glass-border); transition: background 0.3s ease;" data-dom-id="nav-bar">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2" data-dom-id="nav-logo">
+                <span class="rm-font-display text-xl font-semibold rm-gradient-text">RoboMo</span>
+            </a>
+            <div class="hidden md:flex items-center gap-3 absolute left-1/2 -translate-x-1/2">
+                <a href="#capabilities" class="px-4 py-2 rounded-full text-sm font-medium rm-glass transition-all hover:scale-105" style="color: var(--rm-text-1); text-decoration: none;">产品功能</a>
+                <a href="#scenespec" class="px-4 py-2 rounded-full text-sm font-medium rm-glass transition-all hover:scale-105" style="color: var(--rm-text-1); text-decoration: none;">架构</a>
+                <a href="#pricing" class="px-4 py-2 rounded-full text-sm font-medium rm-glass transition-all hover:scale-105" style="color: var(--rm-text-1); text-decoration: none;">定价</a>
+                <a href="#docs" class="px-4 py-2 rounded-full text-sm font-medium rm-glass transition-all hover:scale-105" style="color: var(--rm-text-1); text-decoration: none;">文档</a>
+            </div>
+            <div class="hidden md:flex items-center ml-auto">
+                <button id="theme-toggle" data-dom-id="theme-toggle" class="rm-icon-chip items-center justify-center cursor-pointer flex" aria-label="切换深浅模式" title="切换深浅模式" style="width: 40px; height: 40px; margin-right: 12px; border: none;">
+                    <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-accent);"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-accent); display: none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+                <a href="#cta" class="inline-flex px-5 py-2.5 rounded-full font-medium text-sm rm-neu-btn rm-neu-btn-primary" data-dom-id="nav-cta">
+                    免费开始
+                </a>
+            </div>
+            <!-- Mobile menu button -->
+            <button class="md:hidden rm-icon-chip" style="width: 40px; height: 40px; border: none;" aria-label="菜单">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-primary);"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden" data-dom-id="section-hero">
+        <div class="max-w-6xl mx-auto px-6 w-full relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 rm-badge rm-badge--pulse">
+                        <span class="rm-pulse-dot"></span>
+                        v4.1 · SceneSpec 唯一真相源
+                    </div>
+                    <h1 class="rm-text-hero" style="color: var(--rm-text-1); text-wrap: balance; line-height: 1.18; font-weight: 600;">
+                        有 3D 模型就能做宣发片，<br/>
+                        <span class="rm-gradient-text rm-gradient-text--animated" style="font-weight: 700;">工程师不用再被拍视频绑架</span>
+                    </h1>
+                    <p class="rm-text-body max-w-xl" style="color: var(--rm-text-2);">
+                        RoboMo 是机器人公司的 AI 视频生产工具——工程严谨的宣发内容引擎。向上对接 AI 图像生成，向下对接仿真器和真实机器人。SceneSpec 结构化描述确保每一条视频都可审计、可复现。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#cta" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium rm-neu-btn rm-neu-btn-primary rm-cta-glow" data-dom-id="hero-cta-primary">
+                            立即开始使用
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                        <a href="#rendering" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium rm-neu-btn" data-dom-id="hero-cta-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            观看演示
+                        </a>
+                    </div>
+                </div>
+                <!-- Hero visual -->
+                <div class="relative">
+                    <div class="rm-hero-panel">
+                    <div class="rm-glass-strong p-6 lg:p-8 relative rm-hud-brackets rm-hero-panel-inner" style="border-radius: 32px;">
+                        <div class="hud-bl"></div>
+                        <div class="hud-br"></div>
+                        <div class="relative aspect-square flex items-center justify-center">
+                            <!-- Blob decorations inside hero visual -->
+                            <div class="rm-hero-blob" style="width: 300px; height: 300px; top: 10%; left: 50%; transform: translateX(-50%); background: var(--rm-primary); opacity: 0.3;"></div>
+                            <div class="rm-hero-blob" style="width: 250px; height: 250px; bottom: 10%; right: 5%; background: var(--rm-accent); opacity: 0.25;"></div>
+                            <!-- Robot arm SVG -->
+                            <img src="assets/hero-robot-arm-cyber-bright-inv.svg" alt="RoboMo 机器人机械臂" class="relative z-10 w-full h-full object-contain rm-float" style="max-height: 380px;">
+                            <!-- Floating data chips -->
+                            <div class="absolute top-4 left-0 z-20 rm-glass px-3 py-2 text-xs rm-float rm-data-chip" style="font-family: var(--rm-font-mono);">
+                                <span class="rm-pulse-dot" style="width: 6px; height: 6px;"></span>
+                                <span class="rm-data-chip-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-primary);"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                                </span>
+                                <span style="color: var(--rm-primary);">URDF</span> loaded
+                            </div>
+                            <div class="absolute top-20 right-0 z-20 rm-glass px-3 py-2 text-xs rm-float-delayed rm-data-chip" style="font-family: var(--rm-font-mono);">
+                                <span class="rm-pulse-dot--accent" style="width: 6px; height: 6px;"></span>
+                                <span class="rm-data-chip-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-accent);"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><circle cx="12" cy="12" r="4"/></svg>
+                                </span>
+                                <span style="color: var(--rm-accent);">IK</span> solved
+                            </div>
+                            <div class="absolute bottom-8 left-4 z-20 rm-glass px-3 py-2 text-xs rm-float rm-data-chip" style="animation-delay: -1.5s; font-family: var(--rm-font-mono);">
+                                <span class="rm-pulse-dot--pink" style="width: 6px; height: 6px;"></span>
+                                <span class="rm-data-chip-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-pink);"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </span>
+                                <span style="color: var(--rm-pink);">60fps</span> preview
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Stats row -->
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6" data-dom-id="hero-stats">
+                <div class="rm-glass p-6 text-center rm-card-hover">
+                    <div class="rm-text-hero mb-2" style="color: var(--rm-primary); font-size: var(--rm-text-2xl);">¥29-100</div>
+                    <p class="rm-text-caption">60秒视频成本</p>
+                </div>
+                <div class="rm-glass p-6 text-center rm-card-hover">
+                    <div class="rm-text-hero mb-2" style="color: var(--rm-accent); font-size: var(--rm-text-2xl);">几十分钟~1天</div>
+                    <p class="rm-text-caption">制作周期</p>
+                </div>
+                <div class="rm-glass p-6 text-center rm-card-hover">
+                    <div class="rm-text-hero mb-2" style="font-size: var(--rm-text-2xl);"><span class="rm-gradient-text">URDF / GLB</span></div>
+                    <p class="rm-text-caption">支持多格式导入</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- Differentiation / Comparison Section -->
+    <section id="differentiation" class="py-24 lg:py-32" data-dom-id="section-differentiation">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">核心差异化</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">不只是又一个 <span class="rm-gradient-text">AI 视频工具</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    9 个维度全面对比，RoboMo 专为机器人场景深度打造——工程严谨、成本可控、质量可审计。
+                </p>
+            </div>
+            <!-- Comparison cards -->
+            <div class="grid md:grid-cols-3 gap-6 items-stretch">
+                <!-- Column 1: Generic AI tools -->
+                <div class="rm-glass p-8 rm-card-hover relative" data-dom-id="compare-generic">
+                    <div class="rm-evolution-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </div>
+                    <div class="mb-6">
+                        <div class="rm-icon-chip mb-4" style="color: var(--rm-text-3);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+                        </div>
+                        <h3 class="rm-text-subhead mb-1" style="color: var(--rm-text-1);">通用 AI 视频工具</h3>
+                        <p class="rm-text-caption">Meshy / Kling 等</p>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-cross">✕</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">机器人专用</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">通用模型，机器人形态经常崩坏</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-warn">★★</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">运动可控性</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">提示词控制，结果不稳定</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-cross">✕</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">物理正确性</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">无运动学约束，穿模常见</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-cross">✕</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">工程数据输出</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">只有视频像素，无工程价值</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-cross">✕</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">宣发模板化</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">无机器人宣发模板体系</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-warn">★</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">数据特效</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">仅通用特效，无工程数据叠加</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-cross">✕</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">质检体系</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">无系统性质检，靠人工筛选</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-dash">~</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">60秒视频成本</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">~$5-20 / 条（试错成本高）</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-dash">~</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">制作周期</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">几小时~数天（含反复调试）</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Column 2: Traditional CG outsourcing -->
+                <div class="rm-glass p-8 rm-card-hover relative" data-dom-id="compare-cg">
+                    <div class="rm-evolution-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </div>
+                    <div class="mb-6">
+                        <div class="rm-icon-chip mb-4" style="color: var(--rm-state-warning);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <h3 class="rm-text-subhead mb-1" style="color: var(--rm-text-1);">传统 CG 外包</h3>
+                        <p class="rm-text-caption">动画工作室 / 外包团队</p>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-warn">⚠</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">机器人专用</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">可定制，但沟通成本高</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-check">★★★★★</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">运动可控性</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">手动 K 帧，精确但耗时</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-check">✓</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">物理正确性</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">人工保证，依赖人员经验</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-cross">✕</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">工程数据输出</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">只有视频，无工程数据</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-warn">★★</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">宣发模板化</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">定制化项目，无模板复用</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-warn">★★★</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">数据特效</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">可定制，但需额外工时</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-warn">★★</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">质检体系</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">人工审片，依赖经验</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-dash">¥¥¥</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">60秒视频成本</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">5-30 万元 / 条</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-sm rm-sym-dash">⏳</span>
+                            <div>
+                                <p class="text-sm font-medium" style="color: var(--rm-text-1);">制作周期</p>
+                                <p class="text-xs" style="color: var(--rm-text-2);">2-6 周（含多轮修改）</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Column 3: RoboMo (highlighted) -->
+                <div class="relative rm-card-hover" data-dom-id="compare-robomo">
+                    <div class="absolute -inset-1 rounded-[32px] opacity-70" style="background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent), var(--rm-pink)); filter: blur(16px);"></div>
+                    <div class="relative rm-glass p-8 h-full rm-card-featured" style="border: 2px solid transparent; background: var(--rm-glass-panel) padding-box, linear-gradient(135deg, var(--rm-primary), var(--rm-accent), var(--rm-pink)) border-box;">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                            <span class="rm-badge rm-badge--pulse" style="background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent)); color: white; border: none; padding: 6px 16px;">
+                                <span class="rm-pulse-dot--success" style="width: 6px; height: 6px;"></span>
+                                RoboMo 推荐
+                            </span>
+                        </div>
+                        <div class="mb-6 mt-2">
+                            <div class="rm-icon-chip mb-4 rm-glow-pulse" style="color: var(--rm-primary);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M20 4v6h-6"/></svg>
+                            </div>
+                            <h3 class="rm-text-subhead mb-1 rm-gradient-text">RoboMo</h3>
+                            <p class="rm-text-caption">机器人原生 AI 视频生产</p>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm rm-sym-check">✓</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">机器人专用</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">原生支持 URDF/GLB，机器人形态精准</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm rm-sym-check">★★★★</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">运动可控性</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">运动学精确，关键帧+IK 控制</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm rm-sym-check">✓</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">物理正确性</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">IK 求解 + 限位保证，不穿模</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm rm-sym-check">✓</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">工程数据输出</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">URDF + 轨迹 + ROS bag + 报告</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm rm-sym-check">✓</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">宣发模板化</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">机器人宣发模板库，一键套用</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm rm-sym-check">✓</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">数据特效</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">运动轨迹/关节数据/工作空间叠加</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm rm-sym-check">✓</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">质检体系</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">三级质检防线，自动修复+回退</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm" style="color: var(--rm-primary);">¥</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">60秒视频成本</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">~¥29-100 / 条（学分体系）</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 text-sm" style="color: var(--rm-primary);">⚡</span>
+                                <div>
+                                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">制作周期</p>
+                                    <p class="text-xs" style="color: var(--rm-text-2);">几十分钟~1天</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- Core Capabilities Section -->
+    <section id="capabilities" class="py-24 lg:py-32" style="background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.06) 50%, transparent 100%);" data-dom-id="section-capabilities">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">八大核心模块</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">从 SceneSpec 到 <span class="rm-gradient-text">工程输出</span>，全链路覆盖</h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    每一个模块都为机器人场景深度优化，结构化描述、可审计、可复现。
+                </p>
+            </div>
+            <!-- 8-card grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" data-dom-id="capability-cards">
+                <!-- Card 1: SceneSpec 唯一真相源 -->
+                <div class="rm-glass p-7 rm-card-hover" data-dom-id="cap-scenespec">
+                    <div class="rm-icon-chip mb-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10.5 20.5 7 17l3.5-3.5"/><path d="M7 17h8"/></svg>
+                    </div>
+                    <h3 class="rm-text-subhead mb-3" style="color: var(--rm-text-1); font-size: 18px;">SceneSpec 唯一真相源</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 结构化场景描述
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 字段级来源追踪
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 版本化补丁管理
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 可审计可复现
+                        </li>
+                    </ul>
+                </div>
+                <!-- Card 2: 多机协同 -->
+                <div class="rm-glass p-7 rm-card-hover" data-dom-id="cap-multi-robot">
+                    <div class="rm-icon-chip mb-5" style="color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    </div>
+                    <h3 class="rm-text-subhead mb-3" style="color: var(--rm-text-1); font-size: 18px;">多机协同</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 多机器人同场景编排
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 协同任务时序控制
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 碰撞检测与避让
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 群组运动模板
+                        </li>
+                    </ul>
+                </div>
+                <!-- Card 3: 三层渲染 -->
+                <div class="rm-glass p-7 rm-card-hover" data-dom-id="cap-rendering">
+                    <div class="rm-icon-chip mb-5" style="color: var(--rm-pink);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </div>
+                    <h3 class="rm-text-subhead mb-3" style="color: var(--rm-text-1); font-size: 18px;">三层渲染</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-pink);">—</span> WebGL 实时预览
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-pink);">—</span> Blender 高质量渲染
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-pink);">—</span> AI 增强与插值
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-pink);">—</span> 失败自动回退
+                        </li>
+                    </ul>
+                </div>
+                <!-- Card 4: 批量产出 -->
+                <div class="rm-glass p-7 rm-card-hover" data-dom-id="cap-batch">
+                    <div class="rm-icon-chip mb-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><rect width="20" height="14" x="2" y="8" rx="2"/><path d="M6 13h.01"/><path d="M10 13h.01"/><path d="M14 13h.01"/></svg>
+                    </div>
+                    <h3 class="rm-text-subhead mb-3" style="color: var(--rm-text-1); font-size: 18px;">批量产出</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 多版本一键生成
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 横竖屏多格式
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 多语言字幕
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 队列调度
+                        </li>
+                    </ul>
+                </div>
+                <!-- Card 5: 关键帧驱动 + 模板引导 -->
+                <div class="rm-glass p-7 rm-card-hover" data-dom-id="cap-keyframe">
+                    <div class="rm-icon-chip mb-5" style="color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                    <h3 class="rm-text-subhead mb-3" style="color: var(--rm-text-1); font-size: 18px;">关键帧驱动 + 模板引导</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 关键帧时间线编辑
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 宣发模板一键套用
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 镜头预设模板库
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> FK / IK 双模式
+                        </li>
+                    </ul>
+                </div>
+                <!-- Card 6: Model Harness 模型治理层 -->
+                <div class="rm-glass p-7 rm-card-hover" data-dom-id="cap-model-harness">
+                    <div class="rm-icon-chip mb-5" style="color: var(--rm-pink);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                    </div>
+                    <h3 class="rm-text-subhead mb-3" style="color: var(--rm-text-1); font-size: 18px;">Model Harness 模型治理</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-pink);">—</span> 统一接口弹性路由
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-pink);">—</span> 成本与配额控制
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-pink);">—</span> 可观测与质量控制
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-pink);">—</span> 多模型供应商接入
+                        </li>
+                    </ul>
+                </div>
+                <!-- Card 7: 三级质检防线 -->
+                <div class="rm-glass p-7 rm-card-hover" data-dom-id="cap-qc">
+                    <div class="rm-icon-chip mb-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><path d="m22 10-8.5 8.5L7.5 12.5"/></svg>
+                    </div>
+                    <h3 class="rm-text-subhead mb-3" style="color: var(--rm-text-1); font-size: 18px;">三级质检防线</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> AI 输出 QC
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 数值质检
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 视觉质检
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-primary);">—</span> 自动修复 + 回退
+                        </li>
+                    </ul>
+                </div>
+                <!-- Card 8: 来源可信度分级 -->
+                <div class="rm-glass p-7 rm-card-hover" data-dom-id="cap-trust">
+                    <div class="rm-icon-chip mb-5" style="color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="rm-text-subhead mb-3" style="color: var(--rm-text-1); font-size: 18px;">来源可信度分级</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 视觉级（AI生成）
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 运动学级（仿真）
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 校准级（真实数据）
+                        </li>
+                        <li class="flex items-center gap-2 text-sm" style="color: var(--rm-text-2);">
+                            <span style="color: var(--rm-accent);">—</span> 字段级标注
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- Workflow Section -->
+    <section id="workflow" class="py-24 lg:py-32" data-dom-id="section-workflow">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">核心工作流</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">四步完成 <span class="rm-gradient-text">一条宣发视频</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    从选择起点到一键出片，全流程可视化操作，无需编程经验。
+                </p>
+            </div>
+            <!-- Starting points -->
+            <div class="mb-16" data-dom-id="workflow-origins">
+                <p class="rm-text-caption text-center mb-6">四种起点，任选其一</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="rm-glass p-5 text-center rm-card-hover">
+                        <div class="rm-icon-chip mx-auto mb-3" style="width: 40px; height: 40px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                        </div>
+                        <p class="text-sm font-medium" style="color: var(--rm-text-1);">模板</p>
+                        <p class="text-xs mt-1" style="color: var(--rm-text-2);">最快 1 分钟出片</p>
+                    </div>
+                    <div class="rm-glass p-5 text-center rm-card-hover">
+                        <div class="rm-icon-chip mx-auto mb-3" style="width: 40px; height: 40px; color: var(--rm-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                        </div>
+                        <p class="text-sm font-medium" style="color: var(--rm-text-1);">URDF</p>
+                        <p class="text-xs mt-1" style="color: var(--rm-text-2);">工程级精确导入</p>
+                    </div>
+                    <div class="rm-glass p-5 text-center rm-card-hover">
+                        <div class="rm-icon-chip mx-auto mb-3" style="width: 40px; height: 40px; color: var(--rm-pink);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        </div>
+                        <p class="text-sm font-medium" style="color: var(--rm-text-1);">图片</p>
+                        <p class="text-xs mt-1" style="color: var(--rm-text-2);">AI 反推 3D 结构</p>
+                    </div>
+                    <div class="rm-glass p-5 text-center rm-card-hover">
+                        <div class="rm-icon-chip mx-auto mb-3" style="width: 40px; height: 40px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </div>
+                        <p class="text-sm font-medium" style="color: var(--rm-text-1);">示例项目</p>
+                        <p class="text-xs mt-1" style="color: var(--rm-text-2);">即改即用学习</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Left: Steps -->
+                <div class="space-y-8 relative" data-dom-id="workflow-steps">
+                    <!-- Step 1 -->
+                    <div class="relative pl-16">
+                        <div class="rm-step-line"></div>
+                        <div class="absolute left-0 top-0 rm-icon-chip rm-glow-pulse" style="width: 48px; height: 48px;">
+                            <span class="rm-font-display font-semibold">1</span>
+                        </div>
+                        <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">选择起点</h3>
+                        <p class="rm-text-body text-sm" style="color: var(--rm-text-2);">
+                            从模板、URDF、图片或示例项目中选择一个起点，快速进入创作流程。模板最快，URDF 最精确，图片最灵活。
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="relative pl-16">
+                        <div class="rm-step-line"></div>
+                        <div class="absolute left-0 top-0 rm-icon-chip" style="width: 48px; height: 48px; color: var(--rm-accent);">
+                            <span class="rm-font-display font-semibold">2</span>
+                        </div>
+                        <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">模板 + 姿态</h3>
+                        <p class="rm-text-body text-sm" style="color: var(--rm-text-2);">
+                            选择宣发模板（产品发布 / 功能演示 / 社媒短视频），自动配置镜头和节奏，调整机器人初始姿态。
+                        </p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="relative pl-16">
+                        <div class="rm-step-line"></div>
+                        <div class="absolute left-0 top-0 rm-icon-chip" style="width: 48px; height: 48px; color: var(--rm-pink);">
+                            <span class="rm-font-display font-semibold">3</span>
+                        </div>
+                        <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">关键帧微调</h3>
+                        <p class="rm-text-body text-sm" style="color: var(--rm-text-2);">
+                            在时间线上拖动调整机器人姿态和相机位置，支持 FK/IK 切换，实时预览运动效果，所见即所得。
+                        </p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="relative pl-16">
+                        <div class="absolute left-0 top-0 rm-icon-chip" style="width: 48px; height: 48px;">
+                            <span class="rm-font-display font-semibold">4</span>
+                        </div>
+                        <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">渲染导出</h3>
+                        <p class="rm-text-body text-sm" style="color: var(--rm-text-2);">
+                            三层渲染架构自动生成 MP4，支持 720p / 1080p / 4K / 8K，横竖屏多格式导出，同时输出工程报告。
+                        </p>
+                    </div>
+                </div>
+                <!-- Right: Code panel -->
+                <div class="lg:sticky lg:top-24" data-dom-id="workflow-code">
+                    <div class="rm-glass-strong p-6 relative rm-hud-brackets" style="border-radius: 24px;">
+                        <div class="hud-bl"></div>
+                        <div class="hud-br"></div>
+                        <!-- Code header -->
+                        <div class="flex items-center gap-2 mb-4 pb-3" style="border-bottom: 1px solid var(--rm-glass-border);">
+                            <div class="flex gap-1.5">
+                                <span class="w-3 h-3 rounded-full" style="background: #ef4444;"></span>
+                                <span class="w-3 h-3 rounded-full" style="background: #f59e0b;"></span>
+                                <span class="w-3 h-3 rounded-full" style="background: #10b981;"></span>
+                            </div>
+                            <span class="text-xs ml-2" style="color: var(--rm-text-3); font-family: var(--rm-font-mono);">scene_spec.json</span>
+                        </div>
+                        <!-- Code content -->
+                        <div class="rm-neu-inset p-4 overflow-x-auto">
+                            <pre class="rm-code-panel" style="margin: 0; white-space: pre-wrap;"><span class="code-comment">// RoboMo SceneSpec — 产品宣发视频配置</span>
+<span class="code-bracket">{</span>
+  <span class="code-key">"model"</span>: <span class="code-bracket">{</span>
+    <span class="code-key">"type"</span>: <span class="code-string">"urdf"</span>,
+    <span class="code-key">"path"</span>: <span class="code-string">"models/ur5e.urdf"</span>,
+    <span class="code-key">"scale"</span>: <span class="code-number">1.0</span>
+  <span class="code-bracket">}</span>,
+  <span class="code-key">"template"</span>: <span class="code-string">"product-launch-v2"</span>,
+  <span class="code-key">"duration"</span>: <span class="code-number">60</span>,
+  <span class="code-key">"keyframes"</span>: [
+    <span class="code-bracket">{</span>
+      <span class="code-key">"time"</span>: <span class="code-number">0</span>,
+      <span class="code-key">"joints"</span>: [<span class="code-number">0</span>, <span class="code-number">-1.57</span>, <span class="code-number">0</span>, <span class="code-number">0</span>, <span class="code-number">0</span>, <span class="code-number">0</span>],
+      <span class="code-key">"camera"</span>: <span class="code-string">"wide-front"</span>
+    <span class="code-bracket">}</span>,
+    <span class="code-bracket">{</span>
+      <span class="code-key">"time"</span>: <span class="code-number">30</span>,
+      <span class="code-key">"joints"</span>: [<span class="code-number">1.2</span>, <span class="code-number">-0.8</span>, <span class="code-number">0.5</span>, <span class="code-number">0</span>, <span class="code-number">0.3</span>, <span class="code-number">0</span>],
+      <span class="code-key">"camera"</span>: <span class="code-string">"close-up-end"</span>,
+      <span class="code-key">"fx"</span>: [<span class="code-string">"trajectory"</span>, <span class="code-string">"joint-data"</span>]
+    <span class="code-bracket">}</span>
+  ],
+  <span class="code-key">"output"</span>: <span class="code-bracket">{</span>
+    <span class="code-key">"resolution"</span>: <span class="code-string">"1080p"</span>,
+    <span class="code-key">"format"</span>: <span class="code-string">"mp4"</span>,
+    <span class="code-key">"fps"</span>: <span class="code-number">30</span>,
+    <span class="code-key">"export_rosbag"</span>: <span class="code-string">true</span>
+  <span class="code-bracket">}</span>
+<span class="code-bracket">}</span></pre>
+                        </div>
+                        <!-- Code footer -->
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-xs" style="color: var(--rm-text-3); font-family: var(--rm-font-mono);">~ 32 行配置</span>
+                            <span class="rm-badge" style="font-size: 11px;">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: var(--rm-state-success);"></span>
+                                可导出 ROS bag
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three-Layer Rendering Architecture Section -->
+    <section id="rendering" class="py-24 lg:py-32" style="background: linear-gradient(180deg, transparent 0%, rgba(6, 182, 212, 0.06) 50%, transparent 100%);" data-dom-id="section-rendering">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">技术架构</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">三层渲染，<span class="rm-gradient-text">兼顾速度与质量</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    3D 保证结构正确和运动可控，AI 负责画质增强和中间帧过渡。Blender 确定性版本始终是基线，失败自动回退。
+                </p>
+            </div>
+            <!-- Three layers stacked -->
+            <div class="space-y-4 max-w-4xl mx-auto" data-dom-id="rendering-layers">
+                <!-- Layer 1 -->
+                <div class="rm-glass p-6 rm-card-hover relative overflow-hidden rm-glow-border" style="margin: 0 40px;">
+                    <div class="rm-layer-tag rm-layer-tag--live">
+                        <span class="rm-pulse-dot--success" style="width: 5px; height: 5px; margin-right: 4px;"></span>
+                        实时
+                    </div>
+                    <div class="rm-pipeline-connector"></div>
+                    <div class="absolute top-0 right-0 w-32 h-32 rounded-full opacity-20" style="background: var(--rm-primary); filter: blur(40px);"></div>
+                    <div class="relative flex flex-col md:flex-row gap-6 items-start">
+                        <div class="rm-number-badge flex-shrink-0">1</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">WebGL 实时预览</h3>
+                            </div>
+                            <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                                Three.js / R3F 技术栈，60fps 中等质量渲染，用于交互阶段——编辑关键帧、调整相机、预览运动。MVP 阶段全部在 WebGL 完成。
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">Three.js</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">R3F</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">drei</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(16, 185, 129, 0.1); color: var(--rm-state-success);">60fps 实时</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Layer 2 -->
+                <div class="rm-glass p-7 rm-card-hover relative overflow-hidden" style="margin: 0 20px;">
+                    <div class="rm-layer-tag rm-layer-tag--beta">
+                        <span style="display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--rm-state-warning); margin-right: 4px;"></span>
+                        Beta
+                    </div>
+                    <div class="rm-pipeline-connector"></div>
+                    <div class="absolute top-0 right-0 w-32 h-32 rounded-full opacity-20" style="background: var(--rm-accent); filter: blur(40px);"></div>
+                    <div class="relative flex flex-col md:flex-row gap-6 items-start">
+                        <div class="rm-number-badge rm-number-badge--accent flex-shrink-0">2</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">Blender 高质量渲染</h3>
+                            </div>
+                            <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                                Eevee / Cycles + 固定编译器，确定性高质量输出。作为质量基线，AI 失败时自动回退到此层。Beta 阶段已可用于出片。
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">Blender</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">Eevee / Cycles</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">固定编译器</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(245, 158, 11, 0.1); color: #b45309;">Beta</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Layer 3 -->
+                <div class="rm-glass p-8 rm-card-hover relative overflow-hidden rm-glow-border">
+                    <div class="rm-layer-tag rm-layer-tag--beta">
+                        <span style="display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--rm-state-warning); margin-right: 4px;"></span>
+                        Beta
+                    </div>
+                    <div class="absolute top-0 right-0 w-32 h-32 rounded-full opacity-20" style="background: var(--rm-pink); filter: blur(40px);"></div>
+                    <div class="relative flex flex-col md:flex-row gap-6 items-start">
+                        <div class="rm-number-badge rm-number-badge--pink flex-shrink-0">3</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">AI 增强与插值</h3>
+                            </div>
+                            <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                                Flux + ControlNet 画质增强 + Veo / Kling 视频插值。首尾帧锚定保证结构正确，AI 负责画质提升与平滑过渡。失败自动回退到 Blender 基线。Beta 阶段。
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">Flux + ControlNet</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">Veo</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">Kling</span>
+                                <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(245, 158, 11, 0.1); color: #b45309;">Beta</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom note -->
+            <div class="mt-12 text-center max-w-2xl mx-auto">
+                <p class="rm-text-caption" style="color: var(--rm-text-2);">
+                    3D 保证结构正确和运动可控，AI 负责画质增强和中间帧过渡。Blender 确定性版本始终是基线，<span style="color: var(--rm-primary); font-weight: 600;">失败自动回退</span>。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- SceneSpec Architecture Section -->
+    <section id="scenespec" class="py-24 lg:py-32" data-dom-id="section-scenespec">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">核心架构</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">SceneSpec — <span class="rm-gradient-text">唯一真相源</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    结构化场景描述，字段级来源追踪，版本化补丁管理。每一条视频都可审计、可复现、可追溯。
+                </p>
+            </div>
+            <!-- SceneSpec Core Visual -->
+            <div class="mb-12 flex justify-center" data-dom-id="scenespec-core">
+                <div class="rm-scenespec-core">
+                    <div class="rm-scenespec-core-inner">
+                        <span class="rm-scenespec-core-text">SceneSpec</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 8 IR modules -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12" data-dom-id="scenespec-irs">
+                <div class="rm-glass p-5 rm-card-hover text-center rm-glow-border">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">AssetIR</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">资产描述</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><circle cx="12" cy="12" r="4"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">RigIR</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">骨骼绑定</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center rm-glow-border">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-pink);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">MotionIR</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">运动序列</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">ShotIR</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">镜头描述</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center rm-glow-border">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">TimelineIR</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">时间线编排</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-pink);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">ConstraintIR</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">约束系统</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center rm-glow-border">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">ValidationIR</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">验证规则</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 12h10"/><path d="M12 7v10"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">LockIR</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">锁定机制</p>
+                </div>
+            </div>
+            <!-- Features row -->
+            <div class="grid md:grid-cols-3 gap-6" data-dom-id="scenespec-features">
+                <div class="rm-glass p-6 rm-card-hover relative">
+                    <div class="rm-number-badge mb-4">01</div>
+                    <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">字段级来源追踪</h3>
+                    <p class="text-sm" style="color: var(--rm-text-2);">每个数据字段都标注来源可信度等级——视觉级、运动学级、校准级，可追溯到原始数据源。</p>
+                </div>
+                <div class="rm-glass p-6 rm-card-hover relative">
+                    <div class="rm-number-badge rm-number-badge--accent mb-4">02</div>
+                    <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">Patch 而非重生成</h3>
+                    <p class="text-sm" style="color: var(--rm-text-2);">修改只影响相关字段，补丁式更新。不需要整场重新生成，效率提升 10 倍以上。</p>
+                </div>
+                <div class="rm-glass p-6 rm-card-hover relative">
+                    <div class="rm-number-badge rm-number-badge--pink mb-4">03</div>
+                    <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">结构化可审计</h3>
+                    <p class="text-sm" style="color: var(--rm-text-2);">完整的 IR 描述可导出、可对比、可复现。团队协作有标准，客户交付有依据。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- QC Three-Line Defense Section -->
+    <section id="qc" class="py-24 lg:py-32" style="background: linear-gradient(180deg, transparent 0%, rgba(6, 182, 212, 0.06) 50%, transparent 100%);" data-dom-id="section-qc">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">质量保障</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">三级质检 <span class="rm-gradient-text">防线</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    从 AI 输出到数值验证再到视觉检查，层层把关，自动修复，失败回退。
+                </p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-10 items-start" data-dom-id="qc-layers">
+                <!-- Left: Pipeline layers -->
+                <div class="space-y-4">
+                    <!-- QC Layer 1 -->
+                    <div class="rm-glass p-6 rm-card-hover relative overflow-hidden rm-glow-border">
+                        <div class="rm-pipeline-connector"></div>
+                        <div class="absolute top-0 right-0 w-32 h-32 rounded-full opacity-20" style="background: var(--rm-primary); filter: blur(40px);"></div>
+                        <div class="relative flex items-start gap-4">
+                            <div class="rm-number-badge flex-shrink-0">1</div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">AI 输出 QC</h3>
+                                    <span class="rm-qc-status">
+                                        <span class="rm-pulse-dot--success" style="width: 6px; height: 6px;"></span>
+                                        PASS
+                                    </span>
+                                </div>
+                                <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                                    对 AI 生成结果进行结构一致性检查——关节偏差检测、首尾帧锚定验证、机器人身份一致性确认。不合格自动重试。
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">结构一致性</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">关节偏差检测</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">首尾帧锚定</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(16, 185, 129, 0.1); color: var(--rm-state-success);">自动重试</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- QC Layer 2 -->
+                    <div class="rm-glass p-6 rm-card-hover relative overflow-hidden" style="margin-left: 20px;">
+                        <div class="rm-pipeline-connector"></div>
+                        <div class="absolute top-0 right-0 w-32 h-32 rounded-full opacity-20" style="background: var(--rm-accent); filter: blur(40px);"></div>
+                        <div class="relative flex items-start gap-4">
+                            <div class="rm-number-badge rm-number-badge--accent flex-shrink-0">2</div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">数值质检</h3>
+                                    <span class="rm-qc-status">
+                                        <span class="rm-pulse-dot--success" style="width: 6px; height: 6px;"></span>
+                                        PASS
+                                    </span>
+                                </div>
+                                <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                                    基于运动学和物理约束的数值验证——关节限位检查、速度/加速度曲线、碰撞检测、编译一致性。从根本上保证工程正确性。
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">限位检查</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">速度/加速度</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">碰撞检测</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">编译一致性</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- QC Layer 3 -->
+                    <div class="rm-glass p-6 rm-card-hover relative overflow-hidden rm-glow-border" style="margin-left: 40px;">
+                        <div class="absolute top-0 right-0 w-32 h-32 rounded-full opacity-20" style="background: var(--rm-pink); filter: blur(40px);"></div>
+                        <div class="relative flex items-start gap-4">
+                            <div class="rm-number-badge rm-number-badge--pink flex-shrink-0">3</div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">视觉质检</h3>
+                                    <span class="rm-qc-status">
+                                        <span class="rm-pulse-dot--success" style="width: 6px; height: 6px;"></span>
+                                        PASS
+                                    </span>
+                                </div>
+                                <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                                    面向宣发的视觉质量检查——机器人身份确认、Logo 识别、构图评估、语义一致性。确保出片符合品牌标准。
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">身份确认</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">Logo 检测</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">构图评估</span>
+                                    <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">语义一致性</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: QC Log Code Panel -->
+                <div class="lg:sticky lg:top-24">
+                    <div class="rm-glass-strong p-6 relative rm-hud-brackets" style="border-radius: 24px;">
+                        <div class="hud-bl"></div>
+                        <div class="hud-br"></div>
+                        <!-- Code header -->
+                        <div class="flex items-center gap-2 mb-4 pb-3" style="border-bottom: 1px solid var(--rm-glass-border);">
+                            <div class="flex gap-1.5">
+                                <span class="w-3 h-3 rounded-full" style="background: #ef4444;"></span>
+                                <span class="w-3 h-3 rounded-full" style="background: #f59e0b;"></span>
+                                <span class="w-3 h-3 rounded-full" style="background: #10b981;"></span>
+                            </div>
+                            <span class="text-xs ml-2" style="color: var(--rm-text-3); font-family: var(--rm-font-mono);">qc_pipeline.log</span>
+                        </div>
+                        <!-- Code content -->
+                        <div class="rm-neu-inset p-4 overflow-x-auto">
+                            <pre class="rm-code-panel" style="margin: 0; white-space: pre-wrap; font-size: 12px; line-height: 1.8;"><span class="code-comment">// === RoboMo QC Pipeline — 三级质检日志 ===</span>
+
+<span class="code-bracket">[</span><span class="code-string">L1: AI Output QC</span><span class="code-bracket">]</span>
+  <span class="code-key">status</span>: <span class="code-string">"PASS"</span>
+  <span class="code-key">joint_deviation</span>: <span class="code-number">0.42°</span> <span class="code-comment">// threshold: 2°</span>
+  <span class="code-key">first_last_anchor</span>: <span class="code-string">"verified"</span>
+  <span class="code-key">identity_consistency</span>: <span class="code-string">"match"</span>
+  <span class="code-key">retry_count</span>: <span class="code-number">0</span>
+
+<span class="code-bracket">[</span><span class="code-string">L2: Numerical QC</span><span class="code-bracket">]</span>
+  <span class="code-key">status</span>: <span class="code-string">"PASS"</span>
+  <span class="code-key">joint_limits</span>: <span class="code-string">"all_ok"</span>
+  <span class="code-key">velocity</span>: <span class="code-number">1.2 rad/s</span> <span class="code-comment">// max: 3.0</span>
+  <span class="code-key">collision_check</span>: <span class="code-string">"no_collision"</span>
+  <span class="code-key">compilation</span>: <span class="code-string">"consistent"</span>
+
+<span class="code-bracket">[</span><span class="code-string">L3: Visual QC</span><span class="code-bracket">]</span>
+  <span class="code-key">status</span>: <span class="code-string">"PASS"</span>
+  <span class="code-key">robot_identity</span>: <span class="code-string">"UR5e_confirmed"</span>
+  <span class="code-key">logo_detection</span>: <span class="code-string">"visible"</span>
+  <span class="code-key">composition_score</span>: <span class="code-number">0.87</span>
+  <span class="code-key">semantic_check</span>: <span class="code-string">"pass"</span>
+
+<span class="code-comment">// === Final Result: ALL CLEARED ===</span>
+<span class="code-key">overall</span>: <span class="code-string">"PASS"</span>
+<span class="code-key">auto_fix_applied</span>: <span class="code-string">false</span>
+<span class="code-key">fallback_triggered</span>: <span class="code-string">false</span></pre>
+                        </div>
+                        <!-- Code footer -->
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-xs" style="color: var(--rm-text-3); font-family: var(--rm-font-mono);">3 层 · 12 项检查</span>
+                            <span class="rm-badge" style="font-size: 11px;">
+                                <span class="rm-pulse-dot--success" style="width: 6px; height: 6px;"></span>
+                                全部通过
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom note -->
+            <div class="mt-12 text-center max-w-2xl mx-auto">
+                <p class="rm-text-caption" style="color: var(--rm-text-2);">
+                    三级质检层层把关，<span style="color: var(--rm-primary); font-weight: 600;">自动修复 + 失败回退</span>，确保每一条出片都达到工程级质量标准。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- Model Harness Section -->
+    <section id="model-harness" class="py-24 lg:py-32" data-dom-id="section-model-harness">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">模型治理</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">Model Harness — <span class="rm-gradient-text">统一 AI 能力层</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    统一接口、弹性路由、成本可控、可观测、易扩展。像搭积木一样组合 AI 能力。
+                </p>
+            </div>
+            <!-- 8 modules -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12" data-dom-id="harness-modules">
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 7-7 7 7"/><path d="M10 19V5h4v14"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">Router</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">弹性路由</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18 22 12 16 6"/><path d="M8 6 2 12l6 6"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">Adapter</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">适配层</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-pink);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">Cache</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">缓存层</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">Cost &amp; Quota</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">成本配额</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">Job Manager</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">任务管理</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-pink);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">Quality Control</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">质量控制</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">Observability</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">可观测性</p>
+                </div>
+                <div class="rm-glass p-5 rm-card-hover text-center">
+                    <div class="rm-icon-chip mx-auto mb-3" style="width: 42px; height: 42px; color: var(--rm-accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <p class="text-sm font-medium" style="color: var(--rm-text-1);">Config</p>
+                    <p class="text-xs mt-1" style="color: var(--rm-text-2);">配置中心</p>
+                </div>
+            </div>
+            <!-- AI capabilities categories -->
+            <div class="rm-glass p-8 rm-card-hover" data-dom-id="harness-ai-caps">
+                <p class="rm-text-caption mb-4">接入的 AI 能力分类</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <p class="text-sm font-medium mb-2" style="color: var(--rm-primary);">图像增强</p>
+                        <ul class="space-y-1 text-xs" style="color: var(--rm-text-2);">
+                            <li>Flux + ControlNet</li>
+                            <li>画质修复</li>
+                            <li>风格迁移</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium mb-2" style="color: var(--rm-accent);">视频处理</p>
+                        <ul class="space-y-1 text-xs" style="color: var(--rm-text-2);">
+                            <li>Veo 视频插值</li>
+                            <li>Kling 视频扩展</li>
+                            <li>帧间平滑</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium mb-2" style="color: var(--rm-pink);">感知理解</p>
+                        <ul class="space-y-1 text-xs" style="color: var(--rm-text-2);">
+                            <li>姿态估计</li>
+                            <li>深度估计</li>
+                            <li>语义分割</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium mb-2" style="color: var(--rm-primary);">3D 生成</p>
+                        <ul class="space-y-1 text-xs" style="color: var(--rm-text-2);">
+                            <li>3D 重建</li>
+                            <li>运动生成</li>
+                            <li>纹理生成</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- Target Users & Scenarios Section -->
+    <section id="users" class="py-24 lg:py-32" data-dom-id="section-users">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">谁在用 RoboMo</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">面向机器人团队的 <span class="rm-gradient-text">每一个角色</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    从市场到工程，从产品到学术，RoboMo 让每个角色都能用视频高效沟通。
+                </p>
+            </div>
+            <!-- 4 persona cards -->
+            <div class="grid md:grid-cols-2 gap-6" data-dom-id="user-personas">
+                <!-- Persona 1 -->
+                <div class="rm-glass p-8 rm-card-hover">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="rm-icon-chip" style="color: var(--rm-primary);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">市场 / 品牌经理</h3>
+                                <span class="rm-badge" style="font-size: 10px; padding: 2px 8px;">P0</span>
+                            </div>
+                            <p class="text-xs mt-1" style="color: var(--rm-state-success);">付费意愿：高</p>
+                        </div>
+                    </div>
+                    <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                        不再依赖工程师排期，自主掌控产品宣发节奏。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">产品发布</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">社媒运营</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--rm-primary-subtle); color: var(--rm-primary-dark);">展会演示</span>
+                    </div>
+                </div>
+                <!-- Persona 2 -->
+                <div class="rm-glass p-8 rm-card-hover">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="rm-icon-chip" style="color: var(--rm-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">机器人工程师</h3>
+                                <span class="rm-badge" style="font-size: 10px; padding: 2px 8px; color: var(--rm-accent-dark); background: rgba(139, 92, 246, 0.08); border-color: rgba(139, 92, 246, 0.2);">P1</span>
+                            </div>
+                            <p class="text-xs mt-1" style="color: var(--rm-state-warning);">付费意愿：中</p>
+                        </div>
+                    </div>
+                    <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                        技术成果可视化，汇报演示一步到位。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">技术汇报</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">方案验证</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: rgba(139, 92, 246, 0.1); color: var(--rm-accent-dark);">ROS bag 美化</span>
+                    </div>
+                </div>
+                <!-- Persona 3 -->
+                <div class="rm-glass p-8 rm-card-hover">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="rm-icon-chip" style="color: var(--rm-pink);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">产品经理 / 方案工程师</h3>
+                                <span class="rm-badge" style="font-size: 10px; padding: 2px 8px; color: #be185d; background: rgba(236, 72, 153, 0.08); border-color: rgba(236, 72, 153, 0.2);">P1</span>
+                            </div>
+                            <p class="text-xs mt-1" style="color: var(--rm-primary-dark);">高频使用</p>
+                        </div>
+                    </div>
+                    <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                        客户拜访和方案展示，视频比 PPT 更有说服力。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">客户拜访</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">方案文档</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: rgba(236, 72, 153, 0.1); color: #be185d;">招投标演示</span>
+                    </div>
+                </div>
+                <!-- Persona 4 -->
+                <div class="rm-glass p-8 rm-card-hover">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="rm-icon-chip">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">高校 / 竞赛团队</h3>
+                                <span class="rm-badge" style="font-size: 10px; padding: 2px 8px;">P2</span>
+                            </div>
+                            <p class="text-xs mt-1" style="color: var(--rm-text-3);">增长入口</p>
+                        </div>
+                    </div>
+                    <p class="rm-text-body text-sm mb-4" style="color: var(--rm-text-2);">
+                        低成本做出专业级视频，答辩和论文更出彩。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--rm-muted); color: var(--rm-text-2);">比赛答辩</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--rm-muted); color: var(--rm-text-2);">论文配图</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--rm-muted); color: var(--rm-text-2);">课程作业</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 lg:py-32" style="background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.06) 50%, transparent 100%);" data-dom-id="section-pricing">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">定价方案</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">学分体系，<span class="rm-gradient-text">按需消费</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    灵活的学分（credit）定价，用多少扣多少。订阅包含基础配额，超出可单独购买。
+                </p>
+            </div>
+            <!-- 3 pricing cards -->
+            <div class="grid md:grid-cols-3 gap-6" data-dom-id="pricing-cards">
+                <!-- Free plan -->
+                <div class="rm-glass p-8 rm-card-hover flex flex-col" data-dom-id="price-free">
+                    <div class="mb-6">
+                        <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">免费版</h3>
+                        <div class="flex items-baseline gap-1 mb-4">
+                            <span class="rm-text-hero" style="color: var(--rm-text-1); font-size: 42px;">¥0</span>
+                            <span class="rm-text-caption">/月</span>
+                        </div>
+                        <p class="rm-text-caption">适合个人体验和尝鲜</p>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            每月 50 学分
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            单段最长 5 秒
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            720p 分辨率
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            带 RoboMo 水印
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            基础模板库
+                        </li>
+                    </ul>
+                    <a href="#cta" class="rm-neu-btn w-full py-3 text-center">免费开始</a>
+                </div>
+                <!-- Pro plan (highlighted) -->
+                <div class="relative rm-card-hover rm-card-featured" data-dom-id="price-pro">
+                    <div class="absolute -inset-1 rounded-[32px] opacity-80" style="background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent), var(--rm-pink)); filter: blur(18px);"></div>
+                    <div class="relative rm-glass p-9 h-full flex flex-col" style="border: 2px solid transparent; background: var(--rm-glass-panel) padding-box, linear-gradient(135deg, var(--rm-primary), var(--rm-accent), var(--rm-pink)) border-box;">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                            <span class="rm-badge rm-badge--pulse" style="background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent)); color: white; border: none; padding: 6px 18px;">
+                                <span class="rm-pulse-dot--success" style="width: 6px; height: 6px;"></span>
+                                最受欢迎
+                            </span>
+                        </div>
+                        <div class="mb-6 mt-2">
+                            <h3 class="rm-text-subhead mb-2 rm-gradient-text">Pro 版</h3>
+                            <div class="flex items-baseline gap-1 mb-4">
+                                <span class="rm-text-hero" style="color: var(--rm-text-1); font-size: 42px;">¥299</span>
+                                <span class="rm-text-caption">/月</span>
+                            </div>
+                            <p class="rm-text-caption">适合专业创作者和小团队</p>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-1">
+                            <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                                每月 500 学分
+                            </li>
+                            <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                                单段最长 30 秒
+                            </li>
+                            <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                                4K 超高清
+                            </li>
+                            <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                                无水印
+                            </li>
+                            <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                                全部模板 + 全部特效
+                            </li>
+                            <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                                全平台格式导出
+                            </li>
+                        </ul>
+                        <a href="#cta" class="rm-neu-btn rm-neu-btn-primary w-full py-3 text-center">升级 Pro</a>
+                    </div>
+                </div>
+                <!-- Enterprise plan -->
+                <div class="rm-glass p-8 rm-card-hover flex flex-col" data-dom-id="price-enterprise">
+                    <div class="mb-6">
+                        <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">企业版</h3>
+                        <div class="flex items-baseline gap-1 mb-4">
+                            <span class="rm-text-hero" style="color: var(--rm-text-1); font-size: 42px;">定制</span>
+                            <span class="rm-text-caption">/年</span>
+                        </div>
+                        <p class="rm-text-caption">20-50 万 / 年，企业级定制</p>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            按需分配学分
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            8K 超高清
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            专属渲染队列 + SLA
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            私有化部署
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            定制模板 + API
+                        </li>
+                        <li class="flex items-center gap-3 text-sm" style="color: var(--rm-text-2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-state-success);"><polyline points="20 6 9 17 4 12"/></svg>
+                            团队协作 + 专属支持
+                        </li>
+                    </ul>
+                    <a href="#cta" class="rm-neu-btn w-full py-3 text-center">联系销售</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- Feasibility Conclusion Section -->
+    <section id="feasibility" class="py-24 lg:py-32" data-dom-id="section-feasibility">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-16 text-center mx-auto">
+                <p class="rm-text-kicker mb-3">可行性结论</p>
+                <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">RoboMo v4.1 <span class="rm-gradient-text">承诺等级</span></h2>
+                <p class="rm-text-body" style="color: var(--rm-text-2);">
+                    五个维度的承诺等级评分，清晰标注哪些已就绪，哪些在规划中。
+                </p>
+            </div>
+            <div class="rm-glass p-8 rm-card-hover rm-glow-border" data-dom-id="feasibility-table">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--rm-glass-border);">
+                                <th class="text-left py-3 px-4 font-medium" style="color: var(--rm-text-1);">承诺维度</th>
+                                <th class="text-center py-3 px-4 font-medium" style="color: var(--rm-text-1);">等级</th>
+                                <th class="text-left py-3 px-4 font-medium w-48" style="color: var(--rm-text-1);">完成度</th>
+                                <th class="text-left py-3 px-4 font-medium" style="color: var(--rm-text-1);">说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--rm-glass-border);">
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">WebGL 实时预览</td>
+                                <td class="py-4 px-4 text-center">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs" style="background: rgba(16, 185, 129, 0.15); color: var(--rm-state-success);">
+                                        <span class="rm-pulse-dot--success" style="width: 6px; height: 6px;"></span>
+                                        已就绪
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <div class="rm-progress-bar">
+                                        <div class="rm-progress-bar-fill rm-progress-bar-fill--success" style="width: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">Three.js/R3F 完整可用，60fps 实时</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--rm-glass-border);">
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">运动学正确性</td>
+                                <td class="py-4 px-4 text-center">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs" style="background: rgba(16, 185, 129, 0.15); color: var(--rm-state-success);">
+                                        <span class="rm-pulse-dot--success" style="width: 6px; height: 6px;"></span>
+                                        已就绪
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <div class="rm-progress-bar">
+                                        <div class="rm-progress-bar-fill rm-progress-bar-fill--success" style="width: 95%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">FK/IK 求解 + 限位 + 碰撞检测</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--rm-glass-border);">
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">Blender 高质量渲染</td>
+                                <td class="py-4 px-4 text-center">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs" style="background: rgba(245, 158, 11, 0.15); color: #b45309;">
+                                        <span class="w-1.5 h-1.5 rounded-full" style="background: #f59e0b;"></span>
+                                        Beta
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <div class="rm-progress-bar">
+                                        <div class="rm-progress-bar-fill rm-progress-bar-fill--warning" style="width: 75%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">Eevee/Cycles 确定性输出，质量基线</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--rm-glass-border);">
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">AI 增强与插值</td>
+                                <td class="py-4 px-4 text-center">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs" style="background: rgba(245, 158, 11, 0.15); color: #b45309;">
+                                        <span class="w-1.5 h-1.5 rounded-full" style="background: #f59e0b;"></span>
+                                        Beta
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <div class="rm-progress-bar">
+                                        <div class="rm-progress-bar-fill rm-progress-bar-fill--warning" style="width: 60%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">Flux+ControlNet + Veo/Kling，失败自动回退</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">SceneSpec 完整 IR</td>
+                                <td class="py-4 px-4 text-center">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs" style="background: rgba(59, 130, 246, 0.15); color: var(--rm-state-info);">
+                                        <span class="w-1.5 h-1.5 rounded-full" style="background: var(--rm-state-info);"></span>
+                                        规划中
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <div class="rm-progress-bar">
+                                        <div class="rm-progress-bar-fill rm-progress-bar-fill--info" style="width: 35%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4" style="color: var(--rm-text-2);">八大 IR 逐步落地，核心 IR 已验证</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="rm-section-divider-wrap"><hr class="rm-section-divider" /></div>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-24 lg:py-32" data-dom-id="section-cta">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="rm-glass-strong p-10 lg:p-16 text-center relative overflow-hidden rm-hud-brackets rm-cta-enhanced" style="border-radius: 32px;">
+                <div class="hud-bl"></div>
+                <div class="hud-br"></div>
+                <!-- Background blobs -->
+                <div class="rm-hero-blob" style="width: 500px; height: 500px; top: -50%; left: 20%; transform: translateX(-50%); background: var(--rm-primary); opacity: 0.25;"></div>
+                <div class="rm-hero-blob" style="width: 400px; height: 400px; bottom: -40%; right: 10%; background: var(--rm-accent); opacity: 0.2;"></div>
+                <div class="rm-hero-blob" style="width: 300px; height: 300px; top: 20%; right: 20%; background: var(--rm-pink); opacity: 0.12;"></div>
+                <div class="rm-hero-blob" style="width: 250px; height: 250px; bottom: 10%; left: 15%; background: var(--rm-accent); opacity: 0.1;"></div>
+                <!-- Content -->
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance; line-height: 1.18;">
+                        让机器人动作成为<br/><span class="rm-gradient-text rm-gradient-text--animated" style="font-weight: 700;">团队沟通语言</span>
+                    </h2>
+                    <p class="rm-text-body mb-8" style="color: var(--rm-text-2);">
+                        几分钟出一条高质量宣发片，工程师回归研发，市场团队自主可控。
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="#" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium rm-neu-btn rm-neu-btn-primary rm-cta-glow" data-dom-id="cta-primary">
+                            免费开始使用
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                        <a href="#capabilities" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium rm-neu-btn" data-dom-id="cta-secondary">
+                            了解更多功能
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t" style="border-color: var(--rm-glass-border);" data-dom-id="footer">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+                <!-- Brand -->
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="rm-font-display text-xl font-semibold rm-gradient-text">RoboMo</span>
+                    </div>
+                    <p class="rm-text-caption mb-4 max-w-xs">
+                        机器人公司的 AI 视频生产工具。有 3D 模型就能做宣发片，工程师不用再被拍视频绑架。
+                    </p>
+                    <div class="rm-social-row mt-2">
+                        <a href="#" class="rm-social-icon" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                        </a>
+                        <a href="#" class="rm-social-icon" aria-label="GitHub">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                        </a>
+                        <a href="#" class="rm-social-icon" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="#" class="rm-social-icon" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+                        </a>
+                        <a href="#" class="rm-social-icon" aria-label="Discord">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M7.5 7.2 7 5.5 5.5 5l-.6 1.2"/><path d="M16.5 7.2 17 5.5 18.5 5l.6 1.2"/><path d="M6 17s1.5 2 6 2 6-2 6-2"/><path d="M7 8c1.5-1 3.5-1.5 5-1.5s3.5.5 5 1.5"/><path d="M5 17c-.5-1.5-1-3.5-1-5s.5-3.5 1-5"/><path d="M19 17c.5-1.5 1-3.5 1-5s-.5-3.5-1-5"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Product -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm" style="color: var(--rm-text-1);">产品</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#capabilities" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">功能介绍</a></li>
+                        <li><a href="#pricing" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">定价方案</a></li>
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">模板市场</a></li>
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">更新日志</a></li>
+                    </ul>
+                </div>
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm" style="color: var(--rm-text-1);">资源</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">文档中心</a></li>
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">API 参考</a></li>
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">教程视频</a></li>
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">社区论坛</a></li>
+                    </ul>
+                </div>
+                <!-- Company -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm" style="color: var(--rm-text-1);">公司</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">关于我们</a></li>
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">加入我们</a></li>
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">联系方式</a></li>
+                        <li><a href="#" class="rm-text-caption hover:text-primary transition-colors" style="text-decoration: none;">隐私政策</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Bottom -->
+            <div class="pt-6 border-t flex flex-col md:flex-row items-center justify-between gap-4" style="border-color: var(--rm-glass-border);">
+                <p class="rm-text-caption">
+                    © 2026 RoboMo. All rights reserved.
+                </p>
+                <p class="rm-text-caption">
+                    Cyber Glass Theme · PRD v4.1
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+      (function() {
+        const html = document.documentElement;
+        const btn = document.getElementById('theme-toggle');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
+
+        function applyTheme(theme) {
+          if (theme === 'dark') {
+            html.classList.add('dark');
+            iconSun.style.display = 'none';
+            iconMoon.style.display = 'block';
+          } else {
+            html.classList.remove('dark');
+            iconSun.style.display = 'block';
+            iconMoon.style.display = 'none';
+          }
+          try { localStorage.setItem('cyber-glass-theme', theme); } catch(e) {}
+        }
+
+        // Init: saved > system preference > light
+        try {
+          const saved = localStorage.getItem('cyber-glass-theme');
+          if (saved) {
+            applyTheme(saved);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+          }
+        } catch(e) {}
+
+        btn.addEventListener('click', function() {
+          const isDark = html.classList.contains('dark');
+          applyTheme(isDark ? 'light' : 'dark');
+        });
+      })();
+
+      // Nav active state on scroll
+      (function() {
+        const sections = ['capabilities', 'scenespec', 'qc', 'pricing'];
+        const links = document.querySelectorAll('nav a[href^="#"]');
+
+        function setActive() {
+          let current = '';
+          const scrollY = window.scrollY + 120;
+          for (const id of sections) {
+            const el = document.getElementById(id);
+            if (el && el.offsetTop <= scrollY) {
+              current = id;
+            }
+          }
+          links.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href === '#' + current) {
+              link.style.background = 'var(--rm-primary-subtle)';
+            } else {
+              link.style.background = '';
+            }
+          });
+        }
+
+        window.addEventListener('scroll', setActive, { passive: true });
+        setActive();
+      })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "robomo-mcp",
+  "version": "0.1.0",
+  "description": "RoboMo 物理理解层 MCP Server — 把 PhysicsIR / 逆动力学 / 抓取质量 / 语义推断 / 四级质检 / 双导出变成 agent 可调用的工具",
+  "type": "module",
+  "bin": {
+    "robomo-mcp": "dist/index.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "private": true
+}

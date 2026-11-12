@@ -1,0 +1,62 @@
+{
+  "prompt": "4 秒机器人产品动画：肩关节转动，肘关节完成一次展示摆动；相机从左前方平滑环绕。",
+  "language": "zh-CN",
+  "fps": 24,
+  "motion": {
+    "motion_id": "demo_product_motion",
+    "kind": "segments",
+    "duration_seconds": 4.0,
+    "segments": [
+      {
+        "segment_type": "move",
+        "duration_seconds": 1.25,
+        "target_positions": {
+          "shoulder_joint": 0.65,
+          "elbow_joint": 0.35
+        }
+      },
+      {
+        "segment_type": "cycle",
+        "duration_seconds": 1.5,
+        "center_positions": {
+          "shoulder_joint": 0.65,
+          "elbow_joint": 0.35
+        },
+        "amplitudes": {
+          "shoulder_joint": 0.12,
+          "elbow_joint": 0.20
+        },
+        "cycles": 1.0
+      },
+      {
+        "segment_type": "move",
+        "duration_seconds": 1.25,
+        "target_positions": {
+          "shoulder_joint": 0.0,
+          "elbow_joint": 0.0
+        }
+      }
+    ]
+  },
+  "shot": {
+    "shot_id": "demo_orbit",
+    "kind": "orbit",
+    "duration_seconds": 4.0,
+    "target_xyz_m": [0.0, 0.0, 0.75],
+    "orbit_radius_m": 2.6,
+    "azimuth_rad": -0.9,
+    "elevation_rad": 0.28,
+    "orbit_sweep_rad": 1.5,
+    "focal_length_mm": 52.0,
+    "sensor_width_mm": 36.0
+  },
+  "seed": 42,
+  "constraints": [
+    "所有关节必须保持在 URDF 限位内",
+    "动作与运镜必须逐帧可复现"
+  ],
+  "metadata": {
+    "resolution": [1280, 720],
+    "demo": true
+  }
+}

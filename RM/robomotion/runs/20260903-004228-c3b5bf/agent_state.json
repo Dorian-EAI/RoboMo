@@ -1,0 +1,186 @@
+{
+  "task_id": "20260903-004228-c3b5bf",
+  "prompt": "机械臂挥手打招呼，镜头环绕展示，5秒",
+  "robot": "demo_robot",
+  "urdf_path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\examples\\demo_robot.urdf",
+  "options": {
+    "template": null,
+    "camera_style": null,
+    "duration_seconds": null,
+    "fps": 30.0,
+    "render": false
+  },
+  "status": "done",
+  "status_label": "完成",
+  "progress": 100,
+  "steps": [
+    {
+      "status": "understanding",
+      "status_label": "理解需求",
+      "message": "解析用户需求",
+      "detail": "",
+      "at": "2026-09-03T00:42:28.938951+00:00"
+    },
+    {
+      "status": "understanding",
+      "status_label": "理解需求",
+      "message": "意图解析完成（rules）",
+      "detail": "规则解析：模板 wave，镜头 orbit",
+      "at": "2026-09-03T00:42:28.939954+00:00"
+    },
+    {
+      "status": "planning",
+      "status_label": "规划动作与镜头",
+      "message": "生成动作与镜头规划",
+      "detail": "",
+      "at": "2026-09-03T00:42:28.939954+00:00"
+    },
+    {
+      "status": "planning",
+      "status_label": "规划动作与镜头",
+      "message": "规划完成：模板 wave，镜头 orbit，时长 5.0s",
+      "detail": "",
+      "at": "2026-09-03T00:42:28.940953+00:00"
+    },
+    {
+      "status": "compiling",
+      "status_label": "编译场景（Blender）",
+      "message": "编译 SceneSpec 与 Blender 脚本",
+      "detail": "未检测到 Blender，输出可移植渲染脚本",
+      "at": "2026-09-03T00:42:28.940953+00:00"
+    },
+    {
+      "status": "qa",
+      "status_label": "数值质检",
+      "message": "数值质检：限位 / 导数 / 碰撞",
+      "detail": "",
+      "at": "2026-09-03T00:42:29.173270+00:00"
+    },
+    {
+      "status": "qa",
+      "status_label": "数值质检",
+      "message": "质检通过",
+      "detail": "最大速度 2.11 rad/s；最大加速度 4.98 rad/s²；警告 1 项",
+      "at": "2026-09-03T00:42:29.173270+00:00"
+    },
+    {
+      "status": "exporting",
+      "status_label": "导出运动程序",
+      "message": "导出 ROS / UR / KUKA / ABB 运动程序",
+      "detail": "",
+      "at": "2026-09-03T00:42:29.173270+00:00"
+    },
+    {
+      "status": "done",
+      "status_label": "完成",
+      "message": "任务完成，产物已生成",
+      "detail": "",
+      "at": "2026-09-03T00:42:30.198937+00:00"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "build_scene.py",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/build_scene.py",
+      "size_bytes": 19783,
+      "description": "Blender 自包含脚本（本地 Blender 可直接执行）"
+    },
+    {
+      "name": "scene_spec.json",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/scene_spec.json",
+      "size_bytes": 563740,
+      "description": "场景中间表示（来源可追溯）"
+    },
+    {
+      "name": "qa_report.json",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/qa_report.json",
+      "size_bytes": 1295,
+      "description": "数值质检报告"
+    },
+    {
+      "name": "manifest.json",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/manifest.json",
+      "size_bytes": 1200,
+      "description": "构建清单（哈希校验）"
+    },
+    {
+      "name": "motion_program_ros.json",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/motion_program_ros.json",
+      "size_bytes": 100777,
+      "description": "ROS JointTrajectory 程序"
+    },
+    {
+      "name": "motion_program_ur.script",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/motion_program_ur.script",
+      "size_bytes": 676,
+      "description": "UR Script 运动程序"
+    },
+    {
+      "name": "motion_program_krl.src",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/motion_program_krl.src",
+      "size_bytes": 658,
+      "description": "KUKA KRL 运动程序"
+    },
+    {
+      "name": "motion_program_rapid.mod",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/motion_program_rapid.mod",
+      "size_bytes": 1052,
+      "description": "ABB RAPID 运动程序"
+    },
+    {
+      "name": "motion_program.csv",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/motion_program.csv",
+      "size_bytes": 14210,
+      "description": "逐帧轨迹 CSV"
+    },
+    {
+      "name": "motion_program_sheet.md",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/motion_program_sheet.md",
+      "size_bytes": 1257,
+      "description": "运动程序交付单"
+    },
+    {
+      "name": "trajectory_plot.png",
+      "url": "/api/tasks/20260903-004228-c3b5bf/artifacts/trajectory_plot.png",
+      "size_bytes": 165407,
+      "description": "关节轨迹图（位置/速度/加速度）"
+    }
+  ],
+  "plan": {
+    "template": "wave",
+    "camera_style": "orbit",
+    "duration_seconds": null,
+    "fps": null,
+    "summary": "规则解析：模板 wave，镜头 orbit",
+    "method": "rules",
+    "confidence": 0.7,
+    "joints": [
+      {
+        "name": "shoulder_joint",
+        "type": "revolute"
+      },
+      {
+        "name": "elbow_joint",
+        "type": "revolute"
+      }
+    ]
+  },
+  "result": {
+    "summary": "规则解析：模板 wave，镜头 orbit",
+    "plan_method": "rules",
+    "template_used": "wave",
+    "camera_style": "orbit",
+    "duration_seconds": 5.0,
+    "fps": 30.0,
+    "qa_passed": true,
+    "qa_detail": "最大速度 2.11 rad/s；最大加速度 4.98 rad/s²；警告 1 项",
+    "waypoints": 6,
+    "blender_status": "not_requested",
+    "rendered_video": false,
+    "output_dir": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-004228-c3b5bf"
+  },
+  "error": null,
+  "warnings": [],
+  "created_at": "2026-09-03T00:42:28.937945+00:00",
+  "updated_at": "2026-09-03T00:42:30.198937+00:00"
+}

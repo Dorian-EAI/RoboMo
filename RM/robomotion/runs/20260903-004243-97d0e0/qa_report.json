@@ -1,0 +1,43 @@
+{
+  "checked_duration_seconds": 8.133333333333333,
+  "checked_frames": 245,
+  "issues": [
+    {
+      "code": "collision.approximate_not_run",
+      "details": {
+        "approximate": true,
+        "method": "primitive bounding spheres"
+      },
+      "frame_index": null,
+      "joint_name": null,
+      "message": "Collision status is UNKNOWN: the approximate primitive bounding-sphere check was not run.",
+      "path": "$.rig.links",
+      "severity": "warning"
+    }
+  ],
+  "metrics": {
+    "collision_check_approximate": true,
+    "collision_check_complete": false,
+    "collision_method": "primitive_bounding_sphere_approximate",
+    "collision_status": "unknown",
+    "derivative_limit_status": "complete",
+    "expected_inclusive_frames": 245,
+    "joints_missing_acceleration_limits": 0,
+    "joints_missing_jerk_limits": 0,
+    "joints_missing_velocity_limits": 0,
+    "max_abs_acceleration": 4.055500030517578,
+    "max_abs_jerk": 39.55078125,
+    "max_abs_velocity": 1.40625,
+    "overall_status": "passed_with_unknowns"
+  },
+  "passed": true,
+  "provenance": {
+    "confidence": null,
+    "generator": null,
+    "generator_version": null,
+    "notes": null,
+    "source_hash": null,
+    "source_type": "computed",
+    "source_uri": "internal://unspecified"
+  }
+}

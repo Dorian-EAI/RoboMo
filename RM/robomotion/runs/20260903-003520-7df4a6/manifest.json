@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "build_scene.py": {
+      "path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-003520-7df4a6\\build_scene.py",
+      "sha256": "afc60d4585630281206e902414a313f1a4c82401077cbb8ebf9819d25492cd12"
+    },
+    "qa_report.json": {
+      "path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-003520-7df4a6\\qa_report.json",
+      "sha256": "5307f7af7b364365b3f5d6a56f7df7cc7bc59c9600d37d7f29b4ff0d6aafd619"
+    },
+    "scene_spec.json": {
+      "path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-003520-7df4a6\\scene_spec.json",
+      "sha256": "eca7f5a5843108f3f3b81ac43b74e9d9d384f9621cda5aad147c2648e1ef6165"
+    }
+  },
+  "blender": {
+    "binary": null,
+    "status": "not_requested"
+  },
+  "compiler": {
+    "name": "robomotion-agent",
+    "version": "0.1.0"
+  },
+  "inputs": {
+    "urdf": {
+      "path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\examples\\demo_robot.urdf",
+      "sha256": "0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463"
+    }
+  },
+  "manifest_version": "1.0.0",
+  "qa_passed": true,
+  "scene_fingerprint": "53fbcd155e7d0dcf22bc26dc1a14e1f8227b32d43093acdcb72381bc3b6e52df"
+}

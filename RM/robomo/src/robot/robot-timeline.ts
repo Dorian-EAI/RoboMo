@@ -1,0 +1,418 @@
+// ===== RoboMo Timeline Engine — Track-based Architecture =====
+// 多轨道时间线系统：关节轨道 / 相机轨道 / 效果轨道
+// 支持：关键帧管理、贝塞尔插值、二分查找、序列化
+
+import type { JointState } from './joint-engine';
+
+// ===== Types =====
+
+export type TrackType = 'joint' | 'camera' | 'effect' | 'object';
+
+export type EasingType = 'linear' | 'easeIn' | 'easeOut' | 'easeInOut' | 'bezier';
+
+export interface Keyframe<T = any> {
+  id: string;
+  time: number;
+  value: T;
+  easing: EasingType;
+  bezierHandle?: [number, number, number, number]; // [x1, y1, x2, y2]
+}
+
+export interface Track<T = any> {
+  id: string;
+  type: TrackType;
+  name: string;
+  targetId: string;
+  keyframes: Keyframe<T>[];
+  enabled: boolean;
+  locked: boolean;
+  color?: string;
+}
+
+export interface TimelineData {
+  id: string;
+  duration: number;
+  fps: number;
+  tracks: Track[];
+  updatedAt: number;
+}
+
+export interface CameraState {
+  position: [number, number, number];
+  target: [number, number, number];
+  fov: number;
+}
+
+export type ShotTemplate = 'orbit' | 'push_in' | 'pull_out' | 'pan_left' | 'pan_right' | 'follow' | 'fixed';
+
+// ===== Easing Functions =====
+
+function easeIn(t: number): number {
+  return t * t * t;
+}
+
+function easeOut(t: number): number {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function easeInOut(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function applyEasing(t: number, easing: EasingType): number {
+  switch (easing) {
+    case 'linear': return t;
+    case 'easeIn': return easeIn(t);
+    case 'easeOut': return easeOut(t);
+    case 'easeInOut': return easeInOut(t);
+    case 'bezier':
+    default: return easeInOut(t);
+  }
+}
+
+// ===== Track Interpolators =====
+
+// Bug#10 修复：joint 轨道的关键帧 value 是 number（每关节一条轨道，见
+// createDefaultTimeline / applyMotionTemplate），原实现把它当 JointState 对象
+// 传给 interpolateJointState，跨关键帧插值返回 {} → getJointStateAtTime 采样
+// 得 NaN，播放/导出全线受损（首帧因 prev.id===next.id 走原值分支而未暴露）。
+// 改为按 number 做 easing lerp。
+function interpolateJointTrack(a: Keyframe<number>, b: Keyframe<number>, t: number): number {
+  const alpha = applyEasing(t, b.easing);
+  return a.value + (b.value - a.value) * alpha;
+}
+
+function interpolateCameraTrack(a: Keyframe<CameraState>, b: Keyframe<CameraState>, t: number): CameraState {
+  const alpha = applyEasing(t, b.easing);
+  return {
+    position: [
+      a.value.position[0] + (b.value.position[0] - a.value.position[0]) * alpha,
+      a.value.position[1] + (b.value.position[1] - a.value.position[1]) * alpha,
+      a.value.position[2] + (b.value.position[2] - a.value.position[2]) * alpha,
+    ] as [number, number, number],
+    target: [
+      a.value.target[0] + (b.value.target[0] - a.value.target[0]) * alpha,
+      a.value.target[1] + (b.value.target[1] - a.value.target[1]) * alpha,
+      a.value.target[2] + (b.value.target[2] - a.value.target[2]) * alpha,
+    ] as [number, number, number],
+    fov: a.value.fov + (b.value.fov - a.value.fov) * alpha,
+  };
+}
+
+// ===== Binary Search for Keyframe Pair =====
+
+function findKeyframePair<T>(keyframes: Keyframe<T>[], time: number): [Keyframe<T> | null, Keyframe<T> | null] {
+  if (keyframes.length === 0) return [null, null];
+  if (time <= keyframes[0].time) return [keyframes[0], keyframes[0]];
+  if (time >= keyframes[keyframes.length - 1].time) return [keyframes[keyframes.length - 1], keyframes[keyframes.length - 1]];
+
+  let lo = 0, hi = keyframes.length - 1;
+  while (lo < hi - 1) {
+    const mid = (lo + hi) >> 1;
+    if (keyframes[mid].time <= time) lo = mid;
+    else hi = mid;
+  }
+  return [keyframes[lo], keyframes[hi]];
+}
+
+// ===== Timeline Class =====
+
+export class RobotTimeline {
+  id: string;
+  duration: number;
+  fps: number;
+  tracks: Track[];
+  updatedAt: number;
+
+  constructor(id: string = 'default') {
+    this.id = id;
+    this.duration = 10;
+    this.fps = 30;
+    this.tracks = [];
+    this.updatedAt = Date.now();
+  }
+
+  // ===== Track Management =====
+
+  addTrack(track: Omit<Track, 'keyframes' | 'enabled' | 'locked'> & Partial<Track>): Track {
+    const newTrack: Track = {
+      keyframes: [],
+      enabled: true,
+      locked: false,
+      ...track,
+    };
+    this.tracks.push(newTrack);
+    this.updatedAt = Date.now();
+    return newTrack;
+  }
+
+  removeTrack(trackId: string): boolean {
+    const before = this.tracks.length;
+    this.tracks = this.tracks.filter(t => t.id !== trackId);
+    this.updatedAt = Date.now();
+    return this.tracks.length !== before;
+  }
+
+  getTrack<T = any>(trackId: string): Track<T> | undefined {
+    return this.tracks.find(t => t.id === trackId) as Track<T> | undefined;
+  }
+
+  getTracksByType(type: TrackType): Track[] {
+    return this.tracks.filter(t => t.type === type);
+  }
+
+  // ===== Keyframe Management =====
+
+  addKeyframe<T>(trackId: string, time: number, value: T, easing: EasingType = 'easeInOut'): Keyframe<T> | null {
+    const track = this.getTrack<T>(trackId);
+    if (!track || track.locked) return null;
+
+    const kf: Keyframe<T> = {
+      id: crypto.randomUUID(),
+      time: Math.max(0, Math.min(this.duration, time)),
+      value,
+      easing,
+    };
+
+    track.keyframes.push(kf);
+    track.keyframes.sort((a, b) => a.time - b.time);
+    this.updatedAt = Date.now();
+    return kf;
+  }
+
+  deleteKeyframe(trackId: string, keyframeId: string): boolean {
+    const track = this.getTrack(trackId);
+    if (!track || track.locked) return false;
+    const before = track.keyframes.length;
+    track.keyframes = track.keyframes.filter(k => k.id !== keyframeId);
+    this.updatedAt = Date.now();
+    return track.keyframes.length !== before;
+  }
+
+  moveKeyframe(trackId: string, keyframeId: string, newTime: number): boolean {
+    const track = this.getTrack(trackId);
+    if (!track || track.locked) return false;
+    const kf = track.keyframes.find(k => k.id === keyframeId);
+    if (!kf) return false;
+    kf.time = Math.max(0, Math.min(this.duration, newTime));
+    track.keyframes.sort((a, b) => a.time - b.time);
+    this.updatedAt = Date.now();
+    return true;
+  }
+
+  setKeyframeEasing(trackId: string, keyframeId: string, easing: EasingType): boolean {
+    const track = this.getTrack(trackId);
+    if (!track) return false;
+    const kf = track.keyframes.find(k => k.id === keyframeId);
+    if (!kf) return false;
+    kf.easing = easing;
+    this.updatedAt = Date.now();
+    return true;
+  }
+
+  // ===== Value Retrieval =====
+
+  getValueAtTime<T>(trackId: string, time: number): T | null {
+    const track = this.getTrack<T>(trackId);
+    if (!track || !track.enabled || track.keyframes.length === 0) return null;
+
+    const [prev, next] = findKeyframePair<T>(track.keyframes, time);
+    if (!prev || !next) return null;
+
+    if (prev.id === next.id) return prev.value;
+
+    const span = next.time - prev.time;
+    if (span === 0) return prev.value;
+
+    const t = (time - prev.time) / span;
+
+    if (track.type === 'joint') {
+      return interpolateJointTrack(prev as any, next as any, t) as unknown as T;
+    }
+    if (track.type === 'camera') {
+      return interpolateCameraTrack(prev as any, next as any, t) as unknown as T;
+    }
+
+    // Generic lerp for numeric / simple values
+    const alpha = applyEasing(t, next.easing);
+    if (typeof prev.value === 'number' && typeof next.value === 'number') {
+      return (prev.value + (next.value - prev.value) * alpha) as unknown as T;
+    }
+    return next.value;
+  }
+
+  getJointStateAtTime(time: number): JointState {
+    const jointTracks = this.getTracksByType('joint');
+    const result: Record<string, number> = {};
+    for (const track of jointTracks) {
+      const val = this.getValueAtTime<number>(track.id, time);
+      if (val !== null) {
+        result[track.targetId] = val;
+      }
+    }
+    return result as JointState;
+  }
+
+  getCameraStateAtTime(time: number): CameraState | null {
+    const camTracks = this.getTracksByType('camera');
+    if (camTracks.length === 0) return null;
+    return this.getValueAtTime<CameraState>(camTracks[0].id, time);
+  }
+
+  // ===== Serialization =====
+
+  toJSON(): TimelineData {
+    return {
+      id: this.id,
+      duration: this.duration,
+      fps: this.fps,
+      tracks: JSON.parse(JSON.stringify(this.tracks)),
+      updatedAt: this.updatedAt,
+    };
+  }
+
+  static fromJSON(data: TimelineData): RobotTimeline {
+    const tl = new RobotTimeline(data.id);
+    tl.duration = data.duration;
+    tl.fps = data.fps;
+    tl.tracks = JSON.parse(JSON.stringify(data.tracks));
+    tl.updatedAt = data.updatedAt;
+    return tl;
+  }
+
+  // ===== Clone (for history) =====
+
+  clone(): RobotTimeline {
+    return RobotTimeline.fromJSON(this.toJSON());
+  }
+}
+
+// ===== Factory: Default Timeline with Joint Tracks =====
+
+export function createDefaultTimeline(jointNames: string[], robotId: string = 'robot-1'): RobotTimeline {
+  const tl = new RobotTimeline(`${robotId}-timeline`);
+
+  // Create one track per joint
+  jointNames.forEach((name, i) => {
+    const hue = (i / jointNames.length) * 200 + 180; // cyan to violet
+    tl.addTrack({
+      id: `track-joint-${name}`,
+      type: 'joint',
+      name: name,
+      targetId: name,
+      color: `hsl(${hue}, 80%, 60%)`,
+    });
+  });
+
+  // Camera track
+  tl.addTrack({
+    id: 'track-camera-main',
+    type: 'camera',
+    name: 'Main Camera',
+    targetId: 'camera-main',
+    color: '#8b5cf6',
+  });
+
+  return tl;
+}
+
+// ===== Camera Shot Templates =====
+
+export function generateCameraShot(
+  template: ShotTemplate,
+  duration: number,
+  center: [number, number, number] = [0, 0.3, 0],
+  dist = 1.8,
+  h = 0.6,
+): Keyframe<CameraState>[] {
+  const keyframes: Keyframe<CameraState>[] = [];
+  const steps = Math.max(4, Math.floor(duration * 2));
+
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const time = t * duration;
+    let state: CameraState;
+
+    switch (template) {
+      case 'orbit': {
+        const a = t * Math.PI * 2;
+        state = {
+          position: [
+            center[0] + Math.sin(a) * dist,
+            center[1] + h * 0.5,
+            center[2] + Math.cos(a) * dist,
+          ],
+          target: [...center] as [number, number, number],
+          fov: 45,
+        };
+        break;
+      }
+      case 'push_in': {
+        const d = dist * (1 - t * 0.6);
+        state = {
+          position: [center[0], center[1] + h * 0.3, center[2] + d],
+          target: [...center] as [number, number, number],
+          fov: 45 + t * 5,
+        };
+        break;
+      }
+      case 'pull_out': {
+        const d = dist * 0.5 + dist * 0.5 * t;
+        state = {
+          position: [center[0], center[1] + h * 0.3, center[2] + d],
+          target: [...center] as [number, number, number],
+          fov: 50 - t * 5,
+        };
+        break;
+      }
+      case 'pan_left': {
+        const o = dist * 0.5 * (1 - t * 2);
+        state = {
+          position: [center[0] + o, center[1] + h * 0.3, center[2] + dist],
+          target: [...center] as [number, number, number],
+          fov: 45,
+        };
+        break;
+      }
+      case 'pan_right': {
+        const o = -dist * 0.5 * (1 - t * 2);
+        state = {
+          position: [center[0] + o, center[1] + h * 0.3, center[2] + dist],
+          target: [...center] as [number, number, number],
+          fov: 45,
+        };
+        break;
+      }
+      case 'follow':
+        state = {
+          position: [
+            center[0] + Math.sin(t * Math.PI) * 0.3,
+            center[1] + h * 0.4,
+            center[2] + dist * 0.8,
+          ],
+          target: [
+            center[0] + Math.sin(t * Math.PI * 0.5) * 0.2,
+            center[1],
+            center[2],
+          ],
+          fov: 45,
+        };
+        break;
+      default:
+        state = {
+          position: [center[0], center[1] + h * 0.3, center[2] + dist],
+          target: [...center] as [number, number, number],
+          fov: 45,
+        };
+    }
+
+    keyframes.push({
+      id: `cam-kf-${i}`,
+      time,
+      value: state,
+      easing: 'easeInOut',
+    });
+  }
+
+  return keyframes;
+}
