@@ -22,8 +22,8 @@ description: "根据 README 中的目录结构规范归置文件，保持根目�
 
 ### 第一步：读取权威结构
 
-1. 读取工作区根目录的 `README.md`
-2. 找到「目录结构」章节，提取当前的权威目录树
+1. 读取工作区根目录与 `.gitignore`
+2. 公开仓库只含 `RM/`、`assets/model/`、`prd.md`、`README.md`；`reports/`、`assets/design/.design_library/`、`assets/GitHub/`、`RM/plan.md`、`.workbuddy/` 为本地过程资产，已忽略
 3. 特别注意「归置口诀」和根目录白名单
 
 ### 第二步：扫描当前状态
