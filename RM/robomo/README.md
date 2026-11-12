@@ -9,7 +9,7 @@
 | 技术栈 | React 18 + TypeScript + Vite + Three.js + Zustand + Rapier |
 
 > 本文档是 RoboMo Web 工作台的子项目 README。
-> 完整产品需求与总体规划请参考根目录 [`prd-v6.0.md`](../../prd-v6.0.md)
+> 完整产品需求与总体规划请参考根目录 [`prd-v7.0.md`](../../prd-v7.0.md)
 
 ***
 
@@ -313,7 +313,7 @@ npm run build          # → dist/
 
 | 文档 | 位置 |
 | --- | --- |
-| 产品 PRD v6.0（当前） | [`prd-v6.0.md`](../../prd-v6.0.md) |
+| 产品 PRD v7.0（当前，开源优先版） | [`prd-v7.0.md`](../../prd-v7.0.md) |
 | 产品 PRD v5.0（历史） | [`prd-v5.0.md`](../../prd-v5.0.md) |
 | 开发路线图 | [`plan.md`](../../plan.md) |
 | 根目录 README | [`README.md`](../../README.md) |
