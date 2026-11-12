@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { useAppStore } from '../store';
 import { buildRobotArm, applyJointAngles, type RobotRig3D } from '../robot/robot-model';
-import { buildURDFRobot, type URDFRig } from '../robot/urdf-loader';
+import { buildURDFRobot, loadURDFMeshGeometries, setURDFJointAngle, type URDFRig } from '../robot/urdf-loader';
 import { initPhysics, stepPhysics, createGround, createPickableObject, disposePhysics, getPhysicsWorld } from '../robot/physics-engine';
 import { getCachedGLTF, type GLTFModelInfo } from '../robot/gltf-loader';
 import { getPresetById, applyEnvironmentPreset, environmentPresets } from '../robot/environment-presets';
@@ -16,6 +16,35 @@ import { computeInverseDynamics } from '../robot/dynamics';
 import { PHYSICS_LEVELS } from '../robot/physics-ir';
 
 // ===== 工具函数 =====
+
+/** 整机根运动（object 轨道，targetId = __root__）：让机器人在不弯曲腿部的情况下整体升降/平移/转身 */
+interface RootMotion { x: number; y: number; z: number; yaw: number }
+
+function sampleRootMotion(timeline: { tracks: any[] }, time: number): RootMotion | null {
+  const track = timeline.tracks.find(t => t.type === 'object' && t.targetId === '__root__');
+  if (!track || !track.enabled || !track.keyframes?.length) return null;
+  const kfs = track.keyframes as Array<{ time: number; value: Partial<RootMotion> }>;
+  const at = (k: { value: Partial<RootMotion> }): RootMotion => ({
+    x: k.value.x ?? 0, y: k.value.y ?? 0, z: k.value.z ?? 0, yaw: k.value.yaw ?? 0,
+  });
+  if (time <= kfs[0].time) return at(kfs[0]);
+  if (time >= kfs[kfs.length - 1].time) return at(kfs[kfs.length - 1]);
+  let i = 0;
+  while (i < kfs.length - 1 && kfs[i + 1].time <= time) i++;
+  const a = kfs[i];
+  const b = kfs[i + 1];
+  const span = b.time - a.time || 1;
+  let t = (time - a.time) / span;
+  t = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const va = at(a);
+  const vb = at(b);
+  return {
+    x: va.x + (vb.x - va.x) * t,
+    y: va.y + (vb.y - va.y) * t,
+    z: va.z + (vb.z - va.z) * t,
+    yaw: va.yaw + (vb.yaw - va.yaw) * t,
+  };
+}
 
 /**
  * 力矩负载比 → 颜色（热力图映射）
@@ -452,6 +481,13 @@ export function Viewport({ canvasRef }: ViewportProps) {
       }
 
       controls.update();
+
+      // 整机根运动
+      if (robotGroupRef.current) {
+        const rootMotion = sampleRootMotion(s.timeline, s.currentTime);
+        robotGroupRef.current.position.set(rootMotion?.x ?? 0, rootMotion?.y ?? 0, rootMotion?.z ?? 0);
+        robotGroupRef.current.rotation.y = rootMotion?.yaw ?? 0;
+      }
 
       // 更新关节标签位置
       if (showJointLabels && labelsContainerRef.current) {
@@ -929,11 +965,14 @@ export function Viewport({ canvasRef }: ViewportProps) {
   useEffect(() => {
     if (!robotGroupRef.current || !sceneRef.current) return;
     const group = robotGroupRef.current;
+    let cancelled = false;
 
     while (group.children.length > 0) group.remove(group.children[0]);
 
-    if (robotMode === 'urdf' && urdfRobot) {
-      const urdfRig = buildURDFRobot(urdfRobot);
+    /** 用解析好的模型构建机器人并居中、抬到地面 */
+    const buildURDFIntoGroup = (meshCache?: Awaited<ReturnType<typeof loadURDFMeshGeometries>>) => {
+      if (!urdfRobot) return;
+      const urdfRig = buildURDFRobot(urdfRobot, meshCache);
       // 居中并抬到地面
       const box = new THREE.Box3().setFromObject(urdfRig.root);
       const center = new THREE.Vector3();
@@ -954,6 +993,15 @@ export function Viewport({ canvasRef }: ViewportProps) {
         controlsRef.current.target.set(0, size.y * 0.4, 0);
         controlsRef.current.update();
       }
+    };
+
+    if (robotMode === 'urdf' && urdfRobot) {
+      // 网格是异步资源：先加载 STL，再构建整机
+      loadURDFMeshGeometries(urdfRobot).then(cache => {
+        if (cancelled || !robotGroupRef.current) return;
+        while (group.children.length > 0) group.remove(group.children[0]);
+        buildURDFIntoGroup(cache);
+      });
     } else {
       const rig = buildRobotArm(robot);
       applyJointAngles(rig, jointState as any);
@@ -961,6 +1009,8 @@ export function Viewport({ canvasRef }: ViewportProps) {
       rigRef.current = rig;
       urdfRigRef.current = null;
     }
+
+    return () => { cancelled = true; };
   }, [robotMode, urdfRobot, robot]);
 
   // 更新关节标签数据
@@ -985,14 +1035,8 @@ export function Viewport({ canvasRef }: ViewportProps) {
     if (rigRef.current) {
       applyJointAngles(rigRef.current, jointState as any);
     } else if (urdfRigRef.current) {
-      for (const [name, info] of urdfRigRef.current.joints) {
-        const angle = (jointState[name] ?? 0) * Math.PI / 180;
-        const joint = info.joint;
-        const obj = info.object;
-        if (joint.type === 'revolute' && joint.axis) {
-          const axis = new THREE.Vector3(joint.axis[0], joint.axis[1], joint.axis[2]).normalize();
-          obj.setRotationFromAxisAngle(axis, angle);
-        }
+      for (const [name] of urdfRigRef.current.joints) {
+        setURDFJointAngle(urdfRigRef.current, name, (jointState[name] ?? 0) * Math.PI / 180);
       }
     }
   }, [jointState]);
@@ -1357,7 +1401,7 @@ export function Viewport({ canvasRef }: ViewportProps) {
 
   // 导出渲染帧函数
   useEffect(() => {
-    (window as any).__renderFrame = (js: Record<string, number>, cam: CameraState, w: number, h: number): string => {
+    (window as any).__renderFrame = (js: Record<string, number>, cam: CameraState, w: number, h: number, time = 0): string => {
       if (!rendererRef.current || !sceneRef.current || !cameraRef.current) return '';
       const scene = sceneRef.current;
       const camera = cameraRef.current;
@@ -1369,6 +1413,15 @@ export function Viewport({ canvasRef }: ViewportProps) {
       const prevPos = camera.position.clone();
       const prevTarget = controlsRef.current?.target.clone() || new THREE.Vector3();
       const prevFov = camera.fov;
+      const prevRootPos = robotGroupRef.current?.position.clone();
+      const prevRootYaw = robotGroupRef.current?.rotation.y ?? 0;
+
+      // 整机根运动
+      if (robotGroupRef.current) {
+        const rootMotion = sampleRootMotion(useAppStore.getState().timeline, time);
+        robotGroupRef.current.position.set(rootMotion?.x ?? 0, rootMotion?.y ?? 0, rootMotion?.z ?? 0);
+        robotGroupRef.current.rotation.y = rootMotion?.yaw ?? 0;
+      }
 
       // 设置导出分辨率
       renderer.setSize(w, h, false);
@@ -1383,14 +1436,8 @@ export function Viewport({ canvasRef }: ViewportProps) {
       if (rigRef.current) {
         applyJointAngles(rigRef.current, js as any);
       } else if (urdfRigRef.current) {
-        for (const [name, info] of urdfRigRef.current.joints) {
-          const angle = (js[name] ?? 0) * Math.PI / 180;
-          const joint = info.joint;
-          const obj = info.object;
-          if (joint.type === 'revolute' && joint.axis) {
-            const axis = new THREE.Vector3(joint.axis[0], joint.axis[1], joint.axis[2]).normalize();
-            obj.setRotationFromAxisAngle(axis, angle);
-          }
+        for (const [name] of urdfRigRef.current.joints) {
+          setURDFJointAngle(urdfRigRef.current, name, (js[name] ?? 0) * Math.PI / 180);
         }
       }
 
@@ -1404,6 +1451,10 @@ export function Viewport({ canvasRef }: ViewportProps) {
       camera.fov = prevFov;
       camera.aspect = prevSize.x / prevSize.y;
       camera.updateProjectionMatrix();
+      if (robotGroupRef.current && prevRootPos) {
+        robotGroupRef.current.position.copy(prevRootPos);
+        robotGroupRef.current.rotation.y = prevRootYaw;
+      }
 
       return dataUrl;
     };

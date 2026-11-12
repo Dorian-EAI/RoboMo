@@ -510,7 +510,6 @@ export function RightPanel() {
 
       let currentTime = 0;
       for (const shot of cameraShots) {
-        const { generateCameraShot } = require('../robot/robot-timeline');
         const keyframes = generateCameraShot(shot.type as any, shot.duration);
         for (const kf of keyframes) {
           newTl.addKeyframe(trackId, currentTime + kf.time, kf.value, kf.easing);
@@ -671,7 +670,7 @@ export function RightPanel() {
             mergedJS[k] = v;
           }
 
-          const rawFrame = renderFn(mergedJS, cam, size.w, size.h);
+          const rawFrame = renderFn(mergedJS, cam, size.w, size.h, time);
           const enhanceJob = robomoAI.image.enhance({
             image: rawFrame,
             quality: exp.aiEnhanceQuality,
@@ -692,7 +691,7 @@ export function RightPanel() {
             mergedJS[k] = v;
           }
 
-          return renderFn(mergedJS, cam, size.w, size.h);
+          return renderFn(mergedJS, cam, size.w, size.h, time);
         };
       }
 

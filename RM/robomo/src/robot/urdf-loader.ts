@@ -1,5 +1,6 @@
 // URDF 解析器 - 轻量级 URDF → Three.js 转换
 import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 
 export interface URDFJoint {
   name: string;
@@ -243,6 +244,85 @@ function parseMaterial(el: Element): URDFMaterial {
   return { name, color, texture };
 }
 
+// ============ Mesh 资源加载 ============
+
+/**
+ * URDF 是 Z-up 坐标系，渲染器是 Y-up。正确的转换是绕 X 轴 +90°（正交旋转，不产生镜像）。
+ * 所有位置 / 旋转 / 关节轴 / 网格顶点都必须经过同一个变换。
+ */
+const URDF_TO_THREE = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+const Q_URDF_TO_THREE = new THREE.Quaternion().setFromRotationMatrix(URDF_TO_THREE);
+const Q_THREE_TO_URDF = Q_URDF_TO_THREE.clone().invert();
+
+/** URDF rpy（Rz(yaw)·Ry(pitch)·Rx(roll)）→ 渲染坐标下的四元数 */
+function urdfOriginQuaternion(rpy: [number, number, number]): THREE.Quaternion {
+  const q = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(rpy[0], rpy[1], rpy[2], 'ZYX'),
+  );
+  return Q_URDF_TO_THREE.clone().multiply(q).multiply(Q_THREE_TO_URDF);
+}
+
+/** URDF 位置 → 渲染坐标 */
+function urdfPoint(xyz: [number, number, number]): THREE.Vector3 {
+  return new THREE.Vector3(xyz[0], xyz[1], xyz[2]).applyMatrix4(URDF_TO_THREE);
+}
+
+/** URDF 关节轴 → 渲染坐标 */
+function urdfAxis(axis: [number, number, number]): THREE.Vector3 {
+  return new THREE.Vector3(axis[0], axis[1], axis[2]).applyQuaternion(Q_URDF_TO_THREE).normalize();
+}
+
+/** mesh 文件名 → 已就绪的几何体（坐标已转换到本项目的 Y-up 约定） */
+export type URDFMeshCache = Map<string, THREE.BufferGeometry>;
+
+/** 解析 URDF 中的 mesh 资源地址：支持绝对 URL，其余按站点根目录解析 */
+export function resolveURDFMeshUrl(filename: string): string {
+  const clean = filename.replace(/^package:\/\//, '');
+  if (/^(https?:|data:|blob:|\/)/.test(clean)) return clean;
+  const base = (import.meta as any).env?.BASE_URL || '/';
+  return `${base.endsWith('/') ? base : `${base}/`}${clean}`;
+}
+
+/**
+ * 预加载 URDF 引用的全部 STL 网格。
+ * 失败的文件会跳过（渲染时回退为占位盒），不阻塞整机加载。
+ */
+export async function loadURDFMeshGeometries(
+  urdf: URDFRobot,
+  resolve: (filename: string) => string = resolveURDFMeshUrl,
+): Promise<URDFMeshCache> {
+  const cache: URDFMeshCache = new Map();
+  const filenames = new Set<string>();
+  urdf.links.forEach(link => {
+    link.visuals.forEach(visual => {
+      if (visual.geometry.type === 'mesh') filenames.add(visual.geometry.filename);
+    });
+  });
+
+  await Promise.all(Array.from(filenames).map(async filename => {
+    const url = resolve(filename);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const buffer = await res.arrayBuffer();
+      if (!/\.stl$/i.test(url)) {
+        console.warn('[urdf] 暂不支持的网格格式，已跳过：', url);
+        return;
+      }
+      const geometry = new STLLoader().parse(buffer);
+      geometry.applyMatrix4(URDF_TO_THREE);
+      geometry.computeVertexNormals();
+      geometry.computeBoundingBox();
+      geometry.computeBoundingSphere();
+      cache.set(filename, geometry);
+    } catch (err) {
+      console.warn('[urdf] 网格加载失败，将使用占位盒：', url, err);
+    }
+  }));
+
+  return cache;
+}
+
 // ============ Three.js 构建 ============
 
 export interface URDFRig {
@@ -254,7 +334,7 @@ export interface URDFRig {
 /**
  * 将 URDF 机器人构建为 Three.js 对象
  */
-export function buildURDFRobot(urdf: URDFRobot): URDFRig {
+export function buildURDFRobot(urdf: URDFRobot, meshCache?: URDFMeshCache): URDFRig {
   const root = new THREE.Group();
   root.name = urdf.name;
   const joints = new Map<string, { object: THREE.Object3D; joint: URDFJoint; value: number }>();
@@ -279,7 +359,7 @@ export function buildURDFRobot(urdf: URDFRobot): URDFRig {
 
     // 视觉元素
     for (const visual of link.visuals) {
-      const mesh = createVisualMesh(visual);
+      const mesh = createVisualMesh(visual, meshCache);
       if (mesh) linkGroup.add(mesh);
     }
 
@@ -292,11 +372,10 @@ export function buildURDFRobot(urdf: URDFRobot): URDFRig {
       const jointGroup = new THREE.Group();
       jointGroup.name = `joint_${jName}`;
 
-      // 应用 origin
+      // 应用 origin（Z-up → Y-up 的统一变换）
       if (joint.origin) {
-        jointGroup.position.set(joint.origin.xyz[0], joint.origin.xyz[2], joint.origin.xyz[1]);
-        // RPY -> 欧拉角 (URDF: roll-pitch-yaw around x-y-z, fixed axis)
-        jointGroup.rotation.set(joint.origin.rpy[0], joint.origin.rpy[2], joint.origin.rpy[1]);
+        jointGroup.position.copy(urdfPoint(joint.origin.xyz));
+        jointGroup.quaternion.copy(urdfOriginQuaternion(joint.origin.rpy));
       }
 
       linkGroup.add(jointGroup);
@@ -311,7 +390,10 @@ export function buildURDFRobot(urdf: URDFRobot): URDFRig {
   return { root, joints, linkMeshes };
 }
 
-function createVisualMesh(visual: URDFLink['visuals'][number]): THREE.Object3D | null {
+function createVisualMesh(
+  visual: URDFLink['visuals'][number],
+  meshCache?: URDFMeshCache,
+): THREE.Object3D | null {
   const g = visual.geometry;
   let geometry: THREE.BufferGeometry | null = null;
 
@@ -325,10 +407,23 @@ function createVisualMesh(visual: URDFLink['visuals'][number]): THREE.Object3D |
     case 'sphere':
       geometry = new THREE.SphereGeometry(g.radius, 24, 24);
       break;
-    case 'mesh':
-      // mesh 暂用占位盒代替（需要额外加载器）
-      geometry = new THREE.BoxGeometry(0.1, 0.1, 0.1);
+    case 'mesh': {
+      const cached = meshCache?.get(g.filename);
+      if (!cached) {
+        // 网格未加载：保留占位盒，避免整机不可见
+        geometry = new THREE.BoxGeometry(0.1, 0.1, 0.1);
+        break;
+      }
+      if (g.scale) {
+        geometry = cached.clone();
+        geometry.applyMatrix4(new THREE.Matrix4().makeScale(
+          g.scale[0], g.scale[2], g.scale[1],
+        ));
+      } else {
+        geometry = cached;
+      }
       break;
+    }
   }
 
   if (!geometry) return null;
@@ -351,13 +446,8 @@ function createVisualMesh(visual: URDFLink['visuals'][number]): THREE.Object3D |
 
   // 应用 origin
   if (visual.origin) {
-    mesh.position.set(visual.origin.xyz[0], visual.origin.xyz[2], visual.origin.xyz[1]);
-    mesh.rotation.set(visual.origin.rpy[0], visual.origin.rpy[2], visual.origin.rpy[1]);
-  }
-
-  // 圆柱体默认沿 Y 轴，URDF 沿 Z 轴 -> 旋转对齐
-  if (g.type === 'cylinder') {
-    mesh.rotation.x += Math.PI / 2;
+    mesh.position.copy(urdfPoint(visual.origin.xyz));
+    mesh.quaternion.copy(urdfOriginQuaternion(visual.origin.rpy));
   }
 
   return mesh;
@@ -376,26 +466,18 @@ export function setURDFJointAngle(rig: URDFRig, jointName: string, angle: number
   if (joint.type === 'fixed') return;
 
   const axis = joint.axis || [1, 0, 0];
-  const axisVec = new THREE.Vector3(axis[0], axis[2], axis[1]).normalize();
+  const axisVec = urdfAxis(axis);
 
   if (joint.type === 'revolute' || joint.type === 'continuous') {
-    // 用四元数设置绕任意轴旋转
-    const quat = new THREE.Quaternion();
-    quat.setFromAxisAngle(axisVec, angle);
-    obj.quaternion.copy(quat);
-    // 叠加 origin 旋转
-    if (joint.origin) {
-      const origQuat = new THREE.Quaternion().setFromEuler(
-        new THREE.Euler(joint.origin.rpy[0], joint.origin.rpy[2], joint.origin.rpy[1])
-      );
-      obj.quaternion.premultiply(origQuat);
-    }
+    // 关节角绕转换后的轴旋转，并叠加 origin 旋转（与 buildURDFRobot 保持一致）
+    const originQuat = joint.origin
+      ? urdfOriginQuaternion(joint.origin.rpy)
+      : new THREE.Quaternion();
+    const jointQuat = new THREE.Quaternion().setFromAxisAngle(axisVec, angle);
+    obj.quaternion.copy(originQuat).multiply(jointQuat);
   } else if (joint.type === 'prismatic') {
-    obj.position.set(
-      joint.origin?.xyz[0] || 0 + axis[0] * angle,
-      joint.origin?.xyz[2] || 0 + axis[2] * angle,
-      joint.origin?.xyz[1] || 0 + axis[1] * angle,
-    );
+    const base = joint.origin ? urdfPoint(joint.origin.xyz) : new THREE.Vector3();
+    obj.position.copy(base).addScaledVector(axisVec, angle);
   }
 }
 

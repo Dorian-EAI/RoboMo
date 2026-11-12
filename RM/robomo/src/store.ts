@@ -10,6 +10,8 @@ import { HistoryManager } from './store/history';
 import { createSceneObject, ENVIRONMENT_PRESETS } from './scene/scene-manager';
 import type { SceneObject, EnvironmentPreset } from './scene/scene-manager';
 import type { TemplateEffect } from './robot/promo-templates';
+import { PROMOTIONAL_TEMPLATES, applyPromotionalTemplate } from './robot/promo-templates';
+import { serializeProject, downloadProject, loadProjectFile, deserializeProject } from './robot/project-file';
 import * as THREE from 'three';
 import {
   PhysicsIR,
@@ -778,7 +780,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   applyPromoTemplate: (templateId) => {
     const state = get();
     const { timeline, robot } = state;
-    const { PROMOTIONAL_TEMPLATES, applyPromotionalTemplate } = require('./robot/promo-templates');
 
     const template = PROMOTIONAL_TEMPLATES.find((t: any) => t.id === templateId);
     if (!template) return;
@@ -1123,7 +1124,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   // Project file
   saveProject: () => {
     const s = get();
-    const { serializeProject, downloadProject } = require('./robot/project-file');
     const project = serializeProject(
       'robomo-project',
       s.robot,
@@ -1140,7 +1140,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   loadProject: async (file) => {
-    const { loadProjectFile, deserializeProject } = require('./robot/project-file');
     const data = await loadProjectFile(file);
     const result = deserializeProject(data);
 
