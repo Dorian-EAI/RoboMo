@@ -41,23 +41,26 @@
 > * 自研项目统一放在 `RM/` 下（含开发路线图 `RM/plan.md`）
 >
 > * 设计资源、3D 模型、开源参考项目统一放在 `assets/` 下
+>
+> * **公开仓库只包含能跑起来的 RoboMo**：`RM/` 源码、`prd.md`、`README.md`、`assets/model/`。标记 🚫 的目录是本地过程资产，已写入 `.gitignore`，不推送。
 
 ```
 robomo/
-├── .trae/                    TRAE 本地配置与技能（工具目录，不参与内容归置）
-├── .workbuddy/               本地工具记忆（工具目录）
+├── .trae/                    TRAE 本地配置与技能（工具目录）
+├── .workbuddy/               🚫 本地工具记忆
 ├── assets/                   素材与参考
-│   ├── design/               设计资源（设计库 / 落地页 / 品牌识别）
-│   ├── GitHub/               开源参考项目
-│   │   └── poseforge/        Poseforge — AI 角色姿势生成器（Next.js）
-│   └── model/                3D 模型资源
+│   ├── design/               设计资源
+│   │   ├── identity/         品牌识别页（随仓库发布）
+│   │   ├── robomotion-landing/  落地页（随仓库发布）
+│   │   └── .design_library/  🚫 设计库（内部）
+│   ├── GitHub/               🚫 开源参考项目（poseforge）
+│   └── model/                3D 模型资源（随仓库发布，跑 demo 需要）
 │       └── robo3d/           Robo3D 机器人 STL 模型（50+ 零件）
-├── reports/                  HTML 报告与调研（18+ 份）
-│   └── .trae-html-share-packages/  分享用 zip 包
+├── reports/                  🚫 HTML 报告与调研（18+ 份，含分享 zip）
 ├── RM/                       自研项目（RoboMo）
 │   ├── robomo/               RoboMo Web 工作台（React + Vite + Three.js）
 │   ├── robomo-core/          RoboMo 核心引擎（独立 TypeScript 库）
-│   └── plan.md               开发路线图与进度追踪
+│   └── plan.md               🚫 开发路线图与进度追踪（内部台账）
 ├── prd.md                    产品需求文档（唯一入口，无版本号）
 └── README.md                 本文件
 ```
@@ -341,7 +344,7 @@ npm install
 # 可被 robomo 或其他 Three.js 项目直接引用
 ```
 
-### Poseforge（开源参考）
+### Poseforge（本地开源参考，不随仓库发布）
 
 ```bash
 cd assets/GitHub/poseforge
@@ -385,11 +388,11 @@ npm run dev
 | 文档                | 位置                                               |
 | ----------------- | ------------------------------------------------ |
 | 产品 PRD（唯一入口，开源优先） | `prd.md`                                           |
-| 开发路线图与进度           | `RM/plan.md`                                       |
 | RoboMo 子项目说明      | `RM/robomo/README.md`                             |
-| Poseforge 集成方案    | `assets/GitHub/poseforge/POSEFORGE-INTEGRATION-PLAN.md` |
-| Poseforge 设计文档    | `assets/GitHub/poseforge/DESIGN.md`               |
-| Poseforge 路线图      | `assets/GitHub/poseforge/ROADMAP.md`              |
-| 玻璃拟态设计系统指南   | `assets/design/.design_library/glass-neumorphism/SKILL.md` |
+| 开发路线图与进度（本地）      | 🚫 `RM/plan.md`                                    |
+| Poseforge 集成方案（本地）   | 🚫 `assets/GitHub/poseforge/POSEFORGE-INTEGRATION-PLAN.md` |
+| Poseforge 设计文档（本地）   | 🚫 `assets/GitHub/poseforge/DESIGN.md`             |
+| Poseforge 路线图（本地）     | 🚫 `assets/GitHub/poseforge/ROADMAP.md`            |
+| 玻璃拟态设计系统指南（本地）  | 🚫 `assets/design/.design_library/glass-neumorphism/SKILL.md` |
 
 <br />

@@ -4,3 +4,11 @@ dist/
 *.log
 .tmp_microduck/
 .screenshots/
+
+# 本地过程资产：保留在磁盘，不推送到公开仓库
+reports/
+assets/design/.design_library/
+assets/design/cyber-glass-skill.md
+assets/GitHub/
+RM/plan.md
+.workbuddy/
