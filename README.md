@@ -34,7 +34,7 @@
 
 > **文件归置规则**：新增文件/文件夹时，请按以下分类归置，保持根目录干净。
 >
-> * 根目录只允许出现：`.trae/`、`design/`、`GitHub/`、`model/`、`reports/`、`RM/`、`prd-v6.0.md`、`prd-v5.0.md`、`plan.md`、`README.md`
+> * 根目录只允许出现：`.trae/`、`.workbuddy/`、`design/`、`GitHub/`、`model/`、`reports/`、`RM/`、`prd-v6.0.md`、`prd-archive.md`、`plan.md`、`README.md`、`package.json`、`package-lock.json`
 >
 > * 核心 PRD 与总体规划放在根目录（入口文档），子项目文档放入对应项目内
 >
@@ -56,9 +56,10 @@ robomo/
 ├── RM/                       自研项目（RoboMo）
 │   ├── robomo/               RoboMo Web 工作台（React + Vite + Three.js）
 │   └── robomo-core/          RoboMo 核心引擎（独立 TypeScript 库）
-├── prd-v6.0.md               产品需求文档 v6.0（物理理解层 + 编排层，当前版本）
-├── prd-v5.0.md               产品需求文档 v5.0（历史版本）
+├── prd-v6.0.md               产品需求文档 v6.1（物理理解层 + 编排层，当前版本）
+├── prd-archive.md            历史 PRD 归档（v5.0 及更早版本）
 ├── plan.md                   开发路线图与优先级排序
+├── package.json              仓库元信息
 └── README.md                 本文件
 ```
 
@@ -383,8 +384,8 @@ npm run dev
 
 | 文档                | 位置                                               |
 | ----------------- | ------------------------------------------------ |
-| 产品 PRD v6.0（当前） | `prd-v6.0.md`                                      |
-| 产品 PRD v5.0（历史） | `prd-v5.0.md`                                      |
+| 产品 PRD v6.1（当前） | `prd-v6.0.md`                                      |
+| 历史 PRD 归档（v5.0 及更早） | `prd-archive.md`                                   |
 | 开发路线图            | `plan.md`                                          |
 | RoboMo 子项目说明      | `RM/robomo/README.md`                             |
 | Poseforge 集成方案    | `GitHub/poseforge/POSEFORGE-INTEGRATION-PLAN.md` |
