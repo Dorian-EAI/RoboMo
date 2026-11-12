@@ -1,15 +1,15 @@
 {
   "artifacts": {
     "build_scene.py": {
-      "path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-004258-ca2bf9\\build_scene.py",
+      "path": "C:\\Users\\12620\\Desktop\\robomo\\RM\\robomotion\\runs\\20260903-004258-ca2bf9\\build_scene.py",
       "sha256": "d4c53c2336e330eb539fd0ff54cc9ebfe218f35cc3546e5e1546d395cc391711"
     },
     "qa_report.json": {
-      "path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-004258-ca2bf9\\qa_report.json",
+      "path": "C:\\Users\\12620\\Desktop\\robomo\\RM\\robomotion\\runs\\20260903-004258-ca2bf9\\qa_report.json",
       "sha256": "8bb00efb65d08ea01c71f6507825f655851bb2bde661889087ec7a5fd865d2f0"
     },
     "scene_spec.json": {
-      "path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-004258-ca2bf9\\scene_spec.json",
+      "path": "C:\\Users\\12620\\Desktop\\robomo\\RM\\robomotion\\runs\\20260903-004258-ca2bf9\\scene_spec.json",
       "sha256": "a505a3ab768faf44bcb93c52901f05b97d81ded2f4bd380ab73e35c0cb538845"
     }
   },
@@ -23,7 +23,7 @@
   },
   "inputs": {
     "urdf": {
-      "path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\examples\\demo_robot.urdf",
+      "path": "C:\\Users\\12620\\Desktop\\robomo\\RM\\robomotion\\examples\\demo_robot.urdf",
       "sha256": "0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463"
     }
   },

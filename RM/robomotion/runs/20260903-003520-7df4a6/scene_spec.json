@@ -17,10 +17,10 @@
       "notes": null,
       "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
       "source_type": "authoritative",
-      "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+      "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
     },
     "source_sha256": "0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
-    "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+    "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
   },
   "camera_trajectory": {
     "fps": 30.0,
@@ -20994,7 +20994,7 @@
             "notes": null,
             "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
             "source_type": "authoritative",
-            "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+            "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
           },
           "upper": 1.4,
           "velocity": 2.2,
@@ -21010,7 +21010,7 @@
             "notes": null,
             "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
             "source_type": "authoritative",
-            "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+            "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
           },
           "rpy_rad": [
             0.0,
@@ -21031,7 +21031,7 @@
           "notes": null,
           "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
           "source_type": "authoritative",
-          "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+          "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
         }
       },
       {
@@ -21059,7 +21059,7 @@
             "notes": null,
             "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
             "source_type": "authoritative",
-            "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+            "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
           },
           "upper": 1.6,
           "velocity": 2.0,
@@ -21075,7 +21075,7 @@
             "notes": null,
             "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
             "source_type": "authoritative",
-            "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+            "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
           },
           "rpy_rad": [
             0.0,
@@ -21096,7 +21096,7 @@
           "notes": null,
           "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
           "source_type": "authoritative",
-          "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+          "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
         }
       }
     ],
@@ -21125,7 +21125,7 @@
                 "notes": null,
                 "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
                 "source_type": "authoritative",
-                "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+                "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
               },
               "rpy_rad": [
                 0.0,
@@ -21145,7 +21145,7 @@
               "notes": null,
               "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
               "source_type": "authoritative",
-              "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+              "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
             },
             "rgba": null,
             "sphere_radius_m": null
@@ -21159,7 +21159,7 @@
           "notes": null,
           "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
           "source_type": "authoritative",
-          "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+          "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
         },
         "visuals": [
           {
@@ -21183,7 +21183,7 @@
                 "notes": null,
                 "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
                 "source_type": "authoritative",
-                "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+                "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
               },
               "rpy_rad": [
                 0.0,
@@ -21203,7 +21203,7 @@
               "notes": null,
               "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
               "source_type": "authoritative",
-              "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+              "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
             },
             "rgba": [
               0.12,
@@ -21242,7 +21242,7 @@
                 "notes": null,
                 "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
                 "source_type": "authoritative",
-                "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+                "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
               },
               "rpy_rad": [
                 0.0,
@@ -21262,7 +21262,7 @@
               "notes": null,
               "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
               "source_type": "authoritative",
-              "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+              "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
             },
             "rgba": null,
             "sphere_radius_m": null
@@ -21276,7 +21276,7 @@
           "notes": null,
           "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
           "source_type": "authoritative",
-          "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+          "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
         },
         "visuals": [
           {
@@ -21304,7 +21304,7 @@
                 "notes": null,
                 "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
                 "source_type": "authoritative",
-                "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+                "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
               },
               "rpy_rad": [
                 0.0,
@@ -21324,7 +21324,7 @@
               "notes": null,
               "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
               "source_type": "authoritative",
-              "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+              "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
             },
             "rgba": [
               0.95,
@@ -21363,7 +21363,7 @@
                 "notes": null,
                 "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
                 "source_type": "authoritative",
-                "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+                "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
               },
               "rpy_rad": [
                 0.0,
@@ -21383,7 +21383,7 @@
               "notes": null,
               "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
               "source_type": "authoritative",
-              "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+              "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
             },
             "rgba": null,
             "sphere_radius_m": null
@@ -21397,7 +21397,7 @@
           "notes": null,
           "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
           "source_type": "authoritative",
-          "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+          "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
         },
         "visuals": [
           {
@@ -21425,7 +21425,7 @@
                 "notes": null,
                 "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
                 "source_type": "authoritative",
-                "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+                "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
               },
               "rpy_rad": [
                 0.0,
@@ -21445,7 +21445,7 @@
               "notes": null,
               "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
               "source_type": "authoritative",
-              "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+              "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
             },
             "rgba": [
               0.12,
@@ -21476,7 +21476,7 @@
                 "notes": null,
                 "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
                 "source_type": "authoritative",
-                "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+                "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
               },
               "rpy_rad": [
                 0.0,
@@ -21496,7 +21496,7 @@
               "notes": null,
               "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
               "source_type": "authoritative",
-              "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+              "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
             },
             "rgba": [
               0.95,
@@ -21517,7 +21517,7 @@
       "notes": null,
       "source_hash": "sha256:0ffbf523ca76597fa81075db1163b838e40e51cf29ea68126813d7247fcdf463",
       "source_type": "authoritative",
-      "source_uri": "file:///C:/Users/12620/Desktop/gen/RM/robomotion/examples/demo_robot.urdf"
+      "source_uri": "file:///C:/Users/12620/Desktop/robomo/RM/robomotion/examples/demo_robot.urdf"
     },
     "rig_id": "robomotion-demo-arm-0ffbf523ca76:rig",
     "robot_name": "robomotion_demo_arm",

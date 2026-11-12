@@ -2,7 +2,7 @@
   "task_id": "20260903-003520-7df4a6",
   "prompt": "机械臂挥手打招呼，镜头环绕展示",
   "robot": "demo_robot",
-  "urdf_path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\examples\\demo_robot.urdf",
+  "urdf_path": "C:\\Users\\12620\\Desktop\\robomo\\RM\\robomotion\\examples\\demo_robot.urdf",
   "options": {
     "template": "wave",
     "camera_style": "orbit",
@@ -177,7 +177,7 @@
     "waypoints": 6,
     "blender_status": "not_requested",
     "rendered_video": false,
-    "output_dir": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-003520-7df4a6"
+    "output_dir": "C:\\Users\\12620\\Desktop\\robomo\\RM\\robomotion\\runs\\20260903-003520-7df4a6"
   },
   "error": null,
   "warnings": [],

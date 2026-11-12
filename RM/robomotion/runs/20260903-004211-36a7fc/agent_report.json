@@ -6,7 +6,7 @@
     "task_id": "20260903-004211-36a7fc",
     "prompt": "机械臂转台旋转展示产品，推拉镜头，8秒",
     "robot": "demo_robot",
-    "urdf_path": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\examples\\demo_robot.urdf",
+    "urdf_path": "C:\\Users\\12620\\Desktop\\robomo\\RM\\robomotion\\examples\\demo_robot.urdf",
     "options": {
       "template": "turntable",
       "camera_style": "dolly",
@@ -174,7 +174,7 @@
       "waypoints": 4,
       "blender_status": "skipped_no_blender",
       "rendered_video": false,
-      "output_dir": "C:\\Users\\12620\\Desktop\\gen\\RM\\robomotion\\runs\\20260903-004211-36a7fc"
+      "output_dir": "C:\\Users\\12620\\Desktop\\robomo\\RM\\robomotion\\runs\\20260903-004211-36a7fc"
     },
     "error": null,
     "warnings": [],

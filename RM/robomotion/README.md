@@ -1,4 +1,4 @@
-# gen — 机器人 AI 动画工作台
+# RoboMo 机器人 AI 动画工作台
 
 > 从机器人模型 → 姿势编辑 → 动画生成 → AI 渲染出片 的完整技术栈。
 
@@ -40,7 +40,7 @@
 > * 开源参考项目统一放在 `GitHub/` 下
 
 ```
-gen/
+robomo/
 ├── design/                  设计资源（设计库 / 落地页 / 品牌识别）
 ├── GitHub/                  开源参考项目
 │   └── poseforge/           Poseforge — AI 角色姿势生成器（Next.js）
