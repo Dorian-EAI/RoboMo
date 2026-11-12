@@ -47,7 +47,7 @@ npm install
 npm run dev
 ```
 
-打开 http://localhost:5173，在左侧面板导入 URDF / GLB 即可开始。示例机器人零件模型放在 `assets/model/robo3d/`。
+打开 http://localhost:5173，在左侧面板导入 URDF / GLB 即可开始。仓库自带 MicroDuck 演示模型（`RM/robomo/public/models/microduck/microduck.urdf`），可直接导入体验完整流程；另有 Robo3D 零件模型在 `assets/model/robo3d/`。
 
 | 命令 | 作用 |
 | --- | --- |
