@@ -34,43 +34,42 @@
 
 > **文件归置规则**：新增文件/文件夹时，请按以下分类归置，保持根目录干净。
 >
-> * 根目录只允许出现：`.trae/`、`.workbuddy/`、`design/`、`GitHub/`、`model/`、`reports/`、`RM/`、`prd-v7.0.md`、`prd-archive.md`、`plan.md`、`README.md`、`package.json`、`package-lock.json`
+> * 根目录只允许出现三个文件夹与两份文档：`RM/`、`assets/`、`reports/`、`prd.md`、`README.md`
 >
-> * 核心 PRD 与总体规划放在根目录（入口文档），子项目文档放入对应项目内
+> * 核心 PRD 放在根目录（入口文档），且**不使用版本号**；子项目文档放入对应项目内
 >
-> * 自研项目统一放在 `RM/` 下
+> * 自研项目统一放在 `RM/` 下（含开发路线图 `RM/plan.md`）
 >
-> * 开源参考项目统一放在 `GitHub/` 下
+> * 设计资源、3D 模型、开源参考项目统一放在 `assets/` 下
 
 ```
 robomo/
-├── .trae/                    TRAE 本地配置与技能
-│   └── skills/file-organizer/  文件整理技能
-├── design/                   设计资源（设计库 / 落地页 / 品牌识别）
-├── GitHub/                   开源参考项目
-│   └── poseforge/            Poseforge — AI 角色姿势生成器（Next.js）
-├── model/                    3D 模型资源
-│   └── robo3d/               Robo3D 机器人 STL 模型（50+ 零件）
+├── .trae/                    TRAE 本地配置与技能（工具目录，不参与内容归置）
+├── .workbuddy/               本地工具记忆（工具目录）
+├── assets/                   素材与参考
+│   ├── design/               设计资源（设计库 / 落地页 / 品牌识别）
+│   ├── GitHub/               开源参考项目
+│   │   └── poseforge/        Poseforge — AI 角色姿势生成器（Next.js）
+│   └── model/                3D 模型资源
+│       └── robo3d/           Robo3D 机器人 STL 模型（50+ 零件）
 ├── reports/                  HTML 报告与调研（18+ 份）
 │   └── .trae-html-share-packages/  分享用 zip 包
 ├── RM/                       自研项目（RoboMo）
 │   ├── robomo/               RoboMo Web 工作台（React + Vite + Three.js）
-│   └── robomo-core/          RoboMo 核心引擎（独立 TypeScript 库）
-├── prd-v7.0.md               产品需求文档 v7.0（开源优先版，当前版本）
-├── prd-archive.md            历史 PRD 归档（v5.0 及更早版本）
-├── plan.md                   开发路线图与优先级排序
-├── package.json              仓库元信息
+│   ├── robomo-core/          RoboMo 核心引擎（独立 TypeScript 库）
+│   └── plan.md               开发路线图与进度追踪
+├── prd.md                    产品需求文档（唯一入口，无版本号）
 └── README.md                 本文件
 ```
 
 ***
 
-## design/ — 设计资源
+## assets/design/ — 设计资源
 
 设计文件、组件库和品牌资产。
 
 ```
-design/
+assets/design/
 ├── .design_library/              玻璃拟态设计系统（组件库）
 │   └── glass-neumorphism/
 │       ├── components/           7 个核心组件定义（JSON）
@@ -94,12 +93,12 @@ design/
 
 ***
 
-## GitHub/ — 开源参考项目
+## assets/GitHub/ — 开源参考项目
 
 从外部引入的开源项目，用于参考学习，**不属于自研代码**。
 
 ```
-GitHub/
+assets/GitHub/
 └── poseforge/                    Poseforge — AI 角色姿势生成器
     ├── app/                      Next.js App Router 页面与 API
     │   └── api/                  Gemini / Meshy / Veo / download 等 API 路由
@@ -136,10 +135,10 @@ GitHub/
 
 ***
 
-## model/ — 3D 模型资源
+## assets/model/ — 3D 模型资源
 
 ```
-model/
+assets/model/
 └── robo3d/                       Robo3D 机器人 STL 模型（53 个零件）
     ├── 头部：top_head_shell, bottom_head_shell, face_part, jaw, jaw_soft,
     │       lens, m12_lens_holder, neck, neck_pitch, speaker, rim...
@@ -307,17 +306,18 @@ RM/robomo-core/
 
 | 内容类型                                       | 去哪里               |
 | ------------------------------------------ | ----------------- |
-| `.design` 文件 / 设计稿 / 设计系统                  | `design/`         |
-| 3D 模型（stl / obj / glb / gltf / fbx / urdf） | `model/`          |
+| `.design` 文件 / 设计稿 / 设计系统                  | `assets/design/`  |
+| 3D 模型（stl / obj / glb / gltf / fbx / urdf） | `assets/model/`   |
 | HTML 报告 / 调研 / 分析文档                        | `reports/`        |
 | `.trae-html-share-packages/`               | 始终放在 `reports/` 下 |
 | RoboMo / 自研项目                             | `RM/` 下           |
-| 开源参考项目 / fork 的仓库 / 第三方代码                  | `GitHub/`         |
+| 开发路线图 / 进度追踪                             | `RM/plan.md`      |
+| 开源参考项目 / fork 的仓库 / 第三方代码                  | `assets/GitHub/`  |
 | 子模块 / 集成版 / 提取版                            | 放入对应主项目内          |
-| 核心 PRD / 总体规划                              | 根目录（仅限入口级文档）      |
+| 核心 PRD（唯一入口，无版本号）                        | 根目录 `prd.md`      |
 | 子项目 PRD / 技术方案 / 设计规范                      | 放入对应项目目录内         |
 | `README.md`                                | 根目录               |
-| `.trae/` 技能与本地配置                         | 根目录               |
+| `.trae/` 技能与本地配置                         | 根目录（工具目录）         |
 | macOS `._*` 文件 / `.DS_Store`               | **直接删除**          |
 
 ***
@@ -344,7 +344,7 @@ npm install
 ### Poseforge（开源参考）
 
 ```bash
-cd GitHub/poseforge
+cd assets/GitHub/poseforge
 npm install
 npm run dev
 # 打开 http://localhost:3000
@@ -384,13 +384,12 @@ npm run dev
 
 | 文档                | 位置                                               |
 | ----------------- | ------------------------------------------------ |
-| 产品 PRD v7.0（当前，开源优先版） | `prd-v7.0.md`                                      |
-| 历史 PRD 归档（v5.0 及更早） | `prd-archive.md`                                   |
-| 开发路线图            | `plan.md`                                          |
+| 产品 PRD（唯一入口，开源优先） | `prd.md`                                           |
+| 开发路线图与进度           | `RM/plan.md`                                       |
 | RoboMo 子项目说明      | `RM/robomo/README.md`                             |
-| Poseforge 集成方案    | `GitHub/poseforge/POSEFORGE-INTEGRATION-PLAN.md` |
-| Poseforge 设计文档    | `GitHub/poseforge/DESIGN.md`                      |
-| Poseforge 路线图      | `GitHub/poseforge/ROADMAP.md`                     |
-| 玻璃拟态设计系统指南   | `design/.design_library/glass-neumorphism/SKILL.md` |
+| Poseforge 集成方案    | `assets/GitHub/poseforge/POSEFORGE-INTEGRATION-PLAN.md` |
+| Poseforge 设计文档    | `assets/GitHub/poseforge/DESIGN.md`               |
+| Poseforge 路线图      | `assets/GitHub/poseforge/ROADMAP.md`              |
+| 玻璃拟态设计系统指南   | `assets/design/.design_library/glass-neumorphism/SKILL.md` |
 
 <br />

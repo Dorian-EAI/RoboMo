@@ -38,15 +38,16 @@ description: "根据 README 中的目录结构规范归置文件，保持根目�
 
 | 内容特征 | 目标位置 | 判断依据 |
 |---------|---------|---------|
-| `.design` 文件 / 设计稿 / 设计系统 | `design/` | 设计相关 |
+| `.design` 文件 / 设计稿 / 设计系统 | `assets/design/` | 设计相关 |
 | `.html` 报告 / 调研 / 分析文档 | `reports/` | HTML 格式的报告类 |
 | `.trae-html-share-packages/` | `reports/.trae-html-share-packages/` | 永远跟 reports 走 |
-| 3D 模型（.stl / .obj / .glb / .gltf / .fbx / .urdf） | `model/` | 模型资源 |
+| 3D 模型（.stl / .obj / .glb / .gltf / .fbx / .urdf） | `assets/model/` | 模型资源 |
 | RoboMo / RoboMotion 自研项目 | `RM/` 下 | 核心产品项目 |
-| 开源参考项目 / fork 的仓库 / 第三方代码 | `GitHub/` | 非自研，用于参考 |
+| 开发路线图 / 进度追踪 | `RM/plan.md` | 执行文档随项目 |
+| 开源参考项目 / fork 的仓库 / 第三方代码 | `assets/GitHub/` | 非自研，用于参考 |
 | 子模块 / 集成版 / 提取版 | 放入对应主项目内 | 从属关系 |
-| 核心 PRD / 总体规划（prd-v7.0.md / plan.md） | 根目录 | 入口级文档，唯一真相 |
-| 过时 PRD / 历史版本 | `prd-archive.md`（根目录单文件归档） | 不再单独保留旧版本 |
+| 核心 PRD（唯一入口，**不使用版本号**） | 根目录 `prd.md` | 入口级文档，唯一真相 |
+| 历史修订 | 并入 `prd.md` 附录 A/B（git 历史追溯） | 不再单独保留旧文件 |
 | 子项目 PRD / 技术方案 / 设计规范 | 放入对应项目目录内 | 项目文档随项目走 |
 | `README.md` | 根目录 | 根文档 |
 | macOS `._*` 文件 / `.DS_Store` | **直接删除** | 系统垃圾 |
