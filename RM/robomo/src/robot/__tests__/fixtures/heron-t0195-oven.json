@@ -1,0 +1,1690 @@
+{
+ "fixture_version": 1,
+ "source": {
+  "file": "t0195-oven.glb",
+  "url": "https://scalabot-cdn.noetixrobotics.com/glb/models/t0195/articulated-web.glb",
+  "sha256": "424edae65401837c764815dcef52c2bd9bd77b72f3326595b58fae5a6dd280b6",
+  "bytes": 1778044,
+  "extracted_at": "2026-11-17T14:44:10+00:00"
+ },
+ "asset_id": "heron-t0195-oven",
+ "gltf": {
+  "asset": {
+   "generator": "Khronos glTF Blender I/O v5.1.18",
+   "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+   {
+    "name": "Scene",
+    "nodes": [
+     68
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "name": "door_glass",
+    "translation": [
+     0,
+     -0.07074001431465149,
+     0
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 0
+   },
+   {
+    "name": "visual__door_glass",
+    "translation": [
+     0.07800000160932541,
+     0.3930000066757202,
+     0.28200000524520874
+    ],
+    "children": [
+     0
+    ]
+   },
+   {
+    "name": "link__door_glass",
+    "children": [
+     1
+    ]
+   },
+   {
+    "name": "joint_motion__door_glass_mount",
+    "children": [
+     2
+    ],
+    "extras": {
+     "joint_name": "door_glass_mount",
+     "joint_type": "fixed",
+     "joint_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "joint_lower": -3.141592653589793,
+     "joint_upper": 3.141592653589793
+    }
+   },
+   {
+    "name": "joint_frame__door_glass_mount",
+    "children": [
+     3
+    ]
+   },
+   {
+    "name": "door_handle",
+    "translation": [
+     -0.07800000160932541,
+     -0.43727999925613403,
+     0.23499999940395355
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 1
+   },
+   {
+    "name": "visual__door_handle",
+    "translation": [
+     0.07800000160932541,
+     0.3930000066757202,
+     0.28200000524520874
+    ],
+    "children": [
+     5
+    ]
+   },
+   {
+    "name": "link__door_handle",
+    "children": [
+     6
+    ]
+   },
+   {
+    "name": "joint_motion__door_handle_mount",
+    "children": [
+     7
+    ],
+    "extras": {
+     "joint_name": "door_handle_mount",
+     "joint_type": "fixed",
+     "joint_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "joint_lower": -3.141592653589793,
+     "joint_upper": 3.141592653589793
+    }
+   },
+   {
+    "name": "joint_frame__door_handle_mount",
+    "children": [
+     8
+    ]
+   },
+   {
+    "name": "plus_door_frame",
+    "translation": [
+     0,
+     -0.07074001431465149,
+     0
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 2
+   },
+   {
+    "name": "visual__door_frame",
+    "translation": [
+     0.07800000160932541,
+     0.3930000066757202,
+     0.28200000524520874
+    ],
+    "children": [
+     10
+    ]
+   },
+   {
+    "name": "link__door_frame",
+    "children": [
+     4,
+     9,
+     11
+    ]
+   },
+   {
+    "name": "joint_motion__door_hinge",
+    "children": [
+     12
+    ],
+    "extras": {
+     "joint_name": "door_hinge",
+     "joint_type": "revolute",
+     "joint_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "joint_lower": 0.0,
+     "joint_upper": 1.48353
+    }
+   },
+   {
+    "name": "joint_frame__door_hinge",
+    "translation": [
+     -0.07800000160932541,
+     -0.3930000066757202,
+     -0.28200000524520874
+    ],
+    "children": [
+     13
+    ]
+   },
+   {
+    "name": "foot_1",
+    "translation": [
+     -0.42500001192092896,
+     -0.3126400113105774,
+     -0.3165000081062317
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 3
+   },
+   {
+    "name": "visual__foot_1",
+    "translation": [
+     0.42500001192092896,
+     0.29499998688697815,
+     0.3165000081062317
+    ],
+    "children": [
+     15
+    ]
+   },
+   {
+    "name": "link__foot_1",
+    "children": [
+     16
+    ]
+   },
+   {
+    "name": "joint_motion__foot_1_mount",
+    "children": [
+     17
+    ],
+    "extras": {
+     "joint_name": "foot_1_mount",
+     "joint_type": "fixed",
+     "joint_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "joint_lower": -3.141592653589793,
+     "joint_upper": 3.141592653589793
+    }
+   },
+   {
+    "name": "joint_frame__foot_1_mount",
+    "translation": [
+     -0.42500001192092896,
+     -0.29499998688697815,
+     -0.3165000081062317
+    ],
+    "children": [
+     18
+    ]
+   },
+   {
+    "name": "foot_2",
+    "translation": [
+     0.42500001192092896,
+     -0.3126400113105774,
+     -0.3165000081062317
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 4
+   },
+   {
+    "name": "visual__foot_2",
+    "translation": [
+     -0.42500001192092896,
+     0.29499998688697815,
+     0.3165000081062317
+    ],
+    "children": [
+     20
+    ]
+   },
+   {
+    "name": "link__foot_2",
+    "children": [
+     21
+    ]
+   },
+   {
+    "name": "joint_motion__foot_2_mount",
+    "children": [
+     22
+    ],
+    "extras": {
+     "joint_name": "foot_2_mount",
+     "joint_type": "fixed",
+     "joint_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "joint_lower": -3.141592653589793,
+     "joint_upper": 3.141592653589793
+    }
+   },
+   {
+    "name": "joint_frame__foot_2_mount",
+    "translation": [
+     0.42500001192092896,
+     -0.29499998688697815,
+     -0.3165000081062317
+    ],
+    "children": [
+     23
+    ]
+   },
+   {
+    "name": "foot_3",
+    "translation": [
+     -0.42500001192092896,
+     0.17936000227928162,
+     -0.3165000081062317
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 5
+   },
+   {
+    "name": "visual__foot_3",
+    "translation": [
+     0.42500001192092896,
+     -0.3050000071525574,
+     0.3165000081062317
+    ],
+    "children": [
+     25
+    ]
+   },
+   {
+    "name": "link__foot_3",
+    "children": [
+     26
+    ]
+   },
+   {
+    "name": "joint_motion__foot_3_mount",
+    "children": [
+     27
+    ],
+    "extras": {
+     "joint_name": "foot_3_mount",
+     "joint_type": "fixed",
+     "joint_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "joint_lower": -3.141592653589793,
+     "joint_upper": 3.141592653589793
+    }
+   },
+   {
+    "name": "joint_frame__foot_3_mount",
+    "translation": [
+     -0.42500001192092896,
+     0.3050000071525574,
+     -0.3165000081062317
+    ],
+    "children": [
+     28
+    ]
+   },
+   {
+    "name": "foot_4",
+    "translation": [
+     0.42500001192092896,
+     0.17936000227928162,
+     -0.3165000081062317
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 6
+   },
+   {
+    "name": "visual__foot_4",
+    "translation": [
+     -0.42500001192092896,
+     -0.3050000071525574,
+     0.3165000081062317
+    ],
+    "children": [
+     30
+    ]
+   },
+   {
+    "name": "link__foot_4",
+    "children": [
+     31
+    ]
+   },
+   {
+    "name": "joint_motion__foot_4_mount",
+    "children": [
+     32
+    ],
+    "extras": {
+     "joint_name": "foot_4_mount",
+     "joint_type": "fixed",
+     "joint_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "joint_lower": -3.141592653589793,
+     "joint_upper": 3.141592653589793
+    }
+   },
+   {
+    "name": "joint_frame__foot_4_mount",
+    "translation": [
+     0.42500001192092896,
+     0.3050000071525574,
+     -0.3165000081062317
+    ],
+    "children": [
+     33
+    ]
+   },
+   {
+    "name": "knob_large_1",
+    "translation": [
+     0.4050000011920929,
+     -0.4282599985599518,
+     0.17499999701976776
+    ],
+    "rotation": [
+     0.70710688829422,
+     0,
+     0,
+     0.7071066498756409
+    ],
+    "scale": [
+     1,
+     1,
+     0.8200001120567322
+    ],
+    "mesh": 7
+   },
+   {
+    "name": "visual__knob_large_1",
+    "translation": [
+     -0.4050000011920929,
+     0.4429999887943268,
+     -0.17499999701976776
+    ],
+    "children": [
+     35
+    ]
+   },
+   {
+    "name": "link__knob_large_1",
+    "children": [
+     36
+    ]
+   },
+   {
+    "name": "joint_motion__knob_large_1_spin",
+    "children": [
+     37
+    ],
+    "extras": {
+     "joint_name": "knob_large_1_spin",
+     "joint_type": "revolute",
+     "joint_axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "joint_lower": -2.35619,
+     "joint_upper": 2.35619
+    }
+   },
+   {
+    "name": "joint_frame__knob_large_1_spin",
+    "translation": [
+     0.4050000011920929,
+     -0.4429999887943268,
+     0.17499999701976776
+    ],
+    "children": [
+     38
+    ]
+   },
+   {
+    "name": "knob_large_2",
+    "translation": [
+     0.4050000011920929,
+     -0.4282599985599518,
+     0.04500000178813934
+    ],
+    "rotation": [
+     0.70710688829422,
+     0,
+     0,
+     0.7071066498756409
+    ],
+    "scale": [
+     1,
+     1,
+     0.8200001120567322
+    ],
+    "mesh": 8
+   },
+   {
+    "name": "visual__knob_large_2",
+    "translation": [
+     -0.4050000011920929,
+     0.4429999887943268,
+     -0.04500000178813934
+    ],
+    "children": [
+     40
+    ]
+   },
+   {
+    "name": "link__knob_large_2",
+    "children": [
+     41
+    ]
+   },
+   {
+    "name": "joint_motion__knob_large_2_spin",
+    "children": [
+     42
+    ],
+    "extras": {
+     "joint_name": "knob_large_2_spin",
+     "joint_type": "revolute",
+     "joint_axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "joint_lower": -2.35619,
+     "joint_upper": 2.35619
+    }
+   },
+   {
+    "name": "joint_frame__knob_large_2_spin",
+    "translation": [
+     0.4050000011920929,
+     -0.4429999887943268,
+     0.04500000178813934
+    ],
+    "children": [
+     43
+    ]
+   },
+   {
+    "name": "knob_small_1",
+    "translation": [
+     0.4050000011920929,
+     -0.4282599985599518,
+     -0.08500000089406967
+    ],
+    "rotation": [
+     0.70710688829422,
+     0,
+     0,
+     0.7071066498756409
+    ],
+    "scale": [
+     1,
+     1,
+     0.8200001120567322
+    ],
+    "mesh": 9
+   },
+   {
+    "name": "visual__knob_small_1",
+    "translation": [
+     -0.4050000011920929,
+     0.4429999887943268,
+     0.08500000089406967
+    ],
+    "children": [
+     45
+    ]
+   },
+   {
+    "name": "link__knob_small_1",
+    "children": [
+     46
+    ]
+   },
+   {
+    "name": "joint_motion__knob_small_1_spin",
+    "children": [
+     47
+    ],
+    "extras": {
+     "joint_name": "knob_small_1_spin",
+     "joint_type": "revolute",
+     "joint_axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "joint_lower": -2.35619,
+     "joint_upper": 2.35619
+    }
+   },
+   {
+    "name": "joint_frame__knob_small_1_spin",
+    "translation": [
+     0.4050000011920929,
+     -0.4429999887943268,
+     -0.08500000089406967
+    ],
+    "children": [
+     48
+    ]
+   },
+   {
+    "name": "knob_small_2",
+    "translation": [
+     0.4050000011920929,
+     -0.4282599985599518,
+     -0.20499999821186066
+    ],
+    "rotation": [
+     0.70710688829422,
+     0,
+     0,
+     0.7071066498756409
+    ],
+    "scale": [
+     1,
+     1,
+     0.8200001120567322
+    ],
+    "mesh": 10
+   },
+   {
+    "name": "visual__knob_small_2",
+    "translation": [
+     -0.4050000011920929,
+     0.4429999887943268,
+     0.20499999821186066
+    ],
+    "children": [
+     50
+    ]
+   },
+   {
+    "name": "link__knob_small_2",
+    "children": [
+     51
+    ]
+   },
+   {
+    "name": "joint_motion__knob_small_2_spin",
+    "children": [
+     52
+    ],
+    "extras": {
+     "joint_name": "knob_small_2_spin",
+     "joint_type": "revolute",
+     "joint_axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "joint_lower": -2.35619,
+     "joint_upper": 2.35619
+    }
+   },
+   {
+    "name": "joint_frame__knob_small_2_spin",
+    "translation": [
+     0.4050000011920929,
+     -0.4429999887943268,
+     -0.20499999821186066
+    ],
+    "children": [
+     53
+    ]
+   },
+   {
+    "name": "wire_rack",
+    "translation": [
+     -0.3700000047683716,
+     -0.08714001625776291,
+     -0.014999999664723873
+    ],
+    "rotation": [
+     0.70710688829422,
+     0,
+     0,
+     0.7071066498756409
+    ],
+    "scale": [
+     1,
+     1,
+     0.8200001120567322
+    ],
+    "mesh": 11
+   },
+   {
+    "name": "visual__wire_rack",
+    "translation": [
+     0.07000000029802322,
+     0.019999999552965164,
+     0.014999999664723873
+    ],
+    "children": [
+     55
+    ]
+   },
+   {
+    "name": "link__wire_rack",
+    "children": [
+     56
+    ]
+   },
+   {
+    "name": "joint_motion__rack_slide",
+    "children": [
+     57
+    ],
+    "extras": {
+     "joint_name": "rack_slide",
+     "joint_type": "prismatic",
+     "joint_axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "joint_lower": 0.0,
+     "joint_upper": 0.28
+    }
+   },
+   {
+    "name": "joint_frame__rack_slide",
+    "translation": [
+     -0.07000000029802322,
+     -0.019999999552965164,
+     -0.014999999664723873
+    ],
+    "children": [
+     58
+    ]
+   },
+   {
+    "name": "crumb_tray",
+    "translation": [
+     0,
+     -0.07074001431465149,
+     0
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 12
+   },
+   {
+    "name": "visual__crumb_tray",
+    "translation": [
+     0.07000000029802322,
+     0.014999999664723873,
+     0.15199999511241913
+    ],
+    "children": [
+     60
+    ]
+   },
+   {
+    "name": "link__crumb_tray",
+    "children": [
+     61
+    ]
+   },
+   {
+    "name": "joint_motion__tray_slide",
+    "children": [
+     62
+    ],
+    "extras": {
+     "joint_name": "tray_slide",
+     "joint_type": "prismatic",
+     "joint_axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "joint_lower": 0.0,
+     "joint_upper": 0.3
+    }
+   },
+   {
+    "name": "joint_frame__tray_slide",
+    "translation": [
+     -0.07000000029802322,
+     -0.014999999664723873,
+     -0.15199999511241913
+    ],
+    "children": [
+     63
+    ]
+   },
+   {
+    "name": "plus_carcass",
+    "translation": [
+     0,
+     -0.06664001196622849,
+     0.28200000524520874
+    ],
+    "scale": [
+     1,
+     0.8199999928474426,
+     1
+    ],
+    "mesh": 13
+   },
+   {
+    "name": "visual__carcass",
+    "children": [
+     65
+    ]
+   },
+   {
+    "name": "link__carcass",
+    "children": [
+     14,
+     19,
+     24,
+     29,
+     34,
+     39,
+     44,
+     49,
+     54,
+     59,
+     64,
+     66
+    ]
+   },
+   {
+    "name": "URDream_Articulated_Asset",
+    "children": [
+     67
+    ]
+   }
+  ],
+  "meshes": [
+   {
+    "name": "door_glass_mesh.068",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 0
+      },
+      "material": 0
+     }
+    ]
+   },
+   {
+    "name": "Cube.1135",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 3
+      },
+      "material": 1
+     },
+     {
+      "attributes": {
+       "POSITION": 7
+      },
+      "material": 2
+     }
+    ]
+   },
+   {
+    "name": "door_ring_mesh.087",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 11
+      },
+      "material": 3
+     },
+     {
+      "attributes": {
+       "POSITION": 16
+      },
+      "material": 4
+     }
+    ]
+   },
+   {
+    "name": "Cube.1138",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 21
+      },
+      "material": 5
+     }
+    ]
+   },
+   {
+    "name": "Cube.1139",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 25
+      },
+      "material": 6
+     }
+    ]
+   },
+   {
+    "name": "Cube.1140",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 28
+      },
+      "material": 7
+     }
+    ]
+   },
+   {
+    "name": "Cube.1141",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 31
+      },
+      "material": 8
+     }
+    ]
+   },
+   {
+    "name": "Cylinder.550",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 34
+      },
+      "material": 9
+     },
+     {
+      "attributes": {
+       "POSITION": 38
+      },
+      "material": 10
+     },
+     {
+      "attributes": {
+       "POSITION": 42
+      },
+      "material": 11
+     }
+    ]
+   },
+   {
+    "name": "Cylinder.554",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 46
+      },
+      "material": 12
+     },
+     {
+      "attributes": {
+       "POSITION": 50
+      },
+      "material": 13
+     },
+     {
+      "attributes": {
+       "POSITION": 54
+      },
+      "material": 14
+     }
+    ]
+   },
+   {
+    "name": "Cylinder.558",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 58
+      },
+      "material": 15
+     },
+     {
+      "attributes": {
+       "POSITION": 62
+      },
+      "material": 16
+     },
+     {
+      "attributes": {
+       "POSITION": 66
+      },
+      "material": 17
+     }
+    ]
+   },
+   {
+    "name": "Cylinder.562",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 69
+      },
+      "material": 18
+     },
+     {
+      "attributes": {
+       "POSITION": 73
+      },
+      "material": 19
+     },
+     {
+      "attributes": {
+       "POSITION": 77
+      },
+      "material": 20
+     }
+    ]
+   },
+   {
+    "name": "Cylinder.533",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 80
+      },
+      "material": 21
+     },
+     {
+      "attributes": {
+       "POSITION": 84
+      },
+      "material": 22
+     }
+    ]
+   },
+   {
+    "name": "crumb_tray_mesh.058",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 88
+      },
+      "material": 23
+     }
+    ]
+   },
+   {
+    "name": "Cube.1639",
+    "primitives": [
+     {
+      "attributes": {
+       "POSITION": 91
+      },
+      "material": 24
+     },
+     {
+      "attributes": {
+       "POSITION": 96
+      },
+      "material": 25
+     },
+     {
+      "attributes": {
+       "POSITION": 101
+      },
+      "material": 26
+     },
+     {
+      "attributes": {
+       "POSITION": 106
+      },
+      "material": 27
+     },
+     {
+      "attributes": {
+       "POSITION": 111
+      },
+      "material": 28
+     }
+    ]
+   }
+  ],
+  "accessors": [
+   {
+    "min": [
+     -0.4059999883174896,
+     -0.3935000002384186,
+     -0.20399999618530273
+    ],
+    "max": [
+     0.2460000067949295,
+     -0.39250001311302185,
+     0.17599999904632568
+    ],
+    "count": 304,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   {
+    "min": [
+     -0.30000001192092896,
+     -0.01600000075995922,
+     -0.014000000432133675
+    ],
+    "max": [
+     0.30000001192092896,
+     0.01600000075995922,
+     0.014000000432133675
+    ],
+    "count": 392,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.28200000524520874,
+     0.012499995529651642,
+     -0.034999996423721313
+    ],
+    "max": [
+     0.28200000524520874,
+     0.04849999397993088,
+     0.009000003337860107
+    ],
+    "count": 792,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.4880000054836273,
+     -0.3935000002384186,
+     -0.27649998664855957
+    ],
+    "max": [
+     0.328000009059906,
+     -0.39250001311302185,
+     0.24799999594688416
+    ],
+    "count": 560,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.4880000054836273,
+     -0.3935000002384186,
+     -0.27649998664855957
+    ],
+    "max": [
+     0.328000009059906,
+     -0.3935000002384186,
+     0.24799999594688416
+    ],
+    "count": 168,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.03750000149011612,
+     -0.04749999940395355,
+     -0.02250000089406967
+    ],
+    "max": [
+     0.03750000149011612,
+     0.04749999940395355,
+     0.02250000089406967
+    ],
+    "count": 384,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.03750000149011612,
+     -0.04749999940395355,
+     -0.02250000089406967
+    ],
+    "max": [
+     0.03750000149011612,
+     0.04749999940395355,
+     0.02250000089406967
+    ],
+    "count": 384,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   {
+    "min": [
+     -0.03750000149011612,
+     -0.04749999940395355,
+     -0.02250000089406967
+    ],
+    "max": [
+     0.03750000149011612,
+     0.04749999940395355,
+     0.02250000089406967
+    ],
+    "count": 384,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   {
+    "min": [
+     -0.03750000149011612,
+     -0.04749999940395355,
+     -0.02250000089406967
+    ],
+    "max": [
+     0.03750000149011612,
+     0.04749999940395355,
+     0.02250000089406967
+    ],
+    "count": 384,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   {
+    "min": [
+     -0.04399999976158142,
+     -0.04399999976158142,
+     -0.0215000007301569
+    ],
+    "max": [
+     0.04399999976158142,
+     0.04399999976158142,
+     0.02775002270936966
+    ],
+    "count": 2172,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.044440001249313354,
+     -0.044439997524023056,
+     -0.030499987304210663
+    ],
+    "max": [
+     0.044440001249313354,
+     0.04444000497460365,
+     0.02525002509355545
+    ],
+    "count": 2942,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.01188001036643982,
+     -0.0012100040912628174,
+     0.027750015258789062
+    ],
+    "max": [
+     0.0020957887172698975,
+     0.020576760172843933,
+     0.03025001287460327
+    ],
+    "count": 18,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.04399999976158142,
+     -0.04399999976158142,
+     -0.0215000007301569
+    ],
+    "max": [
+     0.04399999976158142,
+     0.04399999976158142,
+     0.02775002270936966
+    ],
+    "count": 2174,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.044440001249313354,
+     -0.044440001249313354,
+     -0.030499987304210663
+    ],
+    "max": [
+     0.044440001249313354,
+     0.044440001249313354,
+     0.02525002509355545
+    ],
+    "count": 2924,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.002274066209793091,
+     -0.0008276887238025665,
+     0.027750015258789062
+    ],
+    "max": [
+     0.008126407861709595,
+     0.02232709899544716,
+     0.03025001287460327
+    ],
+    "count": 18,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.035999998450279236,
+     -0.035999998450279236,
+     -0.0215000007301569
+    ],
+    "max": [
+     0.035999998450279236,
+     0.035999998450279236,
+     0.02775002270936966
+    ],
+    "count": 2198,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.0363599993288517,
+     -0.036360003054142,
+     -0.030499987304210663
+    ],
+    "max": [
+     0.0363599993288517,
+     0.0363599956035614,
+     0.02525002509355545
+    ],
+    "count": 2988,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.003375709056854248,
+     -0.0003438219428062439,
+     0.027750015258789062
+    ],
+    "max": [
+     0.001949906349182129,
+     0.019144661724567413,
+     0.03025001287460327
+    ],
+    "count": 18,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   {
+    "min": [
+     -0.035999998450279236,
+     -0.035999998450279236,
+     -0.0215000007301569
+    ],
+    "max": [
+     0.035999998450279236,
+     0.035999998450279236,
+     0.02775002270936966
+    ],
+    "count": 2200,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.0363599993288517,
+     -0.0363599956035614,
+     -0.030499987304210663
+    ],
+    "max": [
+     0.0363599993288517,
+     0.036360003054142,
+     0.02525002509355545
+    ],
+    "count": 2994,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.001621931791305542,
+     -0.0011356770992279053,
+     0.027750015258789062
+    ],
+    "max": [
+     0.011150330305099487,
+     0.015924319624900818,
+     0.03025001287460327
+    ],
+    "count": 18,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   {
+    "min": [
+     -0.006000000052154064,
+     -0.006000025663524866,
+     -0.29499998688697815
+    ],
+    "max": [
+     0.6060000061988831,
+     0.006000025663524866,
+     0.29499998688697815
+    ],
+    "count": 3552,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     0.01660001091659069,
+     -0.0034000000450760126,
+     -0.2800000011920929
+    ],
+    "max": [
+     0.5834000110626221,
+     0.0034000000450760126,
+     0.2800000011920929
+    ],
+    "count": 9758,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.3799999952316284,
+     -0.3050000071525574,
+     -0.18050000071525574
+    ],
+    "max": [
+     0.23999999463558197,
+     0.2750000059604645,
+     -0.12349999696016312
+    ],
+    "count": 56,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   {
+    "min": [
+     -0.5,
+     -0.3805941939353943,
+     -0.5759999752044678
+    ],
+    "max": [
+     0.5,
+     0.39250001311302185,
+     0.02250000089406967
+    ],
+    "count": 1618,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.4884999990463257,
+     -0.4045434892177582,
+     -0.5419999957084656
+    ],
+    "max": [
+     0.48500001430511475,
+     -0.35899999737739563,
+     -0.012000024318695068
+    ],
+    "count": 1636,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.41600000858306885,
+     -0.34799736738204956,
+     -0.4880000054836273
+    ],
+    "max": [
+     0.2759999930858612,
+     0.32100000977516174,
+     -0.07450000941753387
+    ],
+    "count": 1666,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.42800000309944153,
+     -0.4030991494655609,
+     -0.5695000290870667
+    ],
+    "max": [
+     0.2719999849796295,
+     0.26999998092651367,
+     -0.30799999833106995
+    ],
+    "count": 2459,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "min": [
+     -0.4988243281841278,
+     -0.40950000286102295,
+     -0.574824333190918
+    ],
+    "max": [
+     0.4988243281841278,
+     -0.34791284799575806,
+     0.021177399903535843
+    ],
+    "count": 1786,
+    "type": "VEC3"
+   },
+   null,
+   null,
+   null,
+   null
+  ],
+  "materials": [
+   {
+    "name": "door_glass"
+   },
+   {
+    "name": "cool_silver"
+   },
+   {
+    "name": "photo_black_matte"
+   },
+   {
+    "name": "photo_black.203"
+   },
+   {
+    "name": "markings_door_frame.025"
+   },
+   {
+    "name": "photo_black_matte.005"
+   },
+   {
+    "name": "photo_black_matte.006"
+   },
+   {
+    "name": "photo_black_matte.007"
+   },
+   {
+    "name": "photo_black_matte.008"
+   },
+   {
+    "name": "radial_knob_silver"
+   },
+   {
+    "name": "brushed_silver.001"
+   },
+   {
+    "name": "photo_black_matte.001"
+   },
+   {
+    "name": "radial_knob_silver.001"
+   },
+   {
+    "name": "brushed_silver.002"
+   },
+   {
+    "name": "photo_black_matte.002"
+   },
+   {
+    "name": "radial_knob_silver.002"
+   },
+   {
+    "name": "brushed_silver.003"
+   },
+   {
+    "name": "photo_black_matte.003"
+   },
+   {
+    "name": "radial_knob_silver.003"
+   },
+   {
+    "name": "brushed_silver.004"
+   },
+   {
+    "name": "photo_black_matte.004"
+   },
+   {
+    "name": "brushed_silver"
+   },
+   {
+    "name": "cool_silver.001"
+   },
+   {
+    "name": "cool_silver.002"
+   },
+   {
+    "name": "photo_black_matte.749"
+   },
+   {
+    "name": "photo_black.202"
+   },
+   {
+    "name": "bright_cavity_silver.040"
+   },
+   {
+    "name": "brushed_silver.548"
+   },
+   {
+    "name": "markings_carcass.037"
+   }
+  ]
+ }
+}

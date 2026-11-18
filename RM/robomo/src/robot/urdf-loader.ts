@@ -57,6 +57,7 @@ export interface URDFRobot {
   joints: Map<string, URDFJoint>;
   materials: Map<string, URDFMaterial>;
   rootLink: string;
+  meshFiles?: Map<string, File>;
 }
 
 /**
@@ -302,13 +303,16 @@ export async function loadURDFMeshGeometries(
   await Promise.all(Array.from(filenames).map(async filename => {
     const url = resolve(filename);
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buffer = await res.arrayBuffer();
-      if (!/\.stl$/i.test(url)) {
+      if (!/\.stl(?:[?#].*)?$/i.test(filename)) {
         console.warn('[urdf] 暂不支持的网格格式，已跳过：', url);
         return;
       }
+      const file = urdf.meshFiles?.get(filename.split(/[\\/]/).pop()!);
+      const buffer = file ? await file.arrayBuffer() : await (async () => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.arrayBuffer();
+      })();
       const geometry = new STLLoader().parse(buffer);
       geometry.applyMatrix4(URDF_TO_THREE);
       geometry.computeVertexNormals();

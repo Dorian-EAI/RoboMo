@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 // 视频导出引擎 v2 - ffmpeg.wasm + 多格式 + 横竖屏 + 水印 + 批量拼接
 // ffmpeg.wasm 体积大（~400KB min），按需动态导入：仅在用户点击导出视频时加载
 import type { FFmpeg } from '@ffmpeg/ffmpeg';
@@ -64,10 +65,12 @@ let ffmpegLoaded = false;
 async function loadFFmpeg(onProgress?: (p: number, s: string) => void): Promise<FFmpeg> {
   if (ffmpegLoaded && ffmpegInstance) return ffmpegInstance;
   onProgress?.(0, '加载编码器...');
-  const { FFmpeg: FF } = await import('@ffmpeg/ffmpeg');
-  const { toBlobURL } = await import('@ffmpeg/util');
+  const [{ FFmpeg: FF }, { default: core }, { default: wasm }] = await Promise.all([
+    import('@ffmpeg/ffmpeg'),
+    import('@ffmpeg/core?url'),
+    import('@ffmpeg/core/wasm?url'),
+  ]);
   const ffmpeg = new FF();
-  const baseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
   ffmpeg.on('progress', ({ progress }) => {
     onProgress?.(Math.round(progress * 100), '编码中...');
   });
@@ -75,8 +78,8 @@ async function loadFFmpeg(onProgress?: (p: number, s: string) => void): Promise<
     console.debug('[ffmpeg]', message);
   });
   await ffmpeg.load({
-    coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-    wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+    coreURL: new URL(core, window.location.href).href,
+    wasmURL: new URL(wasm, window.location.href).href,
   });
   ffmpegInstance = ffmpeg;
   ffmpegLoaded = true;
@@ -147,82 +150,82 @@ export async function exportVideo(
 
   const ffmpeg = await loadFFmpeg(onProgress);
 
-  // 生成所有帧
-  onProgress?.(15, `渲染帧 (0/${totalFrames})`);
   const frameFiles: string[] = [];
-
-  for (let i = 0; i < totalFrames; i++) {
-    const time = i / fps;
-    const dataUrl = await frameProvider(time, w, h);
-    const fileName = `frame_${String(i).padStart(6, '0')}.png`;
-    await ffmpeg.writeFile(fileName, dataUrlToUint8Array(dataUrl));
-    frameFiles.push(fileName);
-
-    if (i % 5 === 0 || i === totalFrames - 1) {
-      const pct = 15 + Math.round((i / totalFrames) * 55);
-      onProgress?.(pct, `渲染帧 (${i + 1}/${totalFrames})`);
-    }
-  }
-
-  onProgress?.(75, '合成视频...');
-
   const outputFile = `output.${format}`;
+  try {
+    // 生成所有帧
+    onProgress?.(15, `渲染帧 (0/${totalFrames})`);
 
-  // Build filter chain
-  const vfFilters: string[] = [];
-  if (watermark && watermark.text) {
-    vfFilters.push(getWatermarkFilter(watermark, w, h));
+    for (let i = 0; i < totalFrames; i++) {
+      const time = i / fps;
+      const dataUrl = await frameProvider(time, w, h);
+      const fileName = `frame_${String(i).padStart(6, '0')}.png`;
+      frameFiles.push(fileName);
+      await ffmpeg.writeFile(fileName, dataUrlToUint8Array(dataUrl));
+
+      if (i % 5 === 0 || i === totalFrames - 1) {
+        const pct = 15 + Math.round((i / totalFrames) * 55);
+        onProgress?.(pct, `渲染帧 (${i + 1}/${totalFrames})`);
+      }
+    }
+
+    onProgress?.(75, '合成视频...');
+
+    // Build filter chain
+    const vfFilters: string[] = [];
+    if (watermark && watermark.text) {
+      vfFilters.push(getWatermarkFilter(watermark, w, h));
+    }
+    const vfArg = vfFilters.length > 0 ? ['-vf', vfFilters.join(',')] : [];
+
+    let exitCode: number;
+    if (format === 'gif') {
+      const gifFilters = `fps=${fps},scale=${w}:${h}:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse`;
+      const allFilters = vfFilters.length > 0 ? `${vfFilters.join(',')},${gifFilters}` : gifFilters;
+      exitCode = await ffmpeg.exec([
+        '-framerate', String(fps),
+        '-i', 'frame_%06d.png',
+        '-vf', allFilters,
+        '-loop', '0',
+        outputFile,
+      ]);
+    } else if (format === 'webm') {
+      exitCode = await ffmpeg.exec([
+        '-framerate', String(fps),
+        '-i', 'frame_%06d.png',
+        ...vfArg,
+        '-c:v', 'libvpx-vp9',
+        '-crf', String(crf),
+        '-b:v', '0',
+        '-row-mt', '1',
+        outputFile,
+      ]);
+    } else {
+      // MP4 (H.264)
+      exitCode = await ffmpeg.exec([
+        '-framerate', String(fps),
+        '-i', 'frame_%06d.png',
+        ...vfArg,
+        '-c:v', 'libx264',
+        '-preset', 'medium',
+        '-crf', String(crf),
+        '-pix_fmt', 'yuv420p',
+        '-movflags', '+faststart',
+        outputFile,
+      ]);
+    }
+
+    if (exitCode !== 0) throw new Error('FFmpeg 编码失败，退出码 ' + exitCode);
+    onProgress?.(95, '读取结果...');
+    const data = await ffmpeg.readFile(outputFile);
+    if (!(data instanceof Uint8Array) || data.length === 0) throw new Error('视频编码结果为空');
+    const blob = new Blob([Uint8Array.from(data)], { type: getMimeType(format) });
+
+    onProgress?.(100, '完成');
+    return blob;
+  } finally {
+    await Promise.allSettled([...frameFiles, outputFile].map(file => ffmpeg.deleteFile(file)));
   }
-  const vfArg = vfFilters.length > 0 ? ['-vf', vfFilters.join(',')] : [];
-
-  if (format === 'gif') {
-    const gifFilters = `fps=${fps},scale=${w}:${h}:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse`;
-    const allFilters = vfFilters.length > 0 ? `${vfFilters.join(',')},${gifFilters}` : gifFilters;
-    await ffmpeg.exec([
-      '-framerate', String(fps),
-      '-i', 'frame_%06d.png',
-      '-vf', allFilters,
-      '-loop', '0',
-      outputFile,
-    ]);
-  } else if (format === 'webm') {
-    await ffmpeg.exec([
-      '-framerate', String(fps),
-      '-i', 'frame_%06d.png',
-      ...vfArg,
-      '-c:v', 'libvpx-vp9',
-      '-crf', String(crf),
-      '-b:v', '0',
-      '-row-mt', '1',
-      outputFile,
-    ]);
-  } else {
-    // MP4 (H.264)
-    await ffmpeg.exec([
-      '-framerate', String(fps),
-      '-i', 'frame_%06d.png',
-      ...vfArg,
-      '-c:v', 'libx264',
-      '-preset', 'medium',
-      '-crf', String(crf),
-      '-pix_fmt', 'yuv420p',
-      '-movflags', '+faststart',
-      outputFile,
-    ]);
-  }
-
-  onProgress?.(95, '读取结果...');
-  const data = await ffmpeg.readFile(outputFile);
-  const blob = new Blob([new Uint8Array(data as any) as any], { type: getMimeType(format) });
-
-  // 清理
-  for (const f of frameFiles) {
-    try { await ffmpeg.deleteFile(f); } catch {}
-  }
-  try { await ffmpeg.deleteFile(outputFile); } catch {}
-
-  onProgress?.(100, '完成');
-  return blob;
 }
 
 /**

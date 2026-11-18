@@ -77,10 +77,11 @@ export default function App() {
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const files = Array.from(e.target.files ?? []);
+    const file = files.find(candidate => /\.json$/i.test(candidate.name));
     if (file) {
       try {
-        await loadProject(file);
+        await loadProject(file, files.filter(candidate => /\.stl$/i.test(candidate.name)));
       } catch (err) {
         alert('加载项目失败：' + (err as Error).message);
       }
@@ -297,7 +298,8 @@ export default function App() {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".robomo.json,.json"
+            accept=".robomo.json,.json,.stl"
+            multiple
             style={{ display: 'none' }}
             onChange={handleFileChange}
           />

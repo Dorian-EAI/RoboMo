@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { RobotTimeline, createDefaultTimeline, generateCameraShot } from './robot/robot-timeline';
 import type { CameraState, ShotTemplate, Keyframe } from './robot/robot-timeline';
-import type { URDFRobot } from './robot/urdf-loader';
+import { parseURDF, resolveURDFMeshUrl, type URDFRobot } from './robot/urdf-loader';
+import type { AgentSceneSpec } from './robot/agent-scenespec';
 import { solveIK } from './robot/ik-solver-dls';
 import { solveIKAnalytic } from './robot/ik-solver-analytic';
 import { applyRemoteCommand as execRemoteCommand } from './robot/remote-ops';
@@ -11,7 +12,7 @@ import { createSceneObject, ENVIRONMENT_PRESETS } from './scene/scene-manager';
 import type { SceneObject, EnvironmentPreset } from './scene/scene-manager';
 import type { TemplateEffect } from './robot/promo-templates';
 import { PROMOTIONAL_TEMPLATES, applyPromotionalTemplate } from './robot/promo-templates';
-import { serializeProject, downloadProject, loadProjectFile, deserializeProject } from './robot/project-file';
+import { serializeProject, downloadProject, validateProjectFile, deserializeProject } from './robot/project-file';
 import * as THREE from 'three';
 import {
   PhysicsIR,
@@ -130,6 +131,7 @@ interface AppState {
   playSpeed: number;
   loopPlay: boolean;
   urdfRobot: URDFRobot | null;
+  agentSceneSpec: AgentSceneSpec | null;
   robotMode: 'procedural' | 'urdf';
   exportState: ExportState;
   settings: SettingsState;
@@ -258,7 +260,7 @@ interface AppState {
 
   // Project file
   saveProject: () => void;
-  loadProject: (file: File) => Promise<void>;
+  loadProject: (file: File, meshFiles?: File[]) => Promise<void>;
   newProject: () => void;
   // IndexedDB 本地项目
   saveProjectToLocal: (canvas?: HTMLCanvasElement | null) => Promise<void>;
@@ -329,6 +331,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   playSpeed: 1,
   loopPlay: false,
   urdfRobot: null,
+  agentSceneSpec: null,
   robotMode: 'procedural',
   exportState: {
     isExporting: false, progress: 0, stage: '', format: 'mp4', quality: '1080p', fps: 30,
@@ -856,6 +859,8 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     set({
       urdfRobot: urdf,
+      gltfModel: null,
+      agentSceneSpec: null,
       robotMode: 'urdf',
       robot: newConfig,
       jointState: js,
@@ -873,6 +878,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       timelineHistory.clear();
       set({
         robotMode: 'procedural',
+        agentSceneSpec: null,
+        physicsIR: createDefaultPhysicsIR(),
         robot: DEFAULT_ROBOT,
         jointState: { ...initJS },
         timeline: createDefaultTimeline(DEFAULT_ROBOT.joints.map(j => j.key), 'default-arm'),
@@ -1125,7 +1132,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   saveProject: () => {
     const s = get();
     const project = serializeProject(
-      'robomo-project',
+      s.projectName || 'robomo-project',
       s.robot,
       s.jointState,
       s.timeline,
@@ -1135,19 +1142,72 @@ export const useAppStore = create<AppState>((set, get) => ({
       s.exportState,
       s.uiMode,
       s.currentTime,
+      {
+        urdf: s.robotMode === 'urdf' ? s.urdfRobot : null,
+        agentSceneSpec: s.agentSceneSpec,
+        physicsIR: s.physicsIR,
+        cameraState: s.cameraState,
+      },
     );
     downloadProject(project);
   },
 
-  loadProject: async (file) => {
-    const data = await loadProjectFile(file);
-    const result = deserializeProject(data);
+  loadProject: async (file, meshFiles = []) => {
+    const input = JSON.parse(await file.text());
+    const meshes = new Map(meshFiles.map(mesh => [mesh.name, mesh]));
+    if (meshes.size !== meshFiles.length) throw new Error('STL 文件名重复，无法匹配网格');
+    if (input?.schema_version !== undefined) {
+      const { importAgentSceneSpec } = await import('./robot/agent-scenespec');
+      const { spec, urdf, timeline, web } = importAgentSceneSpec(input);
+      if (meshes.size) urdf.meshFiles = meshes;
+      get().loadURDF(urdf);
+      set({
+        currentProjectId: null,
+        projectName: spec.asset.name,
+        agentSceneSpec: spec,
+        timeline,
+        physicsIR: web?.physics_ir ?? get().physicsIR,
+        cameraState: timeline.getCameraStateAtTime(0) ?? { ...initCam },
+        sceneObjects: web?.scene_objects ?? [],
+        environmentPreset: web?.environment_preset ?? 'minimal-white',
+        effects: web?.effects ?? [],
+        selectedSceneObjectId: null,
+        isPlaying: false,
+      });
+      get().setCurrentTime(0);
+      updateHistoryState();
+      return;
+    }
+
+    const result = deserializeProject(validateProjectFile(input));
+    if (!result.urdf && result.robot.type === 'urdf') {
+      const activeURDF = get().urdfRobot;
+      if (activeURDF?.name.toLowerCase() === result.robot.name.toLowerCase()) {
+        result.urdf = activeURDF;
+      } else if (result.robot.name.toLowerCase() === 'microduck') {
+        const response = await fetch(resolveURDFMeshUrl('models/microduck/microduck.urdf'));
+        if (!response.ok) throw new Error('无法读取 MicroDuck 示例 URDF');
+        result.urdf = parseURDF(await response.text());
+      }
+    }
+    if (result.urdf && meshes.size) result.urdf = { ...result.urdf, meshFiles: meshes };
 
     // Reset history
     timelineHistory.clear();
 
     set({
+      currentProjectId: null,
+      projectName: result.meta.name,
       robot: result.robot,
+      urdfRobot: result.urdf,
+      robotMode: result.urdf ? 'urdf' : 'procedural',
+      agentSceneSpec: result.agentSceneSpec,
+      physicsIR: result.physicsIR ?? (result.urdf
+        ? createKinematicPhysicsIR(result.robot.joints, [...result.urdf.links.keys()])
+        : createDefaultPhysicsIR()),
+      gltfModel: null,
+      cameraState: result.cameraState ?? { ...initCam },
+      isPlaying: false,
       jointState: result.jointState,
       timeline: result.timeline,
       sceneObjects: result.sceneObjects,
@@ -1217,6 +1277,9 @@ export const useAppStore = create<AppState>((set, get) => ({
       robotName: s.robot.name,
       data: {
         robot: s.robot,
+        urdfRobot: s.robotMode === 'urdf' ? s.urdfRobot : null,
+        agentSceneSpec: s.agentSceneSpec,
+        physicsIR: s.physicsIR,
         jointState: s.jointState,
         timeline: {
           id: s.timeline.id,
@@ -1255,6 +1318,12 @@ export const useAppStore = create<AppState>((set, get) => ({
       currentProjectId: stored.id,
       projectName: stored.name,
       robot: stored.data.robot,
+      urdfRobot: stored.data.urdfRobot ?? null,
+      robotMode: stored.data.urdfRobot ? 'urdf' : 'procedural',
+      agentSceneSpec: stored.data.agentSceneSpec ?? null,
+      physicsIR: stored.data.physicsIR ?? createDefaultPhysicsIR(),
+      gltfModel: null,
+      isPlaying: false,
       jointState: stored.data.jointState,
       timeline: newTl,
       cameraState: stored.data.cameraState,

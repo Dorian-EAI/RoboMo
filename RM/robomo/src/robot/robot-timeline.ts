@@ -40,7 +40,37 @@ export interface TimelineData {
 export interface CameraState {
   position: [number, number, number];
   target: [number, number, number];
+  up?: [number, number, number];
   fov: number;
+}
+
+/** 整机根运动（object 轨道，targetId = __root__）：让机器人在不弯曲腿部的情况下整体升降/平移/转身 */
+interface RootMotion { x: number; y: number; z: number; yaw: number }
+
+export function sampleRootMotion(timeline: Pick<RobotTimeline, 'tracks'>, time: number): RootMotion | null {
+  const track = timeline.tracks.find(t => t.type === 'object' && t.targetId === '__root__');
+  if (!track || !track.enabled || !track.keyframes?.length) return null;
+  const kfs = track.keyframes as Array<{ time: number; value: Partial<RootMotion> }>;
+  const at = (k: { value: Partial<RootMotion> }): RootMotion => ({
+    x: k.value.x ?? 0, y: k.value.y ?? 0, z: k.value.z ?? 0, yaw: k.value.yaw ?? 0,
+  });
+  if (time <= kfs[0].time) return at(kfs[0]);
+  if (time >= kfs[kfs.length - 1].time) return at(kfs[kfs.length - 1]);
+  let i = 0;
+  while (i < kfs.length - 1 && kfs[i + 1].time <= time) i++;
+  const a = kfs[i];
+  const b = kfs[i + 1];
+  const span = b.time - a.time || 1;
+  let t = (time - a.time) / span;
+  t = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const va = at(a);
+  const vb = at(b);
+  return {
+    x: va.x + (vb.x - va.x) * t,
+    y: va.y + (vb.y - va.y) * t,
+    z: va.z + (vb.z - va.z) * t,
+    yaw: va.yaw + (vb.yaw - va.yaw) * t,
+  };
 }
 
 export type ShotTemplate = 'orbit' | 'push_in' | 'pull_out' | 'pan_left' | 'pan_right' | 'follow' | 'fixed';
@@ -95,6 +125,11 @@ function interpolateCameraTrack(a: Keyframe<CameraState>, b: Keyframe<CameraStat
       a.value.target[1] + (b.value.target[1] - a.value.target[1]) * alpha,
       a.value.target[2] + (b.value.target[2] - a.value.target[2]) * alpha,
     ] as [number, number, number],
+    up: a.value.up && b.value.up ? [
+      a.value.up[0] + (b.value.up[0] - a.value.up[0]) * alpha,
+      a.value.up[1] + (b.value.up[1] - a.value.up[1]) * alpha,
+      a.value.up[2] + (b.value.up[2] - a.value.up[2]) * alpha,
+    ] : a.value.up ?? b.value.up,
     fov: a.value.fov + (b.value.fov - a.value.fov) * alpha,
   };
 }

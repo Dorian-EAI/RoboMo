@@ -35,6 +35,7 @@ export const PHYSICS_LEVELS: Array<{
 
 export type PropertySource =
   | 'urdf'           // URDF 官方数据
+  | 'asset'          // 外部资产自带的元数据（glTF extras / USD schema 等）
   | 'simulator'      // 仿真器计算
   | 'measured'       // 实测校准
   | 'estimated'      // 知识库/AI 估计
@@ -55,6 +56,7 @@ export interface PhysicsProperty<T = number> {
 export const SOURCE_COLORS: Record<PropertySource, string> = {
   measured: '#22c55e',    // 绿色 — 最高可信度
   urdf: '#3b82f6',        // 蓝色 — 官方数据
+  asset: '#0ea5e9',       // 青色 — 外部资产元数据
   simulator: '#a855f7',   // 紫色 — 仿真结果
   estimated: '#f97316',   // 橙色 — AI/规则推断
   manual: '#eab308',      // 黄色 — 用户输入
@@ -64,6 +66,7 @@ export const SOURCE_COLORS: Record<PropertySource, string> = {
 export const SOURCE_LABELS: Record<PropertySource, string> = {
   measured: '实测校准',
   urdf: 'URDF 权威',
+  asset: '资产元数据',
   simulator: '仿真器计算',
   estimated: '知识库估计',
   manual: '手动设置',
@@ -134,6 +137,7 @@ export interface ColliderDef {
   source: PropertySource;
   volume?: PhysicsProperty<number>;       // m³
   isSensor?: boolean;                     // 传感器（只检测不响应）
+  isProxy?: boolean;                      // 代理几何（包围盒近似），不代表真实形状
 }
 
 // ============================================================
@@ -166,6 +170,9 @@ export interface LinkPhysics {
   // 摩擦
   friction?: PhysicsProperty<number>;
   restitution?: PhysicsProperty<number>;
+
+  // 资产里没声明、需要下游补齐的字段名（值为 0 只作占位，不可当实测）
+  missingFields?: string[];
 }
 
 // ============================================================
@@ -195,6 +202,9 @@ export interface JointPhysics {
   // 电机参数
   motorPower?: PhysicsProperty<number>;      // 功率 W
   gearRatio?: PhysicsProperty<number>;       // 减速比
+
+  // 资产里没声明、需要下游补齐的字段名
+  missingFields?: string[];
 }
 
 // ============================================================

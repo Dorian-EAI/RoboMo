@@ -23,10 +23,18 @@ export interface CollisionResult {
 /**
  * OBB（有向包围盒）：世界空间中的中心、半尺寸与三个朝向轴
  */
-interface OBB {
+export interface OBB {
   center: THREE.Vector3;
   halfExtents: THREE.Vector3;
   axes: [THREE.Vector3, THREE.Vector3, THREE.Vector3];
+}
+
+/**
+ * 两个 OBB 的最近距离（负值 = 穿透深度）。
+ * 供运动包络验收复用同一套 SAT，避免另写一份判定。
+ */
+export function obbSetDistance(a: OBB, b: OBB): { intersects: boolean; distance: number } {
+  return obbSATIntersect(a, b);
 }
 
 /**

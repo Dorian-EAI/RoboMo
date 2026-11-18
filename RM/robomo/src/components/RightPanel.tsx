@@ -16,9 +16,11 @@ import { generateCameraShot } from '../robot/robot-timeline';
 import type { ShotTemplate } from '../robot/robot-timeline';
 import { exportVideo, downloadBlob, getQualitySize, exportFromFrames, type ExportFormat, type ExportQuality, type ExportOrientation } from '../robot/video-export';
 import { robomoAI } from '../ai';
-import { runQualityCheck } from '../robot/quality-control'; // store 已静态引入，直接静态用
+import { runQualityControl, type QCReport } from '../robot/quality-control';
 
 type ShotDef = { name: string; template: 'orbit' | 'push_in' | 'pull_out' | 'pan_left' | 'pan_right' | 'follow' | 'fixed'; duration: number };
+
+type QCInputs = Pick<ReturnType<typeof useAppStore.getState>, 'robot' | 'timeline' | 'physicsIR' | 'sceneObjects'>;
 
 const SHOT_TEMPLATES: ShotDef[] = [
   { name: '全景环绕', template: 'orbit', duration: 3 },
@@ -40,7 +42,7 @@ const MOTION_ICONS: Record<string, LucideIcon> = {
 export function RightPanel() {
   const [tab, setTab] = useState<'motions' | 'shots' | 'qc' | 'export'>('motions');
   const [motionCat, setMotionCat] = useState<string>('all');
-  const [qcReport, setQcReport] = useState<any>(null);
+  const [qcResult, setQcResult] = useState<{ report: QCReport; inputs: QCInputs } | null>(null);
   const [qcError, setQcError] = useState<string>('');
   const [precision, setPrecision] = useState<any>(null);
   const [qcLoading, setQcLoading] = useState(false);
@@ -70,6 +72,10 @@ export function RightPanel() {
   const tl = useAppStore(s => s.timeline);
   const curTime = useAppStore(s => s.currentTime);
   const sceneObjects = useAppStore(s => s.sceneObjects);
+  const physicsIR = useAppStore(s => s.physicsIR);
+  const qcReport = qcResult?.inputs.timeline === tl && qcResult.inputs.robot === robot
+    && qcResult.inputs.physicsIR === physicsIR && qcResult.inputs.sceneObjects === sceneObjects
+    ? qcResult.report : null;
   const envPreset = useAppStore(s => s.environmentPreset);
   const effects = useAppStore(s => s.effects);
   const cats = getAllCategories();
@@ -103,11 +109,26 @@ export function RightPanel() {
     });
   };
 
-  const handleExportSceneSpec = () => {
-    import('../robot/scenespec').then(({ downloadSceneSpec }) => {
-      const projectName = useAppStore.getState().projectName || 'robomo-project';
-      downloadSceneSpec(projectName, robot, tl, sceneObjects, envPreset, effects);
-    });
+  const handleExportSceneSpec = async () => {
+    try {
+      const state = useAppStore.getState();
+      const name = state.projectName || 'robomo-project';
+      if (state.agentSceneSpec) {
+        const { exportAgentSceneSpec } = await import('../robot/agent-scenespec');
+        const spec = exportAgentSceneSpec(state.agentSceneSpec, state.timeline, state.jointState, state.cameraState, {
+          physics_ir: state.physicsIR,
+          environment_preset: state.environmentPreset,
+          scene_objects: state.sceneObjects,
+          effects: state.effects,
+        });
+        downloadBlob(new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' }), name + '.scenespec.json');
+      } else {
+        const { downloadSceneSpec } = await import('../robot/scenespec');
+        downloadSceneSpec(name, state.robot, state.timeline, state.sceneObjects, state.environmentPreset, state.effects);
+      }
+    } catch (error) {
+      alert('SceneSpec 导出失败：' + (error as Error).message);
+    }
   };
 
   // ===== RL 运动生成（CEM 轨迹优化）=====
@@ -316,16 +337,16 @@ export function RightPanel() {
 
   const runQC = async () => {
     setQcLoading(true);
+    const { robot, timeline, physicsIR, sceneObjects } = useAppStore.getState();
     try {
       // quality-control 已被 store 静态引入，动态 import 无分包效果，直接静态使用
-      const report = runQualityCheck(robot, tl);
-      setQcReport(report);
+      const report = runQualityControl({ robot, timeline, physics: physicsIR, sceneObjects });
+      setQcResult({ report, inputs: { robot, timeline, physicsIR, sceneObjects } });
       setQcError('');
       // 轨迹级精度校验（演进方向第 6 条）：失败不影响 QC 主结果
       try {
-        const s = useAppStore.getState();
         const { analyzePrecision } = await import('../robot/trajectory-precision');
-        setPrecision(analyzePrecision({ robot, physics: s.physicsIR, timeline: tl }));
+        setPrecision(analyzePrecision({ robot, physics: physicsIR, timeline }));
       } catch (pe) {
         console.error('[QC precision]', pe);
         setPrecision(null);
@@ -333,7 +354,7 @@ export function RightPanel() {
     } catch (err) {
       // 防止 QC 异常打崩整个 RightPanel（Bug#6 白屏教训）
       console.error('[QC]', err);
-      setQcReport(null);
+      setQcResult(null);
       setQcError((err as Error)?.message || String(err));
     } finally {
       setQcLoading(false);
@@ -528,7 +549,7 @@ export function RightPanel() {
     try {
       const renderFn = (window as any).__renderFrame;
       if (!renderFn) throw new Error('渲染器未就绪');
-      const size = getQualitySize(exp.quality);
+      const size = getQualitySize(exp.quality, exp.orientation);
 
       // Helper: load image from data URL
       const loadImage = (src: string): Promise<HTMLImageElement> =>
@@ -539,15 +560,8 @@ export function RightPanel() {
           img.src = src;
         });
 
-      // 计算实际有内容的时长
-      const jointTracks = tl.getTracksByType('joint');
-      const camTracks = tl.getTracksByType('camera');
-      const allKfs = [
-        ...jointTracks.flatMap(t => t.keyframes),
-        ...camTracks.flatMap(t => t.keyframes),
-      ];
-      const maxKfTime = allKfs.length > 0 ? Math.max(...allKfs.map(k => k.time)) : 0;
-      const duration = maxKfTime > 0 ? Math.max(maxKfTime + 0.5, 2) : Math.max(curTime, 2);
+      const hasKeyframes = tl.tracks.some(track => track.enabled && track.keyframes.length > 0);
+      const duration = hasKeyframes ? tl.duration : 2;
 
       // AI 补帧模式：渲染关键帧 → AI 增强 → AI 插值补全 → 合成视频
       if (exp.aiInterpolate) {
@@ -569,7 +583,7 @@ export function RightPanel() {
             mergedJS[k] = v;
           }
 
-          let frame = renderFn(mergedJS, cam, size.w, size.h);
+          let frame = renderFn(mergedJS, cam, size.w, size.h, time);
 
           // 可选：AI 增强关键帧
           if (exp.aiEnhance) {
@@ -660,7 +674,7 @@ export function RightPanel() {
 
       if (exp.aiEnhance) {
         updateProgress(5, 'AI 初始化...');
-        frameProvider = async (time) => {
+        frameProvider = async (time, width, height) => {
           const state = useAppStore.getState();
           const js = state.timeline.getJointStateAtTime(time);
           const cam = state.timeline.getCameraStateAtTime(time) ?? state.cameraState;
@@ -670,7 +684,7 @@ export function RightPanel() {
             mergedJS[k] = v;
           }
 
-          const rawFrame = renderFn(mergedJS, cam, size.w, size.h, time);
+          const rawFrame = renderFn(mergedJS, cam, width, height, time);
           const enhanceJob = robomoAI.image.enhance({
             image: rawFrame,
             quality: exp.aiEnhanceQuality,
@@ -681,7 +695,7 @@ export function RightPanel() {
           return result.image;
         };
       } else {
-        frameProvider = (time) => {
+        frameProvider = (time, width, height) => {
           const state = useAppStore.getState();
           const js = state.timeline.getJointStateAtTime(time);
           const cam = state.timeline.getCameraStateAtTime(time) ?? state.cameraState;
@@ -691,7 +705,7 @@ export function RightPanel() {
             mergedJS[k] = v;
           }
 
-          return renderFn(mergedJS, cam, size.w, size.h, time);
+          return renderFn(mergedJS, cam, width, height, time);
         };
       }
 
@@ -886,6 +900,11 @@ export function RightPanel() {
               <div className="section__header">
                 <span className="section__icon"><Search size={16} strokeWidth={1.8} /></span>
                 <span className="section__title">质量检查</span>
+                {qcReport && (
+                  <button className="btn btn-xs neu-btn" onClick={() => {
+                    downloadBlob(new Blob([JSON.stringify(qcReport, null, 2)], { type: 'application/json' }), 'qa-report.json');
+                  }}>下载报告</button>
+                )}
                 <button className="btn btn-xs neu-btn" onClick={runQC} disabled={qcLoading}>
                   {qcLoading ? '检查中...' : <><RotateCcw size={12} strokeWidth={1.8} style={{ marginRight: 2 }} /> 重新检查</>}
                 </button>
@@ -901,11 +920,11 @@ export function RightPanel() {
                   <>
                     <div className={`qc-overall qc-${qcReport.overall}`}>
                       <div className="qc-icon">
-                        {qcReport.overall === 'pass' ? <CheckCircle size={28} strokeWidth={1.8} /> : qcReport.overall === 'warning' ? <AlertTriangle size={28} strokeWidth={1.8} /> : <XCircle size={28} strokeWidth={1.8} />}
+                        {qcReport.overall === 'error' ? <XCircle size={28} strokeWidth={1.8} /> : qcReport.warningCount || qcReport.skippedCount ? <AlertTriangle size={28} strokeWidth={1.8} /> : <CheckCircle size={28} strokeWidth={1.8} />}
                       </div>
                       <div>
                         <div className="qc-title">
-                          {qcReport.overall === 'pass' ? '全部通过' : qcReport.overall === 'warning' ? '存在警告' : '存在错误'}
+                          {qcReport.overall === 'error' ? '存在错误' : qcReport.warningCount ? '存在警告' : qcReport.skippedCount ? '有检查跳过' : '全部通过'}
                         </div>
                         <div className="qc-sub">
                           {qcReport.totalChecks} 项检查 · 时长 {qcReport.duration.toFixed(1)}s
@@ -926,6 +945,10 @@ export function RightPanel() {
                         <div className="qc-stat-num" style={{color:'var(--danger)'}}>{qcReport.errorCount}</div>
                         <div className="qc-stat-label">错误</div>
                       </div>
+                      <div className="qc-stat">
+                        <div className="qc-stat-num">{qcReport.skippedCount}</div>
+                        <div className="qc-stat-label">跳过</div>
+                      </div>
                     </div>
 
                     {/* 速度曲线 */}
@@ -940,7 +963,7 @@ export function RightPanel() {
                             <line x1="0" y1="60" x2="300" y2="60" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5"/>
                             {/* 速度曲线 */}
                             {qcReport.velocityData.slice(0, 4).filter((v: any) => Array.isArray(v.speedCurve)).map((v: any, vi: number) => {
-                              const maxV = Math.max(...qcReport.velocityData.map((d: any) => d.maxSpeed), 1);
+                              const maxV = Math.max(...(qcReport.velocityData ?? []).map((d: any) => d.maxSpeed), 1);
                               const points = v.speedCurve.map((p: any, i: number) => {
                                 const x = (p.time / qcReport.duration) * 300;
                                 const y = 75 - (p.speed / maxV) * 65;

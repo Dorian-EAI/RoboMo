@@ -14,7 +14,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useAppStore } from '../store';
 import { parseURDF, generateSampleURDF } from '../robot/urdf-loader';
 import { startPoseCapture, stopPoseCapture, initPoseCapture, type MappedJointAngles } from '../robot/pose-capture';
-import { loadAndCacheGLB, clearCachedGLTF, cacheGLBFromBuffer } from '../robot/gltf-loader';
+import { loadAndCacheGLB, clearCachedGLTF, cacheGLBFromBuffer, getCachedArticulated, getCachedGLTF, loadAndCacheGLBFromUrl } from '../robot/gltf-loader';
 import { robomoAI } from '../ai';
 import { PROMOTIONAL_TEMPLATES, TEMPLATE_CATEGORIES, applyPromotionalTemplate } from '../robot/promo-templates';
 import { PHYSICS_LEVELS, getNextLevelInfo, SOURCE_COLORS, SOURCE_LABELS } from '../robot/physics-ir';
@@ -179,6 +179,7 @@ export function LeftPanel() {
   const [gltfError, setGltfError] = useState<string | null>(null);
   const gltfModel = useAppStore(s => s.gltfModel);
   const setGLTFModel = useAppStore(s => s.setGLTFModel);
+  const [articulated, setArticulated] = useState<ReturnType<typeof getCachedArticulated>>(null);
   const environmentPreset = useAppStore(s => s.environmentPreset);
   const setEnvironmentPreset = useAppStore(s => s.setEnvironmentPreset);
   const sceneObjects = useAppStore(s => s.sceneObjects);
@@ -244,6 +245,53 @@ export function LeftPanel() {
     loadURDF(urdf);
   };
 
+  const syncArticulated = () => {
+    setArticulated(getCachedArticulated());
+  };
+
+  /** 把第一个可动关节写成 0 → 限位 → 0 的时间线轨道，用于预览与导出 */
+  const writeArticulatedDemo = () => {
+    if (!articulated) return;
+    const joint = articulated.rig.joints.find(item => item.type !== 'fixed');
+    if (!joint?.limit) return;
+    const limitDegrees = (joint.limit.upper ?? 0) * 180 / Math.PI;
+    const next = timeline.clone();
+    next.duration = 2;
+    let track = next.getTracksByType('joint').find(item => item.targetId === joint.name);
+    if (!track) {
+      track = next.addTrack({
+        id: `joint-${joint.name}`,
+        type: 'joint',
+        name: joint.name,
+        targetId: joint.name,
+        color: '#2563eb',
+      });
+    }
+    track.keyframes = [];
+    next.addKeyframe(track.id, 0, 0);
+    next.addKeyframe(track.id, 1, limitDegrees);
+    next.addKeyframe(track.id, 2, 0);
+
+    // 相机按资产包围盒取景：导出时 frameProvider 优先用时间线里的相机帧
+    const cameraTrack = next.getTracksByType('camera')[0];
+    const info = getCachedGLTF().info;
+    if (cameraTrack && info) {
+      const [sx, sy, sz] = info.size;
+      const [cx, cy, cz] = info.center;
+      const distance = Math.max(sx, sy, sz) * 1.7;
+      cameraTrack.keyframes = [];
+      next.addKeyframe(cameraTrack.id, 0, {
+        position: [cx + distance * 0.5, cy + distance * 0.3, cz + distance * 0.85],
+        target: [cx, cy, cz],
+        up: [0, 1, 0],
+        fov: 40,
+      });
+    }
+
+    setTimeline(next);
+    useAppStore.getState().setCurrentTime(0);
+  };
+
   const handleGLTFFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -252,11 +300,30 @@ export function LeftPanel() {
     try {
       const info = await loadAndCacheGLB(file);
       setGLTFModel(info.name);
+      syncArticulated();
     } catch (err) {
       console.error('GLTF 加载失败', err);
       setGltfError((err as Error).message);
       clearCachedGLTF();
       setGLTFModel(null);
+      setArticulated(null);
+    } finally {
+      setGltfLoading(false);
+    }
+  };
+
+  const loadArticulatedSample = async () => {
+    setGltfLoading(true);
+    setGltfError(null);
+    try {
+      const info = await loadAndCacheGLBFromUrl('/models/heron-t0059-cabinet.glb', 'heron-t0059-cabinet');
+      setGLTFModel(info.name);
+      syncArticulated();
+    } catch (err) {
+      setGltfError((err as Error).message);
+      clearCachedGLTF();
+      setGLTFModel(null);
+      setArticulated(null);
     } finally {
       setGltfLoading(false);
     }
@@ -265,6 +332,7 @@ export function LeftPanel() {
   const removeGLTF = () => {
     clearCachedGLTF();
     setGLTFModel(null);
+    setArticulated(null);
     if (gltfFileRef.current) gltfFileRef.current.value = '';
   };
 
@@ -422,6 +490,58 @@ export function LeftPanel() {
             <div className="hint-text" style={{marginTop:8}}>
               支持标准 glTF 2.0 / GLB 格式模型
             </div>
+            <button className="btn btn-sm neu-btn" style={{width:'100%', justifyContent:'center', marginTop:6}}
+              onClick={loadArticulatedSample} disabled={gltfLoading}>
+              <Box size={14} strokeWidth={1.8} style={{ marginRight: 6 }} />载入铰接示例（储物柜）
+            </button>
+
+            {articulated && (
+              <div style={{marginTop:10}}>
+                <div className="section-subtitle" style={{marginBottom:4}}>
+                  铰接关节 · {articulated.rig.asset_id}（{articulated.rig.report.movable_joint_count} 可动）
+                </div>
+                <div className="hint-text" style={{marginBottom:6}}>
+                  枢轴/轴向/限位取自资产 extras；{articulated.rig.report.length_unit_inference}
+                </div>
+                {articulated.rig.joints.filter(joint => joint.type !== 'fixed').map(joint => {
+                  const revolute = joint.type === 'revolute' || joint.type === 'continuous';
+                  // 时间线统一按“度”存（prismatic 也是），显示时再换回米
+                  const degrees = jointState[joint.name] ?? 0;
+                  const min = (joint.limit?.lower ?? 0) * 180 / Math.PI;
+                  const max = (joint.limit?.upper ?? (revolute ? Math.PI / 2 : 0.1)) * 180 / Math.PI;
+                  return (
+                    <div key={joint.name} className="joint-row" style={{display:'block', padding:'5px 0'}}>
+                      <div style={{display:'flex', justifyContent:'space-between', alignItems:'baseline', gap:6}}>
+                        <span className="joint-row__name" title={joint.name}
+                          style={{flex:'1 1 auto', minWidth:0, width:'auto', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap'}}>
+                          {joint.name}
+                        </span>
+                        <span className="joint-row__value" style={{flex:'0 0 auto', width:'auto'}}>
+                          {revolute ? `${degrees.toFixed(1)}°` : `${(degrees * Math.PI / 180).toFixed(3)} m`}
+                        </span>
+                      </div>
+                      <input type="range" className="joint-row__slider"
+                        style={{width:'100%', marginTop:4}}
+                        min={min} max={max} step={revolute ? 1 : 0.1}
+                        value={degrees}
+                        onChange={e => setJointValue(joint.name, parseFloat(e.target.value))} />
+                    </div>
+                  );
+                })}
+                <div style={{display:'flex', gap:6, marginTop:4}}>
+                  <button className="btn btn-sm neu-btn" style={{flex:1, justifyContent:'center'}}
+                    onClick={() => {
+                      for (const joint of articulated.rig.joints) setJointValue(joint.name, 0);
+                    }}>
+                    <RotateCcw size={14} strokeWidth={1.8} style={{ marginRight: 4 }} />全部闭合
+                  </button>
+                  <button className="btn btn-sm neu-btn" style={{flex:1, justifyContent:'center'}}
+                    onClick={writeArticulatedDemo}>
+                    <Zap size={14} strokeWidth={1.8} style={{ marginRight: 4 }} />开合动画
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Meshy AI 生成模型 */}
             <div className="panel-divider" style={{ margin: '12px 0' }} />

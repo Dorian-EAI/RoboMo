@@ -2,6 +2,9 @@
 // 完整的项目 CRUD + 缩略图 + 自动保存
 
 import type { RobotConfig } from '../store';
+import type { AgentSceneSpec } from '../robot/agent-scenespec';
+import type { PhysicsIR } from '../robot/physics-ir';
+import type { URDFRobot } from '../robot/urdf-loader';
 import type { SceneObject } from '../scene/scene-manager';
 import type { TemplateEffect } from '../robot/promo-templates';
 import type { ExportOrientation } from '../robot/video-export';
@@ -24,6 +27,9 @@ export interface StoredProject {
   // 完整项目数据
   data: {
     robot: RobotConfig;
+    agentSceneSpec?: AgentSceneSpec | null;
+    urdfRobot?: URDFRobot | null;
+    physicsIR?: PhysicsIR;
     jointState: Record<string, number>;
     timeline: {
       id: string;

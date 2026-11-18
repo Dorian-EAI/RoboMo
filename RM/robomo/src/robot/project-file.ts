@@ -4,10 +4,23 @@
 import type { RobotConfig, ExportOrientation } from '../store';
 import type { SceneObject } from '../scene/scene-manager';
 import type { TemplateEffect } from './promo-templates';
-import { RobotTimeline } from './robot-timeline';
+import { RobotTimeline, type CameraState, type Track } from './robot-timeline';
+import type { AgentSceneSpec } from './agent-scenespec';
+import type { PhysicsIR } from './physics-ir';
+import type { URDFJoint, URDFLink, URDFMaterial, URDFRobot } from './urdf-loader';
+
+type SerializedURDF = Pick<URDFRobot, 'name' | 'rootLink'> & {
+  links: Array<[string, URDFLink]>;
+  joints: Array<[string, URDFJoint]>;
+  materials: Array<[string, URDFMaterial]>;
+};
 
 export interface RobomoProject {
   version: string;
+  urdf?: SerializedURDF;
+  agentSceneSpec?: AgentSceneSpec;
+  physicsIR?: PhysicsIR;
+  cameraState?: CameraState;
   meta: {
     name: string;
     createdAt: string;
@@ -25,21 +38,7 @@ export interface RobomoProject {
   timeline: {
     duration: number;
     fps: number;
-    tracks: Array<{
-      id: string;
-      type: string;
-      name: string;
-      targetJoint?: string;
-      color: string;
-      keyframes: Array<{
-        id: string;
-        time: number;
-        value: any;
-        easing: string;
-      }>;
-      enabled: boolean;
-      locked: boolean;
-    }>;
+    tracks: Array<Omit<Track, 'targetId'> & { targetId?: string; targetJoint?: string }>;
   };
   effects: TemplateEffect[];
   exportSettings: {
@@ -76,8 +75,20 @@ export function serializeProject(
   exportSettings: any,
   uiMode: 'simple' | 'pro',
   currentTime: number,
+  extras?: { urdf: URDFRobot | null; agentSceneSpec: AgentSceneSpec | null; physicsIR: PhysicsIR; cameraState: CameraState },
 ): RobomoProject {
+  const urdf = extras?.urdf;
   return {
+    urdf: urdf ? {
+      name: urdf.name,
+      rootLink: urdf.rootLink,
+      links: [...urdf.links],
+      joints: [...urdf.joints],
+      materials: [...urdf.materials],
+    } : undefined,
+    agentSceneSpec: extras?.agentSceneSpec ?? undefined,
+    physicsIR: extras?.physicsIR,
+    cameraState: extras?.cameraState,
     version: '1.0',
     meta: {
       name,
@@ -96,21 +107,7 @@ export function serializeProject(
     timeline: {
       duration: timeline.duration,
       fps: timeline.fps,
-      tracks: timeline.tracks.map(t => ({
-        id: t.id,
-        type: t.type,
-        name: t.name,
-        targetJoint: (t as any).targetJoint,
-        color: t.color || '#4f8cff',
-        keyframes: t.keyframes.map(kf => ({
-          id: kf.id,
-          time: kf.time,
-          value: kf.value,
-          easing: kf.easing,
-        })),
-        enabled: t.enabled,
-        locked: t.locked,
-      })),
+      tracks: timeline.tracks,
     },
     effects,
     exportSettings,
@@ -132,14 +129,29 @@ export function deserializeProject(data: RobomoProject): {
   uiMode: 'simple' | 'pro';
   currentTime: number;
   meta: RobomoProject['meta'];
+  urdf: URDFRobot | null;
+  agentSceneSpec: AgentSceneSpec | null;
+  physicsIR?: PhysicsIR;
+  cameraState?: CameraState;
 } {
   const timeline = new RobotTimeline('loaded-timeline');
   timeline.duration = data.timeline.duration;
   timeline.fps = data.timeline.fps;
-  timeline.tracks = data.timeline.tracks as any;
+  timeline.tracks = data.timeline.tracks.map(track => ({
+    ...track, targetId: track.targetId ?? track.targetJoint ?? track.name,
+  }));
 
   return {
     robot: data.robot.config,
+    agentSceneSpec: data.agentSceneSpec ?? null,
+    physicsIR: data.physicsIR,
+    cameraState: data.cameraState,
+    urdf: data.urdf ? {
+      ...data.urdf,
+      links: new Map(data.urdf.links),
+      joints: new Map(data.urdf.joints),
+      materials: new Map(data.urdf.materials),
+    } : null,
     jointState: data.robot.jointState,
     timeline,
     sceneObjects: data.scene.objects,
@@ -167,22 +179,14 @@ export function downloadProject(project: RobomoProject, filename?: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+export function validateProjectFile(value: unknown): RobomoProject {
+  const data = value as RobomoProject;
+  if (!data?.version || !data.robot?.config || !Array.isArray(data.timeline?.tracks) || !data.scene) {
+    throw new Error('无效的 RoboMo 项目文件');
+  }
+  return data;
+}
+
 export async function loadProjectFile(file: File): Promise<RobomoProject> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        const data = JSON.parse(e.target?.result as string);
-        if (!data.version || !data.robot || !data.timeline) {
-          reject(new Error('无效的 RoboMo 项目文件'));
-          return;
-        }
-        resolve(data as RobomoProject);
-      } catch (err) {
-        reject(err);
-      }
-    };
-    reader.onerror = () => reject(new Error('文件读取失败'));
-    reader.readAsText(file);
-  });
+  return validateProjectFile(JSON.parse(await file.text()));
 }

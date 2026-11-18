@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Target, AlertTriangle, Zap, MonitorPlay, Layers, Move3d, Video } from 'lucide-react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -6,9 +6,9 @@ import { useAppStore } from '../store';
 import { buildRobotArm, applyJointAngles, type RobotRig3D } from '../robot/robot-model';
 import { buildURDFRobot, loadURDFMeshGeometries, setURDFJointAngle, type URDFRig } from '../robot/urdf-loader';
 import { initPhysics, stepPhysics, createGround, createPickableObject, disposePhysics, getPhysicsWorld } from '../robot/physics-engine';
-import { getCachedGLTF, type GLTFModelInfo } from '../robot/gltf-loader';
+import { getCachedGLTF, getCachedArticulated, setArticulatedJointValues, type GLTFModelInfo } from '../robot/gltf-loader';
 import { getPresetById, applyEnvironmentPreset, environmentPresets } from '../robot/environment-presets';
-import type { CameraState } from '../robot/robot-timeline';
+import { sampleRootMotion, type CameraState } from '../robot/robot-timeline';
 import { createThreeMesh, updateMeshFromObject } from '../scene/scene-manager';
 import { buildColliderVisualization, createColliderMesh } from '../robot/collider-visualization';
 import { computeGraspQuality, type GraspQualityResult } from '../robot/grasp-quality';
@@ -17,33 +17,18 @@ import { PHYSICS_LEVELS } from '../robot/physics-ir';
 
 // ===== 工具函数 =====
 
-/** 整机根运动（object 轨道，targetId = __root__）：让机器人在不弯曲腿部的情况下整体升降/平移/转身 */
-interface RootMotion { x: number; y: number; z: number; yaw: number }
-
-function sampleRootMotion(timeline: { tracks: any[] }, time: number): RootMotion | null {
-  const track = timeline.tracks.find(t => t.type === 'object' && t.targetId === '__root__');
-  if (!track || !track.enabled || !track.keyframes?.length) return null;
-  const kfs = track.keyframes as Array<{ time: number; value: Partial<RootMotion> }>;
-  const at = (k: { value: Partial<RootMotion> }): RootMotion => ({
-    x: k.value.x ?? 0, y: k.value.y ?? 0, z: k.value.z ?? 0, yaw: k.value.yaw ?? 0,
-  });
-  if (time <= kfs[0].time) return at(kfs[0]);
-  if (time >= kfs[kfs.length - 1].time) return at(kfs[kfs.length - 1]);
-  let i = 0;
-  while (i < kfs.length - 1 && kfs[i + 1].time <= time) i++;
-  const a = kfs[i];
-  const b = kfs[i + 1];
-  const span = b.time - a.time || 1;
-  let t = (time - a.time) / span;
-  t = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const va = at(a);
-  const vb = at(b);
-  return {
-    x: va.x + (vb.x - va.x) * t,
-    y: va.y + (vb.y - va.y) * t,
-    z: va.z + (vb.z - va.z) * t,
-    yaw: va.yaw + (vb.yaw - va.yaw) * t,
-  };
+/**
+ * 时间线给的是角度（工作台约定：prismatic 也按度存），
+ * 铰接资产要米/弧度，所以统一 ×π/180 再写进节点。
+ */
+function applyArticulatedFromJointState(jointState: Record<string, number>) {
+  const cached = getCachedArticulated();
+  if (!cached) return;
+  const values: Record<string, number> = {};
+  for (const joint of cached.rig.joints) {
+    values[joint.name] = (jointState[joint.name] ?? 0) * Math.PI / 180;
+  }
+  setArticulatedJointValues(values);
 }
 
 /**
@@ -445,6 +430,7 @@ export function Viewport({ canvasRef }: ViewportProps) {
       if (!containerRef.current || !renderer || !camera) return;
       const w = containerRef.current.clientWidth;
       const h = containerRef.current.clientHeight;
+      renderer.setPixelRatio(1);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -459,11 +445,12 @@ export function Viewport({ canvasRef }: ViewportProps) {
       lastTimeRef.current = t;
       const s = useAppStore.getState(); // 每帧读取最新状态（特效/物理等级等）
 
-      // 播放控制
-      if (isPlaying) {
-        const newTime = s.currentTime + dt * playSpeed;
+      // 播放控制（必须读 s 里的最新值：这个 animate 挂在空依赖 effect 上，
+      // 直接用外层 isPlaying/playSpeed/loopPlay 会永远拿到首帧的 false/1/false）
+      if (s.isPlaying) {
+        const newTime = s.currentTime + dt * s.playSpeed;
         if (newTime >= s.timeline.duration) {
-          if (loopPlay) {
+          if (s.loopPlay) {
             setTime(0);
           } else {
             setTime(s.timeline.duration);
@@ -984,7 +971,7 @@ export function Viewport({ canvasRef }: ViewportProps) {
       urdfRigRef.current = urdfRig;
       rigRef.current = null;
       // 调整相机距离
-      if (cameraRef.current && controlsRef.current) {
+      if (cameraRef.current && controlsRef.current && !useAppStore.getState().timeline.getCameraStateAtTime(0)) {
         const size = new THREE.Vector3();
         box.getSize(size);
         const maxDim = Math.max(size.x, size.y, size.z);
@@ -1039,6 +1026,7 @@ export function Viewport({ canvasRef }: ViewportProps) {
         setURDFJointAngle(urdfRigRef.current, name, (jointState[name] ?? 0) * Math.PI / 180);
       }
     }
+    applyArticulatedFromJointState(jointState);
   }, [jointState]);
 
   // IK 目标点更新
@@ -1235,17 +1223,33 @@ export function Viewport({ canvasRef }: ViewportProps) {
     }
   }, [environmentPreset]);
 
-  // 相机同步到 store
+  // Apply timeline camera on seek/import. Manual orbit updates the camera only
+  // when there is no animated camera at the current playhead.
+  const cameraTimeline = useAppStore(s => s.timeline);
+  const sampledCamera = useMemo(() => cameraTimeline.getCameraStateAtTime(currentTime), [cameraTimeline, currentTime]);
+  const animatedCamera = sampledCamera !== null;
   useEffect(() => {
-    if (!controlsRef.current || !cameraRef.current || isDragging) return;
+    const camera = cameraRef.current;
+    const controls = controlsRef.current;
+    if (!camera || !controls || !sampledCamera || isDragging) return;
+    camera.position.set(...sampledCamera.position);
+    camera.up.set(...(sampledCamera.up ?? [0, 1, 0]));
+    camera.fov = sampledCamera.fov;
+    camera.updateProjectionMatrix();
+    controls.target.set(...sampledCamera.target);
+    controls.update();
+  }, [sampledCamera, isDragging]);
+
+  useEffect(() => {
     const cam = cameraRef.current;
     const controls = controlsRef.current;
+    if (!cam || !controls || animatedCamera || isDragging) return;
     setCamera({
-      position: [cam.position.x, cam.position.y, cam.position.z],
-      target: [controls.target.x, controls.target.y, controls.target.z],
+      position: cam.position.toArray(),
+      target: controls.target.toArray(),
       fov: cam.fov,
     });
-  }, [cameraState.position[0], isDragging, setCamera]);
+  }, [cameraState.position[0], animatedCamera, isDragging, setCamera]);
 
   // 播放状态变化时清除轨迹
   useEffect(() => {
@@ -1413,6 +1417,9 @@ export function Viewport({ canvasRef }: ViewportProps) {
       const prevPos = camera.position.clone();
       const prevTarget = controlsRef.current?.target.clone() || new THREE.Vector3();
       const prevFov = camera.fov;
+      const prevPixelRatio = renderer.getPixelRatio();
+      const prevRotation = camera.quaternion.clone();
+      const prevUp = camera.up.clone();
       const prevRootPos = robotGroupRef.current?.position.clone();
       const prevRootYaw = robotGroupRef.current?.rotation.y ?? 0;
 
@@ -1424,10 +1431,12 @@ export function Viewport({ canvasRef }: ViewportProps) {
       }
 
       // 设置导出分辨率
+      renderer.setPixelRatio(1);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.position.set(cam.position[0], cam.position[1], cam.position[2]);
       if (controlsRef.current) controlsRef.current.target.set(cam.target[0], cam.target[1], cam.target[2]);
+      camera.up.set(...(cam.up ?? [0, 1, 0]));
       camera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
       camera.fov = cam.fov ?? 45;
       camera.updateProjectionMatrix();
@@ -1440,13 +1449,17 @@ export function Viewport({ canvasRef }: ViewportProps) {
           setURDFJointAngle(urdfRigRef.current, name, (js[name] ?? 0) * Math.PI / 180);
         }
       }
+      applyArticulatedFromJointState(js);
 
       renderer.render(scene, camera);
       const dataUrl = renderer.domElement.toDataURL('image/png');
 
       // 恢复
+      renderer.setPixelRatio(prevPixelRatio);
       renderer.setSize(prevSize.x, prevSize.y, false);
       camera.position.copy(prevPos);
+      camera.quaternion.copy(prevRotation);
+      camera.up.copy(prevUp);
       if (controlsRef.current) controlsRef.current.target.copy(prevTarget);
       camera.fov = prevFov;
       camera.aspect = prevSize.x / prevSize.y;
