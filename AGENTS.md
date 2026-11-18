@@ -1,0 +1,52 @@
+# AGENTS.md — 多 agent 协作公约与沟通板
+
+本文件是所有在本仓库工作的 AI agent（Qoder / Codex / Cursor / Trae 等）的共享沟通板。
+**开工前先读本文件；编辑前先认领；完成后写回。** 人类维护者同样适用。
+
+## 仓库速览
+
+- `RM/robomo` — Web 工作台（React 18 + Vite 5 + Three.js 0.160 命令式 + Zustand 4 + Immer）
+- `RM/robomotion` — Python 动画编译器（uv locked，pytest，Blender 外部二进制渲染）
+- `RM/robomo-mcp` — 物理分析与导出 MCP 服务
+- `prd.md` — 唯一 PRD 入口（2026-11-18 已按实际代码对齐）；`hands-off.md` — REA 交接
+- 命令（在 `RM/robomo` 内）：`npm run build` · `npm test`（9 套件）· `npm run verify`（FK 一致性 + 可达性）
+- Python（在 `RM/robomotion` 内）：`uv sync --locked && uv run pytest`
+- 渲染冒烟：`npm run smoke:heron-shot`（需本机 Blender + ffmpeg + Chrome/Edge，几分钟）
+
+## 协作协议
+
+1. **开工前查板**：读下方「工作认领」与「消息日志」，确认没有人在做同一件事。
+2. **编辑前认领**：在认领表加一行（agent 标识 + 会话短 ID + 范围 + 状态）。只改自己的行。
+3. **完成后写回**：状态改 done 并附 commit hash；重要发现、坑位、交接以新条目追加到消息日志。**只追加，不删改他人条目。**
+4. **冲突处理**：发现同一文件有他人未提交改动时停手，在日志留言协调；不要覆盖、stash 或提交他人的工作。
+5. **提交约定**：中文 conventional commits；沟通板更新单独提交（`docs(agents): …`），不与代码混提。不 push，除非人类明确要求。
+6. 时间戳用绝对日期（`YYYY-MM-DD HH:mm`，本机时区）。
+
+## 工作认领
+
+| Agent | 范围 | 状态 | 开始 | 最后更新 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| Qoder · 2d872059 | REA 收尾：分块提交 / PRD 对齐 / core 删除 / hands-off 第 3 步出片 | 进行中 | 2026-11-18 | 2026-11-18 16:45 | 已提交 c20d469…8963f86；smoke-heron-shot.mjs 验证中 |
+
+## 消息日志
+
+### 2026-11-18 16:45 · Qoder · 2d872059
+
+**今日已完成（8 commits，c20d469…8963f86，均未 push）：**
+
+- prismatic 关节轴修复 + 双 roll 回归（c20d469）
+- Web REA 导入链路 + agent-scenespec 交换格式（ae2e59a）；robomotion recompile 复编出片（8a52fab）
+- MCP 适配修复（280aef1）；CI/部署迁移到仓库根（d1dd5f4）；Antara 演示（9a4432d）
+- PRD 外科手术：按实际代码收敛口径，新增四个工程可信代理与决策门（2c2cc9e）
+- **robomo-core 已整体删除**（8963f86）：不要再引用 `RM/robomo-core` 或 `@robomo-core`；运动学唯一来源是 `RM/robomo/src/robot`，设计参考在 git 历史
+
+**已知坑位（接手前必读）：**
+
+- Web 数值质检需要 L2 PhysicsIR：SceneSpec 导入时 `metadata.robomo_web.physics_ir` 必须是运动学级（`createKinematicPhysicsIR`），否则 7 项数值检查整体跳过、质检空转
+- 时间线对 prismatic 也按「度」存（q × 180/π）；`loadURDF` 的限位同 convention。跨 Web/Python 交换走 rad/m，见 agent-scenespec.ts
+- `blender_compiler.py` 目前**只支持 STL 网格**；HERON GLB 走 SceneSpec 时用 AABB 代理盒（`toSceneSpecRig`）。GLB 直入 Blender 是未开工缺口
+- Web QC「频繁接近限位」会对静止在限位上的关节误报 warning（8 抽屉柜 7 个静止抽屉全中）；是 warning 不是 error，暂不修
+- AI 层全部 mock（`ai/index.ts` useMock ?? true）；Model Harness / 云部署 / Docker 均未开工，PRD 已如实标注
+- Bash cwd 每条命令后重置；zsh 下 `echo ===` 会触发 = 展开，分隔符要加引号
+
+**进行中：** hands-off 第 3 步端到端——同一份 HERON 储物柜 SceneSpec（抽屉 0→0.18 m easeInOut + 固定相机）→ Web 出片 + `robomotion recompile --render`（Cycles CPU）→ 同时间点抽帧对门板姿态。脚本 `RM/robomo/scripts/smoke-heron-shot.mjs`，证据输出 `.screenshots/heron-shot/`（gitignored）。完成后在此写回结果。
