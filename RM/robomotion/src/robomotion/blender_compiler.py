@@ -28,7 +28,10 @@ import math
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from urllib.request import url2pathname
 
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector
@@ -167,15 +170,38 @@ def _material_for(visual):
     return material
 
 
-def _create_primitive(visual, object_name):
+def _mesh_path(uri, asset):
+    parsed = urlsplit(uri)
+    if parsed.scheme == "file":
+        return Path(url2pathname(parsed.path)).resolve(strict=True)
+    if parsed.scheme not in {"", "package"}:
+        raise ValueError("Unsupported Blender mesh reference: " + uri)
+    reference = Path(unquote(
+        (parsed.netloc + parsed.path) if parsed.scheme == "package" else parsed.path
+    ))
+    if reference.is_absolute():
+        return reference.resolve(strict=True)
+    root = _pick(_pick(asset, "metadata", default={}), "asset_root", default=None)
+    if root:
+        return (Path(root) / reference).resolve(strict=True)
+    source = urlsplit(_pick(asset, "source_uri", default=""))
+    if source.scheme == "file":
+        parent = Path(url2pathname(source.path)).parent
+        for directory in (parent, *parent.parents):
+            candidate = directory / reference
+            if candidate.is_file():
+                return candidate
+    raise FileNotFoundError("Cannot resolve mesh %r; recompile with --asset-root" % uri)
+
+
+def _create_visual(visual, object_name, asset):
     kind = str(_pick(visual, "kind", "geometry_type", "type", default=""))
     if kind == "box":
         size = _vector(_pick(visual, "box_size_m", "size", "dimensions"), 3,
                        (1.0, 1.0, 1.0))
         bpy.ops.mesh.primitive_cube_add(size=1.0)
         item = bpy.context.object
-        item.dimensions = size
-        bpy.context.view_layer.update()
+        item.data.transform(Matrix.Diagonal((*size, 1.0)))
     elif kind == "cylinder":
         radius = float(_pick(visual, "cylinder_radius_m", "radius", default=0.5))
         length = float(_pick(visual, "cylinder_length_m", "length", "depth", default=1.0))
@@ -185,8 +211,19 @@ def _create_primitive(visual, object_name):
         radius = float(_pick(visual, "sphere_radius_m", "radius", default=0.5))
         bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=radius)
         item = bpy.context.object
+    elif kind == "mesh":
+        path = _mesh_path(_pick(visual, "mesh_uri"), asset)
+        if path.suffix.lower() != ".stl":
+            raise ValueError("Blender SceneSpec currently supports STL meshes: " + str(path))
+        if bpy.app.version >= (4, 1, 0):
+            bpy.ops.wm.stl_import(filepath=str(path), forward_axis="Y", up_axis="Z")
+        else:
+            bpy.ops.import_mesh.stl(filepath=str(path), axis_forward="Y", axis_up="Z")
+        item = bpy.context.object
+        scale = _vector(_pick(visual, "mesh_scale"), 3, (1.0, 1.0, 1.0))
+        item.data.transform(Matrix.Diagonal((*scale, 1.0)))
     else:
-        print("RoboMotion: unsupported non-primitive visual", object_name, kind)
+        print("RoboMotion: unsupported visual", object_name, kind)
         return None
     item.name = object_name
     item.data.name = object_name + "__mesh"
@@ -194,14 +231,14 @@ def _create_primitive(visual, object_name):
     return item
 
 
-def _create_link_visuals(links, link_objects):
+def _create_link_visuals(links, link_objects, asset):
     for link in links:
         link_name = str(_pick(link, "name", default="unnamed_link"))
         parent = link_objects[link_name]
         for index, visual in enumerate(_pick(link, "visuals", default=[]) or []):
             visual_name = _pick(visual, "name", default=str(index))
             object_name = "V__" + _safe_name(link_name) + "__" + _safe_name(visual_name)
-            item = _create_primitive(visual, object_name)
+            item = _create_visual(visual, object_name, asset)
             if item is None:
                 continue
             item.parent = parent
@@ -235,13 +272,26 @@ def _create_rig(spec):
         for name in link_names
     }
     world_root = _new_empty("WORLD__SCENE", matrix=_world_conversion(spec))
+    robot_root = _new_empty("WORLD__ROBOT", parent=world_root)
+    root_trajectory = _pick(
+        _pick(_pick(spec, "metadata", default={}), "robomo_web", default={}),
+        "root_trajectory", default=[],
+    )
+    fps = float(_pick(spec, "fps", default=24.0))
+    for sample in root_trajectory:
+        frame = int(round(sample["time_seconds"] * fps)) + 1
+        robot_root.location = sample["position_m"]
+        robot_root.rotation_euler.z = sample["yaw_rad"]
+        robot_root.keyframe_insert(data_path="location", frame=frame)
+        robot_root.keyframe_insert(data_path="rotation_euler", index=2, frame=frame)
+    _set_linear_interpolation(robot_root)
     children = {
         str(_pick(joint, "child", "child_link", default=""))
         for joint in joints
     }
     for name, item in link_objects.items():
         if name not in children:
-            item.parent = world_root
+            item.parent = robot_root
             item.matrix_parent_inverse = Matrix.Identity(4)
             item.matrix_basis = Matrix.Identity(4)
 
@@ -273,7 +323,7 @@ def _create_rig(spec):
         motion["robomotion_joint_type"] = joint_type
         motion_nodes[name] = (motion, joint_type)
 
-    _create_link_visuals(links, link_objects)
+    _create_link_visuals(links, link_objects, _pick(spec, "asset", default={}))
     return motion_nodes
 
 
@@ -436,10 +486,16 @@ def _configure_scene(spec, maximum_frame):
     elif isinstance(resolution, dict):
         scene.render.resolution_x = int(_pick(resolution, "width", "x", default=1280))
         scene.render.resolution_y = int(_pick(resolution, "height", "y", default=720))
-    try:
-        scene.render.engine = "BLENDER_EEVEE_NEXT"
-    except TypeError:
-        scene.render.engine = "BLENDER_EEVEE"
+    render_engine = _pick(metadata, "render_engine", default=os.environ.get("ROBOMOTION_RENDER_ENGINE"))
+    if render_engine == "CYCLES":
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = int(_pick(metadata, "render_samples", default=16))
+    else:
+        try:
+            scene.render.engine = "BLENDER_EEVEE_NEXT"
+        except TypeError:
+            scene.render.engine = "BLENDER_EEVEE"
     scene.render.image_settings.file_format = "PNG"
     scene.render.film_transparent = False
     scene.world.color = (0.025, 0.03, 0.04)
@@ -461,13 +517,32 @@ def _configure_render(scene, path):
     destination.parent.mkdir(parents=True, exist_ok=True)
     scene.render.filepath = str(destination)
     if destination.suffix.lower() in {".mp4", ".mov"}:
-        scene.render.image_settings.file_format = "FFMPEG"
+        if hasattr(scene.render.image_settings, "media_type"):
+            scene.render.image_settings.media_type = "VIDEO"
+        else:
+            scene.render.image_settings.file_format = "FFMPEG"
         scene.render.ffmpeg.format = (
             "MPEG4" if destination.suffix.lower() == ".mp4" else "QUICKTIME"
         )
         scene.render.ffmpeg.codec = "H264"
     else:
         scene.render.image_settings.file_format = "PNG"
+    return destination
+
+
+def _render_video(scene, destination):
+    with tempfile.TemporaryDirectory(
+        prefix=".robomotion-render-", dir=destination.parent
+    ) as folder:
+        scene.render.filepath = str(Path(folder) / "video")
+        try:
+            bpy.ops.render.render(animation=True)
+            files = list(Path(folder).glob("*" + destination.suffix.lower()))
+            if len(files) != 1 or files[0].stat().st_size == 0:
+                raise RuntimeError("Blender did not produce exactly one video")
+            files[0].replace(destination)
+        finally:
+            scene.render.filepath = str(destination)
 
 
 def main():
@@ -496,12 +571,14 @@ def main():
     scene["robomotion_runtime_spec_sha256"] = actual_sha256
     if args.render:
         render_path = args.render_path or str(Path(args.output).with_suffix(".mp4"))
-        _configure_render(scene, render_path)
+        render_destination = _configure_render(scene, render_path)
     output = Path(args.output).expanduser().resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(output))
     if args.render:
-        if scene.frame_end > scene.frame_start:
+        if render_destination.suffix.lower() in {".mp4", ".mov"}:
+            _render_video(scene, render_destination)
+        elif scene.frame_end > scene.frame_start:
             bpy.ops.render.render(animation=True)
         else:
             bpy.ops.render.render(write_still=True)

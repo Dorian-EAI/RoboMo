@@ -10,7 +10,9 @@ from robomotion.agent import RoboMotionAgent
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
 
-def test_agent_end_to_end(tmp_path: Path) -> None:
+def test_agent_end_to_end(tmp_path: Path, monkeypatch) -> None:
+    # Rendering is exercised separately with a short CPU scene.
+    monkeypatch.setattr("robomotion.agent.find_blender_windows", lambda: None)
     agent = RoboMotionAgent(runs_root=tmp_path / "runs")
     submitted = agent.submit(
         "机械臂转台旋转展示产品，推拉镜头，8秒",
@@ -36,10 +38,9 @@ def test_agent_end_to_end(tmp_path: Path) -> None:
     assert "最大速度" in result["qa_detail"]
     assert "最大加速度" in result["qa_detail"]
     assert "警告" in result["qa_detail"]
-    assert result["blender_status"] in ("skipped_no_blender", "completed", "not_requested")
-    if agent.blender_binary is None:
-        assert result["blender_status"] == "skipped_no_blender"
-        assert result["rendered_video"] is False
+    assert result["blender_status"] == "skipped_no_blender"
+    assert result["rendered_video"] is False
+    assert Path(result["output_dir"]).parent == tmp_path / "runs"
 
     artifact_names = [a["name"] for a in task["artifacts"]]
     for expected in (

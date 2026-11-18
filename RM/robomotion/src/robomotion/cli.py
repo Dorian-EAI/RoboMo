@@ -15,7 +15,8 @@ from . import __version__
 from .errors import RoboMotionError
 from .intent import BuildRequest, plan_prompt
 from .models import SceneSpec
-from .pipeline import build_from_files, build_scene
+from .pipeline import build_from_files, build_scene, compile_scene_spec
+from .scene_io import load_scene_spec, validate_scene_spec
 from .urdf import parse_urdf
 
 
@@ -60,6 +61,11 @@ def _parser() -> argparse.ArgumentParser:
     build.add_argument("--urdf", required=True, type=Path)
     build.add_argument("--request", required=True, type=Path)
     _add_runtime_options(build)
+
+    recompile = commands.add_parser("recompile", help="Build a SceneSpec edited in RoboMo Web")
+    recompile.add_argument("--scene-spec", required=True, type=Path)
+    recompile.add_argument("--asset-root", type=Path, help="Directory for relative mesh references")
+    _add_runtime_options(recompile)
 
     prompt = commands.add_parser(
         "prompt",
@@ -114,6 +120,22 @@ def _command_prompt(args: argparse.Namespace) -> int:
     return 0 if result.qa_passed else 2
 
 
+def _command_recompile(args: argparse.Namespace) -> int:
+    source = args.scene_spec.resolve()
+    spec = load_scene_spec(source)
+    validation = validate_scene_spec(spec)
+    if validation.errors:
+        raise ValueError("; ".join(validation.errors))
+    if args.asset_root is not None:
+        asset_root = args.asset_root.resolve(strict=True)
+        if not asset_root.is_dir():
+            raise ValueError("--asset-root must be a directory")
+        spec.asset.metadata = {**spec.asset.metadata, "asset_root": str(asset_root)}
+    result = compile_scene_spec(spec, args.out, scene_source=source, **_runtime_kwargs(args))
+    print(_json(result.as_dict()))
+    return 0 if result.qa_passed else 2
+
+
 def _command_inspect(args: argparse.Namespace) -> int:
     parsed = parse_urdf(args.urdf)
     if args.full:
@@ -155,6 +177,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "build":
             return _command_build(args)
+        if args.command == "recompile":
+            return _command_recompile(args)
         if args.command == "prompt":
             return _command_prompt(args)
         if args.command == "inspect-urdf":

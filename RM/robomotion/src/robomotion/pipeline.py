@@ -151,6 +151,8 @@ def _run_blender(
     command = [
         str(binary),
         "--background",
+        "--python-exit-code",
+        "1",
         "--python",
         str(script_path),
         "--",
@@ -192,24 +194,19 @@ def _run_blender(
 def _manifest(
     *,
     spec: SceneSpec,
-    urdf_path: Path,
+    urdf_path: Path | None,
     request_source: Path | None,
+    scene_source: Path | None,
     artifacts: list[Path],
     qa_passed: bool,
     blender_status: str,
     blender_binary: Path | None,
 ) -> dict[str, Any]:
-    inputs: dict[str, Any] = {
-        "urdf": {
-            "path": str(urdf_path),
-            "sha256": sha256_file(urdf_path),
-        }
+    input_paths = {"urdf": urdf_path, "request": request_source, "scene_spec": scene_source}
+    inputs = {
+        name: {"path": str(path), "sha256": sha256_file(path)}
+        for name, path in input_paths.items() if path is not None
     }
-    if request_source is not None:
-        inputs["request"] = {
-            "path": str(request_source),
-            "sha256": sha256_file(request_source),
-        }
     return {
         "manifest_version": "1.0.0",
         "compiler": {"name": "robomotion-agent", "version": __version__},
@@ -239,21 +236,12 @@ def build_scene(
     render: bool = False,
     render_path: str | Path | None = None,
     approximate_collisions: bool = False,
+    allow_render_failure: bool = False,
 ) -> BuildArtifacts:
     """Compile one URDF and request into deterministic scene artifacts."""
 
     source_urdf = Path(urdf_path).resolve()
     source_request = Path(request_source).resolve() if request_source is not None else None
-    destination = Path(output_dir).resolve()
-    destination.mkdir(parents=True, exist_ok=True)
-    if render:
-        run_blender = True
-    resolved_render_path = (
-        Path(render_path).resolve()
-        if render_path is not None
-        else destination / "preview.mp4"
-    )
-
     parsed = parse_urdf(source_urdf)
     if source_request is not None:
         request = _tag_request(request, request_provenance(source_request))
@@ -334,6 +322,37 @@ def build_scene(
         },
     )
 
+    return compile_scene_spec(
+        spec, output_dir, urdf_path=source_urdf, request_source=source_request,
+        run_blender=run_blender, blender_binary=blender_binary, render=render,
+        render_path=render_path, approximate_collisions=approximate_collisions,
+        allow_render_failure=allow_render_failure,
+    )
+
+
+def compile_scene_spec(
+    spec: SceneSpec,
+    output_dir: str | Path,
+    *,
+    urdf_path: Path | None = None,
+    request_source: Path | None = None,
+    scene_source: Path | None = None,
+    run_blender: bool = False,
+    blender_binary: str | Path | None = None,
+    render: bool = False,
+    render_path: str | Path | None = None,
+    approximate_collisions: bool = False,
+    allow_render_failure: bool = False,
+) -> BuildArtifacts:
+    """Validate and compile an existing SceneSpec without regenerating its motion."""
+    destination = Path(output_dir).resolve()
+    destination.mkdir(parents=True, exist_ok=True)
+    resolved_render_path = (
+        Path(render_path).resolve() if render_path is not None else destination / "preview.mp4"
+    )
+    if scene_source and scene_source == destination / "scene_spec.json":
+        raise ValueError("Choose a different output directory from the input SceneSpec.")
+
     scene_spec_path = atomic_write_text(destination / "scene_spec.json", _pretty_json(spec))
     report = run_qa(spec, approximate_collisions=approximate_collisions)
     qa_report_path = atomic_write_text(destination / "qa_report.json", _pretty_json(report))
@@ -358,19 +377,22 @@ def build_scene(
     produced_render_path: Path | None = None
     log_path: Path | None = None
     blender_status = "not_requested" if report.passed else "blocked_by_qa"
-    if run_blender and report.passed:
+    if (run_blender or render) and report.passed:
         if resolved_blender is None:
             requested = f" at {blender_binary}" if blender_binary else ""
             raise CompilationError(f"Blender executable was not found{requested}")
-        blend_path, log_path, produced_render_path = _run_blender(
-            resolved_blender,
-            blender_script_path,
-            scene_spec_path,
-            destination,
-            render=render,
-            render_path=resolved_render_path,
-        )
-        blender_status = "completed"
+        try:
+            blend_path, log_path, produced_render_path = _run_blender(
+                resolved_blender, blender_script_path, scene_spec_path, destination,
+                render=render, render_path=resolved_render_path if render else None,
+            )
+            blender_status = "completed"
+        except CompilationError:
+            if not allow_render_failure:
+                raise
+            blender_status = "failed"
+            log_path = destination / "blender.log"
+            compile_blender_script(spec, blender_script_path, blend_path="scene.blend")
 
     artifact_paths = [scene_spec_path, qa_report_path, blender_script_path]
     if blend_path:
@@ -382,8 +404,9 @@ def build_scene(
     manifest_path = destination / "manifest.json"
     manifest_payload = _manifest(
         spec=spec,
-        urdf_path=source_urdf,
-        request_source=source_request,
+        urdf_path=urdf_path,
+        request_source=request_source,
+        scene_source=scene_source,
         artifacts=artifact_paths,
         qa_passed=report.passed,
         blender_status=blender_status,

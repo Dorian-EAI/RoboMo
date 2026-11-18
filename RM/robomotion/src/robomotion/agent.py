@@ -394,12 +394,12 @@ class RoboMotionAgent:
                 )
             task.updated_at = datetime.now(timezone.utc).isoformat()
             atomic_write_text(
-                task_run_dir(task) / "agent_state.json",
+                self._runs_root / task.task_id / "agent_state.json",
                 json.dumps(task.to_dict(), ensure_ascii=False, indent=2) + "\n",
             )
 
     def _execute(self, task: AgentTask) -> None:
-        run_dir = task_run_dir(task)
+        run_dir = self._runs_root / task.task_id
         try:
             run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -553,40 +553,22 @@ class RoboMotionAgent:
         run_dir: Path,
         use_blender: bool,
     ) -> BuildArtifacts:
-        try:
-            return build_scene(
-                task.urdf_path,
-                request,
-                run_dir,
-                run_blender=use_blender,
-                blender_binary=self._blender,
-                render=use_blender,
-                render_path=run_dir / "preview.mp4",
-            )
-        except Exception as exc:  # Blender failures degrade to script-only build
+        artifacts = build_scene(
+            task.urdf_path,
+            request,
+            run_dir,
+            run_blender=use_blender,
+            blender_binary=self._blender,
+            render=use_blender,
+            render_path=run_dir / "preview.mp4",
+            allow_render_failure=use_blender,
+        )
+        if artifacts.blender_status == "failed":
+            message = "Blender 渲染失败，已降级为脚本交付，请查看 blender.log"
             with self._lock:
-                task.warnings.append(f"Blender 渲染失败，已降级为脚本交付: {exc}")
-            self._log(
-                task,
-                TaskStatus.COMPILING,
-                "Blender 渲染失败，降级为脚本交付",
-                str(exc),
-            )
-            return build_scene(
-                task.urdf_path,
-                request,
-                run_dir,
-                run_blender=False,
-                render=False,
-            )
-
-
-def task_run_dir(task: AgentTask) -> Path:
-    return Path(task_urdf_root(task)) / task.task_id
-
-
-def task_urdf_root(task: AgentTask) -> Path:
-    return RUNS_ROOT
+                task.warnings.append(message)
+            self._log(task, TaskStatus.COMPILING, message)
+        return artifacts
 
 
 def _normalize_prompt(prompt: str, plan: AgentPlan) -> str:
@@ -656,6 +638,7 @@ def _artifact_entries(
     entries: list[dict[str, Any]] = []
     descriptions = {
         "preview.mp4": "渲染视频预览",
+        "blender.log": "Blender 执行日志",
         "build_scene.py": "Blender 自包含脚本（本地 Blender 可直接执行）",
         "scene_spec.json": "场景中间表示（来源可追溯）",
         "qa_report.json": "数值质检报告",

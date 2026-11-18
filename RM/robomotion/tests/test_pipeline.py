@@ -3,9 +3,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from robomotion.errors import CompilationError
 from robomotion.intent import BuildRequest, load_build_request
 from robomotion.models import Motion, MotionKind, SceneSpec, Shot, ShotKind
-from robomotion.pipeline import build_from_files, build_scene
+from robomotion.pipeline import build_from_files, build_scene, compile_scene_spec
+from robomotion.scene_io import load_scene_spec, save_scene_spec
 from robomotion.utils import sha256_file
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,3 +136,46 @@ def test_fixed_only_rig_builds_without_joint_trajectory(tmp_path: Path) -> None:
     assert result.qa_passed
     spec = SceneSpec.model_validate_json(result.scene_spec_path.read_text(encoding="utf-8"))
     assert spec.joint_trajectory is None
+
+
+def test_recompile_preserves_edited_scene_and_records_its_input(tmp_path: Path) -> None:
+    original = build_from_files(
+        ROOT / "examples" / "demo_robot.urdf",
+        ROOT / "examples" / "demo_request.json",
+        tmp_path / "source",
+    )
+    spec = load_scene_spec(original.scene_spec_path)
+    assert spec.joint_trajectory is not None
+    for sample in spec.joint_trajectory.samples:
+        sample.positions["shoulder_joint"] += 0.005
+    edited = save_scene_spec(spec, tmp_path / "edited.scenespec.json")
+
+    result = compile_scene_spec(
+        load_scene_spec(edited), tmp_path / "compiled", scene_source=edited,
+    )
+
+    assert result.qa_passed
+    assert load_scene_spec(result.scene_spec_path) == spec
+    manifest = json.loads(result.manifest_path.read_text())
+    assert manifest["inputs"]["scene_spec"]["sha256"] == sha256_file(edited)
+
+
+def test_render_failure_retains_script_and_marks_manifest(tmp_path: Path, monkeypatch) -> None:
+    def render_failure(*args, **kwargs):
+        raise CompilationError("simulated Blender failure")
+
+    monkeypatch.setattr("robomotion.pipeline.find_blender_binary", lambda _: Path("blender"))
+    monkeypatch.setattr("robomotion.pipeline._run_blender", render_failure)
+    result = build_from_files(
+        ROOT / "examples" / "demo_robot.urdf",
+        ROOT / "examples" / "demo_request.json",
+        tmp_path,
+        render=True,
+        allow_render_failure=True,
+    )
+
+    assert result.qa_passed
+    assert result.blender_status == "failed"
+    assert result.render_path is None
+    assert "DEFAULT_RENDER = False" in result.blender_script_path.read_text()
+    assert json.loads(result.manifest_path.read_text())["blender"]["status"] == "failed"
