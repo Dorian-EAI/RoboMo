@@ -54,6 +54,11 @@ TS
 1. **导入一个资产。** 优先用一份可公开下载的 USDCraft 样件验证关节语义和物理字段，或用最小 URDF 固定回归数据。归一化长度与角度单位、父子链、枢轴、轴向和限位。`PhysicsIR` 记录质量、惯量、碰撞体和来源，保留缺失字段的状态。HERON GLB 可作为额外的运动学测试输入。[SceneSpec PRD](prd.md#53-scenespec-数据模型) · [Python SceneSpec](RM/robomotion/src/robomotion/models.py#L753) · [Web 交换格式](RM/robomo/src/robot/agent-scenespec.ts#L42) · [PhysicsIR](RM/robomo/src/robot/physics-ir.ts#L44)
 2. **跑通一次交互。** 在小场景里做同一条开门或拉抽屉轨迹。验收 Web 与 Python 在闭合、中间、限位三处的姿态一致，运动包络没有非预期碰撞，机器人能接近并够到把手。需要动力学时再验证接触和稳定性，记录引擎、测试条件与结果。
 3. **从同一状态导出镜头。** 复用关节轨迹和 `camera_trajectory` 输出原始视频。后续加入 Atlas 背景或 Cosmos 增强时，用同一帧号比较门板姿态、手爪位置和接触时序。候选动作预测和房间批量生成放到这个用例验收后。
+   - **2026-11-18 验收通过**：`npm run smoke:heron-shot`（[smoke-heron-shot.mjs](RM/robomo/scripts/smoke-heron-shot.mjs)）。同一份 HERON 储物柜 SceneSpec（`drawer_r1c1_slide` 0→0.18 m、2 s @ 12 fps、easeInOut、固定相机）喂两侧。
+     - Web：Three.js WebGL（SwiftShader）离线逐帧导出 1920×1080 h264 60 帧；数值质检 24 过 / 8 警 / 0 错（L2 运动学 PhysicsIR；警告为静止抽屉的「频繁接近限位」误报）。
+     - Python：`robomotion recompile --render` → Blender Cycles CPU 16 samples、640×360 h264 25 帧，QA 通过（GLB 源缺速度/加速度/jerk 限位，如实记警告）。
+     - 同时间点 t=0/1/2 s 抽帧（Web n0/n30/n59，Blender n0/n12/n24）：抽屉姿态两侧一致，闭→半开 0.09 m→全开 0.18 m；FK 一致性 1e-9（`npm run verify:assets`）。证据在 `.screenshots/heron-shot/`（gitignored）：scene_spec.json、两侧视频、web-qa.json、blender/qa_report.json、6 张帧图、summary.json。
+     - 已知缺口：① Web 从零构造的 spec 缺 Python 必填字段（source_sha256/provenance、rig 身份、limit 单位、intent.prompt），冒烟在脚本侧补齐，产品侧导出对齐未开工；② 抽屉姿态一致但两侧相机构图不同（Web 裁顶、Blender 见顶面），跨引擎相机像素级对齐未验证；③ Blender 仅 STL/AABB 代理盒，GLB 直入未开工。
 
 ## 本机证据索引
 
