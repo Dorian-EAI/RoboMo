@@ -24,13 +24,13 @@ RoboMo 是**机器人关节级运动预演 + 物理理解 + 工程可信出片�
 
 导入机器人模型（URDF / Meshy 生成 / 自建），选宣发模板，调几个关键帧，系统自动补全物理属性、推断功能语义、运行全链路质检，几分钟输出工程可信的宣发视频。
 
-**核心定位升级**：从"AI 视频工具"升级为"机器人内容生产的操作系统"，并明确**先开源、后商业化**——核心引擎与工作台全栈开源（Apache-2.0），以 SceneSpec 中间格式争夺机器人内容的事实标准地位；托管渲染、企业支持等能力作为未来可选的增值路径。
+**核心定位升级**：从"AI 视频工具"升级为"机器人内容生产的编排层"，并明确**先开源、后商业化**——核心引擎与工作台全栈开源（Apache-2.0）；SceneSpec 交换格式（agent-scenespec，schema 1.0.0）已打通 Web↔Python↔Blender 回编回环，事实标准地位取决于外部采纳，不作当前承诺；托管渲染、企业支持等能力作为未来可选的增值路径。
 
-技术底座：SceneSpec 唯一真相源（扩展 PhysicsIR 物理理解层 + VisualLatent 视觉隐空间层）、物理理解六分级体系、运动学确定性求解、四级质检防线、外部工具 Adapter 架构、隐空间表征学习基础设施。
+技术底座（当前）：Zustand store 运行时真相源 + agent-scenespec 跨端交换格式 + PhysicsIR 物理理解层、物理理解六分级体系、运动学确定性求解（FK / DLS IK / 解析 IK）、数值+物理两级质检（AI 结构/视觉质检未开工）、仿真器 Adapter（MuJoCo WASM / Rapier）、robomotion 本地 Blender 复编。视觉隐空间层为远期设计，未开工。
 
 ### 0.2 为什么是现在
 
-- 汽车行业已验证 AI 视频工业化：理想 MEGA 用 Seedance、奔驰用 Wan 2.2，制作周期从 44 天压缩到 9 天，成本降 70-90%
+- 汽车行业已验证 AI 视频工业化：理想 MEGA（Seedance）、奔驰（Wan 2.2）等公开案例显示制作周期从数周压缩到数天（"44 天→9 天 / 成本降 70-90%"口径无可核验出处，仅示意）
 - 机器人行业仍停留在"传统实拍+后期"：拍一条视频拉 2-3 个工程师调一周程序，搭场景几万块，改一次等一周
 - 机器人有 3D 模型和运动数据等结构化资产，AI 视频效率可比汽车行业更高
 
@@ -47,7 +47,7 @@ RoboMo 是**机器人关节级运动预演 + 物理理解 + 工程可信出片�
 | **工程数据输出** | ❌ 只有网格 | ❌ 只有几何/视频 | ❌ 只有像素 | ❌ 只有视频 | **✅ URDF+轨迹+质检报告** |
 | **宣发模板化** | ❌ 无 | ❌ 无 | ❌ 无 | ⚠️ 定制化 | **✅ 机器人专属模板** |
 | **数据特效** | ❌ 无 | ❌ 无 | ❌ 无 | ✅ 人工做 | **✅ 物理驱动的数据特效** |
-| **质检体系** | ❌ 无 | ❌ 无 | ❌ 无 | ⚠️ 人工质检 | **✅ 四级质检防线** |
+| **质检体系** | ❌ 无 | ❌ 无 | ❌ 无 | ⚠️ 人工质检 | **✅ 数值+物理两级（AI/视觉规划中）** |
 | **制作成本** | ~$1-5/模型 | 早期访问 | ~$5-20/视频 | 5-30 万/条 | **开源免费，仅算力成本** |
 | **制作周期** | 几分钟 | 几分钟 | 几分钟 | 2-6 周 | **几十分钟 ~ 1 天** |
 
@@ -64,12 +64,25 @@ RoboMo 填补的不是"另一个生成工具"的空白，而是**生成模型之
 - Atlas 生成"看起来对"的世界场景，但不懂机器人怎么动、物体干什么用、物理是否可信
 - **RoboMo 在中间注入物理理解**：几何约束 → 运动学 → 动力学 → 功能语义 → 校准物理，把视觉生成升级为工程级可用
 
+#### 工程可信：四个可测代理（2026-11-18 实测）
+
+"工程可信"与出片视觉质量解耦，由以下可复现验收定义：
+
+| 代理 | 验收口径 | 当前实测 |
+| --- | --- | --- |
+| 跨端 FK 一致性 | Web（Three.js）与 Python（robomotion.kinematics）逐连杆 world_from_link 矩阵元素对比，容差 1e-9 | HERON 储物柜/烤箱两份资产，8160 个矩阵元素零失败 |
+| 抓取可达性 | 名义臂展下交互目标（把手/面板）的 IK 残差与接近通道 | 15 个目标全部可达，最差残差 0.095 mm |
+| 运动包络 | 可动关节全行程扫掠，非父子连杆代理盒最小间隙；穿透到前置关节带动的连杆时推至上限重扫 | 储物柜 8 滑动关节 / 烤箱门铰链+烤盘+旋钮全过 |
+| Provenance 保真 | 导入资产缺失物理字段显式保留为"缺失"而非填 0；字段级来源（URDF/估计/实测/手动） | articulated-glb 导入链路默认实现 |
+
+验收命令：`npm run verify`（FK 对拍 + 可达性）、`npm test`（9 套件，含铰接资产 68 断言）。以上为运动学级验收；动力学求解器下的接触、受力与稳定性待实测。
+
 ### 0.4 可行性结论
 
 | 产品承诺 | 工程可行度 | 结论 |
 | --- | ---: | --- |
 | 导入 URDF / Meshy 模型，用关键帧编辑器做宣发视频 | 5/5 | 确定性技术，工程风险极低 |
-| 混合渲染架构（WebGL 预览 + Blender 渲染 + AI 增强） | 4.5/5 | Poseforge 架构已验证，Blender 编译器方案成熟 |
+| 混合渲染架构（WebGL 预览 + Blender 渲染 + AI 增强） | 4.5/5 | 自研工作台 + robomotion Blender 编译器已跑通回编出片（CI 含端到端环）；AI 增强未开工 |
 | 物理属性自动补全（从视觉模型 → 动力学级） | 4/5 | 基于知识库推断，标注为估计值，URDF 可校准 |
 | 功能语义推断（工件/传送带/工作台识别） | 3.5/5 | 启发式规则 + 场景上下文，准确率随数据积累提升 |
 | 外部仿真器 Adapter 架构（MuJoCo/Gazebo/Isaac） | 4/5 | 标准仿真器 API 成熟，Adapter 模式工程可行 |
@@ -81,15 +94,17 @@ RoboMo 填补的不是"另一个生成工具"的空白，而是**生成模型之
 | **IK 初始猜测优化（隐空间快速检索）** | **3.5/5** | **需要动作库规模积累，RC 阶段引入** |
 | **隐空间运动插值/风格迁移** | **2.5/5** | **研究前沿，工程化难度高，仅作远期规划** |
 
-> **关键认知 1**：唯一真相是 SceneSpec（结构化场景描述 + PhysicsIR 物理理解层 + VisualLatent 隐空间层），不是像素，不是 Blender 文件，也不是大模型输出。
+> 上表隐空间四行均为远期设计，当前未开工（VisualLatentIR 已于 2026-09-07 从代码移除）；可行度为纸面评估，非实测。
+
+> **关键认知 1**：唯一真相是结构化状态，不是像素，不是 Blender 文件，也不是大模型输出。当前运行时真相源是工作台 store，跨端交换走 agent-scenespec（含 PhysicsIR）；"SceneSpec 全端唯一真相源"为目标架构（见 5.2）。
 >
 > **关键认知 2**：RoboMo 不做全栈——3D 生成用 Meshy，世界模型用 Atlas/Marble，仿真用 MuJoCo/Gazebo，渲染用 Blender/UE，视频用 Veo/Kling。RoboMo 的核心价值是**编排这些工具 + 注入物理语义 + 保证工程可信**。上游越卷，我们越受益。
 >
 > **关键认知 3**：物理理解有等级——从 Visual Proxy 到 Calibrated Physical 共六级。不承诺"一步到位"，而是逐级提升，每级都明确标注来源和置信度。用户用 URDF 校准后可升到更高等级。
 >
-> **关键认知 4**：隐空间表征学习是"一次基建，多处复用"的杠杆技术。建好语义编码器 + 向量检索 + 轻量任务头这套基础设施后，动作检索、资产检索、碰撞预过滤、运动质检、镜头建议等 10+ 个方向都可以低成本接入。基建越完善，上层应用越多。
+> **关键认知 4（远期设计，未开工）**：隐空间表征学习是"一次基建，多处复用"的杠杆技术。建好语义编码器 + 向量检索 + 轻量任务头这套基础设施后，动作检索、资产检索、碰撞预过滤、运动质检、镜头建议等 10+ 个方向都可以低成本接入。基建越完善，上层应用越多。
 >
-> **关键认知 5**：隐空间学习优先用于"降低发现成本"和"提高质检效率"的辅助场景，不替代确定性计算。IK 求解、碰撞精确检测、动力学计算仍然用确定性算法，隐空间只做初始猜测、预过滤和异常检测。
+> **关键认知 5（远期设计，未开工）**：隐空间学习优先用于"降低发现成本"和"提高质检效率"的辅助场景，不替代确定性计算。IK 求解、碰撞精确检测、动力学计算仍然用确定性算法，隐空间只做初始猜测、预过滤和异常检测。
 
 ***
 
@@ -180,7 +195,7 @@ Step 1: 上传关键帧 → Step 2: 生成运动程序 → Step 3: Web 编辑+�
 
 ### 3.5 技术架构核心认知
 
-**混合架构**：前端 WebGL/R3F 实时预览（Poseforge 架构复用 60-70%）+ 后端 Blender 高质量渲染。SceneSpec 是唯一真相，Web 和 Blender 都是编译目标。
+**混合架构**：前端 Three.js 实时预览（自研工作台）+ 本地 Blender 高质量渲染（robomotion CLI 编译，Eevee/Cycles）。运行时真相源是工作台 store；agent-scenespec 是 Web↔Python 交换格式，Web 预览与 Blender 复编消费同一份轨迹与相机状态。"SceneSpec 全端唯一真相源"为目标架构（见 5.2/5.3）；云端渲染与 AI 增强未开工。
 
 生成模型负责感知、语义理解、候选生成和像素美化；结构化状态与确定性算法负责几何、关节、相机、时间和约束；Blender 负责忠实编译和渲染。
 
@@ -241,6 +256,8 @@ RoboMo 的战略定位是**机器人内容生产的编排层（Orchestration Lay
 | **自然语言辅助** | 模板选择、局部修改、批量操作、物理参数调整 | — | ✅ 模板选择 | ✅ 局部+批量+物理 |
 
 **IK 实现路径**：MVP 纯 FK → Beta DLS + 渐进阻尼 + 奇异处理 → RC IKFast + 多解切换
+
+> **当前实现状态（2026-11-18）**：表中 ✅ 为里程碑交付计划，非完成状态。MVP/Beta 列大部分已落地（详见 README 功能状态表）。未开工：视觉隐空间层（整行）、场景重建、相机可控 AI 视频、AI 增强/插值（适配器为 mock）、视觉质检、云端同步/用户系统、自然语言辅助、Marketplace。
 
 ### 4.2 明确不做的事
 
@@ -326,6 +343,8 @@ IK 交互细节：
 | 物理属性编辑 | 手动编辑质量、惯性、摩擦、碰撞体等参数 | 任意等级 | Beta |
 
 #### 4.3.3.1 视觉隐空间层
+
+> **状态：未开工（远期设计）。** VisualLatentIR 已于 2026-09-07 从代码移除；本节保留为设计参考，不构成交付承诺。
 
 视觉隐空间层是 PhysicsIR 的扩展层，用自监督/弱监督的视觉表征模型（DINOv2、V-JEPA、CLIP 等）将视觉信息编码到高维隐空间中，在隐空间中完成检索、分类、推断等任务，为物理理解提供语义增强。
 
@@ -459,7 +478,7 @@ IK 交互细节：
 - 可手动微调修正
 - 多视角输入可提高精度（RC）
 
-**四级质检防线**（详见 4.5 节质检引擎设计）：
+**四级质检防线**（目标体系，当前落地前两级；详见 4.5 节质检引擎设计）：
 1. 数值质检：限位 / 速度 / 加速度 / 加加速度
 2. 物理质检：碰撞 / 力矩 / 负载 / 稳定性
 3. AI 结构质检：结构一致性 / 关节偏差 / 首尾帧锚定
@@ -714,7 +733,7 @@ interface PhysicsProperty<T> {
 
 ### 4.5 质检引擎设计
 
-四级质检防线，从数值到物理到结构到视觉，层层递进。每级都依赖对应的物理理解等级。
+四级质检防线，从数值到物理到结构到视觉，层层递进。每级都依赖对应的物理理解等级。**当前落地数值+物理两级（quality-control.ts）；AI 结构质检与视觉质检未开工。**
 
 #### 4.5.1 质检总体架构
 
@@ -836,7 +855,9 @@ AI 生成视频
 | 整体质量评分 | 综合画质评分 | AI 画质评估模型 | RC |
 | **运动自然度** | **运动轨迹在隐空间中是否自然流畅** | **隐空间分布异常检测（DINOv2/V-JEPA 特征）** | **RC** |
 
-**运动自然度质检（隐空间）**：
+**运动自然度质检（隐空间，未开工）**：
+
+> 状态：未开工，依赖视觉隐空间层（4.3.3.1）。当前质检为数值+物理两级。
 
 传统数值质检只能检查限位、速度、加速度等硬约束，但无法检测"动作是否自然、是否像真人/真机调的"。隐空间运动质检通过学习正常运动的特征分布，检测出分布外的异常片段：
 
@@ -913,27 +934,33 @@ AI 生成视频
 
 ### 5.1 技术栈总览
 
-| 层级 | 技术选型 | 说明 |
+> 按 2026-11-18 实际代码与依赖重写。"当前实现"为已落地；"规划/未开工"不构成承诺。原表中的 R3F/drei、Tailwind/shadcn、Dexie、Pinocchio、Coal、Ruckig、Next.js/Vercel/Cloudflare 均未采用。
+
+| 层级 | 当前实现 | 规划/未开工 |
 | --- | --- | --- |
-| **前端框架** | React 18 + TypeScript 5 + Vite 5 | 函数组件 + Hooks + 极速热更新 |
-| **3D 渲染** | Three.js + React Three Fiber + drei | WebGL 渲染 + React 声明式 |
-| **UI & 样式** | Tailwind CSS 3 + shadcn/ui + Radix UI | 原子化 CSS + 可定制组件 |
-| **状态管理** | Zustand 4 + Immer | 轻量，支持时间旅行/撤销重做 |
-| **本地存储** | Dexie.js 4 (IndexedDB) | 浏览器端数据库，本地优先 |
-| **URDF/运动学** | urdf-loaders + Pinocchio (WASM) | 模型解析 + FK/Jacobian/IK 基础 |
-| **碰撞/轨迹** | Coal + Ruckig | 碰撞检测 + 速度/加速度/jerk 约束 |
-| **IK 求解** | DLS → IKFast | Beta 阻尼最小二乘，RC 解析法 |
-| **物理理解引擎** | 自研 + 仿真器 Adapter | 几何/运动学/动力学/语义 四层物理计算 |
-| **仿真器 Adapter** | MuJoCo / Gazebo / Isaac Sim | 动力学计算 + 运动规划 + RL 训练 |
-| **3D 生成 API** | Meshy / TripoSR | 视觉模型生成 + 外观贴图 |
-| **世界模型 API** | Marble / Atlas | 场景环境生成 + 相机可控视频 |
-| **AI 图像增强** | Nano Banana / Flux + ControlNet | 画质增强，ControlNet 保结构 |
-| **AI 视频插值** | Google Veo 3.x / Kling 3.0 | 首尾帧锚定过渡 |
-| **视频处理** | ffmpeg.wasm | 前端兜底拼接方案 |
-| **渲染后端** | Blender → Blender + UE（可选） | Eevee/Cycles 高质量渲染 |
-| **后端 & 部署** | Next.js 14 API Routes + Vercel + Cloudflare | AI 代理 + 用户系统 + 全球 CDN |
-| **数据层** | Cloudflare KV → PostgreSQL + Redis + R2/S3 | MVP 轻量起步，Beta+ 加厚 |
-| **质检引擎** | Pinocchio + Coal + MuJoCo + DINOv3 + VLM | 四级质检防线（数值 + 物理 + AI QC + 视觉） |
+| **前端框架** | React 18 + TypeScript 5 + Vite 5 | — |
+| **3D 渲染** | Three.js 0.160（命令式） | R3F/drei 未采用 |
+| **UI & 样式** | 手写 CSS（styles.css）+ lucide-react 图标 | Tailwind/shadcn 未采用 |
+| **状态管理** | Zustand 4 + Immer（undo/redo 时间旅行） | — |
+| **本地存储** | 手写 IndexedDB（db/indexeddb.ts，含随项目 STL 附带） | Dexie 未采用 |
+| **URDF/运动学** | 自研 urdf-loader（含 inertial/collision/limit 解析）+ FK + DLS IK + 解析 IK | Pinocchio/urdf-loaders 未采用 |
+| **碰撞检测** | 自研 OBB+SAT（15 轴）+ Rapier 3D | Coal 未采用 |
+| **轨迹约束** | 自研限位/速度/加速度/加加速度检查 + 轨迹精度分析 | Ruckig 未采用 |
+| **物理理解引擎** | 自研 physics-ir / dynamics（逆+正）/ physics-completion / semantic-inference，六级体系 | — |
+| **仿真器 Adapter** | ISimulatorAdapter：MuJoCo WASM + Rapier + Builtin；Gazebo 导出包（world+脚本） | Isaac Sim 未开工 |
+| **外部铰接资产** | articulated-glb（HERON/URDream GLB 约定）+ interaction-targets + motion-envelope | USDZ/PhyScene 接入待验证 |
+| **跨端交换格式** | agent-scenespec（schema 1.0.0）+ robomotion recompile | 九大 IR 目标模型（5.3） |
+| **3D 生成 API** | Meshy 适配器（无 Key 走程序化模拟）🔌 | TripoSR 未开工 |
+| **世界模型 API** | 未开工 | Marble / Atlas |
+| **AI 图像增强/视频插值** | mock 适配器（useMock 默认 true）🔌 | Nano Banana/Flux/Veo/Kling |
+| **姿态估计** | MediaPipe + PnP（confidence 为占位） | 限定机型专用模型 |
+| **视频处理** | ffmpeg.wasm（前端拼接）+ WebGL 录制 | — |
+| **渲染后端** | robomotion 本地 Blender CLI（Eevee/Cycles，bpy 编译） | 云端渲染队列未开工 |
+| **Python 侧** | robomotion（uv 锁定依赖 + pytest + Blender bpy + 数值 QA） | — |
+| **MCP 服务** | robomo-mcp（物理分析与导出） | — |
+| **后端 & 部署** | 纯静态前端（GitHub Pages 可部署）+ 根 CI 覆盖三包 | Next.js/Vercel/Cloudflare 未开工 |
+| **数据层** | IndexedDB（本地优先） | KV/PostgreSQL/Redis/R2 未开工 |
+| **质检引擎** | 自研数值+物理两级质检（quality-control.ts） | DINOv3/VLM 视觉质检未开工 |
 
 ### 5.2 核心架构：SceneSpec + 混合渲染管线
 
@@ -958,7 +985,7 @@ AI 生成视频
 ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌───────────────┐
 │ 前端编辑端    │ │ 物理计算端     │ │ 云端渲染端     │ │ 外部工具适配层  │
 │ Web工作台     │ │ 物理引擎       │ │ Blender       │ │ Adapter Layer │
-│ React+R3F    │ │ 几何/运动学    │ │ Eevee/Cycles  │ │               │
+│ React+Three  │ │ 几何/运动学    │ │ Eevee/Cycles  │ │               │
 │ 60fps 实时   │ │ 动力学/语义    │ │ 高质量渲染     │ │ 3D生成  世界模型│
 │ 直接操作     │ │ 四级质检       │ │ 视频编码       │ │ 仿真器  渲染器 │
 │ 本地优先      │ │ MuJoCo Adapter│ │ AI增强/插值    │ │ AI视频  图像增强│
@@ -974,8 +1001,10 @@ AI 生成视频
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
+> **当前实现（2026-11-18）**：运行时真相源是工作台 Zustand store；agent-scenespec（schema 1.0.0）承担 Web↔Python 交换；渲染端为本地 robomotion Blender CLI。云端渲染端、AI 增强端、外部工具适配层（除仿真器/Meshy mock 外）未开工。上图为目标架构。
+
 **核心原则**：
-1. **SceneSpec 唯一真相源**：所有端从 SceneSpec 编译，所有修改都是结构化补丁
+1. **结构化状态唯一真相源（目标）**：所有端从同一份场景描述编译；当前 store 为运行时真相源，agent-scenespec 承担跨端交换，JSON Patch 增量同步未实现
 2. **生成模型负责感知与美化，结构化状态负责确定性**
 3. **前端实时编辑 + 后端高质量渲染**：两者从同一 SceneSpec 编译，保证结构一致
 4. **本地优先 + 云端增强**：项目数据默认存本地 IndexedDB，AI 和渲染通过云端代理
@@ -984,17 +1013,34 @@ AI 生成视频
 
 | 层级 | 技术 | 用途 | 质量/速度 | 分级 |
 | --- | --- | --- | --- | --- |
-| **第一层：WebGL 实时预览** | Three.js + R3F + drei | 交互阶段（编辑关键帧、调相机） | 60fps / 中等质量 | MVP |
-| **第二层：Blender 高质量渲染** | Blender Eevee / Cycles + 固定编译器 | 出片阶段（确定性 3D 成片） | Eevee: 30s 视频 5min / 高质量 | Beta |
-| **第三层：AI 增强与插值** | Flux + ControlNet 画质增强 + Veo/Kling 视频插值 | 可选增强（照片级外观） | 每段 30-60s / 电影级 | Beta |
+| **第一层：WebGL 实时预览** | Three.js（命令式） | 交互阶段（编辑关键帧、调相机） | 实时（60fps 为目标，未基准化）/ 中等质量 | 已实现 |
+| **第二层：Blender 高质量渲染** | Blender Eevee / Cycles + robomotion 编译器（本地 CLI） | 出片阶段（确定性 3D 成片） | 高质量（Eevee 30s/5min 仅示意，非实测） | 已实现（本地）；云端队列未开工 |
+| **第三层：AI 增强与插值** | Flux + ControlNet 画质增强 + Veo/Kling 视频插值 | 可选增强（照片级外观） | 每段 30-60s / 电影级（示意） | 未开工（适配器为 mock） |
 
 3D 保证结构正确和运动可控，AI 负责画质增强和中间帧过渡。Blender 确定性版本始终是基线，AI 增强失败时自动回退。**ffmpeg.wasm 为前端兜底拼接方案**，用于纯前端导出和离线场景。
 
 ### 5.3 SceneSpec 数据模型
 
-SceneSpec 是版本化、可审计、可跨引擎编译的结构化场景描述，是唯一真相源。v6.0 新增 **PhysicsIR（物理理解层）**，将物理知识从几何到语义完整结构化。
+SceneSpec 是版本化、可审计、可跨引擎编译的结构化场景描述。**当前以 agent-scenespec 交换格式（schema 1.0.0）落地**，打通 Web 工作台 ↔ robomotion Python ↔ Blender 复编回环；九大 IR 目标模型尚未实现。
 
-**九大核心 IR**：
+#### 当前交换格式（agent-scenespec，已实现）
+
+| 字段 | 内容 |
+| --- | --- |
+| `asset` | asset_id / name / source_uri / mesh_uris |
+| `rig` | coordinate_system（ROS REP-103）、root_link_names、links（visuals/collisions 几何）、joints（type/axis/origin/limit） |
+| `intent` / `motion` | 意图占位；时长、关键帧或逐帧 joint_trajectory（position_units 区分 rad/m/1） |
+| `shot` / `camera_trajectory` | 传感器宽度；逐帧 world_from_camera + focal_length_mm 关键帧 |
+| `fps` / `duration_seconds` | 时基 |
+| `metadata.robomo_web` | Web 侧回编状态（tracks / physics_ir / environment / scene_objects / effects / root_trajectory），可重新导入工作台继续编辑 |
+
+**回环流程**：Python Agent 生成 `scene_spec.json` → Web「打开」导入（非内置 STL 可同时附上）→ 时间线编辑 + 质检 → 导出 `*.scenespec.json` → `robomotion recompile --scene-spec ... --render` 重跑数值 QA 并渲染出片。导出面板优先走回环格式；旧 SceneSpecV1 快照（scenespec.ts，7 IR）保留为兜底。
+
+**外部铰接资产导入**（articulated-glb.ts）：归一化 HERON/URDream GLB 约定（`joint_frame__` 枢轴 / `joint_motion__` extras）为 rig，缺失物理字段显式保留并记录 provenance；与 Python 侧 FK 一致性按 1e-9 容差验收（见 0.3 可测代理）。
+
+#### 目标数据模型（九大 IR，未实现）
+
+> 下表为远期目标。当前仅 asset/rig/motion/shot 子集经 agent-scenespec 落地；PhysicsIR 独立存在于工作台（见下）；LockIR、SchemaMeta、JSON Patch、Schema 迁移未实现。
 
 | IR 实体 | 核心内容 | 分级 |
 | --- | --- | --- |
@@ -1008,38 +1054,27 @@ SceneSpec 是版本化、可审计、可跨引擎编译的结构化场景描述�
 | **ValidationIR** | 检查项、阈值、错误、修复记录、质量等级 | MVP |
 | **LockIR** | 字段路径、时间范围、owner、锁定原因 | MVP |
 
-#### PhysicsIR 物理理解层详解
+#### PhysicsIR 物理理解层（已实现）
 
-PhysicsIR 是 v6.0 的核心新增，承载从几何到动力学到功能语义的完整物理表示。设计原则：
+PhysicsIR 承载从几何到动力学到功能语义的完整物理表示，独立存在于工作台 store，经 `metadata.robomo_web` 回编。设计原则：
 - **分层递进**：Visual → Geometric → Kinematic → Dynamic → Functional → Calibrated 六级体系
 - **来源可追溯**：每个物理量都带 provenance，区分 URDF 权威 / 仿真器计算 / AI 估计 / 用户校准
 - **引擎可插拔**：物理计算不绑死一个仿真器，MuJoCo / Gazebo / 自研都能接
 
 ```
-PhysicsIR
-├── physicsLevel          整个场景的物理理解等级（0-5）
-├── gravity               重力环境（矢量 + 来源）
-├── materialLibrary       材料属性库（密度/摩擦/弹性/标签）
-├── robotDynamics         机器人动力学属性
-│   ├── linkMasses        连杆质量 + 质心 + 惯性张量
-│   ├── jointDynamics     关节力矩/速度/加速度/阻尼/摩擦
-│   └── endEffector       末端执行器（负载/抓取点）
-├── objectPhysics         场景物体物理（与 AssetIR 一一对应）
-│   ├── collisionGeometry 碰撞几何（盒/球/柱/胶囊/网格/凸包）
-│   ├── rigidBody         刚体属性（质量/质心/惯性/是否静态）
-│   └── materialId        关联材料库
-├── interactionPairs      交互对（碰撞/接触/抓取/安装/传送）
-├── functionalSemantics   功能语义层
-│   ├── objectRoles       物体功能角色（工件/传送带/工作台/料仓/夹具…）
-│   ├── manipulationTargets 操作目标（拾取/放置/装配/检测…）
-│   └── functionalZones   功能区域（工作空间/安全区/拾取区/放置区）
-└── visualLatent          视觉隐空间层
-    ├── encoder           编码器信息（模型/版本/提供商/耗时）
-    ├── globalEmbedding   全局视觉特征（用于检索和相似性匹配）
-    ├── objectInferences  物体级视觉推断（材料/角色/质量估计/部件检测）
-    ├── sceneEmbedding    场景级视觉特征（用于场景检索和分类）
-    └── motionEmbedding   运动序列隐空间表征（用于运动质检和检索）
+PhysicsIR（physics-ir.ts 实际结构）
+├── level               场景整体物理等级（0-5）
+├── links               连杆物理（质量/质心/惯性张量/碰撞几何，字段级 PhysicsProperty）
+├── joints              关节物理（限位/力矩/速度/阻尼/摩擦）
+├── robot               整机属性（totalMass/payload/reach/repeatability）
+├── objects             场景物体物理（mass/colliders/material/功能语义/isStatic）
+├── simulator           仿真器配置（engine/gravity/timestep/isRunning）
+├── completion          物理补全信息（method/sourceLevel/estimatedAccuracy）
+├── calibration         校准信息（Level 5：method/accuracy/calibratedBy）
+└── kbMatch             模型族知识库匹配（官方参数先验，九款机型）
 ```
+
+> 原设计中的 materialLibrary / interactionPairs / visualLatent 等字段未在当前结构落地；visualLatent 已于 2026-09-07 移除，移入远期设计（4.3.3.1）。材料属性当前由 objects.material 与补全推断承载。
 
 **物理理解六分级体系**：
 
@@ -1052,7 +1087,7 @@ PhysicsIR
 | 4 | Functional | 有功能语义和交互逻辑 | 规则推断 + 场景上下文 | 抓取质量 + 放置稳定性 |
 | 5 | Calibrated Physical | 经过实测校准 | 实测数据 / 工程校准 | 工程级全量质检 |
 
-每个关键字段携带 value、source、estimated、confirmed_by、calibration_status 等来源信息。所有修改以结构化补丁（JSON Patch）增量应用，未受影响的资产不重新生成。
+每个关键字段携带 value、source、estimated、confirmed_by、calibration_status 等来源信息。当前修改经 Immer 在 store 内应用；跨端 JSON Patch 增量同步为目标设计，未实现。
 
 ### 5.4 项目文件格式（.robomo.json）
 
@@ -1083,6 +1118,8 @@ PhysicsIR
 ### 5.5 AI Model Harness
 
 AI 模型调用统一层——屏蔽提供商接口差异，提供一致调用体验、智能路由、成本控制与全链路可观测。
+
+> **状态：未开工（仅 Job 雏形与 mock 适配器）。** 当前只有 `ai/index.ts`（createRoboMoAI，useMock 默认 true）+ `ai/core/job.ts` + 6 个 mock 能力域；下述 8 模块无服务端实现，无 Redis/SSE/路由/缓存/计量。本节为目标设计。
 
 #### 5.5.1 模型能力矩阵
 
@@ -1219,7 +1256,7 @@ Adapter Layer 是 RoboMo 连接外部世界的接口层。所有外部工具（3
 | **世界模型** | `world.generate` | Atlas / Marble | 场景环境生成 | RC |
 | **世界模型** | `world.camera_video` | Atlas | 相机可控视频生成 | RC |
 | **仿真器** | `sim.dynamics` | MuJoCo (WASM/远端) | 动力学计算 | Beta |
-| **仿真器** | `sim.collision` | MuJoCo / Coal | 碰撞检测 | Beta |
+| **仿真器** | `sim.collision` | MuJoCo / 自研 OBB+SAT | 碰撞检测 | Beta |
 | **仿真器** | `sim.motion_plan` | MuJoCo / MoveIt | 运动规划 | RC |
 | **仿真器** | `sim.rl_train` | Isaac Sim | RL 运动生成 | RC |
 | **渲染器** | `render.blender` | Blender (Eevee/Cycles) | 高质量渲染 | Beta |
@@ -1389,7 +1426,9 @@ SceneSpec
 
 ### 5.8 部署架构
 
-**本地优先 + Model Harness 模型治理层 + Blender 云端渲染服务**
+> **状态：未开工。** 当前为纯静态前端（GitHub Pages 可部署）+ 本地 robomotion Python CLI；无 server/Docker/PostgreSQL/Redis/R2。下图为目标架构。
+
+**本地优先 + Model Harness 模型治理层 + Blender 云端渲染服务（目标）**
 
 ```
 用户浏览器（Web工作台 + IndexedDB + ffmpeg.wasm）
@@ -1408,11 +1447,13 @@ AI API 供应商（Veo/Kling/Flux/Nano Banana）
 
 部署分阶段演进：MVP 轻量起步（Cloudflare Workers + KV）→ Beta 加厚服务层（PostgreSQL + Redis）→ RC 完整部署（集群化 + CDN）。企业版支持 VPC/本地部署。
 
-### 5.8 物理理解引擎（Physics Engine）
+### 5.9 物理理解引擎（Physics Engine）
 
-物理理解引擎是 v6.0 的核心新增模块，负责所有物理相关的计算、查询和质检。它向上对业务层提供统一的物理 API，向下通过 Adapter 模式接入不同的仿真器和计算引擎。
+物理理解引擎负责所有物理相关的计算、查询和质检。它向上对业务层提供统一的物理 API，向下通过 Adapter 模式接入不同的仿真器和计算引擎。
 
-#### 5.8.1 引擎接口（主入口）
+> **当前状态**：仿真器 Adapter 已落地（MuJoCo WASM / Rapier / Builtin，ISimulatorAdapter）；IPhysicsEngine 统一接口为目标设计，当前物理计算分布在 dynamics / collision-detection / physics-completion / quality-control 等模块。四级质检当前落地前两级（数值+物理），AI 结构与视觉质检未开工。
+
+#### 5.9.1 引擎接口（主入口）
 
 ```typescript
 interface IPhysicsEngine {
@@ -1449,7 +1490,7 @@ interface IPhysicsEngine {
 }
 ```
 
-#### 5.8.2 物理属性自动补全（enrichPhysics）
+#### 5.9.2 物理属性自动补全（enrichPhysics）
 
 从视觉级模型（如 Meshy 生成）自动推断物理属性，逐级提升物理等级。
 
@@ -1463,7 +1504,7 @@ interface IPhysicsEngine {
 | Dynamic | Functional | 推断物体功能角色 | 场景上下文 + 启发式规则 | ~65% |
 | Functional | Calibrated | —（必须实测校准） | 用户上传 URDF / 实测数据 | 100% |
 
-#### 5.8.3 仿真器 Adapter 架构
+#### 5.9.3 仿真器 Adapter 架构
 
 物理计算可以委托给不同的仿真器，通过统一的 Adapter 接口接入：
 
@@ -1504,7 +1545,7 @@ interface ISimulatorAdapter {
 - **RC**：Gazebo Adapter + Isaac Sim Adapter
 - **远期**：用户自定义 Adapter 插件
 
-#### 5.8.4 物理质检报告（PhysicsQCReport）
+#### 5.9.4 物理质检报告（PhysicsQCReport）
 
 在现有 QC 体系基础上，增加动力学和功能语义检查，从三级质检升级为四级质检：
 
@@ -2131,6 +2172,8 @@ RoboMo 的位置不是"第六层"，而是**预演层 × 动画层的交集**，
 ## 10. 开发路线图
 
 > 7 个月到开源 1.0，按 MVP / Beta / RC 三级推进。
+>
+> **状态注记（2026-11-18）**：本章为立项时的原始计划，非当前进度。现状以 README 功能状态表与 hands-off.md 为准；视觉隐空间层里程碑（10.1/10.2）全部未开工、无限期暂缓；云端渲染/用户系统/Docker 部署未开工。GA 指标（Star 3k+ 等）为愿景目标，非承诺。
 
 ### 10.1 里程碑总览
 
@@ -2256,13 +2299,13 @@ RoboMo 的位置不是"第六层"，而是**预演层 × 动画层的交集**，
 ### 14.1 建议 Go 的条件
 
 - 接受机器人垂直定位，不做通用图生视频平台
-- 接受 Apache-2.0 全栈开源，并以 SceneSpec 标准化为第一优先级，而非短期收入
+- 接受 Apache-2.0 全栈开源，并以 SceneSpec 交换格式的跨端回环为第一优先级，而非短期收入；标准化地位取决于外部采纳
 - 首版以 URDF/可渲染 Mesh 为核心输入，图片作为辅助和降级路径，MVP 图片只用于型号匹配
 - 团队愿意把 SceneSpec、关键帧编辑器、运动学、格式兼容、质检作为核心，而非拼接外部 API
 - 能获得至少 3 家机器人企业的真实资产和共创合作
 - 清楚区分 Visual Proxy、Kinematic Source、Calibrated Physical 和 Simulator-Verified 的质量等级
 - 接受 7 个月到开源 1.0 的路线图，按 MVP/Beta/RC 分级交付
-- 基于 Poseforge fork 起步，60-70% 前端架构代码可复用
+- 自研工作台已落地（React + Three.js + Zustand）；外部代码复用比例无口径，不再作为决策前提
 
 ### 14.2 建议 No-Go 的情况
 
@@ -2272,6 +2315,27 @@ RoboMo 的位置不是"第六层"，而是**预演层 × 动画层的交集**，
 - 无法获得机器人 URDF / 关节模板或企业共创数据
 - 产品最终只输出 MP4，不保存结构化场景和轨迹
 - 希望用大模型写 Blender Python 搞定一切，不愿投入工程化建设
+
+### 14.3 决策门与停止条件
+
+与成败叙事解耦，按可观测的外部信号判定：
+
+**前置验证判据**（进入内容工具验证前须满足）：
+- 拿到 ≥1 份非 demo 的真实 URDF/GLB 资产（inertial/限位/mesh 可用）
+- 拿到 ≥1 条含截止日的真实宣发 brief
+- 对方允许公开发布成片
+- 出现二次需求或工时对比
+
+**决策门（3 个月）**：
+- 拿到 ≥1 家真实资产 + 1 条真 brief → 做内容工具方向单点验证（一条出片，不铺全功能）
+- 拿不到 → 只做工程工具方向（开源工作台 + 验收工具链），删内容工具/标准化排期
+- 拿到但 URDF 普遍不可用（缺 inertial/限位、mesh 错到不可用）→「工程可信」前提破，转纯视觉预演或止损
+
+**否决信号**：只有 demo 模型；brief 含糊；对方不允许发布；无二次需求。
+
+### 14.4 当前验收基线
+
+工程可信由 0.3 的四个可测代理定义（FK 对拍 / 抓取可达 / 运动包络 / provenance 保真），均有可复现命令与实测记录；出片视觉质量单独评估，不与工程验收混同。动力学级（接触/受力/稳定性）验收待实测，当前不承诺。
 
 ***
 
@@ -2283,6 +2347,7 @@ RoboMo 的位置不是"第六层"，而是**预演层 × 动画层的交集**，
 | 2026-09-02 | 首份统一整合稿 | 产品 · 技术 · Harness · UI/UX 四合一（全文见 git 历史） |
 | 2026-09-05 | 深化稿 | 增加隐空间表征学习与视觉语义层 |
 | 2026-11-13 | 当前稿 | 开源优先：全栈 Apache-2.0、竞品格局刷新、商业化精简 |
+| 2026-11-18 | 现状对齐 | 按实际代码重写 5.1 技术栈；5.3 扶正 agent-scenespec 交换格式、九大 IR 降为目标、删 visualLatent；隐空间/Model Harness/云端部署标未开工；5.8 物理引擎重编号 5.9；0.3 增工程可信四代理；14 增决策门与验收基线 |
 
 > 本文档不再使用版本号。每次修订直接更新正文，历史通过 git 提交记录追溯。
 
@@ -2324,11 +2389,13 @@ src/
 ├── ai/                 # AI SDK 层：核心 client、各能力域、React Hooks
 ├── render/             # 渲染管线层：关键帧渲染、AI 增强调度、视频插值、视频拼接
 ├── store/              # 状态管理层：项目状态、AI 任务状态、UI 状态、历史管理
-├── data/               # 数据层：Dexie IndexedDB、项目 schema、数据迁移
+├── data/               # 数据层：IndexedDB、项目 schema、数据迁移
 ├── utils/              # 工具函数：数学、格式化、文件处理、颜色
 └── styles/             # 全局样式
 ```
 
+> 上为目标目录结构。当前实际：store.ts 单文件状态层、db/indexeddb.ts 手写存储、无独立 render/ 目录（视频导出在 robot/video-export.ts，Blender 渲染在 RM/robomotion）。
+
 ***
 
-*文档更新：2026-11-13 · 开源优先修订：全栈 Apache-2.0 开源策略 + 竞品格局刷新 + 商业化精简*
+*文档更新：2026-11-18 · 现状对齐：技术栈/交换格式/未开工标注/工程可信代理/决策门（详见附录 A）*
