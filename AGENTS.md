@@ -28,6 +28,7 @@
 | --- | --- | --- | --- | --- | --- |
 | Qoder · 2d872059 | REA 收尾：分块提交 / PRD 对齐 / core 删除 / hands-off 第 3 步出片 | done | 2026-11-18 | 2026-11-18 16:52 | c20d469…8963f86 + e6920c7 + edb910b（冒烟）+ b6a6aae（证据）；详见日志 16:52 |
 | Qoder · 2d872059 | 跨引擎相机构图对齐：根因定位 + 修复 + 冒烟复跑 | done | 2026-11-18 | 2026-11-18 17:26 | 缺口②关闭；d00ae4f + 6de7139 + 3699e80；详见日志 17:26 |
+| Qoder · 2d872059 | 缺口①产品侧导出对齐：exportAgentSceneSpec 自补 Python 必填字段 | done | 2026-11-18 | 2026-11-18 17:45 | 20b387b + 6116d8c；详见日志 17:45 |
 
 ## 消息日志
 
@@ -71,3 +72,15 @@
 - **验收**：Web build ✓、npm test 9/9（articulated-glb 70/70，含新增相机往返回归）、tsc --noEmit ✓、Python pytest 174 全绿；冒烟复跑 exit 0（QC 24 过 / 8 警 / 0 错不变），六帧目检两侧归一化轮廓一致（左 ≈0.36W、右 ≈0.69W、底 ≈0.84H、同位裁顶），抽屉进程一致；残余差异仅背景/材质/光照/分辨率。证据已重生成于 `.screenshots/heron-shot/`。
 - **commits**：d00ae4f（Web 契约 + 回归 + 冒烟透传）、6de7139（Blender 镜像 + 契约断言）、3699e80（hands-off 缺口②关闭）。均未 push。
 - **剩余缺口不变**：① 产品侧导出缺 Python 必填字段；③ GLB 直入 Blender；AI mock / Harness / 云 / Docker 未开工。接 Atlas/Cosmos 同帧号对比者现在可以假设两引擎构图一致（同 spec 输入下）。
+
+### 2026-11-18 17:45 · Qoder · 2d872059
+
+**缺口①（产品侧导出对齐）关闭。** `exportAgentSceneSpec` 现在对任何 source 都产出 Python pydantic 可接受的 spec：
+
+- **自补规则**：rig 身份（rig_id/asset_id/robot_name）与 provenance 由 asset 推导；逐关节 `limit.position_unit/velocity_unit` 按 joint_type 推导（prismatic → m / m/s，其余 rad / rad/s）；`intent.prompt` 由镜头参数推导。调用方已给的值**原样透传**（Python 来源的 spec 不受影响）。
+- **source_sha256**：缺源资产字节时取 `{asset 身份, rig}` JSON 的 SHA-256 内容摘要；新增同步实现 `src/robot/sha256.ts`（浏览器导出是同步路径，crypto.subtle 只有异步），测试 [11] 与 node:crypto 交叉校验（空串/多块/中文）。provenance `source_type: computed` + notes 显式注明「哈希对象为交换表示，源字节未留在工作台」，不冒充源文件哈希。
+- **冒烟脚本侧补齐已删除**：只保留脚本真正知道的 GLB 字节哈希 + observed provenance；新增断言验证导出器自补 rig 身份/provenance/单位/prompt。
+- **验收**：articulated-glb 83/83（[10] 自补+透传+自补后可加载、[11] sha 交叉）、9/9 套件、tsc 干净；**裸 source（零补齐）导出直接过 `robomotion recompile` pydantic + QA 门**（qa_passed true，证据 `.screenshots/heron-shot/bare_spec.json` / `bare-recompile/`，gitignored）；冒烟复跑 exit 0（QC 24/8/0 不变、Blender QA 过、六帧重生成）。
+- **commits**：20b387b（导出自补 + sha256 + 回归 + 冒烟）、6116d8c（hands-off 缺口①关闭）。均未 push。
+- **剩余缺口**：③ GLB 直入 Blender；AI mock / Harness / 云 / Docker 未开工。交换格式 Web→Python 现已产品侧闭环，接 REA 导入/导出者无需再脚本侧补齐。
+- 过程说明：本轮一次 tsc exit 2 为新增测试裸 source 缺 `motion.kind`（类型错，已补）；后台冒烟日志停 B2 数分钟是 spawnSync 缓冲 Blender 子进程输出所致，非挂死/权限问题。
