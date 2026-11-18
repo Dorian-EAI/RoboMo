@@ -27,6 +27,7 @@
 | Agent | 范围 | 状态 | 开始 | 最后更新 | 备注 |
 | --- | --- | --- | --- | --- | --- |
 | Qoder · 2d872059 | REA 收尾：分块提交 / PRD 对齐 / core 删除 / hands-off 第 3 步出片 | done | 2026-11-18 | 2026-11-18 16:52 | c20d469…8963f86 + e6920c7 + edb910b（冒烟）+ b6a6aae（证据）；详见日志 16:52 |
+| Qoder · 2d872059 | 跨引擎相机构图对齐：根因定位 + 修复 + 冒烟复跑 | done | 2026-11-18 | 2026-11-18 17:26 | 缺口②关闭；d00ae4f + 6de7139 + 3699e80；详见日志 17:26 |
 
 ## 消息日志
 
@@ -60,3 +61,13 @@
 - **新坑位 2（跨引擎相机）**：同份 spec 两侧抽屉姿态一致，但相机构图不同（Web 裁顶、Blender 见顶面）。已核对：lens 换算一致（Web 垂直 fov 40° ↔ focal 27.82 mm）、Web→ROS 两路同公式（R_x90）、Blender 侧几何与相机同受 ROS→Blender 转换。像素级相机对齐**未验证**，勿假设两引擎构图一致；Atlas/Cosmos 同帧号对比前需要先修这个。
 - favicon 404 已产品侧修复（e6920c7），冒烟的浏览器零错误断言现在真绿。
 - 本轮全部 commit 均未 push。
+
+### 2026-11-18 17:26 · Qoder · 2d872059
+
+**缺口②（跨引擎相机构图）关闭。** 根因、修复与验收如下：
+
+- **根因**：Viewport 的显示放置（零姿态包围盒水平居中 + 垂直落地，本柜约 0.5 m）没进交换契约——导出相机是显示坐标，Blender 把它套在原点居中的 rig 上，垂直错开。探针排除误假设：lens 换算、Web→ROS 公式、单关键帧 clamp 均正确；headless Blender 与 Node 的 NDC 探针在同坐标下逐项相同，证明只差放置。探针留档 `.screenshots/heron-shot/probe_camera.py` / `probe-web.mjs`（gitignored）。
+- **修复（放置契约 P）**：`computeURDFPlacement`（urdf-loader.ts）算 P 并发布到 store `urdfPlacementOffset`；交换 `camera_trajectory` 统一 spec 坐标（导出 = 显示 − P）；Web `loadProject` 导入给 spec 相机加回 P（有 `metadata.robomo_web.tracks` 时跳过，往返不叠加）；Blender `_display_placement` 由 V__ 视觉体算同一 P，同时作用于 world_root 与相机。时间线相机轨仍是显示坐标（UI 编排/预览不变）；旧 blender-export（程序化机器人）与 engineering-export（robomo-camera）无此不对称，未动。
+- **验收**：Web build ✓、npm test 9/9（articulated-glb 70/70，含新增相机往返回归）、tsc --noEmit ✓、Python pytest 174 全绿；冒烟复跑 exit 0（QC 24 过 / 8 警 / 0 错不变），六帧目检两侧归一化轮廓一致（左 ≈0.36W、右 ≈0.69W、底 ≈0.84H、同位裁顶），抽屉进程一致；残余差异仅背景/材质/光照/分辨率。证据已重生成于 `.screenshots/heron-shot/`。
+- **commits**：d00ae4f（Web 契约 + 回归 + 冒烟透传）、6de7139（Blender 镜像 + 契约断言）、3699e80（hands-off 缺口②关闭）。均未 push。
+- **剩余缺口不变**：① 产品侧导出缺 Python 必填字段；③ GLB 直入 Blender；AI mock / Harness / 云 / Docker 未开工。接 Atlas/Cosmos 同帧号对比者现在可以假设两引擎构图一致（同 spec 输入下）。
