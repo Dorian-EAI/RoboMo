@@ -18,7 +18,7 @@ import {
   calibrateFromMeasured,
   type MeasuredCalibrationData,
 } from '../../robomo/src/robot/physics-calibration';
-import type { URDFRobot } from '../../robomo/src/robot/urdf-loader';
+import type { URDFLink, URDFRobot } from '../../robomo/src/robot/urdf-loader';
 import { buildMJCF } from '../../robomo/src/robot/mjcf-export';
 import { buildBlenderScript } from '../../robomo/src/robot/blender-export';
 import type { ServerState } from './state';
@@ -416,7 +416,9 @@ export const TOOLS: ToolDef[] = [
       // JSON 对象 → Map 适配（URDFRobot 使用 Map）
       const urdfRobot = {
         name: u.name ?? 'urdf',
-        links: new Map(Object.entries(u.links ?? {})),
+        links: new Map(Object.entries<Partial<URDFLink>>(u.links ?? {}).map(
+          ([name, link]) => [name, { ...link, collisions: link.collisions ?? [], visuals: link.visuals ?? [] }],
+        )),
         joints: new Map(Object.entries(u.joints ?? {})),
         materials: new Map(),
         rootLink: '',
