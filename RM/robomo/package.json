@@ -10,6 +10,7 @@
     "test": "node scripts/run-tests.mjs",
     "verify:assets": "node scripts/check-asset-fk-parity.mjs",
     "smoke:articulated": "node scripts/smoke-articulated-preview.mjs",
+    "smoke:heron-shot": "node scripts/smoke-heron-shot.mjs",
     "verify:reach": "node scripts/check-grasp-reach.mjs",
     "verify": "npm run verify:assets && npm run verify:reach",
     "study:urdf-placement": "node scripts/check-urdf-grasp.mjs"
