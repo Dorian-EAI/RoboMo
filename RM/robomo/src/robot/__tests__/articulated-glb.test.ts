@@ -22,6 +22,8 @@ import {
 import cabinetFixture from './fixtures/heron-t0059-cabinet.json';
 import ovenFixture from './fixtures/heron-t0195-oven.json';
 import { importAgentSceneSpec, exportAgentSceneSpec } from '../agent-scenespec';
+import { sha256Hex } from '../sha256';
+import { createHash } from 'node:crypto';
 import { buildURDFRobot, computeURDFPlacement, setURDFJointAngle } from '../urdf-loader';
 import { createDefaultTimeline } from '../robot-timeline';
 import { createDefaultPhysicsIR } from '../physics-ir';
@@ -385,6 +387,75 @@ console.log('[9] 交互目标点：抓取位置、接近方向、随关节移动
   const rackCorridor = approachClearance(oven.rig, rack);
   assert(rackCorridor.clearance > 0,
     `烤架在门内、直线通道仅 ${(rackCorridor.clearance * 1000).toFixed(1)} mm（需先开门，与包络结论一致）`);
+}
+
+console.log('[10] 导出器自补 Python SceneSpec 必填字段（缺口①）');
+{
+  const { rig } = cabinet;
+  const bare = {
+    schema_version: '1.0.0' as const,
+    asset: { asset_id: rig.asset_id, name: rig.name, source_uri: rig.source_uri, mesh_uris: [] },
+    rig: toSceneSpecRig(rig),
+    intent: {},
+    motion: { duration_seconds: 1, kind: 'static' },
+    shot: { duration_seconds: 1 },
+    fps: 24,
+    duration_seconds: 1,
+    metadata: {},
+  };
+  const tl = createDefaultTimeline(
+    rig.joints.filter(joint => joint.type !== 'fixed').map(joint => joint.name), rig.asset_id,
+  );
+  const cam = {
+    position: [0.45, 0.55, 1.3] as [number, number, number],
+    target: [0, 0.3, 0.14] as [number, number, number],
+    up: [0, 1, 0] as [number, number, number],
+    fov: 40,
+  };
+  const web = {
+    physics_ir: createDefaultPhysicsIR(), environment_preset: 'minimal-white', scene_objects: [], effects: [],
+  };
+  const exported = exportAgentSceneSpec(bare, tl, {}, cam, web);
+  assert(/^[0-9a-f]{64}$/.test(exported.asset.source_sha256 ?? ''), '缺源字节时取交换表示的内容摘要');
+  assert(exported.asset.provenance?.source_type === 'computed' && Boolean(exported.asset.provenance?.source_uri),
+    'provenance 显式记录摘要来源');
+  assert(exported.rig.rig_id === rig.asset_id + '-rig' && exported.rig.asset_id === rig.asset_id
+    && exported.rig.robot_name === rig.name, 'rig 身份由 asset 推导');
+  assert(Boolean(exported.rig.provenance?.source_uri), 'rig provenance 自补');
+  assert(exported.rig.joints.every(joint => !joint.limit || (
+    joint.limit.position_unit === (joint.joint_type === 'prismatic' ? 'm' : 'rad')
+    && joint.limit.velocity_unit === (joint.joint_type === 'prismatic' ? 'm/s' : 'rad/s')
+  )), '逐关节 limit 单位按类型自补');
+  const prompt = (exported.intent as { prompt?: string }).prompt;
+  assert(typeof prompt === 'string' && prompt.length > 0, 'intent.prompt 自补');
+  assert(importAgentSceneSpec(exported).urdf.joints.size === rig.joints.length, '自补后仍能被工作台加载');
+
+  const sha = 'a'.repeat(64);
+  const given = {
+    ...bare,
+    asset: {
+      ...bare.asset, source_sha256: sha,
+      provenance: { source_type: 'observed', source_uri: rig.source_uri, source_hash: 'sha256:' + sha },
+    },
+    rig: {
+      ...toSceneSpecRig(rig), rig_id: 'given-rig', robot_name: 'given-name',
+      provenance: { source_type: 'observed', source_uri: rig.source_uri },
+    },
+    intent: { prompt: '给定 prompt' },
+  };
+  const kept = exportAgentSceneSpec(given, tl, {}, cam, web);
+  assert(kept.asset.source_sha256 === sha && kept.asset.provenance?.source_type === 'observed',
+    '调用方给的哈希/provenance 原样透传');
+  assert(kept.rig.rig_id === 'given-rig' && kept.rig.robot_name === 'given-name'
+    && (kept.intent as { prompt: string }).prompt === '给定 prompt', '调用方给的身份/intent 原样透传');
+}
+
+console.log('[11] sha256 与 node:crypto 交叉校验');
+{
+  for (const text of ['', 'abc', 'HERON 储物柜抽屉开合镜头', 'x'.repeat(200)]) {
+    assert(sha256Hex(text) === createHash('sha256').update(text, 'utf8').digest('hex'),
+      `sha256 与 node:crypto 一致（len=${text.length}）`);
+  }
 }
 
 console.log(`\n${passed}/${passed + failed} 通过`);

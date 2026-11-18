@@ -3,11 +3,21 @@ import type { SceneObject } from '../scene/scene-manager';
 import type { PhysicsIR } from './physics-ir';
 import type { TemplateEffect } from './promo-templates';
 import { createDefaultTimeline, sampleRootMotion, type CameraState, type RobotTimeline, type Track } from './robot-timeline';
+import { sha256Hex } from './sha256';
 import type { URDFGeometry, URDFJoint, URDFLink, URDFRobot } from './urdf-loader';
 
 type Vec3 = [number, number, number];
 type Origin = { xyz_m: Vec3; rpy_rad: Vec3 };
 type PositionUnit = 'rad' | 'm' | '1';
+type Provenance = {
+  source_type: string;
+  source_uri: string;
+  source_hash?: string;
+  generator?: string;
+  generator_version?: string;
+  confidence?: number;
+  notes?: string;
+};
 type JointSample = { time_seconds: number; positions: Record<string, number> };
 type CameraSample = {
   time_seconds: number;
@@ -41,15 +51,22 @@ interface WebSceneState {
 
 export interface AgentSceneSpec {
   schema_version: '1.0.0';
-  asset: { asset_id: string; name: string; source_uri: string; mesh_uris: string[] };
+  asset: {
+    asset_id: string; name: string; source_uri: string; mesh_uris: string[];
+    source_sha256?: string; provenance?: Provenance;
+  };
   rig: {
     coordinate_system: string;
     root_link_names: string[];
     links: Array<{ name: string; visuals: Geometry[]; collisions: Geometry[] }>;
     joints: Array<Pick<URDFJoint, 'name' | 'parent' | 'child' | 'axis'> & {
       joint_type: URDFJoint['type']; origin: Origin;
-      limit?: { lower: number | null; upper: number | null; velocity?: number; effort?: number };
+      limit?: {
+        lower: number | null; upper: number | null; velocity?: number; effort?: number;
+        position_unit?: PositionUnit; velocity_unit?: string;
+      };
     }>;
+    rig_id?: string; asset_id?: string; robot_name?: string; provenance?: Provenance;
   };
   intent: unknown;
   motion: { duration_seconds: number; kind: string; keyframes?: Array<{
@@ -199,6 +216,57 @@ export function importAgentSceneSpec(value: unknown) {
   return { spec, urdf, timeline, web };
 }
 
+// Python SceneSpec（pydantic extra=forbid）必填：asset 哈希/provenance、rig 身份/provenance、
+// 逐关节 limit 单位、intent.prompt。调用方已给的值原样透传，缺的按契约推导补齐。
+function completeExchangeSource(
+  source: AgentSceneSpec, fps: number, duration: number, movable: number,
+): AgentSceneSpec {
+  const hadSha = Boolean(source.asset.source_sha256);
+  const asset = { ...source.asset };
+  if (!asset.source_sha256) {
+    asset.source_sha256 = sha256Hex(JSON.stringify({
+      asset: { asset_id: asset.asset_id, name: asset.name, source_uri: asset.source_uri },
+      rig: source.rig,
+    }));
+  }
+  asset.provenance ??= {
+    source_type: hadSha ? 'user_supplied' : 'computed',
+    source_uri: asset.source_uri || 'internal://robomo-web/scenespec',
+    source_hash: 'sha256:' + asset.source_sha256,
+    generator: 'robomo-web',
+    ...(hadSha ? {} : { notes: '源资产字节未留在工作台；哈希对象为导出时的 asset+rig 交换表示' }),
+  };
+  const rig = {
+    ...source.rig,
+    rig_id: source.rig.rig_id ?? asset.asset_id + '-rig',
+    asset_id: source.rig.asset_id ?? asset.asset_id,
+    robot_name: source.rig.robot_name ?? asset.name,
+    provenance: source.rig.provenance ?? {
+      source_type: 'computed', source_uri: 'internal://robomo-web/rig', generator: 'robomo-web',
+    },
+    joints: source.rig.joints.map(joint => {
+      if (!joint.limit) return joint;
+      const prismatic = joint.joint_type === 'prismatic';
+      return {
+        ...joint,
+        limit: {
+          ...joint.limit,
+          position_unit: joint.limit.position_unit ?? (prismatic ? 'm' : 'rad') as PositionUnit,
+          velocity_unit: joint.limit.velocity_unit ?? (prismatic ? 'm/s' : 'rad/s'),
+        },
+      };
+    }),
+  };
+  const intent = source.intent as { prompt?: unknown } | null;
+  const completedIntent = typeof intent?.prompt === 'string' && intent.prompt.length > 0
+    ? source.intent
+    : {
+      ...(typeof source.intent === 'object' && source.intent !== null ? source.intent as object : {}),
+      prompt: `${asset.name} 工作台镜头：${duration}s @ ${fps}fps，${movable} 个可动关节`,
+    };
+  return { ...source, asset, rig, intent: completedIntent };
+}
+
 export function exportAgentSceneSpec(
   source: AgentSceneSpec,
   timeline: RobotTimeline,
@@ -251,10 +319,11 @@ export function exportAgentSceneSpec(
     const root = sampleRootMotion(timeline, time_seconds);
     if (root) rootSamples.push({ time_seconds, position_m: toRos([root.x, root.y, root.z]), yaw_rad: root.yaw });
   }
+  const completed = completeExchangeSource(source, fps, duration_seconds, joints.length);
   return {
-    ...source, fps, duration_seconds,
+    ...completed, fps, duration_seconds,
     motion: {
-      ...source.motion,
+      ...completed.motion,
       kind: joints.length ? 'joint_keyframes' : 'static',
       duration_seconds,
       segments: [],
@@ -265,11 +334,11 @@ export function exportAgentSceneSpec(
       })),
       provenance: { source_type: 'user_supplied', source_uri: 'internal://robomo-web/timeline' },
     },
-    shot: { ...source.shot, duration_seconds },
+    shot: { ...completed.shot, duration_seconds },
     joint_trajectory: joints.length ? { fps, samples: jointSamples, position_units } : null,
     camera_trajectory: { fps, keyframes: cameraSamples },
     metadata: {
-      ...source.metadata,
+      ...completed.metadata,
       robomo_web: { ...web, version: 1, tracks: timeline.tracks, root_trajectory: rootSamples },
     },
   };

@@ -34,6 +34,7 @@ const blenderOut = join(output, 'blender');
 
 // ===== A. 生成 SceneSpec（与工作台同一导出器）=====
 const entry = `
+import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseArticulatedGLB, extractArticulatedRig, toSceneSpecRig } from ${JSON.stringify(join(packageRoot, 'src/robot/articulated-glb.ts'))};
@@ -70,28 +71,18 @@ export function buildShotSpec(glbPath, outPath) {
   };
   const cameraTrack = timeline.getTracksByType('camera')[0];
   cameraTrack.keyframes = [{ id: 'cam-static', time: 0, value: cameraState, easing: 'linear' }];
-  // Python SceneSpec（pydantic extra=forbid）必填字段：身份 / provenance / 逐关节单位。
-  // toSceneSpecRig 只给运动学代理，这里补齐交换格式契约。
+  // 源资产字节在脚本侧：给真实 SHA-256 与 observed provenance；
+  // 其余必填字段（rig 身份 / 逐关节单位 / intent.prompt）由导出器按契约自补。
   const sha = createHash('sha256').update(bytes).digest('hex');
-  const provenance = { source_type: 'observed', source_uri: glbPath, source_hash: sha };
-  const specRig = toSceneSpecRig(rig);
-  specRig.rig_id = assetId + '-rig';
-  specRig.asset_id = assetId;
-  specRig.robot_name = rig.name;
-  specRig.provenance = provenance;
-  for (const joint of specRig.joints) {
-    if (!joint.limit) continue;
-    joint.limit.position_unit = joint.joint_type === 'prismatic' ? 'm' : 'rad';
-    joint.limit.velocity_unit = joint.joint_type === 'prismatic' ? 'm/s' : 'rad/s';
-  }
   const source = {
     schema_version: '1.0.0',
     asset: {
       asset_id: assetId, name: rig.name, source_uri: glbPath,
-      source_sha256: sha, mesh_uris: [], provenance,
+      source_sha256: sha, mesh_uris: [],
+      provenance: { source_type: 'observed', source_uri: glbPath, source_hash: 'sha256:' + sha },
     },
-    rig: specRig,
-    intent: { prompt: 'HERON 储物柜抽屉开合镜头：drawer_r1c1_slide 从闭合拉到 0.18 m，固定相机' },
+    rig: toSceneSpecRig(rig),
+    intent: {},
     motion: { duration_seconds: duration },
     shot: { duration_seconds: duration, sensor_width_mm: 36 },
     fps,
@@ -122,6 +113,11 @@ export function buildShotSpec(glbPath, outPath) {
     },
     placement,
   );
+  assert.ok(spec.rig.rig_id && spec.rig.asset_id && spec.rig.robot_name, '导出器应自补 rig 身份');
+  assert.ok(spec.rig.provenance && spec.asset.provenance, '导出器应自补 provenance');
+  assert.ok(spec.rig.joints.every(joint => !joint.limit
+    || (joint.limit.position_unit && joint.limit.velocity_unit)), '导出器应自补逐关节单位');
+  assert.ok(typeof spec.intent?.prompt === 'string' && spec.intent.prompt.length > 0, '导出器应自补 intent.prompt');
   writeFileSync(outPath, JSON.stringify(spec, null, 2));
   return { assetName: spec.asset.name, drawer, fps, duration, movable: movable.length };
 }
