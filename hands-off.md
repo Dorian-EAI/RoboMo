@@ -58,7 +58,8 @@ TS
      - Web：Three.js WebGL（SwiftShader）离线逐帧导出 1920×1080 h264 60 帧；数值质检 24 过 / 8 警 / 0 错（L2 运动学 PhysicsIR；警告为静止抽屉的「频繁接近限位」误报）。
      - Python：`robomotion recompile --render` → Blender Cycles CPU 16 samples、640×360 h264 25 帧，QA 通过（GLB 源缺速度/加速度/jerk 限位，如实记警告）。
      - 同时间点 t=0/1/2 s 抽帧（Web n0/n30/n59，Blender n0/n12/n24）：抽屉姿态两侧一致，闭→半开 0.09 m→全开 0.18 m；FK 一致性 1e-9（`npm run verify:assets`）。证据在 `.screenshots/heron-shot/`（gitignored）：scene_spec.json、两侧视频、web-qa.json、blender/qa_report.json、6 张帧图、summary.json。
-     - 已知缺口：① Web 从零构造的 spec 缺 Python 必填字段（source_sha256/provenance、rig 身份、limit 单位、intent.prompt），冒烟在脚本侧补齐，产品侧导出对齐未开工；② 抽屉姿态一致但两侧相机构图不同（Web 裁顶、Blender 见顶面），跨引擎相机像素级对齐未验证；③ Blender 仅 STL/AABB 代理盒，GLB 直入未开工。
+     - 已知缺口：① Web 从零构造的 spec 缺 Python 必填字段（source_sha256/provenance、rig 身份、limit 单位、intent.prompt），冒烟在脚本侧补齐，产品侧导出对齐未开工；③ Blender 仅 STL/AABB 代理盒，GLB 直入未开工。
+     - **2026-11-18 缺口②关闭（相机放置契约）**：根因是 Viewport 的显示放置（零姿态包围盒水平居中 + 垂直落地，本柜约 0.5 m）没进交换契约——导出相机是显示坐标，Blender 却把它套在原点居中的 rig 上。修复：`computeURDFPlacement` 把放置 P 发布到 store；交换 `camera_trajectory` 统一 spec 坐标（导出 = 显示 − P）；Web `loadProject` 导入时给 spec 相机加回 P（仅当无 `metadata.robomo_web.tracks`，往返不叠加）；Blender `_display_placement` 算同一 P 并同时作用于 world_root 与相机。验证：headless Blender 与 Node 的 NDC 探针逐项相同（转换链本就正确，只差放置）；回归 articulated-glb 70/70（含相机往返）、Python 174 全绿；冒烟复跑 exit 0、QC 24/8/0 不变，六帧目检两侧归一化轮廓一致（左 ≈0.36W、右 ≈0.69W、底 ≈0.84H、同位裁顶），抽屉闭→半开→全开进程一致；残余差异仅背景/材质/光照/分辨率。
 
 ## 本机证据索引
 
