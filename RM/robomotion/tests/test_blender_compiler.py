@@ -114,7 +114,9 @@ def test_generated_script_is_standalone_and_contains_required_build_steps() -> N
     assert '"JM__" + _safe_name(name)' in script
     assert 'item.keyframe_insert(data_path="rotation_euler"' in script
     assert 'item.keyframe_insert(data_path="location"' in script
-    assert "camera.matrix_world = conversion @ matrix" in script
+    assert "camera.matrix_world = Matrix.Translation(placement) @ conversion @ matrix" in script
+    assert "def _display_placement(world_root):" in script
+    assert "world_root.location = placement" in script
     assert "action_get_channelbag_for_slot" in script
     assert 'getattr(animation_data, "action_slot", None)' in script
     assert 'getattr(action, "fcurves", None)' in script

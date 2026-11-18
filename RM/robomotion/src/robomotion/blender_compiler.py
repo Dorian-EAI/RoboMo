@@ -324,7 +324,30 @@ def _create_rig(spec):
         motion_nodes[name] = (motion, joint_type)
 
     _create_link_visuals(links, link_objects, _pick(spec, "asset", default={}))
-    return motion_nodes
+    placement = _display_placement(world_root)
+    return motion_nodes, placement
+
+
+def _display_placement(world_root):
+    """镜像 Web 视口的渲染放置：零姿态包围盒水平居中、垂直落地。
+
+    交换格式的相机是 spec 坐标；rig 与相机同加此放置后，构图与 Web 显示一致。
+    """
+    bpy.context.view_layer.update()
+    mins = None
+    maxs = None
+    for obj in bpy.context.scene.objects:
+        if not obj.name.startswith("V__"):
+            continue
+        for corner in obj.bound_box:
+            world = obj.matrix_world @ Vector(corner)
+            mins = world if mins is None else Vector(map(min, mins, world))
+            maxs = world if maxs is None else Vector(map(max, maxs, world))
+    if mins is None:
+        return Vector((0.0, 0.0, 0.0))
+    placement = Vector((-(mins.x + maxs.x) / 2.0, -(mins.y + maxs.y) / 2.0, -mins.z))
+    world_root.location = placement
+    return placement
 
 
 def _trajectory_samples(spec):
@@ -424,7 +447,7 @@ def _camera_keyframes(spec):
     ], float(_pick(spec, "fps", default=24.0))
 
 
-def _create_camera(spec):
+def _create_camera(spec, placement=Vector((0.0, 0.0, 0.0))):
     camera_data = bpy.data.cameras.new("CAM__main__data")
     camera = bpy.data.objects.new("CAM__main", camera_data)
     bpy.context.scene.collection.objects.link(camera)
@@ -439,7 +462,7 @@ def _create_camera(spec):
         matrix = _origin_matrix(
             _pick(keyframe, "world_from_camera", "matrix_world", "transform", default=None)
         )
-        camera.matrix_world = conversion @ matrix
+        camera.matrix_world = Matrix.Translation(placement) @ conversion @ matrix
         camera.keyframe_insert(data_path="location", frame=frame)
         camera.keyframe_insert(data_path="rotation_quaternion", frame=frame)
         camera.keyframe_insert(data_path="scale", frame=frame)
@@ -563,9 +586,9 @@ def main():
             "refusing to build or render. Regenerate build_scene.py for the new spec."
         )
     _clear_scene()
-    motion_nodes = _create_rig(spec)
+    motion_nodes, placement = _create_rig(spec)
     last_joint_frame = _animate_joints(spec, motion_nodes)
-    last_camera_frame = _create_camera(spec)
+    last_camera_frame = _create_camera(spec, placement)
     _configure_scene(spec, max(last_joint_frame, last_camera_frame))
     scene = bpy.context.scene
     scene["robomotion_runtime_spec_sha256"] = actual_sha256
