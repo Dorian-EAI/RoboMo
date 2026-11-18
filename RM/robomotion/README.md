@@ -10,11 +10,7 @@
                     ┌─────────────────────┐
                     │     RoboMo Web      │
                     │  (React + Vite)     │
-                    └─────────┬───────────┘
-                              │ 调用
-                    ┌─────────▼───────────┐
-                    │   robomo-core TS    │
-                    │  关节 / 动作 / 渲染  │
+                    │ 关节 / 动作 / 渲染   │
                     └─────────────────────┘
 
                     ┌─────────────────────┐
@@ -45,7 +41,6 @@ robomo/
 ├── reports/                 HTML 报告与调研
 ├── RM/                      自研项目（RoboMo / RoboMotion）
 │   ├── robomo/              RoboMo Web 工作台（React + Vite + Three.js）
-│   ├── robomo-core/         RoboMo 核心引擎（独立 TypeScript 库）
 │   ├── robomotion/          RoboMotion — 机器人动画编译器（Python）
 │   └── plan.md              开发路线图与进度追踪
 ├── prd.md                   产品需求文档（唯一入口，无版本号）
@@ -244,23 +239,6 @@ RM/robomo/
 └── README.md
 ```
 
-### RM/robomo-core/ — RoboMo 核心引擎
-
-**技术栈**：TypeScript + Three.js（无 React 依赖，可独立集成）
-
-从 RoboMo 中抽离的核心运动学与渲染库，可用于任何 Three.js 项目。
-
-```
-RM/robomo-core/
-├── joint-engine.ts                 关节引擎（旋转、约束、FK）
-├── motion-library.ts               动作库（预设姿势、插值）
-├── render-pipeline.ts              渲染管线（场景、光照、后期）
-├── robot-timeline.ts               时间轴（关键帧、缓动）
-├── package.json
-├── package-lock.json
-└── tsconfig.json
-```
-
 ### RM/robomotion/ — 机器人动画编译器
 
 **技术栈**：Python 3.11 + uv + NumPy + Matplotlib
@@ -363,14 +341,6 @@ uv run robomotion build \
 cd RM/robomo
 npm install
 npm run dev
-```
-
-### robomo-core（核心库）
-
-```bash
-cd RM/robomo-core
-npm install
-# 可被 robomo 或其他 Three.js 项目直接引用
 ```
 
 ***

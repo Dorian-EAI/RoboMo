@@ -73,7 +73,6 @@ uv run robomotion recompile --scene-spec /path/edited.scenespec.json --out out/r
 
 ```
 RM/robomo        Web 工作台（React + Vite + Three.js）
-RM/robomo-core   独立 TypeScript 核心模块
 RM/robomotion   Python Agent、SceneSpec 复编与 Blender 渲染
 RM/robomo-mcp   物理分析与导出 MCP 服务
 assets/model     示例机器人模型

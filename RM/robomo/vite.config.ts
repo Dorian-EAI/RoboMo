@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
 
 export default defineConfig({
   // 相对 base：构建产物可托管到任意静态路径（GitHub Pages 子目录 / Netlify Drop / 对象存储），无需改配置
@@ -8,11 +7,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-  },
-  resolve: {
-    alias: {
-      '@robomo-core': path.resolve(__dirname, '../robomo-core'),
-    },
   },
   optimizeDeps: {
     // MuJoCo WASM（emscripten 模块）不能被 esbuild 预打包

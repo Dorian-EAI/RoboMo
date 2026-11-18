@@ -15,10 +15,7 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
-    "baseUrl": ".",
-    "paths": {
-      "@robomo-core/*": ["../robomo-core/*"]
-    }
+    "baseUrl": "."
   },
-  "include": ["src", "../robomo-core"]
+  "include": ["src"]
 }
