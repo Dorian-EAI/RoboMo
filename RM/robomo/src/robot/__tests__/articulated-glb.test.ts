@@ -21,8 +21,10 @@ import {
 } from '../articulated-glb';
 import cabinetFixture from './fixtures/heron-t0059-cabinet.json';
 import ovenFixture from './fixtures/heron-t0195-oven.json';
-import { importAgentSceneSpec } from '../agent-scenespec';
-import { buildURDFRobot, setURDFJointAngle } from '../urdf-loader';
+import { importAgentSceneSpec, exportAgentSceneSpec } from '../agent-scenespec';
+import { buildURDFRobot, computeURDFPlacement, setURDFJointAngle } from '../urdf-loader';
+import { createDefaultTimeline } from '../robot-timeline';
+import { createDefaultPhysicsIR } from '../physics-ir';
 import { computeMotionEnvelope } from '../motion-envelope';
 import { computeInteractionTargets, approachClearance } from '../interaction-targets';
 
@@ -303,6 +305,38 @@ console.log('[7] 导出的 SceneSpec rig 能被工作台自身加载');
     const maxDiff = Math.max(...direct.elements.map((value, i) => Math.abs(value - viaUrdf.elements[i])));
     assert(maxDiff < 1e-9, `q=${q} m 两条加载路径整矩阵一致（Δ=${maxDiff.toExponential(2)}）`);
   }
+
+  // 渲染放置契约：交换格式相机 = 显示坐标 - 放置偏移；导入（无 web tracks）后加回同一放置即显示坐标
+  const placement = computeURDFPlacement(urdfRig);
+  const displayCam = {
+    position: [0.45, 0.55, 1.3] as [number, number, number],
+    target: [0, 0.3, 0.14] as [number, number, number],
+    up: [0, 1, 0] as [number, number, number],
+    fov: 40,
+  };
+  const camTl = createDefaultTimeline(
+    [...loaded.urdf.joints.values()].filter(joint => joint.type !== 'fixed').map(joint => joint.name),
+    rig.asset_id,
+  );
+  camTl.duration = 1;
+  camTl.getTracksByType('camera')[0].keyframes = [{ id: 'cam', time: 0, value: displayCam, easing: 'linear' }];
+  const exported = exportAgentSceneSpec(spec, camTl, {}, displayCam, {
+    physics_ir: createDefaultPhysicsIR(), environment_preset: 'minimal-white', scene_objects: [], effects: [],
+  }, placement);
+  const camMatrix = exported.camera_trajectory!.keyframes[0].world_from_camera;
+  assert(
+    close(camMatrix[0][3], 0.45 - placement[0])
+    && close(camMatrix[1][3], -(1.3 - placement[2]))
+    && close(camMatrix[2][3], 0.55 - placement[1]),
+    `导出相机为 spec 坐标（显示 - 放置 [${placement.map(v => v.toFixed(3))}]）`,
+  );
+  const camBack = importAgentSceneSpec({ ...exported, metadata: {} }).timeline.getCameraStateAtTime(0)!;
+  assert(
+    close(camBack.position[0] + placement[0], displayCam.position[0])
+    && close(camBack.position[1] + placement[1], displayCam.position[1])
+    && close(camBack.position[2] + placement[2], displayCam.position[2]),
+    '导入相机 + 同一放置 = 显示坐标',
+  );
 }
 
 console.log('[8] 运动包络：抽拉/开门扫掠不与其它连杆相撞');

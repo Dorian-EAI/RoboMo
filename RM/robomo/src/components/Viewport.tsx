@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { useAppStore } from '../store';
 import { buildRobotArm, applyJointAngles, type RobotRig3D } from '../robot/robot-model';
-import { buildURDFRobot, loadURDFMeshGeometries, setURDFJointAngle, type URDFRig } from '../robot/urdf-loader';
+import { buildURDFRobot, computeURDFPlacement, loadURDFMeshGeometries, setURDFJointAngle, type URDFRig } from '../robot/urdf-loader';
 import { initPhysics, stepPhysics, createGround, createPickableObject, disposePhysics, getPhysicsWorld } from '../robot/physics-engine';
 import { getCachedGLTF, getCachedArticulated, setArticulatedJointValues, type GLTFModelInfo } from '../robot/gltf-loader';
 import { getPresetById, applyEnvironmentPreset, environmentPresets } from '../robot/environment-presets';
@@ -960,13 +960,11 @@ export function Viewport({ canvasRef }: ViewportProps) {
     const buildURDFIntoGroup = (meshCache?: Awaited<ReturnType<typeof loadURDFMeshGeometries>>) => {
       if (!urdfRobot) return;
       const urdfRig = buildURDFRobot(urdfRobot, meshCache);
-      // 居中并抬到地面
+      // 居中并抬到地面；放置偏移发布到 store：交换格式相机是 spec 坐标，显示与导出都按它换算
+      const placement = computeURDFPlacement(urdfRig);
+      urdfRig.root.position.set(...placement);
+      useAppStore.setState({ urdfPlacementOffset: placement });
       const box = new THREE.Box3().setFromObject(urdfRig.root);
-      const center = new THREE.Vector3();
-      box.getCenter(center);
-      urdfRig.root.position.x = -center.x;
-      urdfRig.root.position.z = -center.z;
-      urdfRig.root.position.y = -box.min.y;
       group.add(urdfRig.root);
       urdfRigRef.current = urdfRig;
       rigRef.current = null;

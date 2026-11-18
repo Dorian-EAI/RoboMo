@@ -205,6 +205,7 @@ export function exportAgentSceneSpec(
   jointState: Record<string, number>,
   cameraState: CameraState,
   web: Pick<WebSceneState, 'physics_ir' | 'environment_preset' | 'scene_objects' | 'effects'>,
+  displayPlacement: [number, number, number] = [0, 0, 0],
 ): AgentSceneSpec {
   const fps = timeline.fps;
   const frameCount = Math.max(1, Math.ceil(timeline.duration * fps - 1e-9));
@@ -228,8 +229,18 @@ export function exportAgentSceneSpec(
       ])) });
     }
     const camera = timeline.getCameraStateAtTime(time_seconds) ?? cameraState;
-    const position = new Vector3(...camera.position);
-    const matrix = new Matrix4().lookAt(position, new Vector3(...camera.target), new Vector3(...(camera.up ?? [0, 1, 0])));
+    // 时间线相机是显示坐标；交换格式统一 spec 坐标 = 显示 - 渲染放置偏移
+    const position = new Vector3(
+      camera.position[0] - displayPlacement[0],
+      camera.position[1] - displayPlacement[1],
+      camera.position[2] - displayPlacement[2],
+    );
+    const target = new Vector3(
+      camera.target[0] - displayPlacement[0],
+      camera.target[1] - displayPlacement[1],
+      camera.target[2] - displayPlacement[2],
+    );
+    const matrix = new Matrix4().lookAt(position, target, new Vector3(...(camera.up ?? [0, 1, 0])));
     matrix.setPosition(position).premultiply(toRosWorld);
     cameraSamples.push({
       time_seconds,

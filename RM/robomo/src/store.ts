@@ -131,6 +131,7 @@ interface AppState {
   playSpeed: number;
   loopPlay: boolean;
   urdfRobot: URDFRobot | null;
+  urdfPlacementOffset: [number, number, number] | null;
   agentSceneSpec: AgentSceneSpec | null;
   robotMode: 'procedural' | 'urdf';
   exportState: ExportState;
@@ -331,6 +332,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   playSpeed: 1,
   loopPlay: false,
   urdfRobot: null,
+  urdfPlacementOffset: null,
   agentSceneSpec: null,
   robotMode: 'procedural',
   exportState: {
@@ -859,6 +861,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     set({
       urdfRobot: urdf,
+      urdfPlacementOffset: null,
       gltfModel: null,
       agentSceneSpec: null,
       robotMode: 'urdf',
@@ -1160,6 +1163,22 @@ export const useAppStore = create<AppState>((set, get) => ({
       const { importAgentSceneSpec } = await import('./robot/agent-scenespec');
       const { spec, urdf, timeline, web } = importAgentSceneSpec(input);
       if (meshes.size) urdf.meshFiles = meshes;
+      if (!web?.tracks) {
+        // spec 相机是 spec 坐标；显示坐标系 = spec + 渲染放置偏移（与 Viewport 同一约定）
+        const { buildURDFRobot, computeURDFPlacement, loadURDFMeshGeometries } = await import('./robot/urdf-loader');
+        const cache = await loadURDFMeshGeometries(urdf);
+        const [ox, oy, oz] = computeURDFPlacement(buildURDFRobot(urdf, cache));
+        for (const track of timeline.getTracksByType('camera')) {
+          for (const kf of track.keyframes) {
+            const cam = kf.value;
+            kf.value = {
+              ...cam,
+              position: [cam.position[0] + ox, cam.position[1] + oy, cam.position[2] + oz],
+              target: [cam.target[0] + ox, cam.target[1] + oy, cam.target[2] + oz],
+            };
+          }
+        }
+      }
       get().loadURDF(urdf);
       set({
         currentProjectId: null,

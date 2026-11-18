@@ -490,6 +490,17 @@ export function setURDFJointAngle(rig: URDFRig, jointName: string, angle: number
 /**
  * 生成示例 URDF（6轴机械臂）用于测试
  */
+/**
+ * 渲染放置约定：水平居中、垂直落地（零姿态包围盒）。
+ * 交换格式里的相机是 spec 坐标；Web 显示与 Blender 渲染都在此放置后的坐标系里看相机。
+ */
+export function computeURDFPlacement(rig: URDFRig): [number, number, number] {
+  rig.root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(rig.root);
+  const center = box.getCenter(new THREE.Vector3());
+  return [-center.x, -box.min.y, -center.z];
+}
+
 export function generateSampleURDF(): string {
   // 各连杆惯量参数按均质圆柱解析惯量估算（密度 ~2700 kg/m³ 铝）
   return `<?xml version="1.0"?>

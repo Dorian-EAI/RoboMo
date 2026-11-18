@@ -37,7 +37,8 @@ const entry = `
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseArticulatedGLB, extractArticulatedRig, toSceneSpecRig } from ${JSON.stringify(join(packageRoot, 'src/robot/articulated-glb.ts'))};
-import { exportAgentSceneSpec } from ${JSON.stringify(join(packageRoot, 'src/robot/agent-scenespec.ts'))};
+import { exportAgentSceneSpec, importAgentSceneSpec } from ${JSON.stringify(join(packageRoot, 'src/robot/agent-scenespec.ts'))};
+import { buildURDFRobot, computeURDFPlacement } from ${JSON.stringify(join(packageRoot, 'src/robot/urdf-loader.ts'))};
 import { createDefaultTimeline } from ${JSON.stringify(join(packageRoot, 'src/robot/robot-timeline.ts'))};
 import { createKinematicPhysicsIR } from ${JSON.stringify(join(packageRoot, 'src/robot/physics-ir.ts'))};
 
@@ -97,6 +98,8 @@ export function buildShotSpec(glbPath, outPath) {
     duration_seconds: duration,
     metadata: { resolution: [640, 360], render_engine: 'CYCLES', render_samples: 16 },
   };
+  // 显示坐标 → spec 坐标：与 Viewport 同一放置约定（盒代理资产下与浏览器实测一致）
+  const placement = computeURDFPlacement(buildURDFRobot(importAgentSceneSpec(source).urdf));
   const spec = exportAgentSceneSpec(
     source, timeline,
     Object.fromEntries(movable.map(name => [name, 0])),
@@ -117,6 +120,7 @@ export function buildShotSpec(glbPath, outPath) {
       ),
       environment_preset: 'minimal-white', scene_objects: [], effects: [],
     },
+    placement,
   );
   writeFileSync(outPath, JSON.stringify(spec, null, 2));
   return { assetName: spec.asset.name, drawer, fps, duration, movable: movable.length };

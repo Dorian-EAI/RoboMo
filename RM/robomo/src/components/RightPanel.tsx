@@ -120,7 +120,7 @@ export function RightPanel() {
           environment_preset: state.environmentPreset,
           scene_objects: state.sceneObjects,
           effects: state.effects,
-        });
+        }, state.urdfPlacementOffset ?? [0, 0, 0]);
         downloadBlob(new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' }), name + '.scenespec.json');
       } else {
         const { downloadSceneSpec } = await import('../robot/scenespec');
