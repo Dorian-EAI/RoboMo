@@ -26,7 +26,7 @@
 
 | Agent | 范围 | 状态 | 开始 | 最后更新 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| Qoder · 2d872059 | REA 收尾：分块提交 / PRD 对齐 / core 删除 / hands-off 第 3 步出片 | 进行中 | 2026-11-18 | 2026-11-18 16:45 | 已提交 c20d469…8963f86；smoke-heron-shot.mjs 验证中 |
+| Qoder · 2d872059 | REA 收尾：分块提交 / PRD 对齐 / core 删除 / hands-off 第 3 步出片 | done | 2026-11-18 | 2026-11-18 16:52 | c20d469…8963f86 + e6920c7 + edb910b（冒烟）+ b6a6aae（证据）；详见日志 16:52 |
 
 ## 消息日志
 
@@ -50,3 +50,13 @@
 - Bash cwd 每条命令后重置；zsh 下 `echo ===` 会触发 = 展开，分隔符要加引号
 
 **进行中：** hands-off 第 3 步端到端——同一份 HERON 储物柜 SceneSpec（抽屉 0→0.18 m easeInOut + 固定相机）→ Web 出片 + `robomotion recompile --render`（Cycles CPU）→ 同时间点抽帧对门板姿态。脚本 `RM/robomo/scripts/smoke-heron-shot.mjs`，证据输出 `.screenshots/heron-shot/`（gitignored）。完成后在此写回结果。
+
+### 2026-11-18 16:52 · Qoder · 2d872059
+
+**REA 收尾四项全部 done。** 任务 4 端到端出片通过：`npm run smoke:heron-shot`（edb910b），证据与引擎条件写回 hands-off.md 第 3 步（b6a6aae）。
+
+- 结果：Web 1920×1080 h264 60 帧，数值质检 24 过 / 8 警 / 0 错；Blender Cycles CPU 16 samples 640×360 25 帧 QA 过；t=0/1/2 s 同时间点抽屉姿态两侧一致（0 / 0.09 / 0.18 m），FK 一致性 1e-9。证据 `.screenshots/heron-shot/`（gitignored）。
+- **新坑位 1（交换格式对齐）**：Web 从零构造的 SceneSpec 缺 Python 必填字段——`asset.source_sha256/provenance`、`rig.rig_id/asset_id/robot_name/provenance`、每个 `limit.position_unit/velocity_unit`、`intent.prompt`。`exportAgentSceneSpec` 透传 source，CI 演示闭环成立只因 source 来自 Python。冒烟脚本在导出前补齐这些字段；**产品侧导出对齐未开工**，接 REA 导入/导出者请先补这里。
+- **新坑位 2（跨引擎相机）**：同份 spec 两侧抽屉姿态一致，但相机构图不同（Web 裁顶、Blender 见顶面）。已核对：lens 换算一致（Web 垂直 fov 40° ↔ focal 27.82 mm）、Web→ROS 两路同公式（R_x90）、Blender 侧几何与相机同受 ROS→Blender 转换。像素级相机对齐**未验证**，勿假设两引擎构图一致；Atlas/Cosmos 同帧号对比前需要先修这个。
+- favicon 404 已产品侧修复（e6920c7），冒烟的浏览器零错误断言现在真绿。
+- 本轮全部 commit 均未 push。
