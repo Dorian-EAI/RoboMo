@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboMotion Agent — 3D 原生机器人视频生成</title>
+    <style id="theme-vars">
+/* RoboMotion — Cyber Glass Dual Theme (light/dark)
+   Brand prefix: rm
+   Primary: cyan #06b6d4, Accent: violet #8b5cf6, Tertiary: pink #ec4899
+   Full token system aligned with cyber-glass style guide */
+
+:root {
+  /* Brand — electric cyan */
+  --rm-primary: #06b6d4;
+  --rm-primary-dark: #0891b2;
+  --rm-primary-mid: #22d3ee;
+  --rm-primary-light: #cffafe;
+  --rm-primary-glow: rgba(6, 182, 212, 0.3);
+  --rm-primary-subtle: rgba(6, 182, 212, 0.08);
+
+  /* Accent — cyber violet */
+  --rm-accent: #8b5cf6;
+  --rm-accent-dark: #7c3aed;
+  --rm-accent-mid: #a78bfa;
+  --rm-accent-light: #ede9fe;
+  --rm-accent-glow: rgba(139, 92, 246, 0.25);
+
+  /* Tertiary — cyber pink */
+  --rm-pink: #ec4899;
+  --rm-pink-dark: #db2777;
+  --rm-pink-mid: #f472b6;
+  --rm-pink-light: #fbcfe8;
+  --rm-pink-soft: rgba(236, 72, 153, 0.15);
+  --rm-pink-glow: rgba(236, 72, 153, 0.2);
+
+  /* Background — light mode default (bright cyber white) */
+  --rm-background: #f5f8ff;
+  --rm-body-bg: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #fdf2f8 100%);
+  --rm-bg-elevated: #ffffff;
+  --rm-foreground: #0f172a;
+
+  /* Neumorphic light source — cool bright */
+  --rm-neu-light: #ffffff;
+  --rm-neu-dark: #cbd5e1;
+  --rm-neu-highlight: rgba(255, 255, 255, 0.8);
+
+  /* Surface layers */
+  --rm-surface-1: rgba(255, 255, 255, 0.6);
+  --rm-surface-2: rgba(255, 255, 255, 0.75);
+  --rm-card: rgba(255, 255, 255, 0.65);
+  --rm-card-foreground: #0f172a;
+  --rm-popover: #ffffff;
+  --rm-popover-foreground: #0f172a;
+  --rm-muted: #f1f5f9;
+  --rm-muted-foreground: #64748b;
+
+  /* Text */
+  --rm-text-1: #0f172a;
+  --rm-text-2: #64748b;
+  --rm-text-3: #94a3b8;
+  --rm-text-inverse: #050810;
+
+  /* Border & input */
+  --rm-border: rgba(6, 182, 212, 0.1);
+  --rm-input: rgba(6, 182, 212, 0.08);
+  --rm-ring: #06b6d4;
+
+  /* Semantic aliases — Tailwind-compatible */
+  --rm-primary-foreground: #ffffff;
+  --rm-radius-small: 0.75rem;
+  --rm-radius-medium: 1.2rem;
+  --rm-radius-large: 1.6rem;
+  --rm-radius-xl: 2rem;
+  --rm-radius-full: 9999px;
+
+  /* State tokens */
+  --rm-state-success: #10b981;
+  --rm-state-warning: #f59e0b;
+  --rm-state-error: #ef4444;
+  --rm-state-info: #3b82f6;
+
+  /* Glassmorphism surfaces */
+  --rm-glass-bg: rgba(255, 255, 255, 0.18);
+  --rm-glass-base: rgba(255, 255, 255, 0.4);
+  --rm-glass-panel: rgba(255, 255, 255, 0.65);
+  --rm-glass-strong: rgba(255, 255, 255, 0.8);
+  --rm-glass-border: rgba(6, 182, 212, 0.18);
+  --rm-glass-highlight: rgba(139, 92, 246, 0.15);
+  --rm-blur-sm: blur(8px);
+  --rm-blur-md: blur(16px) saturate(120%);
+  --rm-blur-lg: blur(28px);
+
+  /* Neumorphism shadow presets */
+  --rm-neu-raised-sm: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.08);
+  --rm-neu-raised-md: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.1);
+  --rm-neu-raised-lg: 10px 10px 24px var(--rm-neu-dark), -10px -10px 24px var(--rm-neu-light), 0 0 0 1px rgba(139, 92, 246, 0.1);
+  --rm-neu-pressed: inset 4px 4px 8px var(--rm-neu-dark), inset -4px -4px 8px var(--rm-neu-light);
+  --rm-neu-pressed-deep: inset 5px 5px 10px var(--rm-neu-dark), inset -5px -5px 10px var(--rm-neu-light);
+  --rm-icon-raise: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), inset 0 1.5px 2px var(--rm-neu-highlight);
+
+  /* Spacing */
+  --rm-space-1: 4px;
+  --rm-space-2: 8px;
+  --rm-space-3: 12px;
+  --rm-space-4: 16px;
+  --rm-space-5: 24px;
+  --rm-space-6: 32px;
+  --rm-space-7: 48px;
+  --rm-space-8: 64px;
+  --rm-space-9: 96px;
+  --rm-space-10: 128px;
+
+  /* Typography — serif display + body, mono for numbers */
+  --rm-font-display: 'Cormorant Garamond', 'Noto Serif SC', 'STSong', Georgia, serif;
+  --rm-font-body: 'Noto Serif SC', 'Cormorant Garamond', 'STSong', Georgia, serif;
+  --rm-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+
+  --rm-text-xs: 12px;
+  --rm-text-sm: 14px;
+  --rm-text-base: 16px;
+  --rm-text-lg: 18px;
+  --rm-text-xl: 22px;
+  --rm-text-2xl: 28px;
+  --rm-text-3xl: clamp(32px, 4vw, 52px);
+  --rm-text-4xl: clamp(40px, 6vw, 72px);
+
+  /* Motion */
+  --rm-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --rm-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --rm-dur: 0.24s;
+  --rm-transition-fast: 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --rm-transition-base: 240ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Gradients — cyber tri-color */
+  --rm-gradient-text: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
+  --rm-gradient-brand: linear-gradient(135deg, var(--rm-primary) 0%, var(--rm-accent) 100%);
+}
+
+/* Dark mode — toggled by .dark class on <html> */
+html.dark {
+  --rm-background: #050810;
+  --rm-body-bg: linear-gradient(135deg, #050810 0%, #0a0f1e 50%, #1a0b2e 100%);
+  --rm-bg-elevated: #0f1629;
+  --rm-foreground: #e6edf7;
+
+  --rm-neu-light: rgba(255, 255, 255, 0.04);
+  --rm-neu-dark: rgba(0, 0, 0, 0.5);
+  --rm-neu-highlight: rgba(6, 182, 212, 0.06);
+
+  --rm-surface-1: rgba(15, 22, 41, 0.55);
+  --rm-surface-2: rgba(22, 32, 58, 0.6);
+  --rm-card: rgba(15, 22, 41, 0.6);
+  --rm-card-foreground: #e6edf7;
+  --rm-popover: rgba(10, 15, 30, 0.92);
+  --rm-popover-foreground: #e6edf7;
+  --rm-muted: rgba(255, 255, 255, 0.04);
+  --rm-muted-foreground: #7c89a3;
+
+  --rm-text-1: #f0f4ff;
+  --rm-text-2: #9aa5c0;
+  --rm-text-3: #5a6580;
+  --rm-text-inverse: #050810;
+
+  --rm-border: rgba(6, 182, 212, 0.1);
+  --rm-input: rgba(6, 182, 212, 0.08);
+
+  --rm-glass-bg: rgba(15, 22, 41, 0.5);
+  --rm-glass-base: rgba(15, 22, 41, 0.4);
+  --rm-glass-panel: rgba(15, 22, 41, 0.55);
+  --rm-glass-strong: rgba(15, 22, 41, 0.7);
+  --rm-glass-border: rgba(6, 182, 212, 0.15);
+  --rm-glass-highlight: rgba(139, 92, 246, 0.1);
+
+  --rm-neu-raised-sm: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --rm-neu-raised-md: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --rm-neu-raised-lg: 10px 10px 24px var(--rm-neu-dark), -10px -10px 24px var(--rm-neu-light), 0 0 0 1px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --rm-neu-pressed: inset 4px 4px 8px var(--rm-neu-dark), inset -4px -4px 8px var(--rm-neu-light);
+  --rm-neu-pressed-deep: inset 5px 5px 10px var(--rm-neu-dark), inset -5px -5px 10px var(--rm-neu-light);
+  --rm-icon-raise: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), inset 0 1.5px 2px var(--rm-neu-highlight);
+
+  --rm-primary-foreground: #050810;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--rm-background);
+    --color-foreground: var(--rm-foreground);
+    --color-card: var(--rm-card);
+    --color-card-foreground: var(--rm-card-foreground);
+    --color-popover: var(--rm-popover);
+    --color-popover-foreground: var(--rm-popover-foreground);
+    --color-primary: var(--rm-primary);
+    --color-primary-foreground: var(--rm-primary-foreground);
+    --color-muted: var(--rm-muted);
+    --color-muted-foreground: var(--rm-muted-foreground);
+    --color-accent: var(--rm-accent);
+    --color-border: var(--rm-border);
+    --color-input: var(--rm-input);
+    --color-ring: var(--rm-ring);
+    --radius-xl: var(--rm-radius-xl);
+    --radius-sm: var(--rm-radius-small);
+    --radius-md: var(--rm-radius-medium);
+    --radius-lg: var(--rm-radius-large);
+  }
+  @layer base {
+    body { background: var(--rm-background); color: var(--rm-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--rm-background); }
+      .text-background { color: var(--rm-background); }
+      .border-background { border-color: var(--rm-background); }
+      .ring-background { --tw-ring-color: var(--rm-background); }
+      .bg-foreground { background-color: var(--rm-foreground); }
+      .text-foreground { color: var(--rm-foreground); }
+      .border-foreground { border-color: var(--rm-foreground); }
+      .ring-foreground { --tw-ring-color: var(--rm-foreground); }
+      .bg-card { background-color: var(--rm-card); }
+      .text-card { color: var(--rm-card); }
+      .border-card { border-color: var(--rm-card); }
+      .ring-card { --tw-ring-color: var(--rm-card); }
+      .bg-card-foreground { background-color: var(--rm-card-foreground); }
+      .text-card-foreground { color: var(--rm-card-foreground); }
+      .border-card-foreground { border-color: var(--rm-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--rm-card-foreground); }
+      .bg-popover { background-color: var(--rm-popover); }
+      .text-popover { color: var(--rm-popover); }
+      .border-popover { border-color: var(--rm-popover); }
+      .ring-popover { --tw-ring-color: var(--rm-popover); }
+      .bg-popover-foreground { background-color: var(--rm-popover-foreground); }
+      .text-popover-foreground { color: var(--rm-popover-foreground); }
+      .border-popover-foreground { border-color: var(--rm-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--rm-popover-foreground); }
+      .bg-primary { background-color: var(--rm-primary); }
+      .text-primary { color: var(--rm-primary); }
+      .border-primary { border-color: var(--rm-primary); }
+      .ring-primary { --tw-ring-color: var(--rm-primary); }
+      .bg-primary-foreground { background-color: var(--rm-primary-foreground); }
+      .text-primary-foreground { color: var(--rm-primary-foreground); }
+      .border-primary-foreground { border-color: var(--rm-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--rm-primary-foreground); }
+      .bg-muted { background-color: var(--rm-muted); }
+      .text-muted { color: var(--rm-muted); }
+      .border-muted { border-color: var(--rm-muted); }
+      .ring-muted { --tw-ring-color: var(--rm-muted); }
+      .bg-muted-foreground { background-color: var(--rm-muted-foreground); }
+      .text-muted-foreground { color: var(--rm-muted-foreground); }
+      .border-muted-foreground { border-color: var(--rm-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--rm-muted-foreground); }
+      .bg-accent { background-color: var(--rm-accent); }
+      .text-accent { color: var(--rm-accent); }
+      .border-accent { border-color: var(--rm-accent); }
+      .ring-accent { --tw-ring-color: var(--rm-accent); }
+      .bg-border { background-color: var(--rm-border); }
+      .text-border { color: var(--rm-border); }
+      .border-border { border-color: var(--rm-border); }
+      .ring-border { --tw-ring-color: var(--rm-border); }
+      .bg-input { background-color: var(--rm-input); }
+      .text-input { color: var(--rm-input); }
+      .border-input { border-color: var(--rm-input); }
+      .ring-input { --tw-ring-color: var(--rm-input); }
+      .bg-ring { background-color: var(--rm-ring); }
+      .text-ring { color: var(--rm-ring); }
+      .border-ring { border-color: var(--rm-ring); }
+      .ring-ring { --tw-ring-color: var(--rm-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen antialiased rm-cyber-grid rm-radial-glow rm-scan-lines" style="color: var(--rm-foreground); font-family: var(--rm-font-body); transition: background 0.4s ease, color 0.3s ease;">
+
+    <!-- Ambient blobs — same colors as dark version, lower opacity -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;">
+        <div class="rm-hero-blob" style="width: 500px; height: 500px; top: -180px; left: -120px; background: var(--rm-primary);"></div>
+        <div class="rm-hero-blob" style="width: 450px; height: 450px; top: 25%; right: -100px; background: var(--rm-accent);"></div>
+        <div class="rm-hero-blob" style="width: 380px; height: 380px; bottom: -120px; left: 25%; background: #ec4899; opacity: 0.15;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50" style="background: var(--rm-glass-panel); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); border-bottom: 0.5px solid var(--rm-glass-border); transition: background 0.3s ease;">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2" data-dom-id="nav-logo">
+                <img src="../assets/logo-main.jpg" alt="RoboMotion" style="width: 36px; height: 36px; border-radius: 10px; object-fit: cover; box-shadow: var(--rm-neu-raised-sm);" />
+                <span class="font-semibold tracking-tight" style="font-family: var(--rm-font-display); font-size: 18px; color: var(--rm-text-1);">RoboMotion</span>
+            </a>
+            <div class="hidden md:flex items-center gap-3 absolute left-1/2 -translate-x-1/2">
+                <a href="#capabilities" class="px-4 py-2 rounded-full text-sm font-medium rm-glass transition-all hover:scale-105" style="color: var(--rm-text-1); text-decoration: none;">核心能力</a>
+                <a href="#pipeline" class="px-4 py-2 rounded-full text-sm font-medium rm-glass transition-all hover:scale-105" style="color: var(--rm-text-1); text-decoration: none;">生成流程</a>
+                <a href="#trust" class="px-4 py-2 rounded-full text-sm font-medium rm-glass transition-all hover:scale-105" style="color: var(--rm-text-1); text-decoration: none;">可信验证</a>
+            </div>
+            <div class="hidden md:flex items-center ml-auto">
+                <a href="#cta" class="inline-flex px-5 py-2.5 rounded-full font-medium text-sm rm-neu-btn rm-neu-btn-primary" data-dom-id="nav-cta">
+                    申请试用
+                </a>
+                <button id="theme-toggle" class="hidden md:flex rm-icon-chip items-center justify-center cursor-pointer" aria-label="切换深浅模式" title="切换深浅模式" style="width: 40px; height: 40px; margin-left: 12px; border: none;">
+                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-accent);"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rm-accent); display: none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            </div>
+        </div>
+    </nav>
+
+    <main style="position: relative; z-index: 1;">
+        <!-- Hero -->
+        <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-6 w-full relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <div class="space-y-8">
+                        <div class="inline-flex items-center gap-2 rm-badge">
+                            <span class="w-1.5 h-1.5 rounded-full" style="background: var(--rm-primary); box-shadow: 0 0 8px var(--rm-primary-glow);"></span>
+                            面向机器人 OEM 的 3D 原生内容 Agent
+                        </div>
+                        <h1 class="rm-text-display" style="color: var(--rm-text-1); text-wrap: balance;">
+                            一句话生成<br/>
+                            <span class="rm-gradient-text">可控机器人视频</span>
+                        </h1>
+                        <p class="rm-text-body max-w-xl" style="color: var(--rm-text-2);">
+                            上传 URDF / GLB 与产品图，用自然语言描述动作和运镜。RoboMotion 输出确定性关节轨迹、相机路径与可编辑 3D 工程，而不是一次性的像素。
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#cta" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium rm-neu-btn rm-neu-btn-primary" data-dom-id="hero-cta-primary">
+                                开始生成
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#pipeline" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium rm-neu-btn" data-dom-id="hero-cta-secondary">
+                                了解流程
+                            </a>
+                        </div>
+                        <div class="flex items-center gap-6 pt-4 text-sm" style="color: var(--rm-text-2);">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4" style="color: var(--rm-state-success);"></i>
+                                <span>SceneSpec 可审计</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4" style="color: var(--rm-state-success);"></i>
+                                <span>关节级局部修改</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative flex items-center justify-center">
+                        <div class="rm-glass-strong p-8 lg:p-10 relative rm-hud-brackets" style="border-radius: 32px;">
+                            <div class="hud-bl"></div>
+                            <div class="hud-br"></div>
+                            <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-lg" aria-label="6 轴协作机械臂示意图">
+  <defs>
+    <linearGradient id="bgGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a5f3fc;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#ddd6fe;stop-opacity:0.25" />
+    </linearGradient>
+    <linearGradient id="armBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff" />
+      <stop offset="100%" style="stop-color:#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="armPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc" />
+      <stop offset="100%" style="stop-color:#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="armDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#334155" />
+      <stop offset="100%" style="stop-color:#1e293b" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#06b6d4" />
+      <stop offset="50%" style="stop-color:#8b5cf6" />
+      <stop offset="100%" style="stop-color:#ec4899" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#8b5cf6" flood-opacity="0.1"/>
+    </filter>
+    <filter id="cyanGlow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="violetGlow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="pinkGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="260" cy="380" rx="190" ry="18" fill="url(#bgGlow)" opacity="0.5"/>
+  <g filter="url(#softShadow)">
+    <rect x="175" y="310" width="170" height="75" rx="12" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <rect x="190" y="325" width="140" height="45" rx="8" fill="url(#armPanel)" stroke="#f1f5f9" stroke-width="0.5"/>
+    <circle cx="215" cy="348" r="4" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <circle cx="238" cy="348" r="3" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <circle cx="258" cy="348" r="3" fill="#06b6d4" opacity="0.5"/>
+    <circle cx="278" cy="348" r="3" fill="#8b5cf6" opacity="0.4"/>
+    <circle cx="298" cy="348" r="2.5" fill="#cbd5e1"/>
+    <rect x="185" y="368" width="150" height="1.5" rx="0.75" fill="url(#accentGrad)" opacity="0.6"/>
+    <line x1="200" y1="358" x2="320" y2="358" stroke="#06b6d4" stroke-width="0.3" opacity="0.12"/>
+    <line x1="200" y1="362" x2="320" y2="362" stroke="#8b5cf6" stroke-width="0.3" opacity="0.08"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <ellipse cx="260" cy="300" rx="58" ry="18" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.5"/>
+    <ellipse cx="260" cy="295" rx="52" ry="14" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <circle cx="260" cy="295" r="22" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+    <circle cx="260" cy="295" r="16" fill="none" stroke="#8b5cf6" stroke-width="0.5" opacity="0.35"/>
+    <circle cx="260" cy="295" r="7" fill="#06b6d4" filter="url(#cyanGlow)"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <rect x="247" y="180" width="26" height="120" rx="8" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="254" y1="195" x2="254" y2="290" stroke="#f8fafc" stroke-width="0.8"/>
+    <line x1="266" y1="195" x2="266" y2="290" stroke="#f8fafc" stroke-width="0.8"/>
+    <rect x="257" y="225" width="6" height="55" rx="2" fill="url(#accentGrad)" opacity="0.7" filter="url(#cyanGlow)"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <ellipse cx="260" cy="175" rx="48" ry="16" fill="url(#armDark)"/>
+    <ellipse cx="260" cy="172" rx="42" ry="12" fill="#475569"/>
+    <circle cx="260" cy="172" r="10" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <circle cx="260" cy="172" r="5" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <circle cx="218" cy="175" r="20" fill="url(#armDark)"/>
+    <circle cx="218" cy="175" r="14" fill="#475569"/>
+    <circle cx="218" cy="175" r="6" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <circle cx="218" cy="159" r="2" fill="#64748b"/>
+    <circle cx="218" cy="191" r="2" fill="#64748b"/>
+  </g>
+  <g transform="rotate(-35 260 175)" filter="url(#softShadow)">
+    <rect x="247" y="48" width="26" height="127" rx="8" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="254" y1="58" x2="254" y2="165" stroke="#f8fafc" stroke-width="0.8"/>
+    <line x1="266" y1="58" x2="266" y2="165" stroke="#f8fafc" stroke-width="0.8"/>
+    <rect x="257" y="80" width="6" height="50" rx="2" fill="url(#accentGrad)" opacity="0.6" filter="url(#cyanGlow)"/>
+  </g>
+  <g transform="rotate(-35 260 175)" filter="url(#softShadow)">
+    <ellipse cx="260" cy="43" rx="40" ry="14" fill="url(#armDark)"/>
+    <ellipse cx="260" cy="40" rx="35" ry="10" fill="#475569"/>
+    <circle cx="260" cy="40" r="8" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <circle cx="260" cy="40" r="4" fill="#8b5cf6" filter="url(#violetGlow)"/>
+  </g>
+  <g transform="rotate(10 260 45)" filter="url(#softShadow)">
+    <rect x="251" y="-60" width="18" height="105" rx="6" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="256" y1="-50" x2="256" y2="35" stroke="#f8fafc" stroke-width="0.6"/>
+    <line x1="264" y1="-50" x2="264" y2="35" stroke="#f8fafc" stroke-width="0.6"/>
+    <rect x="256" y="-30" width="8" height="40" rx="2" fill="url(#accentGrad)" opacity="0.5" filter="url(#cyanGlow)"/>
+  </g>
+  <g transform="rotate(10 260 45)" filter="url(#softShadow)">
+    <ellipse cx="260" cy="-65" rx="30" ry="11" fill="url(#armDark)"/>
+    <ellipse cx="260" cy="-67" rx="26" ry="8" fill="#475569"/>
+    <circle cx="260" cy="-67" r="6" fill="#06b6d4" filter="url(#cyanGlow)"/>
+  </g>
+  <g transform="rotate(10 260 45)" filter="url(#softShadow)">
+    <rect x="247" y="-95" width="26" height="30" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.5"/>
+    <rect x="238" y="-118" width="44" height="25" rx="5" fill="url(#armDark)"/>
+    <rect x="242" y="-115" width="36" height="19" rx="3" fill="#475569"/>
+    <rect x="233" y="-145" width="9" height="30" rx="3" fill="url(#armDark)"/>
+    <rect x="278" y="-145" width="9" height="30" rx="3" fill="url(#armDark)"/>
+    <rect x="235" y="-143" width="5" height="26" rx="2" fill="#475569"/>
+    <rect x="280" y="-143" width="5" height="26" rx="2" fill="#475569"/>
+    <rect x="242" y="-140" width="2" height="18" rx="1" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <rect x="276" y="-140" width="2" height="18" rx="1" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <circle cx="260" cy="-105" r="6" fill="#1e293b" stroke="#06b6d4" stroke-width="0.5" stroke-opacity="0.4"/>
+    <circle cx="260" cy="-105" r="3.5" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <circle cx="260" cy="-105" r="1.5" fill="#06b6d4" filter="url(#cyanGlow)"/>
+  </g>
+  <g opacity="0.85">
+    <g transform="translate(80, 110)">
+      <rect x="0" y="0" width="90" height="30" rx="15" fill="rgba(255,255,255,0.75)" stroke="#06b6d4" stroke-width="0.5" stroke-opacity="0.25"/>
+      <text x="14" y="20" font-family="monospace" font-size="11" fill="#0891b2" font-weight="500">joint_1</text>
+      <text x="62" y="20" font-family="monospace" font-size="11" fill="#7c3aed" font-weight="600">42°</text>
+    </g>
+    <g transform="translate(370, 80)">
+      <rect x="0" y="0" width="100" height="30" rx="15" fill="rgba(255,255,255,0.75)" stroke="#8b5cf6" stroke-width="0.5" stroke-opacity="0.25"/>
+      <text x="14" y="20" font-family="monospace" font-size="11" fill="#0891b2" font-weight="500">cam_orbit</text>
+      <text x="72" y="20" font-family="monospace" font-size="11" fill="#7c3aed" font-weight="600">1.2x</text>
+    </g>
+    <g transform="translate(350, 290)">
+      <rect x="0" y="0" width="110" height="30" rx="15" fill="rgba(255,255,255,0.75)" stroke="#06b6d4" stroke-width="0.5" stroke-opacity="0.2"/>
+      <text x="12" y="20" font-family="monospace" font-size="10" fill="#64748b" font-weight="500">frame 24/120</text>
+      <text x="76" y="20" font-family="monospace" font-size="10" fill="#06b6d4" font-weight="600">2.0s</text>
+    </g>
+  </g>
+</svg>
+                            <div class="absolute bottom-4 left-4 right-4 rm-neu-inset p-3 flex items-center justify-between text-xs" style="font-family: var(--rm-font-mono);">
+                                <span style="color: var(--rm-text-2);">joint_2</span>
+                                <span style="color: var(--rm-primary);">+20.0°</span>
+                                <span style="color: var(--rm-text-2);">camera orbit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capabilities -->
+        <section id="capabilities" class="py-24 lg:py-32">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="max-w-2xl mb-16">
+                    <p class="rm-text-kicker mb-3">核心能力</p>
+                    <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">把 3D 作为 <span class="rm-gradient-text">AI 视频的控制层</span></h2>
+                    <p class="rm-text-body" style="color: var(--rm-text-2);">
+                        不是让模型逐帧猜关节，而是先持有 SceneSpec 状态，再用视觉模型做质检。可控、可复现、可进入工程流程。
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article class="rm-glass p-7 space-y-5 hover:translate-y-[-3px] transition-transform duration-300">
+                        <div class="rm-icon-chip">
+                            <i data-lucide="box" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">工程资产优先</h3>
+                        <p class="rm-text-body" style="color: var(--rm-text-2);">
+                            厂商 URDF / GLB 直接导入，保留 link-joint 语义、关节限位与坐标约定。图片仅用于外观校验，不冒充真实运动学。
+                        </p>
+                    </article>
+                    <article class="rm-glass p-7 space-y-5 hover:translate-y-[-3px] transition-transform duration-300">
+                        <div class="rm-icon-chip" style="color: var(--rm-accent);">
+                            <i data-lucide="pencil-ruler" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">自然语言局部修改</h3>
+                        <p class="rm-text-body" style="color: var(--rm-text-2);">
+                            "第 2 秒右臂再高 15°" 被解析为结构化 Patch。未锁定的字段保持不变，修改只触发依赖子图重算，避免整场重新生成。
+                        </p>
+                    </article>
+                    <article class="rm-glass p-7 space-y-5 hover:translate-y-[-3px] transition-transform duration-300">
+                        <div class="rm-icon-chip" style="color: var(--rm-state-success);">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="rm-text-subhead" style="color: var(--rm-text-1);">双重质检</h3>
+                        <p class="rm-text-body" style="color: var(--rm-text-2);">
+                            数值模块校验限位、碰撞、速度与相机轨迹；VLM 负责身份、构图与语义。失败时回退到确定性 3D 基线。
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline -->
+        <section id="pipeline" class="py-24 lg:py-32" style="background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.06) 50%, transparent 100%);">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="max-w-2xl mb-16">
+                    <p class="rm-text-kicker mb-3" style="color: var(--rm-accent);">生成流程</p>
+                    <h2 class="rm-text-hero mb-5" style="color: var(--rm-text-1); text-wrap: balance;">从一句话到 <span class="rm-gradient-text">可编辑 3D 工程</span></h2>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    <div class="relative space-y-8">
+                        <div class="relative pl-16">
+                            <div class="rm-step-line"></div>
+                            <div class="absolute left-0 top-0 w-12 h-12 rounded-full flex items-center justify-center rm-icon-chip font-semibold" style="background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent)); color: white; box-shadow: var(--rm-neu-raised-sm), 0 2px 8px var(--rm-primary-glow);">1</div>
+                            <div class="rm-glass p-6">
+                                <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">上传与识别</h3>
+                                <p class="rm-text-body" style="color: var(--rm-text-2);">URDF、GLB、FBX 或参考图进入隔离沙箱，优先检索企业资产库中的精确型号。</p>
+                            </div>
+                        </div>
+                        <div class="relative pl-16">
+                            <div class="rm-step-line"></div>
+                            <div class="absolute left-0 top-0 w-12 h-12 rounded-full flex items-center justify-center rm-icon-chip font-semibold" style="background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent)); color: white; box-shadow: var(--rm-neu-raised-sm), 0 2px 8px var(--rm-primary-glow);">2</div>
+                            <div class="rm-glass p-6">
+                                <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">语义规划</h3>
+                                <p class="rm-text-body" style="color: var(--rm-text-2);">自然语言解析为 MotionIR + ShotIR，动作模板、镜头模板与约束共同写入 SceneSpec。</p>
+                            </div>
+                        </div>
+                        <div class="relative pl-16">
+                            <div class="rm-step-line"></div>
+                            <div class="absolute left-0 top-0 w-12 h-12 rounded-full flex items-center justify-center rm-icon-chip font-semibold" style="background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent)); color: white; box-shadow: var(--rm-neu-raised-sm), 0 2px 8px var(--rm-primary-glow);">3</div>
+                            <div class="rm-glass p-6">
+                                <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">确定性求解</h3>
+                                <p class="rm-text-body" style="color: var(--rm-text-2);">Pinocchio FK/IK、碰撞检查与 Ruckig 时间参数化生成每帧关节与相机状态。</p>
+                            </div>
+                        </div>
+                        <div class="relative pl-16">
+                            <div class="absolute left-0 top-0 w-12 h-12 rounded-full flex items-center justify-center rm-icon-chip font-semibold" style="background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent)); color: white; box-shadow: var(--rm-neu-raised-sm), 0 2px 8px var(--rm-primary-glow);">4</div>
+                            <div class="rm-glass p-6">
+                                <h3 class="rm-text-subhead mb-2" style="color: var(--rm-text-1);">Blender 编译与输出</h3>
+                                <p class="rm-text-body" style="color: var(--rm-text-2);">固定编译器渲染低清预演与最终成片，输出 MP4、.blend、GLB 与 QA 报告。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rm-glass-strong p-8 lg:p-10 sticky top-24">
+                        <div class="rm-neu-inset p-5 space-y-4 font-mono text-xs" style="font-family: var(--rm-font-mono);">
+                            <div class="flex justify-between" style="color: var(--rm-text-2);">
+                                <span>schema_version</span>
+                                <span style="color: var(--rm-primary);">0.1.0</span>
+                            </div>
+                            <div class="flex justify-between" style="color: var(--rm-text-2);">
+                                <span>duration</span>
+                                <span style="color: var(--rm-primary);">4.0s</span>
+                            </div>
+                            <div class="flex justify-between" style="color: var(--rm-text-2);">
+                                <span>joint_count</span>
+                                <span style="color: var(--rm-primary);">6</span>
+                            </div>
+                            <div class="flex justify-between" style="color: var(--rm-text-2);">
+                                <span>source_level</span>
+                                <span style="color: var(--rm-accent);">Kinematic</span>
+                            </div>
+                            <div class="h-px" style="background: var(--rm-glass-border);"></div>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="lock" class="w-3.5 h-3.5" style="color: var(--rm-state-success);"></i>
+                                    <span style="color: var(--rm-text-2);">asset.geometry 已锁定</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="lock" class="w-3.5 h-3.5" style="color: var(--rm-state-success);"></i>
+                                    <span style="color: var(--rm-text-2);">asset.logo 已锁定</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust -->
+        <section id="trust" class="py-24 lg:py-32">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="rm-glass-strong p-8 lg:p-12">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <p class="rm-text-kicker mb-3">可信边界</p>
+                            <h2 class="rm-text-hero mb-6" style="color: var(--rm-text-1); text-wrap: balance;">诚实区分 <span class="rm-gradient-text">视觉代理与工程来源</span></h2>
+                            <p class="rm-text-body mb-8" style="color: var(--rm-text-2);">
+                                单张图片不能给出背面、尺度、内部传动与真实关节轴。RoboMotion 为每个字段记录来源、版本与风险等级，避免把视觉结果误认为数字孪生。
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="rm-neu-inset p-4 text-center">
+                                    <div class="rm-text-headline mb-1 rm-gradient-text" style="font-family: var(--rm-font-display); font-weight: 600;">70%+</div>
+                                    <div class="rm-text-caption">V1 合格输入预演覆盖率</div>
+                                </div>
+                                <div class="rm-neu-inset p-4 text-center">
+                                    <div class="rm-text-headline mb-1 rm-gradient-text" style="font-family: var(--rm-font-display); font-weight: 600;">≤8 分钟</div>
+                                    <div class="rm-text-caption">5 秒 720p 确定性成片</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="rm-glass p-5 flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center rm-icon-chip shrink-0">
+                                    <span class="text-xs font-bold" style="color: var(--rm-primary);">V</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1" style="color: var(--rm-text-1);">Visual Proxy</h4>
+                                    <p class="rm-text-caption">单图外观代理，仅限视觉动画，不输出工程真值。</p>
+                                </div>
+                            </div>
+                            <div class="rm-glass p-5 flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center rm-icon-chip shrink-0">
+                                    <span class="text-xs font-bold" style="color: var(--rm-primary);">K</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1" style="color: var(--rm-text-1);">Kinematic Source</h4>
+                                    <p class="rm-text-caption">厂商 URDF 或测量校准的运动学，可进入动画与后续仿真链路。</p>
+                                </div>
+                            </div>
+                            <div class="rm-glass p-5 flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center rm-icon-chip shrink-0">
+                                    <span class="text-xs font-bold" style="color: var(--rm-primary);">S</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1" style="color: var(--rm-text-1);">Simulator-Verified</h4>
+                                    <p class="rm-text-caption">绑定具体仿真器、版本与测试套件的资产，不等于真实世界物理保真。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="cta" class="py-24 lg:py-32">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="rm-glass-strong p-10 lg:p-14 text-center relative overflow-hidden">
+                    <div class="rm-hero-blob" style="width: 400px; height: 400px; top: -40%; left: 50%; transform: translateX(-50%); background: var(--rm-primary); opacity: 0.2;"></div>
+                    <div class="relative z-10 space-y-6">
+                        <h2 class="rm-text-hero" style="color: var(--rm-text-1); text-wrap: balance;">让机器人动作成为 <span class="rm-gradient-text">团队沟通语言</span></h2>
+                        <p class="rm-text-body max-w-xl mx-auto" style="color: var(--rm-text-2);">
+                            从新品发布到售前方案，用可控的视频和可编辑的 3D 工程替代不可复现的截图与外包制作。
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-4 pt-2">
+                            <a href="#" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium rm-neu-btn rm-neu-btn-primary" data-dom-id="cta-primary">
+                                申请付费试点
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium rm-neu-btn" data-dom-id="cta-secondary">
+                                下载 PRD 摘要
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 border-t" style="border-color: var(--rm-glass-border);">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <img src="../assets/logo-main.jpg" alt="RoboMotion" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover; box-shadow: var(--rm-neu-raised-sm);" />
+                <span class="font-semibold text-sm" style="color: var(--rm-text-1); font-family: var(--rm-font-display);">RoboMotion Agent</span>
+            </div>
+            <p class="rm-text-caption text-center md:text-right">
+                Cyber Bright Glass · PRD v0.1 · 2026
+            </p>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+    <script>
+      (function() {
+        const html = document.documentElement;
+        const btn = document.getElementById('theme-toggle');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
+
+        function applyTheme(theme) {
+          if (theme === 'dark') {
+            html.classList.add('dark');
+            iconSun.style.display = 'none';
+            iconMoon.style.display = 'block';
+          } else {
+            html.classList.remove('dark');
+            iconSun.style.display = 'block';
+            iconMoon.style.display = 'none';
+          }
+          try { localStorage.setItem('cyber-glass-theme', theme); } catch(e) {}
+        }
+
+        // Init: saved > system preference > light
+        try {
+          const saved = localStorage.getItem('cyber-glass-theme');
+          if (saved) {
+            applyTheme(saved);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+          }
+        } catch(e) {}
+
+        btn.addEventListener('click', function() {
+          const isDark = html.classList.contains('dark');
+          applyTheme(isDark ? 'light' : 'dark');
+        });
+      })();
+
+      // Nav active state on scroll
+      (function() {
+        const sections = ['capabilities', 'pipeline', 'trust'];
+        const links = document.querySelectorAll('nav a[href^="#"]');
+
+        function setActive() {
+          let current = '';
+          const scrollY = window.scrollY + 120;
+          for (const id of sections) {
+            const el = document.getElementById(id);
+            if (el && el.offsetTop <= scrollY) current = id;
+          }
+          links.forEach(a => {
+            const href = a.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
+            const id = href.slice(1);
+            const glass = a.classList.contains('rm-glass');
+            if (id === current && glass) {
+              a.style.background = 'linear-gradient(135deg, var(--rm-primary), var(--rm-accent-mid))';
+              a.style.color = 'white';
+              a.style.boxShadow = 'var(--rm-neu-raised-sm), 0 0 12px var(--rm-primary-glow)';
+              a.style.borderColor = 'transparent';
+            } else if (glass) {
+              a.style.background = '';
+              a.style.color = '';
+              a.style.boxShadow = '';
+              a.style.borderColor = '';
+            }
+          });
+        }
+        window.addEventListener('scroll', setActive, { passive: true });
+        setActive();
+      })();
+    </script>
+
+    <style id="critical-layout">
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap');
+
+        /* Cyber grid — same pattern as dark version, light mode */
+        .rm-cyber-grid {
+            background-image:
+                linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Radial glow — applied directly to body, full-page coverage */
+        .rm-radial-glow {
+            background:
+                radial-gradient(ellipse 80% 50% at 15% 5%, rgba(34, 211, 238, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 45% at 85% 15%, rgba(167, 139, 250, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 50% 40%, rgba(236, 72, 153, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 70% 40% at 20% 75%, rgba(6, 182, 212, 0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 65% 45% at 80% 85%, rgba(139, 92, 246, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 30% at 50% 100%, rgba(236, 72, 153, 0.08) 0%, transparent 70%),
+                var(--rm-body-bg);
+        }
+        /* override inline body bg since rm-radial-glow includes it */
+        body.rm-radial-glow { background-color: transparent !important; }
+
+        /* Glass card — same structure, light glass */
+        .rm-glass {
+            background: var(--rm-glass-panel);
+            backdrop-filter: var(--rm-blur-md);
+            -webkit-backdrop-filter: var(--rm-blur-md);
+            border: 1px solid var(--rm-glass-border);
+            border-radius: var(--rm-radius-large);
+            box-shadow: var(--rm-neu-raised-md);
+        }
+        .rm-glass-strong {
+            background: var(--rm-glass-strong);
+            backdrop-filter: var(--rm-blur-lg);
+            -webkit-backdrop-filter: var(--rm-blur-lg);
+            border: 1px solid var(--rm-glass-highlight);
+            border-radius: var(--rm-radius-large);
+            box-shadow: var(--rm-neu-raised-lg);
+        }
+
+        /* HUD corner brackets — same as dark version */
+        .rm-hud-brackets::before,
+        .rm-hud-brackets::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid var(--rm-primary);
+            opacity: 0.5;
+        }
+        .rm-hud-brackets::before {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+        .rm-hud-brackets::after {
+            top: 10px;
+            right: 10px;
+            border-left: none;
+            border-bottom: none;
+        }
+        .rm-hud-brackets .hud-bl,
+        .rm-hud-brackets .hud-br {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid var(--rm-accent);
+            opacity: 0.45;
+            bottom: 10px;
+        }
+        .rm-hud-brackets .hud-bl {
+            left: 10px;
+            border-right: none;
+            border-top: none;
+        }
+        .rm-hud-brackets .hud-br {
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Neumorphic buttons — same pill shape and spring animation */
+        .rm-neu-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--rm-bg-elevated);
+            color: var(--rm-text-1);
+            border: 0.5px solid var(--rm-glass-border);
+            border-radius: 9999px;
+            box-shadow: var(--rm-neu-raised-sm);
+            transition: transform var(--rm-transition-fast) var(--rm-transition-base), box-shadow var(--rm-transition-fast);
+            cursor: pointer;
+            font-family: var(--rm-font-body);
+            font-weight: 500;
+        }
+        .rm-neu-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 22px var(--rm-primary-glow);
+        }
+        .rm-neu-btn:active {
+            transform: scale(0.94);
+            box-shadow: var(--rm-neu-pressed);
+        }
+        .rm-neu-btn-primary {
+            background: linear-gradient(135deg, var(--rm-primary) 0%, var(--rm-accent-mid) 100%);
+            color: var(--rm-text-inverse);
+            box-shadow: var(--rm-neu-raised-sm), 0 0 18px var(--rm-primary-glow);
+            border: none;
+        }
+        .rm-neu-btn-primary:hover {
+            box-shadow: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 30px var(--rm-accent-glow);
+        }
+
+        /* Inset panel */
+        .rm-neu-inset {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: var(--rm-neu-pressed);
+            border: 0.5px solid var(--rm-glass-border);
+            border-radius: var(--rm-radius-medium);
+        }
+
+        /* Icon chip */
+        .rm-icon-chip {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--rm-background);
+            box-shadow: var(--rm-neu-raised-sm), inset 0 1.5px 2px var(--rm-neu-highlight);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rm-primary);
+            transition: all var(--rm-transition-fast);
+        }
+        .rm-icon-chip:active {
+            box-shadow: var(--rm-neu-pressed);
+        }
+
+        /* Ambient blobs — inverted from dark (cyan/violet blobs on bright bg) */
+        .rm-hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Step line — same gradient as dark version */
+        .rm-step-line {
+            position: absolute;
+            left: 23px;
+            top: 48px;
+            bottom: -24px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--rm-primary-mid), var(--rm-accent-mid), transparent);
+            opacity: 0.5;
+        }
+
+        /* Badge — same glass style as dark version, inverted */
+        .rm-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: rgba(6, 182, 212, 0.06);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            color: var(--rm-primary-dark);
+            font-size: 12px;
+            font-weight: 500;
+            font-family: var(--rm-font-body);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--rm-neu-raised-sm);
+        }
+
+        /* Scan lines effect — inverted (subtle on light) */
+        .rm-scan-lines {
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(6, 182, 212, 0.015) 2px,
+                rgba(6, 182, 212, 0.015) 4px
+            );
+        }
+
+        @media (max-width: 768px) {
+            .rm-hero-blob { width: 240px !important; height: 240px !important; }
+        }
+    </style>
+</body>
+</html>

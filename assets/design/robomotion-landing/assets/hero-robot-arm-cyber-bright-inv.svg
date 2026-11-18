@@ -1,0 +1,176 @@
+<svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a5f3fc;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#ddd6fe;stop-opacity:0.25" />
+    </linearGradient>
+    <linearGradient id="armBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff" />
+      <stop offset="100%" style="stop-color:#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="armPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc" />
+      <stop offset="100%" style="stop-color:#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="armDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#334155" />
+      <stop offset="100%" style="stop-color:#1e293b" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#06b6d4" />
+      <stop offset="50%" style="stop-color:#8b5cf6" />
+      <stop offset="100%" style="stop-color:#ec4899" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#8b5cf6" flood-opacity="0.1"/>
+    </filter>
+    <filter id="cyanGlow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="violetGlow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="pinkGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background glow plate -->
+  <ellipse cx="260" cy="380" rx="190" ry="18" fill="url(#bgGlow)" opacity="0.5"/>
+
+  <!-- Base pedestal -->
+  <g filter="url(#softShadow)">
+    <rect x="175" y="310" width="170" height="75" rx="12" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <rect x="190" y="325" width="140" height="45" rx="8" fill="url(#armPanel)" stroke="#f1f5f9" stroke-width="0.5"/>
+    <!-- Status lights -->
+    <circle cx="215" cy="348" r="4" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <circle cx="238" cy="348" r="3" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <circle cx="258" cy="348" r="3" fill="#06b6d4" opacity="0.5"/>
+    <circle cx="278" cy="348" r="3" fill="#8b5cf6" opacity="0.4"/>
+    <circle cx="298" cy="348" r="2.5" fill="#cbd5e1"/>
+    <!-- Accent strip -->
+    <rect x="185" y="368" width="150" height="1.5" rx="0.75" fill="url(#accentGrad)" opacity="0.6"/>
+    <!-- Vent lines -->
+    <line x1="200" y1="358" x2="320" y2="358" stroke="#06b6d4" stroke-width="0.3" opacity="0.12"/>
+    <line x1="200" y1="362" x2="320" y2="362" stroke="#8b5cf6" stroke-width="0.3" opacity="0.08"/>
+  </g>
+
+  <!-- Joint 1 (rotating base) -->
+  <g filter="url(#softShadow)">
+    <ellipse cx="260" cy="300" rx="58" ry="18" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.5"/>
+    <ellipse cx="260" cy="295" rx="52" ry="14" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <!-- Glowing rings -->
+    <circle cx="260" cy="295" r="22" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+    <circle cx="260" cy="295" r="16" fill="none" stroke="#8b5cf6" stroke-width="0.5" opacity="0.35"/>
+    <circle cx="260" cy="295" r="7" fill="#06b6d4" filter="url(#cyanGlow)"/>
+  </g>
+
+  <!-- Link 1 (lower arm) -->
+  <g filter="url(#softShadow)">
+    <rect x="247" y="180" width="26" height="120" rx="8" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <!-- Panel lines -->
+    <line x1="254" y1="195" x2="254" y2="290" stroke="#f8fafc" stroke-width="0.8"/>
+    <line x1="266" y1="195" x2="266" y2="290" stroke="#f8fafc" stroke-width="0.8"/>
+    <!-- Accent light strip -->
+    <rect x="257" y="225" width="6" height="55" rx="2" fill="url(#accentGrad)" opacity="0.7" filter="url(#cyanGlow)"/>
+  </g>
+
+  <!-- Joint 2 (shoulder) -->
+  <g filter="url(#softShadow)">
+    <ellipse cx="260" cy="175" rx="48" ry="16" fill="url(#armDark)"/>
+    <ellipse cx="260" cy="172" rx="42" ry="12" fill="#475569"/>
+    <!-- Glowing core -->
+    <circle cx="260" cy="172" r="10" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <circle cx="260" cy="172" r="5" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <!-- Motor housing side -->
+    <circle cx="218" cy="175" r="20" fill="url(#armDark)"/>
+    <circle cx="218" cy="175" r="14" fill="#475569"/>
+    <circle cx="218" cy="175" r="6" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <!-- Bolt detail -->
+    <circle cx="218" cy="159" r="2" fill="#64748b"/>
+    <circle cx="218" cy="191" r="2" fill="#64748b"/>
+  </g>
+
+  <!-- Link 2 (upper arm) - angled -->
+  <g transform="rotate(-35 260 175)" filter="url(#softShadow)">
+    <rect x="247" y="48" width="26" height="127" rx="8" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="254" y1="58" x2="254" y2="165" stroke="#f8fafc" stroke-width="0.8"/>
+    <line x1="266" y1="58" x2="266" y2="165" stroke="#f8fafc" stroke-width="0.8"/>
+    <rect x="257" y="80" width="6" height="50" rx="2" fill="url(#accentGrad)" opacity="0.6" filter="url(#cyanGlow)"/>
+  </g>
+
+  <!-- Joint 3 (elbow) -->
+  <g transform="rotate(-35 260 175)" filter="url(#softShadow)">
+    <ellipse cx="260" cy="43" rx="40" ry="14" fill="url(#armDark)"/>
+    <ellipse cx="260" cy="40" rx="35" ry="10" fill="#475569"/>
+    <circle cx="260" cy="40" r="8" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <circle cx="260" cy="40" r="4" fill="#8b5cf6" filter="url(#violetGlow)"/>
+  </g>
+
+  <!-- Link 3 (forearm) -->
+  <g transform="rotate(10 260 45)" filter="url(#softShadow)">
+    <rect x="251" y="-60" width="18" height="105" rx="6" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="256" y1="-50" x2="256" y2="35" stroke="#f8fafc" stroke-width="0.6"/>
+    <line x1="264" y1="-50" x2="264" y2="35" stroke="#f8fafc" stroke-width="0.6"/>
+    <rect x="256" y="-30" width="8" height="40" rx="2" fill="url(#accentGrad)" opacity="0.5" filter="url(#cyanGlow)"/>
+  </g>
+
+  <!-- Joint 4 (wrist) -->
+  <g transform="rotate(10 260 45)" filter="url(#softShadow)">
+    <ellipse cx="260" cy="-65" rx="30" ry="11" fill="url(#armDark)"/>
+    <ellipse cx="260" cy="-67" rx="26" ry="8" fill="#475569"/>
+    <circle cx="260" cy="-67" r="6" fill="#06b6d4" filter="url(#cyanGlow)"/>
+  </g>
+
+  <!-- End effector / gripper -->
+  <g transform="rotate(10 260 45)" filter="url(#softShadow)">
+    <!-- Wrist flange -->
+    <rect x="247" y="-95" width="26" height="30" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.5"/>
+    <!-- Gripper base -->
+    <rect x="238" y="-118" width="44" height="25" rx="5" fill="url(#armDark)"/>
+    <rect x="242" y="-115" width="36" height="19" rx="3" fill="#475569"/>
+    <!-- Gripper fingers -->
+    <rect x="233" y="-145" width="9" height="30" rx="3" fill="url(#armDark)"/>
+    <rect x="278" y="-145" width="9" height="30" rx="3" fill="url(#armDark)"/>
+    <rect x="235" y="-143" width="5" height="26" rx="2" fill="#475569"/>
+    <rect x="280" y="-143" width="5" height="26" rx="2" fill="#475569"/>
+    <!-- Gripper pads with cyan/violet glow -->
+    <rect x="242" y="-140" width="2" height="18" rx="1" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <rect x="276" y="-140" width="2" height="18" rx="1" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <!-- Camera/sensor -->
+    <circle cx="260" cy="-105" r="6" fill="#1e293b" stroke="#06b6d4" stroke-width="0.5" stroke-opacity="0.4"/>
+    <circle cx="260" cy="-105" r="3.5" fill="#8b5cf6" filter="url(#violetGlow)"/>
+    <circle cx="260" cy="-105" r="1.5" fill="#06b6d4" filter="url(#cyanGlow)"/>
+  </g>
+
+  <!-- Floating HUD data chips - cyber bright -->
+  <g opacity="0.85">
+    <g transform="translate(80, 110)">
+      <rect x="0" y="0" width="90" height="30" rx="15" fill="rgba(255,255,255,0.75)" stroke="#06b6d4" stroke-width="0.5" stroke-opacity="0.25" style="backdrop-filter: blur(12px);"/>
+      <text x="14" y="20" font-family="monospace" font-size="11" fill="#0891b2" font-weight="500">joint_1</text>
+      <text x="62" y="20" font-family="monospace" font-size="11" fill="#7c3aed" font-weight="600">42°</text>
+    </g>
+    <g transform="translate(370, 80)">
+      <rect x="0" y="0" width="100" height="30" rx="15" fill="rgba(255,255,255,0.75)" stroke="#8b5cf6" stroke-width="0.5" stroke-opacity="0.25" style="backdrop-filter: blur(12px);"/>
+      <text x="14" y="20" font-family="monospace" font-size="11" fill="#0891b2" font-weight="500">cam_orbit</text>
+      <text x="72" y="20" font-family="monospace" font-size="11" fill="#7c3aed" font-weight="600">1.2x</text>
+    </g>
+    <g transform="translate(350, 290)">
+      <rect x="0" y="0" width="110" height="30" rx="15" fill="rgba(255,255,255,0.75)" stroke="#06b6d4" stroke-width="0.5" stroke-opacity="0.2" style="backdrop-filter: blur(12px);"/>
+      <text x="12" y="20" font-family="monospace" font-size="10" fill="#64748b" font-weight="500">frame 24/120</text>
+      <text x="76" y="20" font-family="monospace" font-size="10" fill="#06b6d4" font-weight="600">2.0s</text>
+    </g>
+  </g>
+</svg>

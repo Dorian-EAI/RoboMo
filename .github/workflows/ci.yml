@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, dev]
+  pull_request:
+    branches: [main, master, dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: RM/robomo/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build and test Web
+        working-directory: RM/robomo
+        run: |
+          npm ci
+          npm run build
+          node scripts/check-bundle.mjs
+          npm test
+
+      - name: Build and test MCP
+        working-directory: RM/robomo-mcp
+        run: |
+          npm run build
+          npm test
+
+      - name: Test Python
+        working-directory: RM/robomotion
+        run: |
+          python -m pip install uv
+          uv sync --locked
+          uv run --locked pytest
+
+      - name: Install browser and render dependencies
+        working-directory: RM/robomo
+        run: |
+          npx playwright-core install --with-deps chromium
+          sudo apt-get install -y blender ffmpeg
+
+      - name: Generate a SceneSpec for the Web re-edit
+        working-directory: RM/robomotion
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          request = json.loads(Path("examples/demo_request.json").read_text())
+          request["fps"] = 8
+          request["metadata"].update(resolution=[320, 180], render_engine="CYCLES", render_samples=2)
+          (Path(os.environ["RUNNER_TEMP"]) / "robomo-request.json").write_text(json.dumps(request))
+          PY
+          uv run --locked robomotion build \
+            --urdf examples/demo_robot.urdf \
+            --request "$RUNNER_TEMP/robomo-request.json" \
+            --out "$RUNNER_TEMP/robomo-agent"
+
+      - name: Verify SceneSpec editing, QC, and browser MP4
+        working-directory: RM/robomo
+        run: |
+          node scripts/smoke-video.mjs "$RUNNER_TEMP/robomo-agent/scene_spec.json" "$RUNNER_TEMP/robomo-web"
+
+      - name: Recompile the edited scene and decode the Blender MP4
+        working-directory: RM/robomotion
+        run: |
+          uv run --locked robomotion recompile \
+            --scene-spec "$RUNNER_TEMP/robomo-web/edited.scenespec.json" \
+            --out "$RUNNER_TEMP/robomo-blender" --render
+          ffmpeg -v error -xerror -i "$RUNNER_TEMP/robomo-blender/preview.mp4" -f null -

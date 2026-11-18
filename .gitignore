@@ -13,3 +13,6 @@ assets/GitHub/
 RM/plan.md
 .workbuddy/
 .trae/
+
+# 资产下载缓存（原始样件见 assets/models）
+.asset-cache/

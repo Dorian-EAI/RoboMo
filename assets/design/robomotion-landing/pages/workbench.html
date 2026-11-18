@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RoboMo — 工作台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+<style>
+/* ============================================================
+   Glass-Neumorphism Design System — RoboMo Workbench
+   Brand: blue-violet gradient
+   Base palette aligned with glass-neumorphism design library
+   ============================================================ */
+
+:root {
+  /* Brand — blue-violet gradient pair */
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --brand-mid: #3b82f6;
+  --brand-light: #dbeafe;
+  --brand-glow: rgba(37, 99, 235, 0.28);
+  --brand-subtle: rgba(37, 99, 235, 0.10);
+
+  --accent: #8b5cf6;
+  --accent-dark: #7c3aed;
+  --accent-mid: #a78bfa;
+  --accent-light: #ede9fe;
+  --accent-glow: rgba(139, 92, 246, 0.24);
+  --accent-subtle: rgba(139, 92, 246, 0.10);
+
+  --tertiary: #ec4899;
+  --tertiary-light: #fbcfe8;
+  --tertiary-glow: rgba(236, 72, 153, 0.18);
+
+  /* Background — bright cyber white base (light mode) */
+  --background: #f5f8ff;
+  --body-bg: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #fdf2f8 100%);
+  --bg-elevated: #ffffff;
+  --foreground: #0f172a;
+
+  /* Neumorphic dual light source */
+  --neu-light: #ffffff;
+  --neu-dark: #cbd5e1;
+  --neu-highlight: rgba(255, 255, 255, 0.8);
+
+  /* Surface — glass layers */
+  --card: rgba(255, 255, 255, 0.65);
+  --card-foreground: #0f172a;
+  --surface-1: rgba(255, 255, 255, 0.6);
+  --surface-2: rgba(255, 255, 255, 0.75);
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-panel: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(6, 182, 212, 0.15);
+
+  /* Muted */
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+
+  /* Text */
+  --text-1: #0f172a;
+  --text-2: #64748b;
+  --text-3: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Border & Input */
+  --border: rgba(37, 99, 235, 0.1);
+  --input: rgba(37, 99, 235, 0.06);
+  --ring: var(--brand);
+
+  /* Primary alias */
+  --primary: var(--brand);
+  --primary-foreground: var(--text-inverse);
+
+  /* Radius — skill spec: 12/19/26/32/full */
+  --radius-sm: 12px;
+  --radius-md: 19px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* State tokens — warm-tinted */
+  --state-success: #10b981;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+  --state-info: #3b82f6;
+
+  /* Glass blur */
+  --blur-sm: blur(8px);
+  --blur-md: blur(16px) saturate(120%);
+  --blur-lg: blur(28px);
+
+  /* Neumorphism — skill spec levels */
+  --neu-1: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
+  --neu-2: 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
+  --neu-3: 10px 10px 24px var(--neu-dark), -10px -10px 24px var(--neu-light);
+  --neu-4: 14px 14px 32px var(--neu-dark), -14px -14px 32px var(--neu-light);
+  --neu-5-glow: 0 8px 32px var(--brand-glow);
+
+  /* Compound presets */
+  --neu-out-sm: var(--neu-1), 0 0 0 1px rgba(37, 99, 235, 0.06);
+  --neu-out-md: var(--neu-2), 0 0 0 1px rgba(37, 99, 235, 0.08);
+  --neu-out-lg: var(--neu-3), 0 0 0 1px rgba(139, 92, 246, 0.08);
+  --neu-in: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
+  --neu-in-deep: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+  --icon-raise: var(--neu-1), inset 0 1.5px 2px var(--neu-highlight);
+
+  /* Typography — serif display + body */
+  --font-display: 'Cormorant Garamond', 'Noto Serif SC', 'STSong', Georgia, serif;
+  --font-body: 'Noto Serif SC', 'Cormorant Garamond', 'STSong', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* Motion */
+  --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+  --gradient-text: linear-gradient(135deg, var(--brand) 0%, var(--accent) 50%, var(--tertiary) 100%);
+  --gradient-bg: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #fdf2f8 100%);
+
+  /* Physics level colors */
+  --lvl-0: #94a3b8;
+  --lvl-1: #06b6d4;
+  --lvl-2: #3b82f6;
+  --lvl-3: #8b5cf6;
+  --lvl-4: #ec4899;
+  --lvl-5: #10b981;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--background);
+  background: var(--body-bg);
+  color: var(--text-1);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* Ambient background blobs */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 600px 500px at 10% -10%, var(--brand-glow), transparent 60%),
+    radial-gradient(ellipse 500px 400px at 90% 10%, var(--accent-glow), transparent 60%),
+    radial-gradient(ellipse 400px 300px at 50% 100%, var(--tertiary-glow), transparent 60%);
+}
+
+/* ===== App Layout ===== */
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--glass-panel);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border-bottom: 0.5px solid var(--glass-border);
+  gap: 12px;
+}
+
+.topbar__left,
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 12px;
+  border-right: 1px solid var(--border);
+}
+.brand__logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: var(--neu-out-sm);
+}
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.brand__badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent-subtle);
+  color: var(--accent-dark);
+  font-weight: 500;
+}
+
+/* Icon button */
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: var(--radius-full);
+  background: var(--background);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--neu-out-sm);
+  color: var(--text-2);
+  transition: all var(--dur-fast) var(--ease);
+}
+.icon-btn:hover {
+  color: var(--brand);
+  filter: brightness(1.05);
+}
+.icon-btn:active {
+  box-shadow: var(--neu-in);
+  color: var(--brand);
+}
+.icon-btn svg { width: 16px; height: 16px; }
+
+.project-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-1);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+}
+.project-name:hover {
+  background: var(--surface-2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  transition: all var(--dur-fast) var(--ease);
+  font-size: 12px;
+  height: 32px;
+  padding: 0 14px;
+}
+.btn--primary {
+  background: var(--gradient-brand);
+  color: var(--text-inverse);
+  box-shadow: var(--neu-out-sm), 0 4px 12px var(--brand-glow);
+}
+.btn--primary:hover { filter: brightness(1.08); }
+.btn--primary:active { box-shadow: var(--neu-in); transform: scale(0.96); }
+
+.btn--ghost {
+  background: var(--surface-1);
+  color: var(--text-1);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--neu-out-sm);
+  backdrop-filter: var(--blur-sm);
+}
+.btn--ghost:hover { background: var(--surface-2); }
+.btn--ghost:active { box-shadow: var(--neu-in); transform: scale(0.96); }
+
+.btn svg { width: 14px; height: 14px; }
+
+.status-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-left: 1px solid var(--border);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: relative;
+}
+.status-dot--ok {
+  background: var(--state-success);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+}
+.status-dot--info {
+  background: var(--state-info);
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.5);
+}
+
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  background: var(--surface-1);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  box-shadow: var(--neu-in);
+  border: 0.5px solid var(--glass-border);
+}
+.mode-toggle__btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  font-family: var(--font-body);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+}
+.mode-toggle__btn--active {
+  background: var(--background);
+  color: var(--brand);
+  box-shadow: var(--neu-out-sm);
+  font-weight: 500;
+}
+.mode-toggle__btn svg { width: 13px; height: 13px; }
+
+/* ===== Main Workspace ===== */
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ===== Side Panels ===== */
+.panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-panel);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 0.5px solid var(--glass-border);
+  overflow: hidden;
+}
+.panel--left {
+  border-right: none;
+  border-radius: 0;
+}
+.panel--right {
+  border-left: none;
+  border-radius: 0;
+}
+
+.panel__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-3) transparent;
+}
+.panel__content::-webkit-scrollbar { width: 4px; }
+.panel__content::-webkit-scrollbar-thumb {
+  background: var(--text-3);
+  border-radius: 4px;
+  opacity: 0.3;
+}
+
+/* Section */
+.section {
+  margin-bottom: 14px;
+}
+.section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  transition: background var(--dur-fast) var(--ease);
+}
+.section__header:hover {
+  background: var(--surface-1);
+}
+.section__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.section__title svg {
+  width: 14px;
+  height: 14px;
+  color: var(--brand);
+}
+.section__chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--text-3);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.section--collapsed .section__chevron {
+  transform: rotate(-90deg);
+}
+.section--collapsed .section__body {
+  display: none;
+}
+
+.section__body {
+  padding: 0 4px;
+}
+
+/* Chip group */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+  box-shadow: var(--neu-out-sm);
+}
+.chip:hover {
+  color: var(--brand);
+  border-color: var(--brand-glow);
+}
+.chip--active {
+  background: var(--brand-subtle);
+  color: var(--brand-dark);
+  border-color: var(--brand-glow);
+  font-weight: 500;
+}
+.chip svg { width: 12px; height: 12px; }
+
+/* Input field (inset style) */
+.field {
+  margin-bottom: 10px;
+}
+.field__label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-2);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.input-inset {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--background);
+  border: 0.5px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--neu-in);
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-1);
+  outline: none;
+  transition: all var(--dur-base) var(--ease);
+}
+.input-inset:focus {
+  box-shadow: 0 0 0 2px var(--brand-glow), var(--neu-in);
+  border-color: var(--brand);
+}
+.input-inset::placeholder { color: var(--text-3); }
+
+/* Toggle switch */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 12px;
+  color: var(--text-1);
+}
+.toggle {
+  width: 36px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: var(--neu-in);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+  flex-shrink: 0;
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: var(--neu-out-sm);
+  transition: left var(--dur-base) var(--spring);
+}
+.toggle--on {
+  background: var(--brand);
+}
+.toggle--on::after {
+  left: 18px;
+}
+
+/* Slider / Joint control */
+.joint-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+.joint-row__name {
+  font-size: 11px;
+  color: var(--text-2);
+  width: 50px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+.joint-row__slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: var(--neu-in);
+  outline: none;
+}
+.joint-row__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: var(--neu-out-sm);
+  cursor: pointer;
+  border: 2px solid var(--brand);
+}
+.joint-row__value {
+  font-size: 11px;
+  color: var(--brand);
+  width: 40px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Quick pose buttons */
+.pose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.pose-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--neu-out-sm);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+  font-size: 10px;
+  color: var(--text-2);
+}
+.pose-btn:hover {
+  color: var(--brand);
+  transform: translateY(-1px);
+}
+.pose-btn:active {
+  box-shadow: var(--neu-in);
+  transform: translateY(0);
+}
+.pose-btn svg { width: 18px; height: 18px; }
+
+/* Physics level bar */
+.physics-bar {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+.physics-bar__lvl {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: var(--neu-in);
+  position: relative;
+  overflow: hidden;
+}
+.physics-bar__lvl--active {
+  background: var(--lvl-2);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+}
+.physics-bar__lvl--locked {
+  opacity: 0.4;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 500;
+  background: var(--brand-subtle);
+  color: var(--brand-dark);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--neu-out-sm);
+}
+.badge--accent {
+  background: var(--accent-subtle);
+  color: var(--accent-dark);
+}
+.badge--success {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+.badge__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Template card */
+.tpl-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--neu-out-sm);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+  margin-bottom: 6px;
+}
+.tpl-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--neu-out-md);
+}
+.tpl-card__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  flex-shrink: 0;
+  box-shadow: var(--neu-in);
+  border: 0.5px solid var(--glass-border);
+}
+.tpl-card__icon svg { width: 16px; height: 16px; }
+.tpl-card__info { flex: 1; min-width: 0; }
+.tpl-card__name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-1);
+  margin-bottom: 2px;
+}
+.tpl-card__meta {
+  font-size: 10px;
+  color: var(--text-3);
+  display: flex;
+  gap: 6px;
+}
+
+/* Effect buttons grid */
+.effect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.effect-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--neu-out-sm);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+  font-size: 10px;
+  color: var(--text-2);
+}
+.effect-btn:hover { color: var(--brand); }
+.effect-btn--on {
+  background: var(--brand-subtle);
+  color: var(--brand-dark);
+  border-color: var(--brand-glow);
+}
+.effect-btn--locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.effect-btn svg { width: 16px; height: 16px; }
+
+/* Scene object buttons */
+.obj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.obj-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--neu-out-sm);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+  font-size: 9px;
+  color: var(--text-2);
+}
+.obj-btn:hover { color: var(--brand); }
+.obj-btn svg { width: 16px; height: 16px; }
+
+/* Env style swatches */
+.env-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.env-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--neu-out-sm);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+  font-size: 10px;
+  color: var(--text-2);
+}
+.env-swatch:hover { transform: translateY(-1px); }
+.env-swatch--active {
+  border-color: var(--brand);
+  box-shadow: var(--neu-out-sm), 0 0 0 2px var(--brand-glow);
+}
+.env-swatch__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: var(--neu-out-sm);
+}
+
+/* Model info */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 11px;
+  border-bottom: 0.5px solid var(--border);
+}
+.info-row:last-child { border-bottom: none; }
+.info-row__label { color: var(--text-2); }
+.info-row__value {
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* ===== Viewport ===== */
+.viewport {
+  position: relative;
+  background: linear-gradient(180deg, #f0f9ff 0%, #eef2ff 40%, #faf5ff 100%);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Fake 3D scene placeholder */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+.scene__grid {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background:
+    linear-gradient(transparent 0%, rgba(37, 99, 235, 0.03) 100%),
+    repeating-linear-gradient(90deg, rgba(37, 99, 235, 0.08) 0px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(0deg, rgba(139, 92, 246, 0.08) 0px, transparent 1px, transparent 40px);
+  transform: perspective(600px) rotateX(60deg);
+  transform-origin: bottom center;
+}
+.scene__glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: 
+    radial-gradient(circle at 30% 40%, rgba(37, 99, 235, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  filter: blur(60px);
+  opacity: 0.8;
+}
+.scene__arm {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  height: 320px;
+}
+
+/* Viewport overlay controls */
+.vp-overlay {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+.vp-overlay > * { pointer-events: auto; }
+
+.vp-top-left { top: 12px; left: 12px; }
+.vp-top-right { top: 12px; right: 12px; }
+.vp-bottom-left { bottom: 12px; left: 12px; }
+.vp-bottom-right { bottom: 12px; right: 12px; }
+
+.vp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--glass-strong);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 0.5px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  color: var(--text-1);
+  box-shadow: var(--neu-out-sm);
+  font-weight: 500;
+}
+.vp-chip svg { width: 13px; height: 13px; }
+.vp-chip--brand { color: var(--brand-dark); }
+.vp-chip--brand svg { color: var(--brand); }
+.vp-chip--accent { color: var(--accent-dark); }
+.vp-chip--accent svg { color: var(--accent); }
+
+/* Right panel tabs */
+.right-tabs {
+  display: flex;
+  padding: 8px;
+  gap: 4px;
+  background: var(--glass-panel);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border-bottom: 0.5px solid var(--glass-border);
+  flex-shrink: 0;
+}
+.right-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 10px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+}
+.right-tab:hover { color: var(--brand); }
+.right-tab--active {
+  color: var(--brand);
+  background: var(--brand-subtle);
+}
+.right-tab svg { width: 16px; height: 16px; }
+
+/* QA item */
+.qa-item {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  margin-bottom: 6px;
+  box-shadow: var(--neu-out-sm);
+}
+.qa-item__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.qa-item__icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.qa-item__icon svg { width: 12px; height: 12px; color: white; }
+.qa-item__icon--pass { background: var(--state-success); }
+.qa-item__icon--warn { background: var(--state-warning); }
+.qa-item__icon--err { background: var(--state-error); }
+.qa-item__icon--lock { background: var(--text-3); }
+.qa-item__name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-1);
+  flex: 1;
+}
+.qa-item__count {
+  font-size: 10px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+}
+.qa-item__desc {
+  font-size: 10px;
+  color: var(--text-3);
+  padding-left: 26px;
+}
+
+/* Export option row */
+.export-group {
+  margin-bottom: 12px;
+}
+.export-group__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.export-group__label svg { width: 13px; height: 13px; color: var(--brand); }
+
+.opt-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.opt-btn {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface-1);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--neu-out-sm);
+  font-size: 11px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+  text-align: center;
+}
+.opt-btn:hover { color: var(--brand); }
+.opt-btn--active {
+  background: var(--brand-subtle);
+  color: var(--brand-dark);
+  border-color: var(--brand-glow);
+  font-weight: 500;
+}
+
+/* ===== Timeline ===== */
+.timeline {
+  height: 180px;
+  flex-shrink: 0;
+  background: var(--glass-panel);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border-top: 0.5px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 0.5px solid var(--border);
+  flex-shrink: 0;
+}
+.timeline__ctrl-left,
+.timeline__ctrl-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tl-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--background);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--neu-out-sm);
+  color: var(--text-2);
+  transition: all var(--dur-fast) var(--ease);
+}
+.tl-btn:hover { color: var(--brand); }
+.tl-btn:active { box-shadow: var(--neu-in); }
+.tl-btn--play {
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-brand);
+  color: white;
+  box-shadow: var(--neu-out-sm), 0 4px 12px var(--brand-glow);
+}
+.tl-btn--play:hover { filter: brightness(1.1); color: white; }
+.tl-btn svg { width: 13px; height: 13px; }
+.tl-btn--play svg { width: 16px; height: 16px; }
+
+.tl-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.tl-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+  padding: 0 8px;
+}
+.tl-time strong {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* Timeline ruler */
+.timeline__ruler {
+  height: 24px;
+  padding: 0 12px;
+  position: relative;
+  border-bottom: 0.5px solid var(--border);
+  flex-shrink: 0;
+}
+.ruler-ticks {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  gap: 0;
+  padding-bottom: 4px;
+}
+.ruler-tick {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 9px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+}
+.ruler-tick__line {
+  width: 1px;
+  background: var(--text-3);
+  opacity: 0.4;
+}
+.ruler-tick--major .ruler-tick__line {
+  height: 8px;
+  opacity: 0.6;
+}
+.ruler-tick--minor .ruler-tick__line {
+  height: 4px;
+}
+
+/* Timeline tracks */
+.timeline__tracks {
+  flex: 1;
+  padding: 8px 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+}
+.track {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  margin-bottom: 4px;
+  position: relative;
+}
+.track__label {
+  width: 70px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  padding-right: 8px;
+  text-align: right;
+}
+.track__line {
+  flex: 1;
+  height: 2px;
+  background: var(--muted);
+  border-radius: 2px;
+  position: relative;
+  box-shadow: var(--neu-in);
+}
+.track__keyframes {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 0;
+  width: 100%;
+}
+.kf {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: var(--brand);
+  border-radius: 2px;
+  box-shadow: 0 0 6px var(--brand-glow);
+  cursor: pointer;
+}
+.kf--camera {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--brand);
+  box-shadow: 0 0 8px var(--brand-glow);
+  z-index: 5;
+  pointer-events: none;
+}
+.playhead::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  background: var(--brand);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--brand-glow);
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--text-3);
+  border-radius: 3px;
+  opacity: 0.3;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-2); }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== Topbar ===== -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <div class="brand">
+        <img src="../assets/logo-main.jpg" alt="RoboMo" class="brand__logo" />
+        <span class="brand__name">RoboMo</span>
+        <span class="brand__badge">v1.0 Beta</span>
+      </div>
+      <button class="icon-btn" title="新建项目">
+        <i data-lucide="plus"></i>
+      </button>
+      <button class="icon-btn" title="打开项目">
+        <i data-lucide="folder-open"></i>
+      </button>
+      <span class="project-name" title="点击重命名">未命名项目</span>
+      <button class="btn btn--ghost">
+        <i data-lucide="save"></i>
+        保存
+      </button>
+      <button class="btn btn--primary">
+        <i data-lucide="download"></i>
+        导出
+      </button>
+    </div>
+    <div class="topbar__right">
+      <div class="status-dots">
+        <div class="status-dot status-dot--ok" title="渲染就绪"></div>
+        <div class="status-dot status-dot--info" title="本地存储已启用"></div>
+      </div>
+      <div class="mode-toggle">
+        <button class="mode-toggle__btn mode-toggle__btn--active">
+          <i data-lucide="sparkles"></i>
+          简单
+        </button>
+        <button class="mode-toggle__btn">
+          <i data-lucide="sliders-horizontal"></i>
+          专业
+        </button>
+      </div>
+      <button class="icon-btn" title="设置">
+        <i data-lucide="settings"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Workspace ===== -->
+  <div class="workspace">
+
+    <!-- ===== Left Panel ===== -->
+    <aside class="panel panel--left">
+      <div class="panel__content">
+
+        <!-- 模型源 -->
+        <div class="section">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="box"></i>
+              模型源
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="chip-group">
+              <button class="chip chip--active">程序化</button>
+              <button class="chip">URDF 示例</button>
+              <button class="chip">导入 URDF</button>
+              <button class="chip">导入 GLB</button>
+              <button class="chip">Meshy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 物理理解 -->
+        <div class="section">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="atom"></i>
+              物理理解
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="physics-bar">
+              <div class="physics-bar__lvl physics-bar__lvl--active" style="background: var(--lvl-0); box-shadow: 0 0 6px rgba(148, 163, 184, 0.4);" title="Visual"></div>
+              <div class="physics-bar__lvl physics-bar__lvl--active" style="background: var(--lvl-1); box-shadow: 0 0 6px rgba(6, 182, 212, 0.4);" title="Geometric"></div>
+              <div class="physics-bar__lvl physics-bar__lvl--active" style="background: var(--lvl-2);" title="Kinematic"></div>
+              <div class="physics-bar__lvl physics-bar__lvl--locked" title="Dynamic"></div>
+              <div class="physics-bar__lvl physics-bar__lvl--locked" title="Functional"></div>
+              <div class="physics-bar__lvl physics-bar__lvl--locked" title="Calibrated"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="badge badge--success">
+                <span class="badge__dot"></span>
+                Level 2 Kinematic
+              </span>
+              <button class="chip" style="font-size: 10px; padding: 3px 8px;">
+                <i data-lucide="arrow-up"></i>
+                补全
+              </button>
+            </div>
+            <div class="toggle-row">
+              <span>碰撞检测</span>
+              <div class="toggle toggle--on"></div>
+            </div>
+            <div class="toggle-row">
+              <span>动力学校验</span>
+              <div class="toggle" style="opacity: 0.4;"></div>
+            </div>
+            <div class="toggle-row">
+              <span>功能语义</span>
+              <div class="toggle" style="opacity: 0.4;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IK -->
+        <div class="section">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="crosshair"></i>
+              逆运动学 IK
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="toggle-row">
+              <span>启用 IK</span>
+              <div class="toggle"></div>
+            </div>
+            <div style="font-size: 10px; color: var(--text-3); padding: 4px 0; line-height: 1.5;">
+              DLS 阻尼最小二乘算法，支持奇异状态自适应处理
+            </div>
+          </div>
+        </div>
+
+        <!-- 关节控制 -->
+        <div class="section">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="settings-2"></i>
+              关节控制
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="joint-row">
+              <span class="joint-row__name">J1</span>
+              <input type="range" class="joint-row__slider" min="-180" max="180" value="0" />
+              <span class="joint-row__value">0.0°</span>
+            </div>
+            <div class="joint-row">
+              <span class="joint-row__name">J2</span>
+              <input type="range" class="joint-row__slider" min="-120" max="120" value="30" />
+              <span class="joint-row__value">30.0°</span>
+            </div>
+            <div class="joint-row">
+              <span class="joint-row__name">J3</span>
+              <input type="range" class="joint-row__slider" min="-150" max="150" value="-20" />
+              <span class="joint-row__value">-20.0°</span>
+            </div>
+            <div class="joint-row">
+              <span class="joint-row__name">J4</span>
+              <input type="range" class="joint-row__slider" min="-180" max="180" value="0" />
+              <span class="joint-row__value">0.0°</span>
+            </div>
+            <div class="joint-row">
+              <span class="joint-row__name">J5</span>
+              <input type="range" class="joint-row__slider" min="-120" max="120" value="45" />
+              <span class="joint-row__value">45.0°</span>
+            </div>
+            <div class="joint-row">
+              <span class="joint-row__name">J6</span>
+              <input type="range" class="joint-row__slider" min="-360" max="360" value="0" />
+              <span class="joint-row__value">0.0°</span>
+            </div>
+            <button class="btn btn--ghost" style="width: 100%; margin-top: 6px;">
+              <i data-lucide="rotate-ccw"></i>
+              复位到零位
+            </button>
+          </div>
+        </div>
+
+        <!-- 快速姿势 -->
+        <div class="section">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="zap"></i>
+              快速姿势
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="pose-grid">
+              <button class="pose-btn">
+                <i data-lucide="arrow-up"></i>
+                零位
+              </button>
+              <button class="pose-btn">
+                <i data-lucide="activity"></i>
+                就绪
+              </button>
+              <button class="pose-btn">
+                <i data-lucide="chevrons-down"></i>
+                折叠
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 宣发模板 -->
+        <div class="section">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="clapperboard"></i>
+              宣发模板
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="chip-group">
+              <button class="chip chip--active">全部</button>
+              <button class="chip">产品发布</button>
+              <button class="chip">功能演示</button>
+              <button class="chip">参数展示</button>
+              <button class="chip">社媒</button>
+            </div>
+            <div class="tpl-card">
+              <div class="tpl-card__icon">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <div class="tpl-card__info">
+                <div class="tpl-card__name">炫酷出场</div>
+                <div class="tpl-card__meta">
+                  <span>8s</span>
+                  <span>·</span>
+                  <span>3 特效</span>
+                </div>
+              </div>
+            </div>
+            <div class="tpl-card">
+              <div class="tpl-card__icon">
+                <i data-lucide="hand"></i>
+              </div>
+              <div class="tpl-card__info">
+                <div class="tpl-card__name">挥手打招呼</div>
+                <div class="tpl-card__meta">
+                  <span>5s</span>
+                  <span>·</span>
+                  <span>2 特效</span>
+                </div>
+              </div>
+            </div>
+            <div class="tpl-card">
+              <div class="tpl-card__icon">
+                <i data-lucide="rotate-cw"></i>
+              </div>
+              <div class="tpl-card__info">
+                <div class="tpl-card__name">转台展示</div>
+                <div class="tpl-card__meta">
+                  <span>10s</span>
+                  <span>·</span>
+                  <span>4 特效</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 数据特效 -->
+        <div class="section">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="wand-2"></i>
+              数据特效
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="effect-grid">
+              <button class="effect-btn effect-btn--on">
+                <i data-lucide="route"></i>
+                轨迹线
+              </button>
+              <button class="effect-btn effect-btn--on">
+                <i data-lucide="lightbulb"></i>
+                发光
+              </button>
+              <button class="effect-btn">
+                <i data-lucide="globe"></i>
+                工作空间
+              </button>
+              <button class="effect-btn">
+                <i data-lucide="ruler"></i>
+                关节数据
+              </button>
+              <button class="effect-btn effect-btn--locked" title="需 Level 3 以上">
+                <i data-lucide="flame"></i>
+                力矩热图
+              </button>
+              <button class="effect-btn effect-btn--locked" title="需 Level 4 以上">
+                <i data-lucide="grip"></i>
+                抓取质量
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 场景物体 -->
+        <div class="section section--collapsed">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="shapes"></i>
+              场景物体
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="obj-grid">
+              <button class="obj-btn"><i data-lucide="square"></i>立方体</button>
+              <button class="obj-btn"><i data-lucide="circle"></i>球体</button>
+              <button class="obj-btn"><i data-lucide="cylinder"></i>圆柱</button>
+              <button class="obj-btn"><i data-lucide="minus"></i>平面</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 环境风格 -->
+        <div class="section section--collapsed">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="palette"></i>
+              环境风格
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="env-grid">
+              <button class="env-swatch">
+                <div class="env-swatch__dot" style="background: #f8fafc;"></div>
+                工作室
+              </button>
+              <button class="env-swatch env-swatch--active">
+                <div class="env-swatch__dot" style="background: linear-gradient(135deg, #0ea5e9, #6366f1);"></div>
+                科技蓝
+              </button>
+              <button class="env-swatch">
+                <div class="env-swatch__dot" style="background: linear-gradient(135deg, #f97316, #eab308);"></div>
+                工业橙
+              </button>
+              <button class="env-swatch">
+                <div class="env-swatch__dot" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);"></div>
+                霓虹紫
+              </button>
+              <button class="env-swatch">
+                <div class="env-swatch__dot" style="background: #ffffff;"></div>
+                简约白
+              </button>
+              <button class="env-swatch">
+                <div class="env-swatch__dot" style="background: linear-gradient(135deg, #f59e0b, #ef4444);"></div>
+                日落金
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 模型信息 -->
+        <div class="section">
+          <div class="section__header">
+            <span class="section__title">
+              <i data-lucide="info"></i>
+              模型信息
+            </span>
+            <i data-lucide="chevron-down" class="section__chevron"></i>
+          </div>
+          <div class="section__body">
+            <div class="info-row">
+              <span class="info-row__label">名称</span>
+              <span class="info-row__value">6轴机械臂</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label">类型</span>
+              <span class="info-row__value">6dof_arm</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label">关节数</span>
+              <span class="info-row__value">6</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label">物理等级</span>
+              <span class="badge badge--success" style="font-size: 10px; padding: 1px 6px;">
+                <span class="badge__dot"></span>L2
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label">来源</span>
+              <span class="info-row__value" style="font-family: var(--font-body); font-size: 11px;">程序化</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ===== Viewport ===== -->
+    <main class="viewport">
+      <div class="scene">
+        <div class="scene__glow"></div>
+        <div class="scene__grid"></div>
+        <svg class="scene__arm" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="armBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#e2e8f0" />
+            </linearGradient>
+            <linearGradient id="armDark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#64748b" />
+              <stop offset="100%" stop-color="#475569" />
+            </linearGradient>
+            <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="50%" stop-color="#8b5cf6" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+            <filter id="softShadow">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8b5cf6" flood-opacity="0.2"/>
+            </filter>
+            <filter id="blueGlow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="violetGlow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Base -->
+          <g filter="url(#softShadow)">
+            <rect x="90" y="250" width="100" height="50" rx="8" fill="url(#armBody)" stroke="#cbd5e1" stroke-width="0.5"/>
+            <rect x="100" y="260" width="80" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5"/>
+            <circle cx="115" cy="275" r="3" fill="#2563eb" filter="url(#blueGlow)"/>
+            <circle cx="130" cy="275" r="2.5" fill="#8b5cf6" filter="url(#violetGlow)"/>
+            <circle cx="145" cy="275" r="2.5" fill="#2563eb" opacity="0.5"/>
+            <circle cx="160" cy="275" r="2" fill="#94a3b8"/>
+            <rect x="95" y="292" width="90" height="1.5" rx="0.75" fill="url(#accentGrad)" opacity="0.6"/>
+          </g>
+          <!-- Joint 1 (base rotation) -->
+          <g filter="url(#softShadow)">
+            <ellipse cx="140" cy="245" rx="38" ry="12" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.5"/>
+            <ellipse cx="140" cy="242" rx="34" ry="9" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+            <circle cx="140" cy="242" r="6" fill="#2563eb" filter="url(#blueGlow)"/>
+          </g>
+          <!-- Arm 1 (vertical) -->
+          <g filter="url(#softShadow)">
+            <rect x="131" y="150" width="18" height="95" rx="6" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+            <line x1="136" y1="160" x2="136" y2="235" stroke="#f8fafc" stroke-width="0.6"/>
+            <line x1="144" y1="160" x2="144" y2="235" stroke="#f8fafc" stroke-width="0.6"/>
+            <rect x="137" y="175" width="6" height="45" rx="2" fill="url(#accentGrad)" opacity="0.7" filter="url(#blueGlow)"/>
+          </g>
+          <!-- Joint 2 (shoulder) -->
+          <g filter="url(#softShadow)">
+            <ellipse cx="140" cy="148" rx="30" ry="10" fill="url(#armDark)"/>
+            <ellipse cx="140" cy="146" rx="26" ry="7" fill="#475569"/>
+            <circle cx="140" cy="146" r="5" fill="#2563eb" filter="url(#blueGlow)"/>
+          </g>
+          <!-- Arm 2 (forearm, angled) -->
+          <g transform="rotate(-40 140 148)" filter="url(#softShadow)">
+            <rect x="132" y="40" width="16" height="108" rx="5" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+            <rect x="137" y="60" height="40" width="6" rx="2" fill="url(#accentGrad)" opacity="0.6" filter="url(#blueGlow)"/>
+          </g>
+          <!-- Joint 3 (elbow) -->
+          <g transform="rotate(-40 140 148)" filter="url(#softShadow)">
+            <ellipse cx="140" cy="36" rx="24" ry="8" fill="url(#armDark)"/>
+            <ellipse cx="140" cy="34" rx="20" ry="5" fill="#475569"/>
+            <circle cx="140" cy="34" r="4" fill="#8b5cf6" filter="url(#violetGlow)"/>
+          </g>
+          <!-- Arm 3 (wrist) -->
+          <g transform="rotate(15 140 34)" filter="url(#softShadow)">
+            <rect x="134" y="-50" width="12" height="80" rx="4" fill="url(#armBody)" stroke="#e2e8f0" stroke-width="0.5"/>
+          </g>
+          <!-- Joint 4-5-6 (wrist roll/pitch/yaw) -->
+          <g transform="rotate(15 140 34)" filter="url(#softShadow)">
+            <ellipse cx="140" cy="-54" rx="18" ry="6" fill="url(#armDark)"/>
+            <circle cx="140" cy="-54" r="3" fill="#ec4899" opacity="0.8"/>
+          </g>
+          <!-- End effector (gripper) -->
+          <g transform="rotate(15 140 34)" filter="url(#softShadow)">
+            <rect x="130" y="-75" width="20" height="22" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.5"/>
+            <rect x="122" y="-95" width="10" height="24" rx="3" fill="url(#armDark)"/>
+            <rect x="148" y="-95" width="10" height="24" rx="3" fill="url(#armDark)"/>
+            <rect x="124" y="-93" width="6" height="20" rx="2" fill="#475569"/>
+            <rect x="150" y="-93" width="6" height="20" rx="2" fill="#475569"/>
+          </g>
+          <!-- Trajectory line -->
+          <path d="M 80 80 Q 140 50 200 80 T 260 100" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.5" filter="url(#blueGlow)"/>
+        </svg>
+      </div>
+
+      <!-- Viewport overlays -->
+      <div class="vp-overlay vp-top-left">
+        <div class="vp-chip vp-chip--brand">
+          <i data-lucide="monitor-play"></i>
+          科技蓝环境
+        </div>
+      </div>
+      <div class="vp-overlay vp-top-right">
+        <div class="vp-chip vp-chip--accent">
+          <i data-lucide="layers"></i>
+          Level 2 · Kinematic
+        </div>
+      </div>
+      <div class="vp-overlay vp-bottom-left">
+        <div class="vp-chip">
+          <i data-lucide="move-3d"></i>
+          左键旋转 · 右键平移 · 滚轮缩放
+        </div>
+      </div>
+      <div class="vp-overlay vp-bottom-right">
+        <div class="vp-chip vp-chip--brand">
+          <i data-lucide="video"></i>
+          1080p · 30fps
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== Right Panel ===== -->
+    <aside class="panel panel--right">
+      <div class="right-tabs">
+        <button class="right-tab right-tab--active">
+          <i data-lucide="film"></i>
+          动作库
+        </button>
+        <button class="right-tab">
+          <i data-lucide="camera"></i>
+          运镜
+        </button>
+        <button class="right-tab">
+          <i data-lucide="shield-check"></i>
+          质检
+        </button>
+        <button class="right-tab">
+          <i data-lucide="upload"></i>
+          导出
+        </button>
+      </div>
+      <div class="panel__content">
+
+        <!-- 动作分类 -->
+        <div class="chip-group">
+          <button class="chip chip--active">全部</button>
+          <button class="chip">展示</button>
+          <button class="chip">打招呼</button>
+          <button class="chip">功能</button>
+          <button class="chip">舞蹈</button>
+        </div>
+
+        <!-- 动作卡片 -->
+        <div class="tpl-card">
+          <div class="tpl-card__icon">
+            <i data-lucide="hand"></i>
+          </div>
+          <div class="tpl-card__info">
+            <div class="tpl-card__name">挥手打招呼</div>
+            <div class="tpl-card__meta">
+              <span>末端摆动</span>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-card__icon">
+            <i data-lucide="arrow-up-from-line"></i>
+          </div>
+          <div class="tpl-card__info">
+            <div class="tpl-card__name">举臂展示</div>
+            <div class="tpl-card__meta">
+              <span>抬起并保持</span>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-card__icon">
+            <i data-lucide="list-checks"></i>
+          </div>
+          <div class="tpl-card__info">
+            <div class="tpl-card__name">逐关节展示</div>
+            <div class="tpl-card__meta">
+              <span>依次运动到位</span>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-card__icon">
+            <i data-lucide="activity"></i>
+          </div>
+          <div class="tpl-card__info">
+            <div class="tpl-card__name">摆动舞蹈</div>
+            <div class="tpl-card__meta">
+              <span>连续正弦摆动</span>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-card__icon">
+            <i data-lucide="rotate-cw"></i>
+          </div>
+          <div class="tpl-card__info">
+            <div class="tpl-card__name">转台展示</div>
+            <div class="tpl-card__meta">
+              <span>基座连续旋转</span>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-card__icon">
+            <i data-lucide="wrench"></i>
+          </div>
+          <div class="tpl-card__info">
+            <div class="tpl-card__name">焊接演示</div>
+            <div class="tpl-card__meta">
+              <span>精准轨迹模拟</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== Timeline ===== -->
+  <footer class="timeline">
+    <div class="timeline__controls">
+      <div class="timeline__ctrl-left">
+        <button class="tl-btn" title="撤销"><i data-lucide="undo-2"></i></button>
+        <button class="tl-btn" title="重做"><i data-lucide="redo-2"></i></button>
+        <div class="tl-divider"></div>
+        <button class="tl-btn" title="跳首"><i data-lucide="skip-back"></i></button>
+        <button class="tl-btn" title="上一关键帧"><i data-lucide="chevron-left"></i></button>
+        <button class="tl-btn tl-btn--play" title="播放"><i data-lucide="play"></i></button>
+        <button class="tl-btn" title="下一关键帧"><i data-lucide="chevron-right"></i></button>
+        <button class="tl-btn" title="跳尾"><i data-lucide="skip-forward"></i></button>
+        <div class="tl-divider"></div>
+        <button class="tl-btn" title="循环"><i data-lucide="repeat"></i></button>
+        <button class="tl-btn" title="吸附"><i data-lucide="magnet"></i></button>
+      </div>
+      <div class="timeline__ctrl-right">
+        <span class="tl-time"><strong>2.45</strong> / 8.00s</span>
+        <div class="tl-divider"></div>
+        <button class="tl-btn" title="删除关键帧"><i data-lucide="trash-2"></i></button>
+        <button class="tl-btn" title="添加关键帧"><i data-lucide="diamond"></i></button>
+      </div>
+    </div>
+    <div class="timeline__ruler">
+      <div class="ruler-ticks">
+        <div class="ruler-tick ruler-tick--major" style="width: 80px;">
+          <span>0s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+        <div class="ruler-tick ruler-tick--minor" style="width: 80px;">
+          <span>1s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+        <div class="ruler-tick ruler-tick--major" style="width: 80px;">
+          <span>2s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+        <div class="ruler-tick ruler-tick--minor" style="width: 80px;">
+          <span>3s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+        <div class="ruler-tick ruler-tick--major" style="width: 80px;">
+          <span>4s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+        <div class="ruler-tick ruler-tick--minor" style="width: 80px;">
+          <span>5s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+        <div class="ruler-tick ruler-tick--major" style="width: 80px;">
+          <span>6s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+        <div class="ruler-tick ruler-tick--minor" style="width: 80px;">
+          <span>7s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+        <div class="ruler-tick ruler-tick--major" style="width: 80px;">
+          <span>8s</span>
+          <div class="ruler-tick__line"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline__tracks">
+      <div class="playhead" style="left: 150px;"></div>
+      <!-- Joint track -->
+      <div class="track">
+        <span class="track__label">Joints</span>
+        <div class="track__line">
+          <div class="kf" style="left: 5%;"></div>
+          <div class="kf" style="left: 25%;"></div>
+          <div class="kf" style="left: 45%;"></div>
+          <div class="kf" style="left: 65%;"></div>
+          <div class="kf" style="left: 85%;"></div>
+        </div>
+      </div>
+      <!-- Camera track -->
+      <div class="track">
+        <span class="track__label">Camera</span>
+        <div class="track__line">
+          <div class="kf kf--camera" style="left: 10%;"></div>
+          <div class="kf kf--camera" style="left: 50%;"></div>
+          <div class="kf kf--camera" style="left: 90%;"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  lucide.createIcons();
+
+  // Section collapse toggle
+  document.querySelectorAll('.section__header').forEach(header => {
+    header.addEventListener('click', () => {
+      header.parentElement.classList.toggle('section--collapsed');
+    });
+  });
+
+  // Chip group single select
+  document.querySelectorAll('.chip-group').forEach(group => {
+    group.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('chip--active'));
+        chip.classList.add('chip--active');
+      });
+    });
+  });
+
+  // Toggle switch
+  document.querySelectorAll('.toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      if (toggle.style.opacity === '0.4') return;
+      toggle.classList.toggle('toggle--on');
+    });
+  });
+
+  // Mode toggle
+  document.querySelectorAll('.mode-toggle__btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-toggle__btn').forEach(b => b.classList.remove('mode-toggle__btn--active'));
+      btn.classList.add('mode-toggle__btn--active');
+    });
+  });
+
+  // Right tabs
+  document.querySelectorAll('.right-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.right-tab').forEach(t => t.classList.remove('right-tab--active'));
+      tab.classList.add('right-tab--active');
+    });
+  });
+
+  // Effect buttons
+  document.querySelectorAll('.effect-btn:not(.effect-btn--locked)').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('effect-btn--on');
+    });
+  });
+
+  // Env swatches
+  document.querySelectorAll('.env-swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('.env-swatch').forEach(s => s.classList.remove('env-swatch--active'));
+      sw.classList.add('env-swatch--active');
+    });
+  });
+
+  // Joint sliders
+  document.querySelectorAll('.joint-row__slider').forEach(slider => {
+    const valueEl = slider.parentElement.querySelector('.joint-row__value');
+    slider.addEventListener('input', () => {
+      valueEl.textContent = parseFloat(slider.value).toFixed(1) + '°';
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+{
+  "success": false,
+  "outcome": "validation_failed",
+  "repairable": true,
+  "terminalViolations": [],
+  "terminalBlockingSummary": null,
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.08.06.19.15.08",
+    "version_source": "skill-release-manifest.json",
+    "runtime_skill_dir": "/Users/dorian/.trae-cn/builtin/design/default/skills/solo-design",
+    "recorded_at": null,
+    "expected_version": "2026.08.06.19.15.08",
+    "status": "manifest_fallback",
+    "read_status": "ok",
+    "reason": "runtime-orchestration-summary.json missing skillProvenance; used skill-release-manifest.json"
+  },
+  "operatingMode": "free-explore",
+  "renderBlockingErrorCount": 1,
+  "softWarningCount": 15,
+  "renderBlockingErrors": [
+    "[html-infrastructure] [SUB-AGENT] workbench-glass-neu.html missing lucide.createIcons() icon init script (required only when data-lucide is used). Impact: all <i data-lucide> icons will not render. Fix: Sub-Agent must add the missing element using Edit tool"
+  ],
+  "errorSignatures": [
+    {
+      "errorClass": "html-infrastructure",
+      "normalized": "[html-infrastructure] [SUB-AGENT] workbench-glass-neu.html missing lucide.createIcons() icon init script (required only when data-lucide is used). Impact: all <i data-lucide> icons will not render. Fix: Sub-Agent must add the missing element using Edit tool",
+      "signature": "e66f4ed07e97d4ed2b1b8c46fde01c938d4e4f997a95ba4bbc3bdc48fb34a362"
+    }
+  ],
+  "softWarnings": [
+    "[orchestration-summary] runtime-orchestration-summary.json is missing skillProvenance.name/version/version_source. Version provenance will be reported as observed_unknown by external evaluators.",
+    "[html-quality] colors_and_type.css: free-explore brand CSS must use one primary hue only; forbidden secondary/accent brand variables found (--rm-accent, --rm-accent-dark, --rm-accent-mid, --rm-accent-light, --rm-accent-glow). Use --state-success/warning/error/info only for semantic states.",
+    "[html-quality] colors_and_type.css: free-explore radius tokens must stay within the restrained 2/4/8/12/16px scale; oversized or forbidden radius tokens found (--rm-radius-large: 1.6rem, --rm-radius-xl: 2rem). Do not use 20px+ radii unless the user explicitly requested large rounded shapes.",
+    "[html-quality] agent-console.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] agent-console.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] cyber-bright-inv.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] cyber-bright-inv.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] robomo-v3.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] robomo-v3.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] welcome.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] welcome.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] workbench-glass-neu.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] workbench-glass-neu.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] workbench.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] workbench.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states."
+  ],
+  "repairPlanHints": [
+    {
+      "errorClass": "missing-lucide-init",
+      "owner": "sub-agent",
+      "repairScope": "append-before-body-close",
+      "strategy": "append_lucide_init_script",
+      "affectedFiles": [
+        "workbench-glass-neu.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "agent-console.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "cyber-bright-inv.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "robomo-v3.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "welcome.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "workbench-glass-neu.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    },
+    {
+      "errorClass": "hardcoded-color-in-body",
+      "owner": "sub-agent",
+      "repairScope": "targeted-token-replace",
+      "strategy": "targeted_token_replace_once",
+      "affectedFiles": [
+        "workbench.html"
+      ],
+      "repairReportPath": null,
+      "repairAlreadyAttempted": false,
+      "allowSourceRead": "no-full-html-read",
+      "maxValidationRuns": 2
+    }
+  ],
+  "repairActionTable": [
+    {
+      "error": "[html-infrastructure] [SUB-AGENT] workbench-glass-neu.html missing lucide.createIcons() icon init script (required only when data-lucide is used). Impact: all <i data-lucide> icons will not render. Fix: Sub-Agent must add the missing element using Edit tool",
+      "errorClass": "unknown-blocking",
+      "severity": "blocking",
+      "action": "read validation report, classify owner, then use the narrowest targeted repair",
+      "owner": "main-agent",
+      "sourceReadPolicy": "no validator source read; targeted affected-file excerpt only"
+    }
+  ],
+  "errorCount": 1,
+  "warningCount": 15,
+  "errors": [
+    "[html-infrastructure] [SUB-AGENT] workbench-glass-neu.html missing lucide.createIcons() icon init script (required only when data-lucide is used). Impact: all <i data-lucide> icons will not render. Fix: Sub-Agent must add the missing element using Edit tool"
+  ],
+  "warnings": [
+    "[orchestration-summary] runtime-orchestration-summary.json is missing skillProvenance.name/version/version_source. Version provenance will be reported as observed_unknown by external evaluators.",
+    "[html-quality] colors_and_type.css: free-explore brand CSS must use one primary hue only; forbidden secondary/accent brand variables found (--rm-accent, --rm-accent-dark, --rm-accent-mid, --rm-accent-light, --rm-accent-glow). Use --state-success/warning/error/info only for semantic states.",
+    "[html-quality] colors_and_type.css: free-explore radius tokens must stay within the restrained 2/4/8/12/16px scale; oversized or forbidden radius tokens found (--rm-radius-large: 1.6rem, --rm-radius-xl: 2rem). Do not use 20px+ radii unless the user explicitly requested large rounded shapes.",
+    "[html-quality] agent-console.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] agent-console.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] cyber-bright-inv.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] cyber-bright-inv.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] robomo-v3.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] robomo-v3.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] welcome.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] welcome.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] workbench-glass-neu.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] workbench-glass-neu.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states.",
+    "[html-quality] workbench.html: hardcoded colors are forbidden outside <style id=\"theme-vars\">. Use brand CSS variables from the token reference.",
+    "[html-quality] workbench.html: free-explore pages must not use secondary/accent brand variables. Use the single primary hue, neutral tints, or --state-success/warning/error/info for real semantic states."
+  ],
+  "validationRunDisciplineStatus": {
+    "declared": true,
+    "restoreMode": false,
+    "maxFullValidationRuns": null,
+    "validationHistoryCount": 0,
+    "repairLedgerCount": 0,
+    "softWarningsTriggerRepair": null,
+    "terminalState": null,
+    "nextAction": null,
+    "violations": [],
+    "success": true
+  },
+  "terminalState": null,
+  "nextCheck": {
+    "type": "full",
+    "command": "node '/Users/dorian/.trae-cn/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs' '/Users/dorian/Documents/troe_projects2/robomo/design/robomotion-landing' --report-json='/Users/dorian/Documents/troe_projects2/robomo/design/robomotion-landing/validation-report.json'",
+    "fullValidationAllowed": true,
+    "reason": "no narrower deterministic targeted check is available for the current failure class"
+  },
+  "repairBatch": [
+    {
+      "error": "[html-infrastructure] [SUB-AGENT] workbench-glass-neu.html missing lucide.createIcons() icon init script (required only when data-lucide is used). Impact: all <i data-lucide> icons will not render. Fix: Sub-Agent must add the missing element using Edit tool",
+      "errorClass": "unknown-blocking",
+      "severity": "blocking",
+      "action": "read validation report, classify owner, then use the narrowest targeted repair",
+      "owner": "main-agent",
+      "sourceReadPolicy": "no validator source read; targeted affected-file excerpt only"
+    }
+  ],
+  "repairContextPacket": {
+    "schema_version": "1.0",
+    "purpose": "small-context repair packet; read this before full validation-report.json",
+    "success": false,
+    "terminalState": null,
+    "skillProvenance": {
+      "name": "solo-design",
+      "version": "2026.08.06.19.15.08",
+      "version_source": "skill-release-manifest.json",
+      "runtime_skill_dir": "/Users/dorian/.trae-cn/builtin/design/default/skills/solo-design",
+      "recorded_at": null,
+      "expected_version": "2026.08.06.19.15.08",
+      "status": "manifest_fallback",
+      "read_status": "ok",
+      "reason": "runtime-orchestration-summary.json missing skillProvenance; used skill-release-manifest.json"
+    },
+    "renderBlockingErrorCount": 1,
+    "softWarningCount": 15,
+    "renderBlockingErrors": [
+      "[html-infrastructure] [SUB-AGENT] workbench-glass-neu.html missing lucide.createIcons() icon init script (required only when data-lucide is used). Impact: all <i data-lucide> icons will not render. Fix: Sub-Agent must add the missing element using Edit tool"
+    ],
+    "repairActionTable": [
+      {
+        "errorClass": "unknown-blocking",
+        "owner": "main-agent",
+        "severity": "blocking",
+        "action": "read validation report, classify owner, then use the narrowest targeted repair",
+        "affectedFiles": [],
+        "sourceReadPolicy": "no validator source read; targeted affected-file excerpt only"
+      }
+    ],
+    "nextCheck": {
+      "type": "full",
+      "command": "node '/Users/dorian/.trae-cn/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs' '/Users/dorian/Documents/troe_projects2/robomo/design/robomotion-landing' --report-json='/Users/dorian/Documents/troe_projects2/robomo/design/robomotion-landing/validation-report.json'",
+      "fullValidationAllowed": true,
+      "reason": "no narrower deterministic targeted check is available for the current failure class"
+    },
+    "forbidden": [
+      "do not read validator source",
+      "do not rerun full validation when nextCheck.fullValidationAllowed=false",
+      "do not start preview/browser unless user explicitly asks",
+      "do not hand-edit repair ledger fields"
+    ]
+  },
+  "projectFileHashes": {
+    "robomotion-landing.design": "f43a7c88c182d89292c5be6038641515deb8655b5cdf69f8eccc2475e58dd4f6",
+    "colors_and_type.css": "666db85d0dcbf265f67ee899910d0cee03d68bba59020e30d78f34129b082c36",
+    "runtime-orchestration-summary.json": "de865b1650d3c6ef5bab3e2838a2f20ced82c70b9430b09a876cbb736bbb7cfc",
+    "pages/agent-console.html": "5d21957ac9226104f32fb336ec78ee06eac426d6cf4eee029f73a06725fe4620",
+    "pages/cyber-bright-inv.html": "bbcfb0e288f960b710773a95cffc1133bf087d9084b7a1b74f9a03531a4c0038",
+    "pages/robomo-v3.html": "8e3a67de9d8a11addcf85c76691d16f8254421770c5aa0c4abb7ed0381f8a877",
+    "pages/welcome.html": "4c32e4dd78048322974dc32b47905bf77e191fe53ed6c5c0f7152898e3727d7c",
+    "pages/workbench-glass-neu.html": "13af02682b0be81832c9161a5e942160c84af00344352fc05851d7178d37efc3",
+    "pages/workbench.html": "7f1ed9e5629f26cfea4bb615b15821728d96599ec47652416eef711caa0b4ad0",
+    "assets/hero-robot-arm-cyber-bright-inv.svg": "ed39ddd823f9feaba2483bb2f6707891724f7fdf3b1f1d2ae86b4c375b99a23a",
+    "assets/logo-cyber-glass.jpg": "50f2cf23551b2d989c1b19e88398412c1fe3a7651f304de7e772acb2a8b7a985",
+    "assets/logo-main.jpg": "2c25ba12183081664f2f818887df43d7408c9524eac615b4f37a3afcf1d45b66"
+  },
+  "designDir": "/Users/dorian/Documents/troe_projects2/robomo/design/robomotion-landing",
+  "expectedPages": null,
+  "requireInteractions": null,
+  "checkedAt": "2026-09-05T11:43:33.440Z"
+}

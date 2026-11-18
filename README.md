@@ -56,11 +56,26 @@ npm run dev
 | `npm run preview` | 预览构建产物 |
 | `npm test` | 运行测试套件 |
 
+## Agent 场景回编
+
+1. 在 Python Agent 控制台下载任务的 `scene_spec.json`，用 Web 工作台的「打开」导入。对于非站点内置的 STL，可在文件选择器里同时选中 JSON 和对应 STL，文件名需唯一。
+2. 在时间线编辑关节或镜头，用右侧「质检」检查当前项目并下载报告。打开右侧「导出」，下载 `*.scenespec.json`。
+3. 在 `RM/robomotion` 安装锁定依赖后，运行：
+
+```bash
+uv sync --locked
+uv run robomotion recompile --scene-spec /path/edited.scenespec.json --out out/recompiled --render
+```
+
+回编会对编辑后的逐帧轨迹重新执行数值 QA，再生成 Blender 场景和视频。回编支持单根 ROS REP-103 URDF 和 STL。移动外部资产后，用 `--asset-root` 指定相对 STL 引用的根目录。在没有可用 GPU 的环境设置 `ROBOMOTION_RENDER_ENGINE=CYCLES`，使用 CPU 渲染。工作台保存到 IndexedDB 时保留随项目导入的 STL，导出为 JSON 后可在打开时重新附上 STL。
+
 ## 仓库结构
 
 ```
 RM/robomo        Web 工作台（React + Vite + Three.js）
-RM/robomo-core   核心引擎（TypeScript：关节 / 运动学 / 时间线 / 渲染管线）
+RM/robomo-core   独立 TypeScript 核心模块
+RM/robomotion   Python Agent、SceneSpec 复编与 Blender 渲染
+RM/robomo-mcp   物理分析与导出 MCP 服务
 assets/model     示例机器人模型
 prd.md           产品定义与技术方案
 ```

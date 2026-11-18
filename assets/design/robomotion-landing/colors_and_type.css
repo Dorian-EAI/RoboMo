@@ -1,0 +1,176 @@
+/* RoboMotion — Cyber Glass Dual Theme (light/dark)
+   Brand prefix: rm
+   Primary: cyan #06b6d4, Accent: violet #8b5cf6, Tertiary: pink #ec4899
+   Full token system aligned with cyber-glass style guide */
+
+:root {
+  /* Brand — electric cyan */
+  --rm-primary: #06b6d4;
+  --rm-primary-dark: #0891b2;
+  --rm-primary-mid: #22d3ee;
+  --rm-primary-light: #cffafe;
+  --rm-primary-glow: rgba(6, 182, 212, 0.3);
+  --rm-primary-subtle: rgba(6, 182, 212, 0.08);
+
+  /* Accent — cyber violet */
+  --rm-accent: #8b5cf6;
+  --rm-accent-dark: #7c3aed;
+  --rm-accent-mid: #a78bfa;
+  --rm-accent-light: #ede9fe;
+  --rm-accent-glow: rgba(139, 92, 246, 0.25);
+
+  /* Tertiary — cyber pink */
+  --rm-pink: #ec4899;
+  --rm-pink-dark: #db2777;
+  --rm-pink-mid: #f472b6;
+  --rm-pink-light: #fbcfe8;
+  --rm-pink-soft: rgba(236, 72, 153, 0.15);
+  --rm-pink-glow: rgba(236, 72, 153, 0.2);
+
+  /* Background — light mode default (bright cyber white) */
+  --rm-background: #f5f8ff;
+  --rm-body-bg: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #fdf2f8 100%);
+  --rm-bg-elevated: #ffffff;
+  --rm-foreground: #0f172a;
+
+  /* Neumorphic light source — cool bright */
+  --rm-neu-light: #ffffff;
+  --rm-neu-dark: #cbd5e1;
+  --rm-neu-highlight: rgba(255, 255, 255, 0.8);
+
+  /* Surface layers */
+  --rm-surface-1: rgba(255, 255, 255, 0.6);
+  --rm-surface-2: rgba(255, 255, 255, 0.75);
+  --rm-card: rgba(255, 255, 255, 0.65);
+  --rm-card-foreground: #0f172a;
+  --rm-popover: #ffffff;
+  --rm-popover-foreground: #0f172a;
+  --rm-muted: #f1f5f9;
+  --rm-muted-foreground: #64748b;
+
+  /* Text */
+  --rm-text-1: #0f172a;
+  --rm-text-2: #64748b;
+  --rm-text-3: #94a3b8;
+  --rm-text-inverse: #050810;
+
+  /* Border & input */
+  --rm-border: rgba(6, 182, 212, 0.1);
+  --rm-input: rgba(6, 182, 212, 0.08);
+  --rm-ring: #06b6d4;
+
+  /* Semantic aliases — Tailwind-compatible */
+  --rm-primary-foreground: #ffffff;
+  --rm-radius-small: 0.75rem;
+  --rm-radius-medium: 1.2rem;
+  --rm-radius-large: 1.6rem;
+  --rm-radius-xl: 2rem;
+  --rm-radius-full: 9999px;
+
+  /* State tokens */
+  --rm-state-success: #10b981;
+  --rm-state-warning: #f59e0b;
+  --rm-state-error: #ef4444;
+  --rm-state-info: #3b82f6;
+
+  /* Glassmorphism surfaces */
+  --rm-glass-bg: rgba(255, 255, 255, 0.18);
+  --rm-glass-base: rgba(255, 255, 255, 0.4);
+  --rm-glass-panel: rgba(255, 255, 255, 0.65);
+  --rm-glass-strong: rgba(255, 255, 255, 0.8);
+  --rm-glass-border: rgba(6, 182, 212, 0.18);
+  --rm-glass-highlight: rgba(139, 92, 246, 0.15);
+  --rm-blur-sm: blur(8px);
+  --rm-blur-md: blur(16px) saturate(120%);
+  --rm-blur-lg: blur(28px);
+
+  /* Neumorphism shadow presets */
+  --rm-neu-raised-sm: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.08);
+  --rm-neu-raised-md: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.1);
+  --rm-neu-raised-lg: 10px 10px 24px var(--rm-neu-dark), -10px -10px 24px var(--rm-neu-light), 0 0 0 1px rgba(139, 92, 246, 0.1);
+  --rm-neu-pressed: inset 4px 4px 8px var(--rm-neu-dark), inset -4px -4px 8px var(--rm-neu-light);
+  --rm-neu-pressed-deep: inset 5px 5px 10px var(--rm-neu-dark), inset -5px -5px 10px var(--rm-neu-light);
+  --rm-icon-raise: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), inset 0 1.5px 2px var(--rm-neu-highlight);
+
+  /* Spacing */
+  --rm-space-1: 4px;
+  --rm-space-2: 8px;
+  --rm-space-3: 12px;
+  --rm-space-4: 16px;
+  --rm-space-5: 24px;
+  --rm-space-6: 32px;
+  --rm-space-7: 48px;
+  --rm-space-8: 64px;
+  --rm-space-9: 96px;
+  --rm-space-10: 128px;
+
+  /* Typography — serif display + body, mono for numbers */
+  --rm-font-display: 'Cormorant Garamond', 'Noto Serif SC', 'STSong', Georgia, serif;
+  --rm-font-body: 'Noto Serif SC', 'Cormorant Garamond', 'STSong', Georgia, serif;
+  --rm-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+
+  --rm-text-xs: 12px;
+  --rm-text-sm: 14px;
+  --rm-text-base: 16px;
+  --rm-text-lg: 18px;
+  --rm-text-xl: 22px;
+  --rm-text-2xl: 28px;
+  --rm-text-3xl: clamp(32px, 4vw, 52px);
+  --rm-text-4xl: clamp(40px, 6vw, 72px);
+
+  /* Motion */
+  --rm-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --rm-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --rm-dur: 0.24s;
+  --rm-transition-fast: 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --rm-transition-base: 240ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Gradients — cyber tri-color */
+  --rm-gradient-text: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
+  --rm-gradient-brand: linear-gradient(135deg, var(--rm-primary) 0%, var(--rm-accent) 100%);
+}
+
+/* Dark mode — toggled by .dark class on <html> */
+html.dark {
+  --rm-background: #050810;
+  --rm-body-bg: linear-gradient(135deg, #050810 0%, #0a0f1e 50%, #1a0b2e 100%);
+  --rm-bg-elevated: #0f1629;
+  --rm-foreground: #e6edf7;
+
+  --rm-neu-light: rgba(255, 255, 255, 0.04);
+  --rm-neu-dark: rgba(0, 0, 0, 0.5);
+  --rm-neu-highlight: rgba(6, 182, 212, 0.06);
+
+  --rm-surface-1: rgba(15, 22, 41, 0.55);
+  --rm-surface-2: rgba(22, 32, 58, 0.6);
+  --rm-card: rgba(15, 22, 41, 0.6);
+  --rm-card-foreground: #e6edf7;
+  --rm-popover: rgba(10, 15, 30, 0.92);
+  --rm-popover-foreground: #e6edf7;
+  --rm-muted: rgba(255, 255, 255, 0.04);
+  --rm-muted-foreground: #7c89a3;
+
+  --rm-text-1: #f0f4ff;
+  --rm-text-2: #9aa5c0;
+  --rm-text-3: #5a6580;
+  --rm-text-inverse: #050810;
+
+  --rm-border: rgba(6, 182, 212, 0.1);
+  --rm-input: rgba(6, 182, 212, 0.08);
+
+  --rm-glass-bg: rgba(15, 22, 41, 0.5);
+  --rm-glass-base: rgba(15, 22, 41, 0.4);
+  --rm-glass-panel: rgba(15, 22, 41, 0.55);
+  --rm-glass-strong: rgba(15, 22, 41, 0.7);
+  --rm-glass-border: rgba(6, 182, 212, 0.15);
+  --rm-glass-highlight: rgba(139, 92, 246, 0.1);
+
+  --rm-neu-raised-sm: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --rm-neu-raised-md: 8px 8px 18px var(--rm-neu-dark), -8px -8px 18px var(--rm-neu-light), 0 0 0 1px rgba(6, 182, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --rm-neu-raised-lg: 10px 10px 24px var(--rm-neu-dark), -10px -10px 24px var(--rm-neu-light), 0 0 0 1px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --rm-neu-pressed: inset 4px 4px 8px var(--rm-neu-dark), inset -4px -4px 8px var(--rm-neu-light);
+  --rm-neu-pressed-deep: inset 5px 5px 10px var(--rm-neu-dark), inset -5px -5px 10px var(--rm-neu-light);
+  --rm-icon-raise: 6px 6px 14px var(--rm-neu-dark), -6px -6px 14px var(--rm-neu-light), inset 0 1.5px 2px var(--rm-neu-highlight);
+
+  --rm-primary-foreground: #050810;
+}

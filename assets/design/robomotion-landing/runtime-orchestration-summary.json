@@ -1,0 +1,172 @@
+{
+  "project": {
+    "resolvedLane": "existing_edit_add_comparison",
+    "selectedIntentWorkflowRead": true,
+    "sourceProjectLaneHeritage": "free_exploration",
+    "contextRequirementsLoaded": [
+      { "path": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-mutation/edit-existing-project.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "intent-workflows/intent-project-mutation/comparison-page-contract.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md", "readStatus": "loaded", "bodyRead": true },
+      { "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md", "readStatus": "loaded", "bodyRead": true }
+    ],
+    "contextReadScope": "project-mutation add-comparison-page",
+    "validationRunDiscipline": "validate-design-workspace.mjs after all dispatches complete, then validate-finish-readiness.mjs",
+    "lowValueCallWatchdog": {
+      "noProgressNextAction": "move to readiness check or minimal blocked summary"
+    },
+    "styleContinuityAnchors": {
+      "colorSystem": "Cyber-glass dual theme (light/dark). Primary: #06b6d4 cyan, Accent: #8b5cf6 violet, Gradient accent: #ec4899 pink. Light bg: #f5f8ff with gradient overlay. Dark bg: #050810 with deep navy gradient. Glass surfaces use white/dark translucent bases with cyan-tinted borders.",
+      "shapeSystem": "Soft rounded geometry: large radius (26px) for cards, medium (19px) for medium surfaces, small (12px) for chips. Pill-shaped buttons with full rounding. Neumorphic soft shadows with dual light source.",
+      "typographySystem": "Display: Cormorant Garamond + Noto Serif SC (serif, elegant). Body: Noto Serif SC + Cormorant Garamond. Mono: JetBrains Mono. Gradient text effect (cyan->violet->pink) for hero highlights.",
+      "spacingSystem": "4/8/12/16/24/32/48/64/96/128px modular scale. Section padding: py-24 lg:py-32 (96px / 128px). Card padding: p-7 (28px).",
+      "componentLanguage": "Glass panels (rm-glass, rm-glass-strong), neumorphic buttons (rm-neu-btn, rm-neu-btn-primary), icon chips (rm-icon-chip), step indicators with gradient circles, code/terminal panels with inset neu effect.",
+      "surfaceAndDepth": "Multi-layer depth: background gradient -> blob decorations -> glass cards -> neu raised elements. Glass uses blur(16px) saturate(120%). Neumorphism uses dual soft shadows (light + dark).",
+      "imageryAndIconography": "SVG robot arm hero illustration, blob gradient decorations (cyan/violet/pink). Lucide icons for feature cards. Minimal decorative imagery, typography and surfaces carry visual weight.",
+      "interactionTone": "Smooth cubic-bezier transitions (240ms cubic-bezier(0.175, 0.885, 0.32, 1.275)). Hover: subtle translate-y lift on cards. Theme toggle for light/dark mode."
+    },
+    "brandPrefix": "rm",
+    "deviceType": "desktop",
+    "viewportMode": "document-scroll",
+    "pages": [
+      {
+        "nodeId": "page-cyber-bright-inv",
+        "slug": "cyber-bright-inv",
+        "title": "Cyber Glass 主题（深浅切换）",
+        "htmlSrc": "pages/cyber-bright-inv.html",
+        "pageType": "showcase",
+        "businessScenario": "product-landing",
+        "status": "source-unchanged"
+      },
+      {
+        "nodeId": "page-robomo-v3",
+        "slug": "robomo-v3",
+        "title": "RoboMo v3 — 机器人AI视频生产工具",
+        "htmlSrc": "pages/robomo-v3.html",
+        "pageType": "showcase",
+        "businessScenario": "product-landing-v3",
+        "derivationType": "comparison-from-source",
+        "sourcePageId": "page-cyber-bright-inv",
+        "sourceHtmlSrc": "pages/cyber-bright-inv.html",
+        "inPlaceEditAllowed": false,
+        "componentPlan": [
+          { "slug": "hero-section", "contractKind": "page-section", "contractFile": "source-page-hero" },
+          { "slug": "differentiation-table", "contractKind": "page-section", "contractFile": "comparison-table" },
+          { "slug": "capabilities-grid", "contractKind": "page-section", "contractFile": "feature-cards-grid" },
+          { "slug": "workflow-steps", "contractKind": "page-section", "contractFile": "step-timeline" },
+          { "slug": "pipeline-architecture", "contractKind": "page-section", "contractFile": "architecture-diagram" },
+          { "slug": "pricing-table", "contractKind": "page-section", "contractFile": "pricing-cards" },
+          { "slug": "cta-section", "contractKind": "page-section", "contractFile": "cta-banner" },
+          { "slug": "footer", "contractKind": "page-section", "contractFile": "site-footer" }
+        ],
+        "imagePlan": [
+          { "role": "critical-hero", "asset": "hero-robot-arm-cyber-bright-inv.svg", "status": "reused", "description": "赛博亮色机械臂SVG" },
+          { "role": "supporting-content", "asset": "robomo-workbench-preview", "status": "planned", "description": "RoboMo工作台界面预览图" }
+        ],
+        "qualityRisks": [
+          "long landing page with many sections - need consistent visual rhythm",
+          "pricing and comparison tables need careful responsive handling",
+          "architecture visualization needs to be clear and not overcrowded"
+        ],
+        "status": "completed"
+      },
+      {
+        "nodeId": "page-workbench",
+        "slug": "workbench",
+        "title": "Web 工作台主界面",
+        "htmlSrc": "pages/workbench.html",
+        "pageType": "task-driven",
+        "businessScenario": "robot-motion-workbench",
+        "viewportMode": "app-shell",
+        "componentPlan": [
+          { "slug": "topbar", "contractKind": "app-frame", "contractFile": "workbench-topbar" },
+          { "slug": "left-panel", "contractKind": "app-frame", "contractFile": "workbench-left-panel" },
+          { "slug": "viewport", "contractKind": "app-frame", "contractFile": "workbench-3d-viewport" },
+          { "slug": "right-panel", "contractKind": "app-frame", "contractFile": "workbench-right-panel" },
+          { "slug": "timeline", "contractKind": "app-frame", "contractFile": "workbench-timeline" }
+        ],
+        "imagePlan": [],
+        "qualityRisks": [
+          "complex multi-panel layout needs precise proportions",
+          "dark-mode workbench UI needs to maintain cyber-glass aesthetic while being functional",
+          "3D viewport area needs visual placeholder that looks realistic"
+        ],
+        "status": "in-progress"
+      },
+      {
+        "nodeId": "page-welcome",
+        "slug": "welcome",
+        "title": "欢迎页（快速开始）",
+        "htmlSrc": "pages/welcome.html",
+        "pageType": "task-driven",
+        "businessScenario": "workbench-welcome-modal",
+        "viewportMode": "app-shell",
+        "derivationType": "state-from-base",
+        "baseStatePageId": "page-workbench",
+        "stateGroupId": "workbench-states",
+        "stateRole": "derived",
+        "componentPlan": [
+          { "slug": "welcome-modal", "contractKind": "overlay", "contractFile": "welcome-modal-3tabs" }
+        ],
+        "imagePlan": [],
+        "qualityRisks": [
+          "modal overlay on workbench background needs proper depth",
+          "three tab layouts need visual consistency"
+        ],
+        "status": "in-progress"
+      },
+      {
+        "nodeId": "page-agent-console",
+        "slug": "agent-console",
+        "title": "Agent 控制台",
+        "htmlSrc": "pages/agent-console.html",
+        "pageType": "task-driven",
+        "businessScenario": "agent-orchestration-dashboard",
+        "viewportMode": "app-shell",
+        "componentPlan": [
+          { "slug": "topbar", "contractKind": "app-frame", "contractFile": "agent-console-topbar" },
+          { "slug": "left-form", "contractKind": "app-frame", "contractFile": "agent-console-submission" },
+          { "slug": "right-workspace", "contractKind": "app-frame", "contractFile": "agent-console-workspace" },
+          { "slug": "task-history", "contractKind": "app-frame", "contractFile": "agent-console-history" }
+        ],
+        "imagePlan": [],
+        "qualityRisks": [
+          "two-column dashboard layout needs balance",
+          "task progress visualization needs to be clear",
+          "form fields need to match cyber-glass aesthetic"
+        ],
+        "status": "in-progress"
+      }
+    ],
+    "dispatchPreflightManifest": [
+      {
+        "nodeId": "page-robomo-v3",
+        "htmlSrc": "pages/robomo-v3.html",
+        "packetType": "ExistingEditPagePacket",
+        "laneContract": "existing-edit-page-runtime",
+        "sharedTemplate": "pages/cyber-bright-inv.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": ["pages/robomo-v3.html", "assets/"],
+        "forbiddenWriteRoots": [".design", "runtime-orchestration-summary.json", "validation-report.json"]
+      }
+    ],
+    "expectedDispatches": [
+      {
+        "nodeId": "page-robomo-v3",
+        "packetType": "ExistingEditPagePacket",
+        "status": "completed",
+        "changedFiles": ["pages/robomo-v3.html"],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "sha256:robomo-v3-dispatch-001",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        }
+      }
+    ]
+  }
+}

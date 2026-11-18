@@ -1,0 +1,198 @@
+{
+  "data": [
+    {
+      "id": "page-cyber-bright-inv",
+      "title": "Cyber Glass 主题（深浅切换）",
+      "type": "page",
+      "version": 2,
+      "createdAt": 1788261000000,
+      "canvasData": {
+        "x": 0,
+        "y": 4472,
+        "group": 1,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 3982,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-f5bc5c93",
+          "measuredAt": 1788607645674
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/cyber-bright-inv.html",
+        "interactions": [],
+        "theme": "cyber-glass-dual"
+      }
+    },
+    {
+      "id": "page-robomo-v3",
+      "title": "RoboMo v3 — 机器人AI视频生产工具",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1788342000000,
+      "canvasData": {
+        "x": 60,
+        "y": 0,
+        "group": 1,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 14954,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-89d95dda",
+          "measuredAt": 1788613047549
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/robomo-v3.html",
+        "interactions": [
+          {
+            "id": "theme-toggle",
+            "type": "theme-toggle",
+            "domId": "theme-toggle",
+            "targetPageId": "page-robomo-v3"
+          }
+        ],
+        "theme": "cyber-glass-dual",
+        "supersedesPageId": "page-cyber-bright-inv",
+        "derivationType": "comparison-from-source",
+        "sourcePageId": "page-cyber-bright-inv",
+        "sourceHtmlSrc": "pages/cyber-bright-inv.html"
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "赛博亮色机械臂",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1788261000000,
+      "canvasData": {
+        "x": 0,
+        "y": 5743,
+        "naturalSize": {
+          "width": 186,
+          "height": 150
+        }
+      },
+      "devMetadata": {
+        "imageSrc": "assets/hero-robot-arm-cyber-bright-inv.svg"
+      }
+    },
+    {
+      "id": "image-002",
+      "title": "赛博玻璃品牌Logo",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1788261000000,
+      "canvasData": {
+        "x": 480,
+        "y": 5743,
+        "naturalSize": {
+          "width": 1920,
+          "height": 1920
+        }
+      },
+      "devMetadata": {
+        "imageSrc": "assets/logo-cyber-glass.jpg"
+      }
+    },
+    {
+      "id": "page-workbench",
+      "title": "工作台 — 玻璃新拟态",
+      "type": "page",
+      "version": 9,
+      "createdAt": 1756905600000,
+      "canvasData": {
+        "x": 480,
+        "y": 4472,
+        "group": 2,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-3d9b7e2a",
+          "measuredAt": 1788630000000
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/workbench.html",
+        "interactions": [],
+        "theme": "glass-neumorphism-brand",
+        "pageType": "app-workbench"
+      }
+    },
+    {
+      "id": "page-welcome",
+      "title": "欢迎页（快速开始）",
+      "type": "page",
+      "version": 5,
+      "createdAt": 1756905600000,
+      "canvasData": {
+        "x": 960,
+        "y": 4472,
+        "group": 2,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-541acdfc",
+          "measuredAt": 1788616427882
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/welcome.html",
+        "interactions": [],
+        "theme": "glass-neumorphism-brand",
+        "pageType": "app-modal",
+        "baseStatePageId": "page-workbench"
+      }
+    },
+    {
+      "id": "page-agent-console",
+      "title": "Agent 控制台",
+      "type": "page",
+      "version": 7,
+      "createdAt": 1756905600000,
+      "canvasData": {
+        "x": 1440,
+        "y": 4472,
+        "group": 3,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-b2c4d6e8",
+          "measuredAt": 1788617000000
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/agent-console.html",
+        "interactions": [],
+        "theme": "glass-neumorphism-brand",
+        "pageType": "app-dashboard"
+      }
+    },
+    {
+      "id": "image-003",
+      "title": "品牌主 Logo",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1788607528163,
+      "canvasData": {
+        "x": 960,
+        "y": 5743,
+        "naturalSize": {
+          "width": 1920,
+          "height": 1920
+        }
+      },
+      "devMetadata": {
+        "imageSrc": "assets/logo-main.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "RoboMo — 玻璃新拟态设计系统"
+  }
+}
