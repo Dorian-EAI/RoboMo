@@ -247,7 +247,7 @@ function parseMaterial(el: Element): URDFMaterial {
 // ============ Mesh 资源加载 ============
 
 /**
- * URDF 是 Z-up 坐标系，渲染器是 Y-up。正确的转换是绕 X 轴 +90°（正交旋转，不产生镜像）。
+ * URDF 是 Z-up 坐标系，渲染器是 Y-up。转换是绕 X 轴 -90°（正交旋转，不产生镜像）。
  * 所有位置 / 旋转 / 关节轴 / 网格顶点都必须经过同一个变换。
  */
 const URDF_TO_THREE = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
@@ -454,7 +454,7 @@ function createVisualMesh(
 }
 
 /**
- * 设置关节角度（弧度）
+ * 设置关节位置（旋转为弧度，平移为米）
  */
 export function setURDFJointAngle(rig: URDFRig, jointName: string, angle: number) {
   const j = rig.joints.get(jointName);
@@ -477,6 +477,8 @@ export function setURDFJointAngle(rig: URDFRig, jointName: string, angle: number
     obj.quaternion.copy(originQuat).multiply(jointQuat);
   } else if (joint.type === 'prismatic') {
     const base = joint.origin ? urdfPoint(joint.origin.xyz) : new THREE.Vector3();
+    // 关节轴位于局部坐标系，先用 origin 的旋转将其变换到父连杆坐标系。
+    if (joint.origin) axisVec.applyQuaternion(urdfOriginQuaternion(joint.origin.rpy));
     obj.position.copy(base).addScaledVector(axisVec, angle);
   }
 }

@@ -11,6 +11,8 @@ import { buildSDF } from '../sdf-export';
 import { createDefaultTimeline } from '../robot-timeline';
 import { computeForwardDynamics, computeInverseDynamics } from '../dynamics';
 import { createDefaultPhysicsIR } from '../physics-ir';
+import { buildURDFRobot, setURDFJointAngle } from '../urdf-loader';
+import type { URDFJoint, URDFLink } from '../urdf-loader';
 import type { RobotConfig } from '../../store';
 
 let passed = 0, failed = 0;
@@ -109,6 +111,33 @@ console.log('[3] 动力学确定性 / 质量矩阵正定');
     maxRel = Math.max(maxRel, Math.abs(tauI + biasI) / denom);
   }
   assert(maxRel < 1e-6, `M·a = −bias 往返一致（maxRel=${maxRel.toExponential(2)}）`);
+}
+
+console.log('[4] URDF 滑动关节沿关节坐标系移动');
+{
+  const links = new Map<string, URDFLink>(['cabinet', 'drawer'].map(name => [
+    name, { name, visuals: [], collisions: [] },
+  ]));
+  for (const roll of [0, Math.PI / 2]) {
+    const joint: URDFJoint = {
+      name: 'slide', type: 'prismatic', parent: 'cabinet', child: 'drawer',
+      origin: { xyz: [0.4, 0.3, 0.2], rpy: [roll, 0, 0] },
+      axis: [0, 1, 0],
+    };
+    const rig = buildURDFRobot({
+      name: 'cabinet', rootLink: 'cabinet', links, materials: new Map(),
+      joints: new Map([[joint.name, joint]]),
+    });
+    const object = rig.joints.get(joint.name)!.object;
+    const originOrientation = object.quaternion.clone();
+    for (const q of [0, 0.09, 0.18, 0]) {
+      setURDFJointAngle(rig, joint.name, q);
+      const expected = roll === 0 ? [0.4, 0.2, -0.3 - q] : [0.4, 0.2 + q, -0.3];
+      const actual = object.position.toArray();
+      assert(actual.every((value, i) => Math.abs(value - expected[i]) < 1e-10) &&
+        object.quaternion.equals(originOrientation), `roll=${roll}, q=${q}m → [${actual.join(', ')}]`);
+    }
+  }
 }
 
 console.log(`\n${passed}/${passed + failed} 通过`);
