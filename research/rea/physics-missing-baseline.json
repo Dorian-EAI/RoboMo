@@ -1,0 +1,394 @@
+{
+  "normal": {
+    "level": 3,
+    "physics": {
+      "version": "1.0",
+      "level": 0,
+      "links": {
+        "link_1": {
+          "id": "link_1",
+          "name": "link_1",
+          "mass": {
+            "value": 1,
+            "source": "measured"
+          },
+          "centerOfMass": {
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "source": "measured"
+          },
+          "inertia": {
+            "value": {
+              "ixx": 0.01,
+              "ixy": 0,
+              "ixz": 0,
+              "iyy": 0.01,
+              "iyz": 0,
+              "izz": 0.01
+            },
+            "source": "measured"
+          },
+          "colliders": [],
+          "material": {
+            "value": "steel",
+            "source": "manual"
+          }
+        }
+      },
+      "joints": {
+        "joint_1": {
+          "id": "joint_1",
+          "name": "joint_1",
+          "position": {
+            "value": 0,
+            "source": "default"
+          },
+          "velocity": {
+            "value": 0,
+            "source": "default"
+          },
+          "lowerLimit": {
+            "value": -1,
+            "source": "urdf"
+          },
+          "upperLimit": {
+            "value": 1,
+            "source": "urdf"
+          },
+          "torqueLimit": {
+            "value": 10,
+            "source": "urdf"
+          }
+        }
+      },
+      "simulator": {
+        "engine": "builtin",
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ],
+        "timestep": 0.016666666666666666,
+        "isRunning": false
+      }
+    }
+  },
+  "missing_inertia": {
+    "level": 3,
+    "physics": {
+      "version": "1.0",
+      "level": 0,
+      "links": {
+        "link_1": {
+          "id": "link_1",
+          "name": "link_1",
+          "mass": {
+            "value": 0,
+            "source": "default"
+          },
+          "centerOfMass": {
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "source": "default"
+          },
+          "inertia": {
+            "value": {
+              "ixx": 0,
+              "ixy": 0,
+              "ixz": 0,
+              "iyy": 0,
+              "iyz": 0,
+              "izz": 0
+            },
+            "source": "default"
+          },
+          "colliders": [],
+          "material": {
+            "value": "steel",
+            "source": "manual"
+          },
+          "missingFields": [
+            "mass",
+            "inertia"
+          ]
+        }
+      },
+      "joints": {
+        "joint_1": {
+          "id": "joint_1",
+          "name": "joint_1",
+          "position": {
+            "value": 0,
+            "source": "default"
+          },
+          "velocity": {
+            "value": 0,
+            "source": "default"
+          },
+          "lowerLimit": {
+            "value": -1,
+            "source": "urdf"
+          },
+          "upperLimit": {
+            "value": 1,
+            "source": "urdf"
+          },
+          "torqueLimit": {
+            "value": 10,
+            "source": "urdf"
+          }
+        }
+      },
+      "simulator": {
+        "engine": "builtin",
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ],
+        "timestep": 0.016666666666666666,
+        "isRunning": false
+      }
+    }
+  },
+  "missing_velocity_limit": {
+    "level": 3,
+    "physics": {
+      "version": "1.0",
+      "level": 0,
+      "links": {
+        "link_1": {
+          "id": "link_1",
+          "name": "link_1",
+          "mass": {
+            "value": 1,
+            "source": "measured"
+          },
+          "centerOfMass": {
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "source": "measured"
+          },
+          "inertia": {
+            "value": {
+              "ixx": 0.01,
+              "ixy": 0,
+              "ixz": 0,
+              "iyy": 0.01,
+              "iyz": 0,
+              "izz": 0.01
+            },
+            "source": "measured"
+          },
+          "colliders": [],
+          "material": {
+            "value": "steel",
+            "source": "manual"
+          }
+        }
+      },
+      "joints": {
+        "joint_1": {
+          "id": "joint_1",
+          "name": "joint_1",
+          "position": {
+            "value": 0,
+            "source": "default"
+          },
+          "velocity": {
+            "value": 0,
+            "source": "default"
+          },
+          "lowerLimit": {
+            "value": -1,
+            "source": "urdf"
+          },
+          "upperLimit": {
+            "value": 1,
+            "source": "urdf"
+          },
+          "torqueLimit": {
+            "value": 10,
+            "source": "urdf"
+          },
+          "missingFields": [
+            "velocityLimit"
+          ]
+        }
+      },
+      "simulator": {
+        "engine": "builtin",
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ],
+        "timestep": 0.016666666666666666,
+        "isRunning": false
+      }
+    }
+  },
+  "zero_mass": {
+    "level": 3,
+    "physics": {
+      "version": "1.0",
+      "level": 0,
+      "links": {
+        "link_1": {
+          "id": "link_1",
+          "name": "link_1",
+          "mass": {
+            "value": 0,
+            "source": "manual"
+          },
+          "centerOfMass": {
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "source": "manual"
+          },
+          "inertia": {
+            "value": {
+              "ixx": 0.01,
+              "ixy": 0,
+              "ixz": 0,
+              "iyy": 0.01,
+              "iyz": 0,
+              "izz": 0.01
+            },
+            "source": "manual"
+          },
+          "colliders": [],
+          "material": {
+            "value": "steel",
+            "source": "manual"
+          }
+        }
+      },
+      "joints": {
+        "joint_1": {
+          "id": "joint_1",
+          "name": "joint_1",
+          "position": {
+            "value": 0,
+            "source": "default"
+          },
+          "velocity": {
+            "value": 0,
+            "source": "default"
+          },
+          "lowerLimit": {
+            "value": -1,
+            "source": "urdf"
+          },
+          "upperLimit": {
+            "value": 1,
+            "source": "urdf"
+          },
+          "torqueLimit": {
+            "value": 10,
+            "source": "urdf"
+          }
+        }
+      },
+      "simulator": {
+        "engine": "builtin",
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ],
+        "timestep": 0.016666666666666666,
+        "isRunning": false
+      }
+    }
+  },
+  "invalid_inertia": {
+    "level": 3,
+    "physics": {
+      "version": "1.0",
+      "level": 0,
+      "links": {
+        "link_1": {
+          "id": "link_1",
+          "name": "link_1",
+          "mass": {
+            "value": 1,
+            "source": "measured"
+          },
+          "centerOfMass": {
+            "value": [
+              0,
+              0,
+              0
+            ],
+            "source": "measured"
+          },
+          "inertia": {
+            "value": {
+              "ixx": -0.01,
+              "ixy": 0,
+              "ixz": 0,
+              "iyy": 0.01,
+              "iyz": 0,
+              "izz": 0.01
+            },
+            "source": "measured"
+          },
+          "colliders": [],
+          "material": {
+            "value": "steel",
+            "source": "manual"
+          }
+        }
+      },
+      "joints": {
+        "joint_1": {
+          "id": "joint_1",
+          "name": "joint_1",
+          "position": {
+            "value": 0,
+            "source": "default"
+          },
+          "velocity": {
+            "value": 0,
+            "source": "default"
+          },
+          "lowerLimit": {
+            "value": -1,
+            "source": "urdf"
+          },
+          "upperLimit": {
+            "value": 1,
+            "source": "urdf"
+          },
+          "torqueLimit": {
+            "value": 10,
+            "source": "urdf"
+          }
+        }
+      },
+      "simulator": {
+        "engine": "builtin",
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ],
+        "timestep": 0.016666666666666666,
+        "isRunning": false
+      }
+    }
+  }
+}

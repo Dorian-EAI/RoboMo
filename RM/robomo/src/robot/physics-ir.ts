@@ -326,8 +326,20 @@ export function evaluatePhysicsLevel(physics: Partial<PhysicsIR>): PhysicsLevel 
   if (hasFunctional) return 4;
 
   // Level 3: 有质量 + 惯性 + 力矩限制
-  const hasMass = linkCount > 0 && Object.values(links).every(l => l.mass?.value != null);
-  const hasInertia = linkCount > 0 && Object.values(links).every(l => l.inertia?.value != null);
+  // 仅「字段存在」不够：missingFields 明确标记的缺失值和非有限/负对角惯量
+  // 都不能把空占位 0 当成动力学级数据，否则 L3 质检会在假数据上空转。
+  const inertiaUsable = (value: LinkPhysics['inertia']['value'] | undefined) => {
+    if (!value) return false;
+    const components = [value.ixx, value.ixy, value.ixz, value.iyy, value.iyz, value.izz];
+    if (!components.every(Number.isFinite)) return false;
+    return value.ixx >= 0 && value.iyy >= 0 && value.izz >= 0;
+  };
+  const hasMass = linkCount > 0 && Object.values(links).every(
+    l => l.mass?.value != null && !l.missingFields?.includes('mass'),
+  );
+  const hasInertia = linkCount > 0 && Object.values(links).every(
+    l => l.inertia?.value != null && !l.missingFields?.includes('inertia') && inertiaUsable(l.inertia.value),
+  );
   const hasTorqueLimit = jointCount > 0 && Object.values(joints).every(j => j.torqueLimit?.value != null);
   if (hasMass && hasInertia && hasTorqueLimit) return 3;
 
