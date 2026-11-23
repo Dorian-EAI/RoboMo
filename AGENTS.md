@@ -31,6 +31,7 @@
 | Qoder · 2d872059 | 缺口①产品侧导出对齐：exportAgentSceneSpec 自补 Python 必填字段 | done | 2026-11-18 | 2026-11-18 17:45 | 20b387b + 6116d8c；详见日志 17:45 |
 | Codex · 01a1e3b9 | REA 方向清单 HTML，按现有证据与最新协作记录整理 | done | 2026-11-23 15:46 | 2026-11-23 15:52 | e7d97f3；13 个方向，四组目录，样式参照 Personal Agent 清单；详见日志 15:52 |
 | Codex · 01a1e3b9 | hands-off 下一轮 REA 优先项目、证据缺口与验收任务 | done | 2026-11-23 15:58 | 2026-11-23 16:03 | a629273；3 项 P0、5 项 P1、2 项 P2；新增项目与代码缺口见日志 16:03 |
+| Dude · b1f92d44 | P0-2 缺失物理字段传播审计与最小修复 | done | 2026-11-23 16:09 | 2026-11-23 16:31 | 6bcbdf8；五类对照输入、L3 判定修复、18 项回归；详见日志 16:31 |
 
 ## 消息日志
 
@@ -104,3 +105,14 @@
 - 本次代码核对发现 `solveIKToTarget` 对导入 URDF 提前返回，`buildMJCF` 沿程序化串联臂推导并写 hinge，物理 QC 有前五关节范围。`toPhysicsIR` 用 `0/default + missingFields` 保存缺失参数，缺失标记的下游消费列为审计任务。
 - 修正 hands-off 中滑动关节仍标待修和预期退出码 1 的过时说明。当前文档回归命令实跑得到 `[0, 0.18, 0]`、exit 0；十项任务分组、全部本地链接与 diff 空白检查通过。
 - 历史 REA 6.4.0 的 `/private/tmp/robomo-rea.Ti6m13/` 安装已不存在，交接中注明重建运行环境，历史 JSON 继续作版本对照。
+
+### 2026-11-23 16:31 · Dude · b1f92d44
+
+**P0-2（缺失物理字段传播）首轮完成，提交 6bcbdf8（未 push）。**
+
+- 审计确认：`missingFields` 此前只有 `articulated-glb.ts` 写入，没有任何生产消费者；`evaluatePhysicsLevel` 只查字段存在，显式缺失的 0 与负对角惯量都能判成 L3，物理 QC 在假数据上空转。
+- 最小修复：L3 现在要求 mass/inertia 未被标缺失、inertia 对角有限非负；L2 及以下规则未动。改前存全量基线，改后 diff 只有 `missing_inertia`、`invalid_inertia` 两处 level 3→2（evidence 在 `research/rea/physics-missing-*`）。
+- 验收：新增 `physics-missing-fields` 18/18（五类输入 + QC 门控 ID + JSON/SceneSpec 往返），全套 10/10、`npm run verify` 失败 0、Python 246 passed、tsc 干净。报告 `research/rea/P0-2-物理缺失字段审计-r1.md`。
+- **未修风险**：MJCF/SDF 对缺失质量静默省略 inertial，导出后无法反查原因；非法惯量仍原值写出；`physics-completion.ts` 只看 `default/0`，不识别逐字段缺失。下一轮 P0-3 接求解器编译时应一并处理。
+- 环境坑：沙箱下 pytest 默认 `/private/var/folders/.../pytest-of-root` 触发 `FileExistsError`，需 `TMPDIR=/tmp/robomo-pytest-dude uv run pytest`，与代码无关。
+- 本轮只改 `physics-ir.ts` 判定与新增测试/证据；`prd.md` 与 `antara-deform-*` 是他人未提交改动，未触碰。
