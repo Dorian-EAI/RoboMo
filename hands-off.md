@@ -2,6 +2,14 @@
 
 目标是打通一个可重放的机器人镜头。机器人进入房间，接近柜子，开门或拉抽屉，再从同一份 `SceneSpec` 在 Web 预览并导出视频。先打通一件外部关节资产的导入和验收，再扩展房间生成与世界模型接入。
 
+## 接手状态 · 2026-11-23
+
+下一轮优先深入 **GLB 保真出片、物理字段与缺失值、真实机构的仿真编译**。这三项直接决定已有 HERON 资产能否从运动学演示继续成为可编辑、可验收的内容与仿真工程。完整方向索引见 [REA 方向清单 HTML](research/rea/REA方向清单-r1.html)，本文后半部列出十项可接手的研究任务。
+
+已有滑动轴修复、HERON 储物柜 / 烤箱导入、跨端 FK、名义机械臂可达性、运动包络、相机放置与导出字段验收。11 月 18 日的同源出片采用包围盒代理，动力学接触和稳定性仍待实测。已有运行数值沿用当日记录，本次新增内容是代码核对与下一轮研究安排。
+
+本轮补入的重点项目包括 Blender glTF 导入器、NVIDIA SimReady Foundation、Horizon Robotics EmbodiedGen 和 ManiSkill。它们分别帮助追查资产保真、规则验证、生成资产的物理来源，以及任务状态和接触验收。新项目目前完成公开入口核对，后续需取得固定版本源码、样件和实际运行证据。
+
 ## 已验证的证据
 
 - **Scalabot HERON-Spatial Intelligence / URDream**。REA 跟到官网查看器的实际加载路径。查看器用 `joint_frame__` 节点确定坐标系，从 `joint_motion__` 节点的 `extras` 读取类型、轴向和限位。储物柜有 8 个 0–0.18 m 的滑动关节，烤箱门铰链为 0–85°。已检查两份预览 GLB 和查看器，生成器内部及完整 URDF 的物理参数待验证。[技术说明](https://scalabot.noetixrobotics.com/en/blog/spatial-intelligence) · [储物柜 GLB](https://scalabot-cdn.noetixrobotics.com/glb/models/t0059/articulated-web.glb) · [烤箱 GLB](https://scalabot-cdn.noetixrobotics.com/glb/models/t0195/articulated-web.glb)
@@ -9,13 +17,13 @@
 - **PhyScene**。由平面图生成布局，用碰撞、边界、机器人可达性引导采样，再从 GAPartNet 检索关节资产。代码用扩张包围盒近似开门净空。RoboMo 可以直接以实际关节扫掠和规划结果做验收。[PhyScene 优化器](https://github.com/PhyScene/PhyScene/blob/50a32af9b114448d89e002b2d06e86bccdcec202/models/optimizer/collision.py#L218)
 - **World Labs Atlas / Spark 和 NVIDIA Cosmos**。Atlas 适合接背景、相机路径和粗碰撞代理，Spark 适合 Web splat 浏览。Cosmos Sim-Transfer 适合用深度、分割约束视频增强。HERON-WM 和 Cosmos Bimanual 适合在候选动作阶段预演，再交给求解器与质量检查验收。[Atlas API](https://docs.atlas.worldlabs.ai/task-overview) · [Spark](https://github.com/sparkjsdev/spark) · [Cosmos](https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/) · [HERON-WM](https://scalabot.noetixrobotics.com/en/blog/wm)
 
-本轮证据包含 REA 静态结果、公开源码、GLB/OpenUSD 字段与本地运动学回放。外部样件在物理求解器里的接触、受力和稳定性待实测。这次交接只新增文档，工作区已有其他开发改动，接手时先看 `git status --short`。
+11 月 17 日的证据包含 REA 静态结果、公开源码、GLB/OpenUSD 字段与本地运动学回放。外部样件在物理求解器里的接触、受力和稳定性待实测。接手时先读 `AGENTS.md` 与 `git status --short`，确认当前认领及工作区改动。
 
-## 先修 Web 滑动关节
+## 已修复的滑动关节与回归入口
 
-已复现。`setURDFJointAngle` 的 prismatic 分支把关节局部轴直接用于父坐标系的平移。URDF 的正确顺序是 `parent_from_child = joint_origin × joint_motion(q)`。当 `origin.rpy = [π/2, 0, 0]`、局部轴为 `[0, 1, 0]`、位移为 `0.18 m` 时，Three.js 坐标期望得到 `[0, 0.18, 0]`，当前得到约 `[0, 0, -0.18]`。修复后用此用例及零原点旋转用例回归，对照 Python 现有的变换顺序。[Web 实现](RM/robomo/src/robot/urdf-loader.ts#L463) · [Python 正向运动学](RM/robomotion/src/robomotion/kinematics.py#L135)
+已在 c20d469 修复。原 prismatic 分支把关节局部轴直接用于父坐标系的平移，现已先应用关节原点的旋转。URDF 的正确顺序是 `parent_from_child = joint_origin × joint_motion(q)`。当 `origin.rpy = [π/2, 0, 0]`、局部轴为 `[0, 1, 0]`、位移为 `0.18 m` 时，Three.js 坐标应得到 `[0, 0.18, 0]`，历史故障值约为 `[0, 0, -0.18]`。已有本例及零原点旋转的回归，对照 Python 变换顺序。[Web 实现](RM/robomo/src/robot/urdf-loader.ts) · [Python 正向运动学](RM/robomotion/src/robomotion/kinematics.py)
 
-在仓库根目录运行以下最小复现，依赖现有 Web `node_modules` 中的 `esbuild`。当前预期退出码为 `1`，修复后应为 `0`。
+在仓库根目录运行以下回归，依赖现有 Web `node_modules` 中的 `esbuild`。当前预期退出码为 `0`。
 
 ```bash
 (
@@ -65,3 +73,98 @@ TS
 ## 本机证据索引
 
 [本轮 REA 证据、各仓库提交、样件 URL 与 SHA-256、坐标回放结果](/Users/dorian/.codex/visualizations/2026/11/16/01a1e3b9-24e8-74e1-adf7-aaea6a67c350/robomo-sim-ready-evidence.json) · [此前 REA 项目全景证据](/Users/dorian/.codex/visualizations/2026/11/16/01a1e3b9-24e8-74e1-adf7-aaea6a67c350/robomo-rea-evidence.json)。索引位于本机 Codex 会话目录，换环境可从上面的公开来源重新获取样件。
+
+## 下一轮深入 REA 的十项任务
+
+P0 优先解决当前导入、编译和验收缺口。P1 在同一个机器人操作场景上增加交互、环境与模型服务。P2 适合在有观测真值和基线之后做方法实验。以下优先级是本轮建议，每项都可先交付研究证据和最小复现，再决定产品实现范围。
+
+### P0-1 · 原始 GLB 从 Web 到 Blender 的保真出片
+
+- **深入项目**　Blender 官方 glTF 导入器、USDCraft 的 USD / URDF 导出模块。RoboDK 的录制与 Blender 导出作为交付体验对照。[Blender 导入器源码](https://github.com/KhronosGroup/glTF-Blender-IO) · [USDCraft](https://github.com/NVlabs/USDCraft) · [RoboDK→Blender](https://robodk.com/doc/en/Blender-Exporting-RoboDK-simulation-Blender.html)
+- **当前缺口**　`toSceneSpecRig` 把原 GLB 转成连杆 AABB，`blender_compiler.py` 的 mesh 分支仅接受 STL。已有相机与姿态一致性，可继续用来检验保真导入。[GLB 转换](RM/robomo/src/robot/articulated-glb.ts) · [Blender 编译器](RM/robomotion/src/robomotion/blender_compiler.py)
+- **要追的链路**　GLB 分件与节点标识 → 关节父子关系 → 网格 / 材质 / 纹理 → Blender 对象 → 重编译。重点追嵌套变换、单位、非均匀缩放和节点重命名时的对应关系。
+- **最小验证**　用现有柜子和烤箱，在闭合、中间、全开三处比较连杆矩阵、轮廓和相机构图。搬动项目目录后重新打开，再导出一次，核对资源是否完整。
+- **交接产物**　一份资源引用与坐标映射说明、可重放的导入用例、双端同时间点帧图，以及明确列出未支持材质特性的报告。
+
+### P0-2 · 缺失物理字段怎样贯穿验证与格式转换
+
+- **深入项目**　NVIDIA SimReady Foundation 的 profile → requirement → validator，USDCraft 的物理完整性检查，EmbodiedGen 的尺度、质量、摩擦估计与碰撞代理生成。[SimReady Foundation](https://github.com/NVIDIA/simready-foundation) · [验证流程](https://github.com/NVIDIA/simready-foundation/blob/main/nv_core/sr_specs/docs/guides/validate_workflow.md) · [EmbodiedGen](https://github.com/HorizonRobotics/EmbodiedGen)
+- **当前缺口**　`toPhysicsIR` 用 `value: 0, source: default` 加 `missingFields` 表示缺失质量、质心和惯量。`evaluatePhysicsLevel` 的动力学判断主要看字段存在，QC、动力学和导出模块还需逐调用点审计缺失标记。这是待验证的传播风险。[PhysicsIR 转换](RM/robomo/src/robot/articulated-glb.ts) · [等级判定](RM/robomo/src/robot/physics-ir.ts)
+- **要追的链路**　资产原值或模型估计 → 来源与单位 → 字段检查 → profile 结果 → 导出后再次检查。特别核对估计值、缺失值、实际为零的值和碰撞代理如何各自保留。
+- **最小验证**　准备正常资产、缺惯量、缺速度上限、零质量和不合法惯量的对照输入。检查每个状态如何进入报告，以及导出后能否定位到原字段。
+- **交接产物**　字段与规则对照、五类输入的实际报告、缺失值消费路径清单。记录所选 profile 和版本，以及哪些检查属于静态规则、哪些需要实际求解。
+
+### P0-3 · 真实机构怎样编译进求解器并完成一次操作
+
+- **深入项目**　MuJoCo 模型语义、ManiSkill 的柜门 / 抽屉任务，以及 EmbodiedGen 的抓取质量评估入口。先选一个运行时完成最小用例。[MuJoCo XML](https://mujoco.readthedocs.io/en/stable/XMLreference.html) · [ManiSkill 移动操作任务](https://maniskill.readthedocs.io/en/latest/tasks/mobile_manipulation/index.html) · [EmbodiedGen](https://github.com/HorizonRobotics/EmbodiedGen)
+- **当前缺口**　`buildMJCF` 按程序化串联臂推导段长，并统一写 hinge。物理 QC 一处对拍只取前五关节，尚需验证分支机构、滑动关节与真实资产驱动的覆盖。[MJCF 导出](RM/robomo/src/robot/mjcf-export.ts) · [物理 QC](RM/robomo/src/robot/quality-control.ts)
+- **要追的链路**　真实关节树与局部帧 → 碰撞与惯性 → actuator / controller → step / reset → 接触与成功判据。核对关节状态、单位和对象身份从工作台到求解器的对应关系。
+- **最小验证**　用含已知惯性参数的简单柜门或抽屉，在求解器中完成接近、接触、打开、松开及重置。记录驱动力、接触对、穿透、限位违例、静置漂移和重置后的状态。
+- **交接产物**　一个可重复运行的操作任务、运行时版本与参数、轨迹和接触日志、失败帧。物理参数的来源随样件一起保存，现有 HERON 预览资产可继续用于运动学对照。
+
+### P1-1 · 导入 URDF 后，IK 与动作编辑如何真正可用
+
+- **深入项目**　Project Instinct 的 RobotModel / IK / CartesianInterpolation，urdf-loader 的 mimic 语义，MoveIt 2 / Ruckig 的路径与重定时。[Instinct](https://github.com/project-instinct/robot_trajectory_editor) · [urdf-loader](https://github.com/gkjohnson/urdf-loaders) · [MoveIt 时间参数化](https://moveit.picknik.ai/main/doc/examples/time_parameterization/time_parameterization_tutorial.html) · [Ruckig](https://github.com/pantor/ruckig)
+- **当前缺口**　工作台 `solveIKToTarget` 在 `robotMode !== procedural` 时直接返回。现有可达性脚本采用名义机械臂与资产交互点，任意导入机器人和完整动作规划需要另验。[工作台 IK 入口](RM/robomo/src/store.ts) · [现有可达性脚本](RM/robomo/scripts/check-grasp-reach.mjs)
+- **要追的链路**　导入关节树 → 活动自由度 / mimic 展开 → FK / Jacobian → IK → 避障路径 → 时间参数化 → 时间线修订。关注失败定位、关键帧锚点和撤销。
+- **最小验证**　一台真实 URDF 机械臂，配可达、不可达和靠近限位的目标。比末端位置与朝向误差、整段碰撞和速度上限，导出重载后再对拍一次。
+- **交接产物**　通用机构输入契约、失败用例、关键帧修订记录、同任务对照结果。交互成本可用同一镜头在 RoboMo 与一个现成编辑器中的实际操作步骤记录。
+
+### P1-2 · 从单资产扩展到房间与多物体交互
+
+- **深入项目**　先追 PhyScene 的布局、开门空间和可达性，再追 SceneSmith 的分层布置与铰接资产检索。真实视频重建作为后续分支，参考 SimFoundry / LiteReality-Agent 的阶段产物与重试。[PhyScene](https://physcene.github.io/) · [SceneSmith](https://scenesmith.github.io/) · [SimFoundry](https://github.com/NVlabs/SimFoundry) · [LiteReality-Agent](https://github.com/LiteReality/LiteReality-Agent)
+- **当前缺口**　已有运动包络与名义臂接近检查主要围绕单资产。房间坐标、多实例、障碍物、支撑关系以及机器人进入操作位置后的整段运动还需合在一起验收。
+- **要追的链路**　房间与资产实例 → 稳定 ID / 放置 → 门板扫掠 → 接近路径 → 抓取点 → 操作成功。重建分支再增加原观察、分件、尺度与位姿修订的对应。
+- **最小验证**　同一个柜子放进三种房间布置，分别为可正常操作、开门被挡和接近路线被挡。改变机器人基座位置后重验，并保存失败位置。
+- **交接产物**　三份场景及通过 / 失败报告、一套资产与实例引用约定、机器人操作路径。优先完成布局用例，再决定是否运行完整 Real2Sim 管线。
+
+### P1-3 · Atlas / Spark 怎样成为可编辑环境供应入口
+
+- **深入项目**　Atlas 的相机位姿、RGBD、splats2Mesh 与 Spark 的加载、拾取和分级细节。重点读实际响应格式及浏览器消费路径。[Atlas 任务接口](https://docs.atlas.worldlabs.ai/task-overview) · [网格与碰撞盒](https://docs.atlas.worldlabs.ai/api-reference/splats2-mesh) · [Spark](https://github.com/sparkjsdev/spark)
+- **当前缺口**　已有官方接口研究与 Spark 静态分析，RoboMo 中生成环境和可动机构的实际组合待接入。
+- **要追的链路**　输入观察和相机 → 环境资产 → 尺度 / 原点 / 重力方向 → 可视资产与碰撞代理 → 机器人及家具实例。背景重生成时，追踪实例身份和编辑记录能否延续。
+- **最小验证**　同一份背景放入现有柜子，沿固定镜头检查遮挡与尺度，粗碰撞盒用于接近检查。替换一次背景版本，保存机器人和柜子的放置变化。
+- **交接产物**　一个带环境来源和变换的 SceneSpec 用例、性能记录、同镜头帧图和碰撞代理适用范围。优先用公开样件验证格式，随后再评估真实生成调用。
+
+### P1-4 · Cosmos Sim-Transfer 怎样增强画面而保留结构
+
+- **深入项目**　Cosmos Sim-Transfer 的空间控制输入与生成管线。选定版本后追预处理、相机约定、帧率、分块生成与重试。[Cosmos 交互仿真](https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/)
+- **当前缺口**　双端原始片已有验收，AI 增强适配器默认 mock。需要先得到一段真实模型输出，才能评估结构保持能力。
+- **要追的链路**　SceneSpec → RGB / depth / segmentation / camera → 模型输入 → 生成视频 → 时序对齐与漂移检查。输入尺度、深度约定、裁剪和重采样均应能追到转换步骤。
+- **最小验证**　同一段两秒开门动作，包含一次遮挡。比较门板轮廓、关节投影、手爪位置、接触发生时刻及重试结果，保存原始视频和结构通道。
+- **交接产物**　成对输入输出、模型与运行条件、逐帧误差和失效片段。具体阈值按所选模型和真实任务确定，先报告实际数值与失败类型。
+
+### P1-5 · 模型任务与 QA 证据如何可靠进入工作台
+
+- **深入项目**　Atlas Operations 的任务状态、错误、取消与重试，Foxglove / Rerun 的对象和时间轴关联。[Atlas Operations](https://docs.atlas.worldlabs.ai/operations) · [Foxglove 3D](https://docs.foxglove.dev/docs/visualization/panels/3d) · [Rerun](https://rerun.io/docs)
+- **当前缺口**　`AIJobImpl` 是内存中的模拟任务，使用定时器推进展示进度。真实调用完成、取消后到达的结果、刷新恢复和 QA 证据定位还需建立实际行为。[AI 入口](RM/robomo/src/ai/index.ts) · [Job 实现](RM/robomo/src/ai/core/job.ts)
+- **要追的链路**　用户意图 → provider operation ID → 任务终态 → 产物校验与入库 → 场景版本。单独核对取消、重复请求、迟到回执和部分产物失败时的状态。
+- **最小验证**　选一个模型调用，覆盖成功、失败、取消、刷新恢复和重复回执。QA 中的一个问题能跳到指定帧与关节，再追到当次输入资产和模型版本。
+- **交接产物**　任务状态与产物接收约定、上述五种情况的运行记录、一个 QA 跳转用例。按已接入能力选择所需机制，再扩展 Model Harness。
+
+### P2-1 · 从图像或运动观测推断关节候选
+
+- **深入项目**　PARIS、Ditto、Articulate-Anything、URDFormer。先选两状态或短视频输入，URDream 后续公开生成器也可继续跟踪。[PARIS](https://3dlg-hcvc.github.io/paris/) · [Ditto](https://ut-austin-rpl.github.io/Ditto/) · [Articulate-Anything](https://arxiv.org/abs/2410.13882) · [URDFormer](https://urdformer.github.io/) · [URDream](https://github.com/URDream-project/URDream)
+- **起点与方法**　现有资料为论文、公开说明和预览资产。先在已知真值的门铰链、滑轨上追分件、相对运动、轴线、枢轴与候选筛选。记录遮挡、对称、纹理不足时的多个可行解。
+- **最小验证与产物**　先各做一个旋转和滑动样本，保存轴线方向误差、枢轴距离误差、行程和重投影误差。交付可试转的候选、观察来源和确认记录，后续再扩类目。
+
+### P2-2 · 动作世界模型能否帮助选择下一步
+
+- **深入项目**　HERON-WM、Cosmos Bimanual 与 RoboJEPA。Genie 3 继续作为实时探索交互参考。[HERON-WM](https://scalabot.noetixrobotics.com/en/blog/wm) · [Cosmos Bimanual](https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual) · [RoboJEPA](https://github.com/facebookresearch/robo_jepa) · [Genie 3](https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/)
+- **起点与方法**　当前有官方说明与模型卡，待取得本地预测结果。先追每个模型接受的动作空间、机器人构型、相机条件与时间步，再看它能支持哪种候选比较。
+- **最小验证与产物**　同一初始场景给两条候选动作，包含一次被障碍物挡住的失败动作。对照实际求解器的状态与任务判据，报告预测排序、接触事件和成功判断的一致程度，保存预测及确定性基线。
+
+## 执行顺序与交接格式
+
+建议先完成 P0-1 的保真镜头，P0-2 的字段审计可以独立推进，然后用 P0-3 的求解器任务验证物理能力。导入 URDF 的 IK 缺口由 P1-1 承接。再围绕同一操作场景增加房间、环境背景与视觉增强，P1-5 随第一个真实模型调用一起落地。P2 在获得相应观察或动作真值后启动。
+
+每项先留下四类结果，便于下一位接手。
+
+1. 固定版本的来源、输入样件、哈希和所用工具。JS / TS 可用 REA 静态分析，Python 代码用源码与运行证据，GLB / USD / URDF 用对应格式解析器核对。
+2. 一条能从输入走到产物的调用链，以及已知失败分支。公开介绍、静态路径、真实样件与实际运行在报告中各自标注。
+3. 可重放的最小用例、原始输出、失败帧和数值。将新增用例接到现有入口，新增断言覆盖本项发现的具体退化。
+4. 对 RoboMo 的接入位置、尚未支持的输入、复现资源和下一步决定。真实宣发 brief 与资产交付成本可继续按当前 PRD 的验证安排记录。
+
+现有入口为 `RM/robomo` 内的 `npm test`、`npm run verify` 和 `npm run smoke:heron-shot`，以及 `RM/robomotion` 内的 `uv sync --locked && uv run pytest`。按改动和研究用例选择检查范围，报告中保存实际运行条件。`research/rea/` 可保存新增研究产物，原始视频与大样件的路径和哈希写进索引。
+
+**环境交接。** 11 月 17 日 REA 使用 6.4.0，原 `/private/tmp/robomo-rea.Ti6m13/` 安装在 11 月 23 日检查时已不存在。下次执行先重建运行环境并记版本，已有证据 JSON 仍可作为历史对照。协作认领与完成记录继续写回 `AGENTS.md`。
