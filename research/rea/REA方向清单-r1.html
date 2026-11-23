@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RoboMo 的十三个 REA 研究方向。沿模型、关节、动作、场景和出片阅读，查看已取得的证据与下一步验证。">
+  <meta name="color-scheme" content="light dark">
+  <title>RoboMo 的 REA 方向清单</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f6f4ed;
+      --ink: #25271f;
+      --muted: #5b6256;
+      --accent: #315843;
+      --rule: #d4d8ca;
+      --tint: #e7ecdf;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #1a1f1b;
+        --ink: #edf0e7;
+        --muted: #babeae;
+        --accent: #afcfac;
+        --rule: #424b40;
+        --tint: #29372e;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.75 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .page { width: min(100%, 68rem); margin-inline: auto; padding: clamp(1rem, 5vw, 3.75rem); }
+    .header { padding-block: clamp(.5rem, 3vw, 2rem) 1.6rem; border-bottom: 1px solid var(--rule); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.65rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.12; }
+    h1 span { color: var(--accent); }
+    .lede { max-width: 58ch; margin-top: 1rem; color: var(--muted); }
+    .updated { margin-top: .65rem; font-size: .85rem; color: var(--muted); }
+    .layout { display: grid; grid-template-columns: 10.2rem minmax(0, 1fr); gap: clamp(1.2rem, 5vw, 3.4rem); }
+    .contents { position: sticky; top: 1.25rem; align-self: start; padding-block: 1.65rem; }
+    .contents ul, .sources { display: flex; list-style: none; padding: 0; margin: 0; }
+    .contents ul { flex-direction: column; gap: .3rem; }
+    .contents a { display: block; padding: .24rem .55rem; border-inline-start: 2px solid var(--rule); text-decoration: none; }
+    .contents a:hover, .contents a:focus-visible { background: var(--tint); border-inline-start-color: var(--accent); }
+    main { min-width: 0; padding-top: 1.5rem; }
+    section + section { margin-top: 2.45rem; }
+    h2 { padding-bottom: .52rem; border-bottom: 1px solid var(--rule); font-size: 1.4rem; line-height: 1.3; }
+    article { padding: .95rem 0 1rem; border-bottom: 1px solid var(--rule); }
+    .topic { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .08rem .75rem; }
+    h3 { font-size: 1.12rem; line-height: 1.45; }
+    .evidence { color: var(--muted); font-size: .84rem; }
+    article p { margin-top: .3rem; color: var(--muted); }
+    article strong { font-weight: 600; color: var(--ink); }
+    .sources { flex-wrap: wrap; gap: .16rem .95rem; margin-top: .44rem; }
+    .sources a { font-size: .91rem; }
+    a { color: var(--accent); text-underline-offset: .19em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    code { font: .91em "SFMono-Regular", Consolas, monospace; overflow-wrap: anywhere; }
+    .baseline { padding-block: .8rem .1rem; }
+    .baseline p + p { margin-top: .65rem; }
+    .baseline p { color: var(--muted); }
+    .baseline strong { color: var(--ink); font-weight: 600; }
+    .notes { margin-top: 2rem; padding: .8rem 1rem; background: var(--tint); font-size: .93rem; }
+    .notes p + p { margin-top: .65rem; }
+    .skip { position: absolute; inset: .4rem auto auto .5rem; transform: translateY(-200%); padding: .4rem .6rem; background: var(--page); }
+    .skip:focus { transform: none; }
+
+    @media (max-width: 43rem) {
+      .layout { display: block; }
+      .contents { position: static; padding-block: .8rem .2rem; }
+      .contents ul { flex-direction: row; flex-wrap: wrap; gap: .3rem; }
+      .contents a { padding: .35rem .6rem; border: 1px solid var(--rule); border-radius: .25rem; font-size: .91rem; }
+      main { padding-top: 1.15rem; }
+      section + section { margin-top: 1.8rem; }
+    }
+
+    @media print {
+      :root { --page: #fff; --ink: #20251e; --muted: #41483d; --accent: #264e36; --rule: #b8beb1; --tint: #f1f3ed; }
+      .page { width: 100%; padding: 0; }
+      .contents, .skip { display: none; }
+      .layout { display: block; }
+      h1 { font-size: 2.3rem; }
+      article { break-inside: avoid; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#reading">跳到清单</a>
+  <div class="page">
+    <header class="header">
+      <h1>RoboMo 的<br><span>REA 方向清单</span></h1>
+      <p class="lede">从模型、关节到动作、场景和出片的十三个方向。每项说明值得拆什么、已经看到什么，以及怎样在 RoboMo 里验证。</p>
+      <p class="updated">整理于 <time datetime="2026-11-23">2026-11-23</time> · 静态分析与样件取证于 11 月 17 日 · 本地验收记录更新至 11 月 18 日</p>
+    </header>
+
+    <div class="layout">
+      <nav class="contents" aria-label="清单目录">
+        <ul>
+          <li><a href="#starting-point">现有起点</a></li>
+          <li><a href="#assets">模型与关节</a></li>
+          <li><a href="#motion">运动与出片</a></li>
+          <li><a href="#worlds">场景与世界模型</a></li>
+          <li><a href="#validation">验证与集成</a></li>
+          <li><a href="#evidence-notes">证据与阅读口径</a></li>
+        </ul>
+      </nav>
+
+      <main id="reading">
+        <section id="starting-point" aria-labelledby="starting-title">
+          <h2 id="starting-title">从已有验收继续</h2>
+          <div class="baseline">
+            <p><strong>已跑通一个抽屉镜头。</strong> HERON 储物柜的同一份 SceneSpec 驱动 Web 与 Blender，抽屉从闭合到拉开 18 cm。Web↔Python 的关节运动学、相机放置和导出必填字段已有回归与出片记录。当前镜头用的是包围盒代理，原 GLB 的几何与材质保真出片仍待完成。</p>
+            <p><strong>下一轮建议按这个顺序。</strong> 先做<a href="#faithful-render">原始 GLB 出片</a>，再验证<a href="#room-layout">房间里的开门与接近路径</a>，最后接<a href="#visual-transfer">受结构约束的视频增强</a>。按同一个场景逐步增加能力，便于判断每一步带来了什么。</p>
+            <ul class="sources">
+              <li><a href="../../hands-off.md">REA 交接与验收</a></li>
+              <li><a href="../../AGENTS.md">协作记录</a></li>
+              <li><a href="../../RM/robomo/scripts/smoke-heron-shot.mjs">抽屉镜头冒烟脚本</a></li>
+              <li><a href="../../.screenshots/heron-shot/summary.json">11 月 18 日运行结果 · 本机</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="assets" aria-labelledby="assets-title">
+          <h2 id="assets-title">模型与关节</h2>
+
+          <article id="known-rigs">
+            <div class="topic">
+              <h3>已有模型如何定义铰链与装配</h3>
+              <span class="evidence">REA 静态 · 导入回归</span>
+            </div>
+            <p>参考 OpenLegged URDF Studio、urdf-loader 和 CAD→URDF 工作流。重点拆刚体分组、父子关系、关节坐标系、旋转中心、行程和依赖关节，观察用户如何确认一根轴。</p>
+            <p><strong>落到 RoboMo。</strong> 将“选部件→定轴→试转→确认”接到模型导入。非零原点旋转下的滑动轴已修复，下一步补 CAD 来源、mimic 依赖和偏移枢轴的跨端夹具。</p>
+            <ul class="sources">
+              <li><a href="https://github.com/OpenLegged/URDF-Studio/blob/158c1817c6dc/src/core/robot/assemblyBridgeAlignment.ts#L197">URDF Studio 装配对齐源码</a></li>
+              <li><a href="https://github.com/gkjohnson/urdf-loaders/blob/c8c25c8cf6fc/javascript/src/URDFClasses.js#L419">urdf-loader 关节实现</a></li>
+              <li><a href="https://onshape-to-robot.readthedocs.io/en/latest/design.html">Onshape→Robot</a></li>
+              <li><a href="../../RM/robomo/src/robot/urdf-loader.ts">本地 URDF 实现</a></li>
+            </ul>
+          </article>
+
+          <article id="generated-assets">
+            <div class="topic">
+              <h3>单张图片如何变成可动资产</h3>
+              <span class="evidence">REA 静态 · GLB / USDZ 样件核对</span>
+            </div>
+            <p>松延动力 Scalabot 的 HERON-Spatial Intelligence / URDream 采用生成、参数化建模与验证修复的组合。已核到储物柜 GLB 的 8 个滑动关节和烤箱的门铰链。USDCraft 则公开了程序化建模、编译和物理字段检查的实现，可继续沿失败报告追到修复入口。</p>
+            <p><strong>落到 RoboMo。</strong> 接收几何、关节与来源，保存缺失物理字段。HERON 约定的 GLB 导入已有实现，下一步用 USDCraft 的 USDZ / 关节 JSON 对照单位、轴向、质量、惯量和碰撞体。URDream 生成器内部仍以公开说明为依据。</p>
+            <ul class="sources">
+              <li><a href="https://scalabot.noetixrobotics.com/en/blog/spatial-intelligence">HERON-Spatial Intelligence</a></li>
+              <li><a href="https://github.com/URDream-project/URDream">URDream 公开材料</a></li>
+              <li><a href="https://github.com/NVlabs/USDCraft/tree/46fec187bdce40845c30863a56143047edc4a263">USDCraft 取证版本</a></li>
+              <li><a href="../../RM/robomo/src/robot/articulated-glb.ts">本地铰接 GLB 导入</a></li>
+            </ul>
+          </article>
+
+          <article id="observed-joints">
+            <div class="topic">
+              <h3>从两种状态或视频里反推关节</h3>
+              <span class="evidence">论文与公开方法 · 待本地复现</span>
+            </div>
+            <p>PARIS、Ditto 和 Articulate-Anything 提供从观察推断部件与运动结构的参考，URDFormer 提供图像到 URDF 场景的路线。优先研究开门前后、抽屉收放等可观察变化，怎样约束轴线与枢轴的候选。</p>
+            <p><strong>落到 RoboMo。</strong> 做一组带已知真值的柜门、抽屉测试。记录轴线方向误差、枢轴距离误差和图像重投影误差，让用户试转确认后写入关节结构。</p>
+            <ul class="sources">
+              <li><a href="https://3dlg-hcvc.github.io/paris/">PARIS</a></li>
+              <li><a href="https://ut-austin-rpl.github.io/Ditto/">Ditto</a></li>
+              <li><a href="https://arxiv.org/abs/2410.13882">Articulate-Anything</a></li>
+              <li><a href="https://urdformer.github.io/">URDFormer</a></li>
+            </ul>
+          </article>
+        </section>
+
+        <section id="motion" aria-labelledby="motion-title">
+          <h2 id="motion-title">运动与出片</h2>
+
+          <article id="trajectory-editing">
+            <div class="topic">
+              <h3>姿态、关键帧与区间动作怎么编辑</h3>
+              <span class="evidence">REA 静态 · 直接产品对照</span>
+            </div>
+            <p>Project Instinct Trajectory Editor、cyoahs robot_motion_editor 和 PoseForge 是时间线研究的重点。拆关键帧、笛卡尔插值、多连杆 IK、撤销与局部修订，观察修改一个姿态会影响哪些时刻。</p>
+            <p><strong>落到 RoboMo。</strong> 保留用户设定的锚点，将区间生成和修订保存为可撤销的操作。验收同一段轨迹的闭合、中间与限位姿态，以及修改后质量报告是否更新。</p>
+            <ul class="sources">
+              <li><a href="https://github.com/project-instinct/robot_trajectory_editor/blob/2c7bba9b6a76/robot_trajectory_editor/frontend/src/three/CartesianInterpolation.ts#L239">Instinct 插值源码</a></li>
+              <li><a href="https://github.com/cyoahs/robot_motion_editor/blob/48ee549e2504/src/videoExporter.js#L913">robot_motion_editor 导出实现</a></li>
+              <li><a href="https://github.com/wolfgangjblack/poseforge/tree/4e6606d559f7d191cc8e47101135961de84aa58e">PoseForge 取证版本</a></li>
+              <li><a href="../../reports/robomo-ux-design/keyframe-workflow.html">已有关键帧交互研究</a></li>
+            </ul>
+          </article>
+
+          <article id="retargeting">
+            <div class="topic">
+              <h3>导入动作如何映射到另一台机器人</h3>
+              <span class="evidence">REA 静态 · 官方工具文档</span>
+            </div>
+            <p>K-h-Huang Motion_Editor 和 OpenLegged Motion Studio 可对照动作格式、骨架映射与运动修订。MoveIt 2 / Ruckig 可继续研究轨迹重定时，拆清关节顺序、单位、时基、根运动和速度约束。</p>
+            <p><strong>落到 RoboMo。</strong> 将映射、偏置、比例和失配关节保存成项目。用同一段输入验证两台机构，检查时间戳、限位与末端路径，并记录重定时后的变化。</p>
+            <ul class="sources">
+              <li><a href="https://github.com/K-h-Huang/Motion_Editor/blob/55a571fff871/src/io/motion/MotionSchema.ts">Motion Editor 格式源码</a></li>
+              <li><a href="https://www.enkeebot.com/en/docs/products/motion-studio">Motion Studio</a></li>
+              <li><a href="https://moveit.picknik.ai/main/doc/examples/time_parameterization/time_parameterization_tutorial.html">MoveIt 轨迹时间参数化</a></li>
+              <li><a href="https://github.com/pantor/ruckig">Ruckig</a></li>
+            </ul>
+          </article>
+
+          <article id="faithful-render">
+            <div class="topic">
+              <h3>同一套动作怎样稳定交付成片</h3>
+              <span class="evidence">本地双端出片已验收 · GLB 保真待补</span>
+            </div>
+            <p>RoboDK 的录制与 Blender 导出可作直接对照，SHOT OF THE DEAD 可看镜头清单和预演交付。RoboMo 已跑通同源轨迹、相机和 MP4，下一步要把代理盒升级为原模型的几何、分件与材质。</p>
+            <p><strong>下一轮先做。</strong> 打通 GLB 到 Blender 的保真导入。使用现有储物柜和烤箱，在相同时刻比较部件位置、画面轮廓与相机构图，再交付视频、场景文件、输入摘要和 QA 报告。</p>
+            <ul class="sources">
+              <li><a href="https://robodk.com/doc/en/Addin-Record.html">RoboDK 录制</a></li>
+              <li><a href="https://robodk.com/doc/en/Blender-Exporting-RoboDK-simulation-Blender.html">RoboDK→Blender</a></li>
+              <li><a href="https://shotofthedead.vercel.app/help?lang=en">SHOT OF THE DEAD</a></li>
+              <li><a href="../../RM/robomotion/src/robomotion/blender_compiler.py">本地 Blender 编译器</a></li>
+            </ul>
+          </article>
+        </section>
+
+        <section id="worlds" aria-labelledby="worlds-title">
+          <h2 id="worlds-title">场景与世界模型</h2>
+
+          <article id="room-layout">
+            <div class="topic">
+              <h3>房间布置以后，机器人还能操作吗</h3>
+              <span class="evidence">PhyScene 源码核对 · 场景方法研究</span>
+            </div>
+            <p>PhyScene 将碰撞、房间边界与机器人可达性加入布局生成，再检索 GAPartNet 的铰接资产。SceneSmith 则可研究从房间到家具、小物件的分层布置，以及生成资产与检索资产怎样配合。</p>
+            <p><strong>落到 RoboMo。</strong> 把已验证的柜子放进房间，检查机器人接近路线、把手可达性与门板扫掠。现有单资产验收可作为起点，房间和多物体下的交互留作下一组实测。</p>
+            <ul class="sources">
+              <li><a href="https://physcene.github.io/">PhyScene 项目页</a></li>
+              <li><a href="https://github.com/PhyScene/PhyScene/blob/50a32af9b114448d89e002b2d06e86bccdcec202/models/optimizer/collision.py#L218">布局与开门净空源码</a></li>
+              <li><a href="https://scenesmith.github.io/">SceneSmith</a></li>
+              <li><a href="../../RM/robomo/scripts/check-grasp-reach.mjs">本地可达性验收</a></li>
+            </ul>
+          </article>
+
+          <article id="real-to-sim">
+            <div class="topic">
+              <h3>真实场景如何重建成仿真工程</h3>
+              <span class="evidence">公开源码核对 · 待运行完整管线</span>
+            </div>
+            <p>SimFoundry 从真实视频重建对象与场景，组织物理参数、场景变体和任务候选。LiteReality-Agent 可继续拆房间资产清单、MuJoCo 导出与扰动检查。重点看各阶段保存了什么，以及哪一步失败后能独立重跑。</p>
+            <p><strong>落到 RoboMo。</strong> 选一个桌面或柜台，保存原观察、分件、尺度、位姿与修订记录。验收支撑关系、静置稳定性和重新打开工程后的重放。</p>
+            <ul class="sources">
+              <li><a href="https://github.com/NVlabs/SimFoundry/tree/9e34ebefcd020583fbb755a8b57268dce78eca26">SimFoundry 取证版本</a></li>
+              <li><a href="https://github.com/LiteReality/LiteReality-Agent/tree/28ffe1fd4a1b03c93f1877a33a8bc9b806f72fe1">LiteReality-Agent 取证版本</a></li>
+            </ul>
+          </article>
+
+          <article id="spatial-world">
+            <div class="topic">
+              <h3>李飞飞的世界模型能接到哪一层</h3>
+              <span class="evidence">Atlas 官方接口 · Spark REA 静态</span>
+            </div>
+            <p>World Labs Marble / Atlas 适合研究环境重建、多视角与相机路径。Atlas 接口从相机位姿、深度图到 splat，再到 GLB 与可选碰撞盒；Spark 提供 Web 端的 splat 浏览、拾取和分级加载。</p>
+            <p><strong>落到 RoboMo。</strong> 先接一个背景与一条镜头，把机器人和可动柜门保留在可编辑场景中。核对尺度、坐标、遮挡和相机轨迹，并单独验证生成环境里的碰撞代理。</p>
+            <ul class="sources">
+              <li><a href="https://worldlabs.ai/blog/atlas">Atlas 方法介绍</a></li>
+              <li><a href="https://docs.atlas.worldlabs.ai/task-overview">Atlas 任务与交付物</a></li>
+              <li><a href="https://docs.atlas.worldlabs.ai/api-reference/splats2-mesh">网格与碰撞盒接口</a></li>
+              <li><a href="https://github.com/sparkjsdev/spark/tree/ffe210dc0a45d0515a06c9235878108112827d61">Spark 取证版本</a></li>
+            </ul>
+          </article>
+
+          <article id="action-world">
+            <div class="topic">
+              <h3>让世界模型预演候选动作</h3>
+              <span class="evidence">官方研究与模型卡 · 待本地接入</span>
+            </div>
+            <p>HERON-World Model 与 Cosmos Bimanual 可研究动作条件下的后续画面预测。RoboJEPA 提供潜空间中的动作预测与规划参考，Genie 3 则可参考实时探索反馈。它们分别帮助预演、排序和探索。</p>
+            <p><strong>落到 RoboMo。</strong> 对同一个初始场景提出两条候选轨迹，比预测与仿真中的门板位置、接触事件和任务结果。记录模型版本、候选动作与预测，提交动作时再做轨迹和仿真验收。</p>
+            <ul class="sources">
+              <li><a href="https://scalabot.noetixrobotics.com/en/blog/wm">HERON-World Model</a></li>
+              <li><a href="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual">Cosmos Bimanual 模型卡</a></li>
+              <li><a href="https://github.com/facebookresearch/robo_jepa">RoboJEPA</a></li>
+              <li><a href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/">Genie 3</a></li>
+            </ul>
+          </article>
+        </section>
+
+        <section id="validation" aria-labelledby="validation-title">
+          <h2 id="validation-title">验证与集成</h2>
+
+          <article id="sim-ready">
+            <div class="topic">
+              <h3>把 sim-ready 变成能复查的验收</h3>
+              <span class="evidence">本地运动学已验收 · 动力学待实测</span>
+            </div>
+            <p>沿 USDCraft、USD Physics、MuJoCo、Gazebo / SDFormat 与 Rapier 对照物理字段。重点检查目标引擎能否保留关节参考帧、质量、惯量、碰撞和驱动，并在报告中标注近似与缺失。</p>
+            <p><strong>落到 RoboMo。</strong> 继续复用 FK 对拍、抓取可达、运动包络和来源保真四项基线。下一步加动力学接触、受力与静置稳定性，保存引擎、采样条件及失败帧，便于逐次复查。</p>
+            <ul class="sources">
+              <li><a href="https://docs.omniverse.nvidia.com/simready/latest/simready-faq.html">NVIDIA SimReady</a></li>
+              <li><a href="https://mujoco.readthedocs.io/en/stable/XMLreference.html">MuJoCo 模型字段</a></li>
+              <li><a href="https://sdformat.org/spec/?elem=joint">SDFormat 关节规范</a></li>
+              <li><a href="https://rapier.rs/docs/user_guides/javascript/joints/">Rapier 关节</a></li>
+              <li><a href="../../RM/robomo/scripts/check-asset-fk-parity.mjs">本地 FK 对拍</a></li>
+            </ul>
+          </article>
+
+          <article id="visual-transfer">
+            <div class="topic">
+              <h3>增强画面时怎样保住动作与接触</h3>
+              <span class="evidence">Cosmos 官方方法 · 本地 AI 增强待接入</span>
+            </div>
+            <p>Cosmos Sim-Transfer 用深度、分割、边缘等空间信号引导 RGB 生成。可沿它拆输入控制、生成观察与原仿真状态的关系，再对照其他视频模型在同一批素材上的结构保持情况。</p>
+            <p><strong>落到 RoboMo。</strong> 先导出原始片和深度、部件分割、相机轨迹，再做一次增强。逐帧比较门板轮廓、手爪位置和接触时序，记录遮挡、抖动及重试后的变化。</p>
+            <ul class="sources">
+              <li><a href="https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/">Cosmos 交互仿真与 Sim-Transfer</a></li>
+              <li><a href="../../reports/physicsir-latent-integration/physicsir-latent-integration.html">已有视觉表征研究 · 历史材料</a></li>
+              <li><a href="../../prd.md">当前 PRD 与能力状态</a></li>
+            </ul>
+          </article>
+
+          <article id="model-harness">
+            <div class="topic">
+              <h3>模型任务与质量报告如何进入工作台</h3>
+              <span class="evidence">接口与产品研究 · Model Harness 待实现</span>
+            </div>
+            <p>从 Atlas 的异步任务、错误与重试接口研究模型接入，再参考 Foxglove / Rerun 的实体和时间轴定位。重点拆任务状态、取消、重试、产物回执，以及报告能否带用户回到具体对象和时刻。</p>
+            <p><strong>落到 RoboMo。</strong> 先接通一个真实模型任务，固定输入、版本、结果和错误记录；将 QA 问题关联到帧、关节和资产。当前 AI 适配器默认 mock，真实调用、持久任务与故障恢复仍是待实现项。</p>
+            <ul class="sources">
+              <li><a href="https://docs.atlas.worldlabs.ai/operations">Atlas 异步任务</a></li>
+              <li><a href="https://docs.foxglove.dev/docs/visualization/panels/3d">Foxglove 3D 面板</a></li>
+              <li><a href="https://rerun.io/docs">Rerun</a></li>
+              <li><a href="../../RM/robomo/src/ai/index.ts">本地 AI 入口</a></li>
+              <li><a href="../../RM/robomo/src/robot/quality-control.ts">本地质量检查</a></li>
+            </ul>
+          </article>
+        </section>
+
+        <footer id="evidence-notes" class="notes">
+          <p><strong>证据与阅读口径。</strong> “REA 静态”表示解析了选定版本的公开 JavaScript / TypeScript；“样件核对”表示读取了实际 GLB / USDZ 字段；“本地验收”指 RoboMo 已有脚本和运行记录。论文、官方接口与后续建议均按条目标注。本页整理 13 个研究方向，已有全景目录含 68 条候选，数量按各自口径保留。</p>
+          <p>研究记录以 2026 年 11 月 17–18 日为基线，11 月 23 日整理时复核了仓库现状与主要公开入口。验收数值沿用已有记录。本页可离线阅读，本地源码链接随仓库打开；标记“本机”的运行结果与证据索引位于 gitignored 或 Codex 会话目录。</p>
+          <ul class="sources">
+            <li><a href="../../hands-off.md">交接与复现入口</a></li>
+            <li><a href="/Users/dorian/.codex/visualizations/2026/11/16/01a1e3b9-24e8-74e1-adf7-aaea6a67c350/robomo-rea-evidence.json">68 条候选与 REA 索引 · 本机</a></li>
+            <li><a href="/Users/dorian/.codex/visualizations/2026/11/16/01a1e3b9-24e8-74e1-adf7-aaea6a67c350/robomo-sim-ready-evidence.json">关节样件与哈希证据 · 本机</a></li>
+            <li><a href="../../reports/robomo-open-source-landscape/robomo-open-source-landscape.html">早期开源全景 · 历史材料</a></li>
+          </ul>
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
