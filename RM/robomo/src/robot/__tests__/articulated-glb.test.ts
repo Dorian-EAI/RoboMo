@@ -10,6 +10,7 @@ import {
   parseArticulatedGLB,
   extractArticulatedRig,
   toSceneSpecRig,
+  toSceneSpecRigWithGLBMeshes,
   toPhysicsIR,
   buildArticulatedRigNodes,
   applyArticulatedJointPose,
@@ -463,6 +464,22 @@ console.log('[11] sha256 与 node:crypto 交叉校验');
     assert(sha256Hex(text) === createHash('sha256').update(text, 'utf8').digest('hex'),
       `sha256 与 node:crypto 一致（len=${text.length}）`);
   }
+}
+
+
+console.log('[12] 保真 rig：GLB 网格引用与 AABB 碰撞代理');
+{
+  const { rig } = cabinet;
+  const meshRig = toSceneSpecRigWithGLBMeshes(rig, 'file:///cabinet.glb');
+  const meshVisuals = meshRig.links.flatMap(link => link.visuals);
+  assert(meshVisuals.length === 9 && meshVisuals.every(v =>
+    v.kind === 'mesh' && v.mesh_uri === 'file:///cabinet.glb' && (v.name ?? '').startsWith('glb:')),
+    `9 个 GLB 网格视觉（${meshVisuals[0]?.name}）`);
+  assert(meshRig.links.every(link => link.collisions.every(c => c.kind === 'box')),
+    '碰撞代理仍是 AABB 盒，运动学/包络不变');
+  assert(meshRig.joints.length === rig.joints.length &&
+    JSON.stringify(meshRig.joints) === JSON.stringify(toSceneSpecRig(rig).joints),
+    '关节定义与代理版逐字节一致');
 }
 
 console.log(`\n${passed}/${passed + failed} 通过`);

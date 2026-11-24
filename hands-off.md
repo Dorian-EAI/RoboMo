@@ -86,6 +86,7 @@ P0 优先解决当前导入、编译和验收缺口。P1 在同一个机器人�
 - **最小验证**　用现有柜子和烤箱，在闭合、中间、全开三处比较连杆矩阵、轮廓和相机构图。搬动项目目录后重新打开，再导出一次，核对资源是否完整。
 - **交接产物**　一份资源引用与坐标映射说明、可重放的导入用例、双端同时间点帧图，以及明确列出未支持材质特性的报告。
 - **2026-11-24 P0-1 首轮完成（导入器探针，未做同帧图）**。Blender 5.3.0 / 自带 glTF 5.3.43 实际载入两份 HERON GLB：节点名 44/44 与 69/69 全保真，枢轴满足 `Blender = Rx(+90)(Web)` 且误差 0 m，逐顶点反变换后 AABB 与 Web 解析差 1e-8 m；烤箱 2 张贴图、29 材质被导入。探针同时查出 Web `linkLocalBox` 只读 `primitives[0]`，抽屉/烤箱 AABB 漏几何（差 0.37–0.39 m），已修复并留修复前后 dump。报告与命令见 [P0-1 探针 r1](research/rea/P0-1-GLB导入器探针-r1.md)。剩余：`blender_compiler.py` 仍只收 STL，真实网格未进出片链路；同时间点帧图与非均匀缩放/材质参数对照未做。
+- **2026-11-24 P0-1 第二轮完成（Blender 保真出片）**。`toSceneSpecRigWithGLBMeshes` 让 SceneSpec 的 9 个 visuals 直接引用 HERON GLB 节点，`blender_compiler.py` 增加 GLB mesh 分支（一次导入、按节点名复制、带原材质）；`node scripts/smoke-heron-glb-blender.mjs` 出片通过：h264 640×360 / 25 帧 / QA 通过，抽帧可见带把手的真实网格，像素强变化定位在顶层抽屉。修复 `Object.copy()` 未 link 到场景集合导致空视频的 bug。报告见 [P0-1 保真出片 r2](research/rea/P0-1-GLB保真出片-r2.md)。剩余：Web 视口仍无 GLB 网格加载器（显示占位盒），双端同帧轮廓对比、烤箱多材质出片、PBR 参数对照未做。
 
 ### P0-2 · 缺失物理字段怎样贯穿验证与格式转换
 

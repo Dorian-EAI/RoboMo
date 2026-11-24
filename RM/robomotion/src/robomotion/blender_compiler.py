@@ -194,7 +194,61 @@ def _mesh_path(uri, asset):
     raise FileNotFoundError("Cannot resolve mesh %r; recompile with --asset-root" % uri)
 
 
-def _create_visual(visual, object_name, asset):
+_GLB_IMPORTS = {}
+_SPEC = {}  # 当前 SceneSpec，GLB 视觉节点的世界坐标换算用
+
+
+def _glb_mesh_objects(path):
+    """每个 GLB 只导入一次；源对象隐藏，只作为可见副本的几何来源。"""
+    key = str(path)
+    if key not in _GLB_IMPORTS:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=key)
+        imported = {
+            item.name: item
+            for item in bpy.data.objects
+            if item not in before and item.type == "MESH"
+        }
+        for item in imported.values():
+            item.hide_render = True
+            item.hide_viewport = True
+        _GLB_IMPORTS[key] = imported
+    return _GLB_IMPORTS[key]
+
+
+def _glb_visual(visual, object_name, asset, parent):
+    """按 visual.name 里的 `glb:<节点名>#<序号>` 复制导入网格，放到 SceneSpec 连杆帧。"""
+    label = str(_pick(visual, "name", default=""))
+    node_name = label[4:].rsplit("#", 1)[0] if label.startswith("glb:") else ""
+    if not node_name:
+        raise ValueError("GLB visual 缺少 glb:<node> 标识: " + label)
+    path = _mesh_path(_pick(visual, "mesh_uri"), asset)
+    if path.suffix.lower() != ".glb":
+        raise ValueError("GLB visual 的 mesh_uri 必须是 .glb: " + str(path))
+    source = _glb_mesh_objects(path).get(node_name)
+    if source is None:
+        raise ValueError("GLB 中找不到网格节点 %r（%s）" % (node_name, path))
+
+    item = source.copy()
+    item.data = source.data
+    item.animation_data_clear()
+    # Object.copy() 只是数据块，不会自动进场景集合；不 link 就永远不渲染。
+    bpy.context.scene.collection.objects.link(item)
+    item.name = object_name
+    item.hide_render = False
+    item.hide_viewport = False
+    item.parent = parent
+    item.matrix_parent_inverse = Matrix.Identity(4)
+    # glTF 导入器做 Rx(+90)（Y-up→Z-up）；SceneSpec 的 WORLD__SCENE 做 Rz(+90)。
+    # 先把导入网格搬回 ROS/SceneSpec 坐标，再由连杆世界矩阵求相对位姿。
+    to_spec = _world_conversion(_SPEC) @ Matrix.Rotation(math.radians(-90), 4, "X")
+    bpy.context.view_layer.update()
+    item.matrix_basis = parent.matrix_world.inverted() @ to_spec @ source.matrix_world
+    item["robomotion_glb_node"] = node_name
+    return item
+
+
+def _create_visual(visual, object_name, asset, parent=None):
     kind = str(_pick(visual, "kind", "geometry_type", "type", default=""))
     if kind == "box":
         size = _vector(_pick(visual, "box_size_m", "size", "dimensions"), 3,
@@ -211,6 +265,8 @@ def _create_visual(visual, object_name, asset):
         radius = float(_pick(visual, "sphere_radius_m", "radius", default=0.5))
         bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=radius)
         item = bpy.context.object
+    elif kind == "mesh" and str(_pick(visual, "name", default="")).startswith("glb:"):
+        return _glb_visual(visual, object_name, asset, parent)
     elif kind == "mesh":
         path = _mesh_path(_pick(visual, "mesh_uri"), asset)
         if path.suffix.lower() != ".stl":
@@ -238,12 +294,13 @@ def _create_link_visuals(links, link_objects, asset):
         for index, visual in enumerate(_pick(link, "visuals", default=[]) or []):
             visual_name = _pick(visual, "name", default=str(index))
             object_name = "V__" + _safe_name(link_name) + "__" + _safe_name(visual_name)
-            item = _create_visual(visual, object_name, asset)
+            item = _create_visual(visual, object_name, asset, parent)
             if item is None:
                 continue
             item.parent = parent
-            item.matrix_parent_inverse = Matrix.Identity(4)
-            item.matrix_basis = _origin_matrix(_pick(visual, "origin", default={}))
+            if not item.get("robomotion_glb_node"):
+                item.matrix_parent_inverse = Matrix.Identity(4)
+                item.matrix_basis = _origin_matrix(_pick(visual, "origin", default={}))
             item["robomotion_link"] = link_name
             item["robomotion_visual_index"] = index
 
@@ -573,6 +630,8 @@ def main():
     spec_path = Path(args.spec).expanduser().resolve()
     with spec_path.open("r", encoding="utf-8") as stream:
         spec = json.load(stream)
+    global _SPEC
+    _SPEC = spec
     canonical = json.dumps(
         spec,
         ensure_ascii=False,

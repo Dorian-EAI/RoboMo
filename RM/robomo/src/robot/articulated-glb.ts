@@ -544,6 +544,37 @@ export function toSceneSpecRig(rig: ArticulatedRig): AgentSceneSpec['rig'] {
 }
 
 /**
+ * 保真版 rig：visuals 改为直接引用 GLB 里的具名网格节点，碰撞仍用 AABB 盒。
+ *
+ * `name` 用 `glb:<node>#<index>` 携带节点名（Python VisualGeometry 不允许额外字段），
+ * Blender 编译器据此从一次性导入的 GLB 中取对应网格；Web 侧仍会因为没有 STL
+ * 而回退占位盒，运动学/质检走既有路径。
+ */
+export function toSceneSpecRigWithGLBMeshes(
+  rig: ArticulatedRig,
+  glbUri: string,
+): AgentSceneSpec['rig'] {
+  const base = toSceneSpecRig(rig);
+  return {
+    ...base,
+    links: base.links.map((link, index) => {
+      const source = rig.links[index];
+      const visuals = source.geometries.map((geometry, geometryIndex) => ({
+        kind: 'mesh' as const,
+        name: `glb:${geometry.node_name}#${geometryIndex}`,
+        origin: { xyz_m: [0, 0, 0] as Vec3, rpy_rad: [0, 0, 0] as Vec3 },
+        mesh_uri: glbUri,
+        mesh_scale: [1, 1, 1] as Vec3,
+      }));
+      return {
+        ...link,
+        visuals: visuals.length ? visuals : link.visuals,
+      };
+    }),
+  };
+}
+
+/**
  * 写入 PhysicsIR：能从资产里读到的字段标 `asset`，
  * 读不到的显式列进 `missingFields`，值保留 0 但绝不当成实测。
  */
