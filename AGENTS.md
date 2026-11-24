@@ -33,6 +33,7 @@
 | Codex · 01a1e3b9 | hands-off 下一轮 REA 优先项目、证据缺口与验收任务 | done | 2026-11-23 15:58 | 2026-11-23 16:03 | a629273；3 项 P0、5 项 P1、2 项 P2；新增项目与代码缺口见日志 16:03 |
 | Dude · b1f92d44 | P0-2 缺失物理字段传播审计与最小修复 | done | 2026-11-23 16:09 | 2026-11-23 16:31 | 6bcbdf8；五类对照输入、L3 判定修复、18 项回归；详见日志 16:31 |
 | Dude · b1f92d44 | P0-1 GLB 直入 Blender：固定版本导入器探针与节点/几何对照 | done | 2026-11-24 12:23 | 2026-11-24 12:41 | b96682f；节点/AABB 全对照 + 修复 Web 多 primitive AABB 漏读；详见日志 12:41 |
+| Dude · b1f92d44 | P0-1 第二轮：Blender 编译器 GLB mesh 分支与保真出片 | done | 2026-11-24 15:25 | 2026-11-24 15:52 | a80bd09；真实 GLB 网格进入 Blender 出片，25 帧 QA 通过；详见日志 15:52 |
 
 ## 消息日志
 
@@ -127,3 +128,14 @@
 - 回归：articulated 84/84（新增多 primitive 断言）、全套 10/10、`npm run verify` 失败 0。包络最近间隙因代理盒变准从 22.5→19.3 mm，阈值按 Blender 真值改到 15 mm 并注明来源。
 - **坑**：不能对旋转后 AABB 的角点整体做 `Rx(-90)`，须逐顶点反变换后再取 AABB，否则出现 0.37–0.45 m 假差异。
 - 未做：编译器的 GLB mesh 分支、Web/Blender 同时间点帧图、非均匀缩放/嵌套旋转合成用例、PBR 参数逐项对照。详见 `research/rea/P0-1-GLB导入器探针-r1.md`。
+
+### 2026-11-24 15:52 · Dude · b1f92d44
+
+**P0-1 第二轮（Blender 保真出片）完成，提交 a80bd09（未 push）。**
+
+- Web 新增 `toSceneSpecRigWithGLBMeshes`：9 个 visuals 引用 GLB 具名节点，collisions 仍为 AABB、关节定义逐字节不变。
+- `blender_compiler.py` 新增 GLB mesh 分支：每个 GLB 只导入一次、源对象隐藏；按 `glb:<node>#idx` 复制网格、沿用 glTF 材质，换算 `WORLD__SCENE(Rz90)·Rx(-90)·source.matrix_world` 到连杆帧。
+- **坑**：`Object.copy()` 不进场景集合，第一版视频全空。必须 `bpy.context.scene.collection.objects.link(item)`。
+- 验收：`node scripts/smoke-heron-glb-blender.mjs` h264 640×360 / 25 帧 / QA 通过，抽帧是带把手的真实网格；强像素变化定位顶层抽屉。articulated 87/87、全套 10/10、`npm run verify` 失败 0、tsc 干净、Python 246 passed。
+- pytest 沙箱坑升级：TMPDIR 必须**每次全新**，复用旧目录同样 `FileExistsError`；用 `TMPDIR=$(mktemp -d /tmp/robomo-pytest-XXXX) uv run pytest`。
+- 未做：Web 视口仍无 GLB 网格加载器（mesh-rig 落占位盒），双端同帧轮廓对比、烤箱多材质出片、PBR 对照。详见 `research/rea/P0-1-GLB保真出片-r2.md`。
