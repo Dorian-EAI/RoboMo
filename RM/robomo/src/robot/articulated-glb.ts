@@ -309,17 +309,24 @@ export function extractArticulatedRig(
     const matrix = new THREE.Matrix4();
     for (const nodeIndex of chain) matrix.multiply(nodeMatrix(nodes[nodeIndex]));
 
-    const primitive = nodes[meshIndex].mesh !== undefined
-      ? gltf.meshes?.[nodes[meshIndex].mesh!]?.primitives?.[0]
-      : undefined;
-    const accessorIndex = primitive?.attributes?.POSITION;
-    if (accessorIndex === undefined) return null;
-    const accessor = gltf.accessors?.[accessorIndex];
-    if (!accessor?.min || !accessor.max) {
-      warnings.push(`网格节点 ${nodes[meshIndex].name ?? meshIndex} 的 POSITION 缺少 min/max，跳过包围盒`);
-      return null;
+    const primitives = nodes[meshIndex].mesh !== undefined
+      ? gltf.meshes?.[nodes[meshIndex].mesh!]?.primitives ?? []
+      : [];
+    // 多 primitive 网格必须取全部 POSITION 的并集：HERON 烤箱 carcass 有 5 个
+    // primitive，只读 primitives[0] 会让代理盒漏掉大半几何。
+    const localBoxes: AssetAABB[] = [];
+    for (const primitive of primitives) {
+      const accessorIndex = primitive?.attributes?.POSITION;
+      if (accessorIndex === undefined) continue;
+      const accessor = gltf.accessors?.[accessorIndex];
+      if (!accessor?.min || !accessor.max) {
+        warnings.push(`网格节点 ${nodes[meshIndex].name ?? meshIndex} 的 POSITION 缺少 min/max，跳过部分包围盒`);
+        continue;
+      }
+      localBoxes.push({ min: vec3(accessor.min), max: vec3(accessor.max) });
     }
-    const local: AssetAABB = { min: vec3(accessor.min), max: vec3(accessor.max) };
+    const local = unionAABB(localBoxes);
+    if (!local) return null;
     const transformed = aabbCorners(local).map(corner => corner.applyMatrix4(matrix));
     const min: Vec3 = [Infinity, Infinity, Infinity];
     const max: Vec3 = [-Infinity, -Infinity, -Infinity];

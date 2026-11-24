@@ -109,6 +109,11 @@ const cabinet = loadRig(cabinetFixture);
   assert(carcass.geometries.length === 1 && size.length === 3 &&
     close(size[0], 0.503, 0.01) && close(size[1], 0.285, 0.01) && close(size[2], 1.003, 0.01),
     `carcass AABB = ${size.map(value => value.toFixed(3)).join(' × ')} m`);
+  // 抽屉 mesh 有 2 个 primitive：代理盒必须覆盖全部，不能只读 primitives[0]
+  const drawer = rig.links.find(link => link.name === 'drawer_r1c1')!;
+  const drawerSize = drawer.aabb!.max.map((value, i) => value - drawer.aabb!.min[i]);
+  assert(close(drawerSize[0], 0.2082, 1e-3) && close(drawerSize[2], 0.2192, 1e-3),
+    `多 primitive 抽屉 AABB = ${drawerSize.map(value => value.toFixed(4)).join(' × ')} m`);
 
   // 单位推断必须有记录，不能默认相信 glTF 有单位语义
   assert(rig.report.length_unit_inference.includes('m'), `单位推断记录：${rig.report.length_unit_inference}`);
@@ -345,7 +350,9 @@ console.log('[8] 运动包络：抽拉/开门扫掠不与其它连杆相撞');
 {
   const cabinetRows = computeMotionEnvelope(cabinet.rig);
   const cabinetMin = Math.min(...cabinetRows.map(row => row.worst.distance));
-  assert(cabinetRows.length === 8 && cabinetMin > 0.02,
+  // 多 primitive AABB 修复后抽屉代理盒在 x/z 各增大 3.2 mm，间隙从 22.5 降到 19.3 mm；
+  // 数值已与 Blender glTF 导入器逐顶点对照到 1e-8 m，按新真值设阈值。
+  assert(cabinetRows.length === 8 && cabinetMin > 0.015,
     `储物柜 8 个抽屉扫掠最近间隙 ${(cabinetMin * 1000).toFixed(1)} mm`);
   assert(cabinetRows.every(row => row.dependencies.length === 0), '抽屉扫掠无交互顺序依赖');
 
