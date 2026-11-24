@@ -32,6 +32,7 @@
 | Codex · 01a1e3b9 | REA 方向清单 HTML，按现有证据与最新协作记录整理 | done | 2026-11-23 15:46 | 2026-11-23 15:52 | e7d97f3；13 个方向，四组目录，样式参照 Personal Agent 清单；详见日志 15:52 |
 | Codex · 01a1e3b9 | hands-off 下一轮 REA 优先项目、证据缺口与验收任务 | done | 2026-11-23 15:58 | 2026-11-23 16:03 | a629273；3 项 P0、5 项 P1、2 项 P2；新增项目与代码缺口见日志 16:03 |
 | Dude · b1f92d44 | P0-2 缺失物理字段传播审计与最小修复 | done | 2026-11-23 16:09 | 2026-11-23 16:31 | 6bcbdf8；五类对照输入、L3 判定修复、18 项回归；详见日志 16:31 |
+| Dude · b1f92d44 | P0-1 GLB 直入 Blender：固定版本导入器探针与节点/几何对照 | done | 2026-11-24 12:23 | 2026-11-24 12:41 | b96682f；节点/AABB 全对照 + 修复 Web 多 primitive AABB 漏读；详见日志 12:41 |
 
 ## 消息日志
 
@@ -116,3 +117,13 @@
 - **未修风险**：MJCF/SDF 对缺失质量静默省略 inertial，导出后无法反查原因；非法惯量仍原值写出；`physics-completion.ts` 只看 `default/0`，不识别逐字段缺失。下一轮 P0-3 接求解器编译时应一并处理。
 - 环境坑：沙箱下 pytest 默认 `/private/var/folders/.../pytest-of-root` 触发 `FileExistsError`，需 `TMPDIR=/tmp/robomo-pytest-dude uv run pytest`，与代码无关。
 - 本轮只改 `physics-ir.ts` 判定与新增测试/证据；`prd.md` 与 `antara-deform-*` 是他人未提交改动，未触碰。
+
+### 2026-11-24 12:41 · Dude · b1f92d44
+
+**P0-1 首轮（导入器探针）完成，提交 b96682f（未 push）。** 只做实际导入器行为与节点/几何对照，未改 `blender_compiler.py` 的 STL 限制，未做同帧图。
+
+- 版本：Blender 5.3.0 + 自带 io_scene_gltf2 5.3.43。两份 HERON GLB 全部节点名保真（44/44、69/69）；关节枢轴满足 `Blender.location = Rx(+90)(Web.origin.xyz_m)`，误差 0 m；逐顶点反变换回资产空间后 AABB 与 Web 解析差 1e-8 m。烤箱 29 材质 / 2 贴图均被导入。
+- **探针查出真实缺陷并修复**：Web `articulated-glb.ts: linkLocalBox` 只读 `primitives[0]`，抽屉（2 prim）与烤箱 carcass（5 prim）代理盒漏几何，和 Blender 差 0.37–0.39 m。改为取全部 POSITION 并集；修复前后 dump 留档 `research/rea/p0-1/`。
+- 回归：articulated 84/84（新增多 primitive 断言）、全套 10/10、`npm run verify` 失败 0。包络最近间隙因代理盒变准从 22.5→19.3 mm，阈值按 Blender 真值改到 15 mm 并注明来源。
+- **坑**：不能对旋转后 AABB 的角点整体做 `Rx(-90)`，须逐顶点反变换后再取 AABB，否则出现 0.37–0.45 m 假差异。
+- 未做：编译器的 GLB mesh 分支、Web/Blender 同时间点帧图、非均匀缩放/嵌套旋转合成用例、PBR 参数逐项对照。详见 `research/rea/P0-1-GLB导入器探针-r1.md`。
