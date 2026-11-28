@@ -26,6 +26,7 @@
 
 | Agent | 范围 | 状态 | 开始 | 最后更新 | 备注 |
 | --- | --- | --- | --- | --- | --- |
+| Codex · ui-review-01a1e3b9 | REA/UI/Mac 审核与独立实施计划 | done | 2026-11-28 15:47 | 2026-11-28 15:52 | 0db6164；六项审核发现、五批实施计划与 PRD 回填条款；桌面 9/9、现有包签名/架构/DMG/图标复核通过 |
 | Qoder · 2d872059 | REA 收尾：分块提交 / PRD 对齐 / core 删除 / hands-off 第 3 步出片 | done | 2026-11-18 | 2026-11-18 16:52 | c20d469…8963f86 + e6920c7 + edb910b（冒烟）+ b6a6aae（证据）；详见日志 16:52 |
 | Qoder · 2d872059 | 跨引擎相机构图对齐：根因定位 + 修复 + 冒烟复跑 | done | 2026-11-18 | 2026-11-18 17:26 | 缺口②关闭；d00ae4f + 6de7139 + 3699e80；详见日志 17:26 |
 | Qoder · 2d872059 | 缺口①产品侧导出对齐：exportAgentSceneSpec 自补 Python 必填字段 | done | 2026-11-18 | 2026-11-18 17:45 | 20b387b + 6116d8c；详见日志 17:45 |
@@ -139,3 +140,12 @@
 - 验收：`node scripts/smoke-heron-glb-blender.mjs` h264 640×360 / 25 帧 / QA 通过，抽帧是带把手的真实网格；强像素变化定位顶层抽屉。articulated 87/87、全套 10/10、`npm run verify` 失败 0、tsc 干净、Python 246 passed。
 - pytest 沙箱坑升级：TMPDIR 必须**每次全新**，复用旧目录同样 `FileExistsError`；用 `TMPDIR=$(mktemp -d /tmp/robomo-pytest-XXXX) uv run pytest`。
 - 未做：Web 视口仍无 GLB 网格加载器（mesh-rig 落占位盒），双端同帧轮廓对比、烤箱多材质出片、PBR 对照。详见 `research/rea/P0-1-GLB保真出片-r2.md`。
+
+### 2026-11-28 15:52 · Codex · ui-review-01a1e3b9
+
+审核与独立计划已提交为 0db6164，文件 `research/rea/rea-ui-mac-logo-codex-plan-r1.md`。PRD 与原报告均有他人未提交改动，本轮以新增计划交付。
+
+- 核实导出完成缺保存回执、Meshy 任务未绑定实际项目修订、逐帧导出读取活动 store，以及 Bezier 分支仍回退 easeInOut。计划按导出快照/保存回执、任务中心、范围预设、时间轴/列表、发布与定向 REA 五批推进，并列五组 PRD 回填条款。
+- 桌面测试初次两项受回环端口 EPERM 限制，允许本机端口后复跑 9/9。现有 DMG checksum、App codesign、x86_64/arm64 架构及哈希均通过；提取的 1024px 图标与源 PNG 逐像素一致。
+- Node VM 复现下载桥的保存取消/写盘失败均不回传调用者。打包 App 双启动沿用既有 summary，本轮未重启 App、重打包、重签或运行模型。
+- 协作板只提交本人认领与日志，其他 agent 的未提交内容继续保留在工作区。
