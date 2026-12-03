@@ -7,7 +7,7 @@
  * MCP 与 rosbridge 两个传输层共用同一套命令语义。
  */
 import type { RobotConfig } from '../store';
-import { RobotTimeline, type EasingType } from './robot-timeline';
+import { RobotTimeline, cubicBezierEasing, type EasingType } from './robot-timeline';
 
 export interface RemoteSnapshot {
   robot: RobotConfig;
@@ -58,6 +58,7 @@ export function sampleJointAt(tl: RobotTimeline, joint: string, time: number): n
       if (ease === 'linear') alpha = t;
       else if (ease === 'easeIn') alpha = t * t * t;
       else if (ease === 'easeOut') alpha = 1 - Math.pow(1 - t, 3);
+      else if (ease === 'bezier' && b.bezierHandle) alpha = cubicBezierEasing(t, b.bezierHandle);
       else alpha = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       return (a.value as number) + ((b.value as number) - (a.value as number)) * alpha;
     }

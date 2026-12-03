@@ -53,7 +53,7 @@ export function buildMcpManifest(input: RemoteBundleInput): string {
         },
         {
           name: 'robomo_add_keyframe', description: '添加关节关键帧',
-          inputSchema: { type: 'object', properties: { joint: { type: 'string' }, time: { type: 'number' }, value: { type: 'number' }, easing: { type: 'string', enum: ['linear', 'easeIn', 'easeOut', 'easeInOut', 'bezier'] } }, required: ['joint', 'time'] },
+          inputSchema: { type: 'object', properties: { joint: { type: 'string' }, time: { type: 'number' }, value: { type: 'number' }, easing: { type: 'string', enum: ['linear', 'easeIn', 'easeOut', 'easeInOut', 'bezier'] }, bezierHandle: { type: 'array', items: { type: 'number' }, minItems: 4, maxItems: 4 } }, required: ['joint', 'time'] },
         },
         { name: 'robomo_delete_keyframe', description: '删除关节在指定时刻的关键帧', inputSchema: { type: 'object', properties: { joint: { type: 'string' }, time: { type: 'number' } }, required: ['joint', 'time'] } },
         { name: 'robomo_set_duration', description: '设置时间线时长 (0,600]s', inputSchema: { type: 'object', properties: { duration: { type: 'number' } }, required: ['duration'] } },
@@ -91,11 +91,56 @@ function jointTrack(key) {
 function clampTo(j, v) {
   return Math.max(j.lower, Math.min(j.upper, v));
 }
-function applyEasing(t, easing) {
-  if (easing === 'linear') return t;
-  if (easing === 'easeIn') return t * t * t;
-  if (easing === 'easeOut') return 1 - Math.pow(1 - t, 3);
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // easeInOut/bezier
+function applyEasing(t, easing, handle) {
+  const x = Math.max(0, Math.min(1, t));
+  if (easing === 'linear') return x;
+  if (easing === 'easeIn') return x * x * x;
+  if (easing === 'easeOut') return 1 - Math.pow(1 - x, 3);
+  if (easing === 'bezier' && Array.isArray(handle) && handle.length === 4 && handle.every(Number.isFinite)) {
+    return cubicBezierEasing(x, handle);
+  }
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function cubicBezierEasing(x, handle) {
+  const x1 = Math.max(0, Math.min(1, handle[0]));
+  const y1 = handle[1];
+  const x2 = Math.max(0, Math.min(1, handle[2]));
+  const y2 = handle[3];
+  const sampleX = u => {
+    const v = 1 - u;
+    return 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u;
+  };
+  const sampleY = u => {
+    const v = 1 - u;
+    return 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u;
+  };
+  const sampleDX = u => {
+    const v = 1 - u;
+    return 3 * v * v * x1 + 6 * v * u * (x2 - x1) + 3 * u * u * (1 - x2);
+  };
+  if (x === 0) return 0;
+  if (x === 1) return 1;
+  let u = x;
+  for (let i = 0; i < 8; i++) {
+    const dx = sampleX(u) - x;
+    if (Math.abs(dx) < 1e-7) return sampleY(u);
+    const derivative = sampleDX(u);
+    if (Math.abs(derivative) < 1e-7) break;
+    const next = u - dx / derivative;
+    if (next < 0 || next > 1) break;
+    u = next;
+  }
+  let lo = 0;
+  let hi = 1;
+  u = x;
+  for (let i = 0; i < 30; i++) {
+    const value = sampleX(u);
+    if (Math.abs(value - x) < 1e-7) break;
+    if (value < x) lo = u;
+    else hi = u;
+    u = (lo + hi) / 2;
+  }
+  return sampleY(u);
 }
 function sampleJoint(key, time) {
   const track = jointTrack(key);
@@ -107,7 +152,7 @@ function sampleJoint(key, time) {
     const a = kfs[i], b = kfs[i + 1];
     if (time >= a.time && time <= b.time) {
       const t = b.time > a.time ? (time - a.time) / (b.time - a.time) : 0;
-      return a.value + (b.value - a.value) * applyEasing(t, b.easing || 'easeInOut');
+      return a.value + (b.value - a.value) * applyEasing(t, b.easing || 'easeInOut', b.bezierHandle);
     }
   }
   return null;
@@ -116,7 +161,7 @@ function sampleJoint(key, time) {
 const TOOL_DEFS = [
   { name: 'robomo_get_state', description: '读取机器人状态', inputSchema: { type: 'object', properties: {} } },
   { name: 'robomo_set_joint', description: '设置关节角（限位收窄并写关键帧）', inputSchema: { type: 'object', properties: { joint: { type: 'string' }, value: { type: 'number' }, time: { type: 'number' } }, required: ['joint', 'value'] } },
-  { name: 'robomo_add_keyframe', description: '添加关节关键帧', inputSchema: { type: 'object', properties: { joint: { type: 'string' }, time: { type: 'number' }, value: { type: 'number' }, easing: { type: 'string', enum: ['linear', 'easeIn', 'easeOut', 'easeInOut', 'bezier'] } }, required: ['joint', 'time'] } },
+  { name: 'robomo_add_keyframe', description: '添加关节关键帧', inputSchema: { type: 'object', properties: { joint: { type: 'string' }, time: { type: 'number' }, value: { type: 'number' }, easing: { type: 'string', enum: ['linear', 'easeIn', 'easeOut', 'easeInOut', 'bezier'] }, bezierHandle: { type: 'array', items: { type: 'number' }, minItems: 4, maxItems: 4 } }, required: ['joint', 'time'] } },
   { name: 'robomo_delete_keyframe', description: '删除指定时刻关键帧', inputSchema: { type: 'object', properties: { joint: { type: 'string' }, time: { type: 'number' } }, required: ['joint', 'time'] } },
   { name: 'robomo_set_duration', description: '设置时长 (0,600]s', inputSchema: { type: 'object', properties: { duration: { type: 'number' } }, required: ['duration'] } },
   { name: 'robomo_clear_track', description: '清空关节轨迹', inputSchema: { type: 'object', properties: { joint: { type: 'string' } }, required: ['joint'] } },
@@ -151,8 +196,21 @@ function handleTool(name, args) {
       if (!track) return { ok: false, message: '关节无轨迹轨道: ' + args.joint };
       const v = args.value != null ? Number(args.value) : (state.jointState || {})[j.key] ?? 0;
       if (v < j.lower || v > j.upper) return { ok: false, message: '值 ' + v + ' 超出限位 [' + j.lower + ', ' + j.upper + ']' };
-      track.keyframes.push({ id: 'rk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
-        time: Math.max(0, Math.min(state.timeline.duration, Number(args.time))), value: v, easing: args.easing || 'easeInOut' });
+      const kf = {
+        id: 'rk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+        time: Math.max(0, Math.min(state.timeline.duration, Number(args.time))),
+        value: v,
+        easing: args.easing || 'easeInOut',
+      };
+      if (Array.isArray(args.bezierHandle) && args.bezierHandle.length === 4 && args.bezierHandle.every(Number.isFinite)) {
+        kf.bezierHandle = [
+          Math.max(0, Math.min(1, args.bezierHandle[0])),
+          args.bezierHandle[1],
+          Math.max(0, Math.min(1, args.bezierHandle[2])),
+          args.bezierHandle[3],
+        ];
+      }
+      track.keyframes.push(kf);
       track.keyframes.sort((a, b) => a.time - b.time);
       save();
       return { ok: true, message: j.name + ' @ ' + args.time + 's = ' + v };

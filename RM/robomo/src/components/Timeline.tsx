@@ -627,20 +627,50 @@ function KeyframeEditor() {
         <div className="kf-editor-section">
           <div className="kf-editor-section-title">缓动</div>
           <div className="sub-tabs">
-            {['easeInOut', 'linear', 'easeIn', 'easeOut'].map((e) => (
+            {['easeInOut', 'linear', 'easeIn', 'easeOut', 'bezier'].map((e) => (
               <button
                 key={e}
                 className={`sub-tab ${kf.easing === e ? 'active' : ''}`}
                 onClick={() => {
-                  const tl = timeline.clone();
-                  tl.setKeyframeEasing(selected.trackId, selected.keyframeId, e as any);
-                  useAppStore.setState({ timeline: tl });
+                  useAppStore.getState().setSelectedKeyframeEasing(
+                    e as any,
+                    e === 'bezier' ? (kf.bezierHandle ?? [0.42, 0, 0.58, 1]) : undefined,
+                  );
                 }}
               >
                 {e}
               </button>
             ))}
           </div>
+          {kf.easing === 'bezier' && (
+            <div style={{ marginTop: 10 }}>
+              <div className="kf-editor-section-title">贝塞尔手柄</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
+                {(['X1', 'Y1', 'X2', 'Y2'] as const).map((label, index) => {
+                  const handle = kf.bezierHandle ?? [0.42, 0, 0.58, 1];
+                  return (
+                    <label key={label} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <span className="kf-joint-name">{label}</span>
+                      <input
+                        type="number"
+                        className="input-num"
+                        step="0.01"
+                        value={handle[index]}
+                        onChange={(event) => {
+                          const value = Number(event.target.value);
+                          if (!Number.isFinite(value)) return;
+                          const next = [...handle] as [number, number, number, number];
+                          next[index] = value;
+                          useAppStore.getState().setSelectedKeyframeBezierHandle(next);
+                        }}
+                      />
+                    </label>
+                  );
+                })}
+              </div>
+              <div className="hint-text" style={{ marginTop: 6 }}>x∈[0,1]，y 可超出以做回弹</div>
+            </div>
+          )}
         </div>
       </div>
     </div>

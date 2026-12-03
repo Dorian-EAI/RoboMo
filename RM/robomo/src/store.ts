@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { RobotTimeline, createDefaultTimeline, generateCameraShot } from './robot/robot-timeline';
-import type { CameraState, ShotTemplate, Keyframe } from './robot/robot-timeline';
+import type { CameraState, ShotTemplate, Keyframe, EasingType } from './robot/robot-timeline';
 import { parseURDF, resolveURDFMeshUrl, validateURDFMimics, type URDFRobot } from './robot/urdf-loader';
 import type { AgentSceneSpec } from './robot/agent-scenespec';
 import { solveIK } from './robot/ik-solver-dls';
@@ -204,6 +204,8 @@ interface AppState {
   deleteSelectedKeyframe: () => void;
   selectKeyframe: (trackId: string | null, keyframeId: string | null, additive?: boolean) => void;
   updateSelectedKeyframeValue: (value: number) => boolean;
+  setSelectedKeyframeEasing: (easing: EasingType, defaultBezierHandle?: [number, number, number, number]) => boolean;
+  setSelectedKeyframeBezierHandle: (handle?: [number, number, number, number]) => boolean;
   moveKeyframe: (trackId: string, keyframeId: string, newTime: number) => void;
   moveSelectedKeyframes: (deltaTime: number) => void;
   deleteSelectedKeyframes: () => void;
@@ -389,6 +391,14 @@ function pushHistory(
 
 function bumpProjectRevision(): void {
   useAppStore.setState(state => ({ projectRevision: state.projectRevision + 1 }));
+}
+
+function sameBezierHandle(
+  a?: [number, number, number, number],
+  b?: [number, number, number, number],
+): boolean {
+  if (!a || !b) return !a && !b;
+  return a.every((value, index) => value === b[index]);
 }
 
 let modelRestoreGeneration = 0;
@@ -697,6 +707,59 @@ export const useAppStore = create<AppState>((set, get) => ({
       timeline,
       jointState: { ...state.jointState, [track.targetId]: nextValue },
     });
+    updateHistoryState();
+    return true;
+  },
+
+  setSelectedKeyframeEasing: (easing, defaultBezierHandle) => {
+    const state = get();
+    const selected = state.selectedKeyframe;
+    if (!selected) return false;
+    const track = state.timeline.getTrack(selected.trackId);
+    const keyframe = track?.keyframes.find(item => item.id === selected.keyframeId);
+    if (!track || !keyframe) return false;
+
+    const nextHandle = easing === 'bezier'
+      ? (keyframe.bezierHandle ?? defaultBezierHandle)
+      : keyframe.bezierHandle;
+    if (keyframe.easing === easing && sameBezierHandle(keyframe.bezierHandle, nextHandle)) return true;
+
+    pushHistory({
+      timeline: state.timeline.clone(),
+      jointState: { ...state.jointState },
+      cameraState: { ...state.cameraState },
+      currentTime: state.currentTime,
+    }, '修改关键帧缓动');
+
+    const timeline = state.timeline.clone();
+    if (!timeline.setKeyframeEasing(selected.trackId, selected.keyframeId, easing)) return false;
+    if (nextHandle) {
+      timeline.setKeyframeBezierHandle(selected.trackId, selected.keyframeId, nextHandle);
+    }
+    set({ timeline });
+    updateHistoryState();
+    return true;
+  },
+
+  setSelectedKeyframeBezierHandle: (handle) => {
+    const state = get();
+    const selected = state.selectedKeyframe;
+    if (!selected) return false;
+    const track = state.timeline.getTrack(selected.trackId);
+    const keyframe = track?.keyframes.find(item => item.id === selected.keyframeId);
+    if (!track || !keyframe) return false;
+    if (sameBezierHandle(keyframe.bezierHandle, handle)) return true;
+
+    pushHistory({
+      timeline: state.timeline.clone(),
+      jointState: { ...state.jointState },
+      cameraState: { ...state.cameraState },
+      currentTime: state.currentTime,
+    }, '修改贝塞尔手柄');
+
+    const timeline = state.timeline.clone();
+    if (!timeline.setKeyframeBezierHandle(selected.trackId, selected.keyframeId, handle)) return false;
+    set({ timeline });
     updateHistoryState();
     return true;
   },

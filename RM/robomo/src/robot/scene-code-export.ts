@@ -20,7 +20,7 @@ export interface SceneCodeInput {
 
 interface JointTrackData {
   targetId: string;
-  kfs: { t: number; v: number; e: string }[];
+  kfs: { t: number; v: number; e: string; h?: [number, number, number, number] }[];
 }
 
 /** 收集时间线关节轨道 → 可序列化关键帧数据 */
@@ -28,7 +28,7 @@ function collectJointTracks(timeline: RobotTimeline | null): JointTrackData[] {
   if (!timeline || typeof timeline.getTracksByType !== 'function') return [];
   return timeline.getTracksByType('joint').map(track => ({
     targetId: track.targetId,
-    kfs: track.keyframes.map(kf => ({ t: kf.time, v: kf.value as number, e: kf.easing })),
+    kfs: track.keyframes.map(kf => ({ t: kf.time, v: kf.value as number, e: kf.easing, h: kf.bezierHandle })),
   }));
 }
 
@@ -140,11 +140,41 @@ function forwardKinematics(robot, angles) {
 }
 
 // ===== 4. 时间线插值（与 robot-timeline.applyEasing 同源） =====
-function applyEasing(t, e) {
-  if (e === 'linear') return t;
-  if (e === 'easeIn') return t * t * t;
-  if (e === 'easeOut') return 1 - Math.pow(1 - t, 3);
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // easeInOut / bezier
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function cubicBezierEasing(x, h) {
+  const x1 = clamp01(h[0]), y1 = h[1], x2 = clamp01(h[2]), y2 = h[3];
+  const sx = u => { const v = 1 - u; return 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u; };
+  const sy = u => { const v = 1 - u; return 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u; };
+  const dx = u => { const v = 1 - u; return 3 * v * v * x1 + 6 * v * u * (x2 - x1) + 3 * u * u * (1 - x2); };
+  if (x === 0) return 0;
+  if (x === 1) return 1;
+  let u = x;
+  for (let i = 0; i < 8; i++) {
+    const delta = sx(u) - x;
+    if (Math.abs(delta) < 1e-7) return sy(u);
+    const d = dx(u);
+    if (Math.abs(d) < 1e-7) break;
+    const next = u - delta / d;
+    if (next < 0 || next > 1) break;
+    u = next;
+  }
+  let lo = 0, hi = 1;
+  u = x;
+  for (let i = 0; i < 30; i++) {
+    const value = sx(u);
+    if (Math.abs(value - x) < 1e-7) break;
+    if (value < x) lo = u; else hi = u;
+    u = (lo + hi) / 2;
+  }
+  return sy(u);
+}
+function applyEasing(t, e, h) {
+  const x = clamp01(t);
+  if (e === 'linear') return x;
+  if (e === 'easeIn') return x * x * x;
+  if (e === 'easeOut') return 1 - Math.pow(1 - x, 3);
+  if (e === 'bezier' && Array.isArray(h) && h.length === 4) return cubicBezierEasing(x, h);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
 export function sampleJointState(time) {
   const state = {};
@@ -158,7 +188,7 @@ export function sampleJointState(time) {
       if (time >= kfs[i].t && time <= kfs[i + 1].t) { prev = kfs[i]; next = kfs[i + 1]; break; }
     }
     const span = next.t - prev.t;
-    const alpha = span > 0 ? applyEasing((time - prev.t) / span, next.e) : 0;
+    const alpha = span > 0 ? applyEasing((time - prev.t) / span, next.e, next.h) : 0;
     state[track.targetId] = prev.v + (next.v - prev.v) * alpha;
   }
   for (const k of ROBOT.jointKeys) state[k] = state[k] ?? 0;

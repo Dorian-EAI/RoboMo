@@ -89,14 +89,73 @@ function easeInOut(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-function applyEasing(t: number, easing: EasingType): number {
+function clamp01(value: number): number {
+  return Math.max(0, Math.min(1, value));
+}
+
+/**
+ * CSS 风格 cubic-bezier(x1, y1, x2, y2)：x 为时间进度，返回缓动后的进度。
+ * 控制点 P0=(0,0)、P3=(1,1)；x1/x2 会被夹到 [0,1]，y 允许超出以支持回弹。
+ * 无有效手柄时由调用方回退到 easeInOut。
+ */
+export function cubicBezierEasing(x: number, handle: [number, number, number, number]): number {
+  const [x1, y1, x2, y2] = handle;
+  if (![x1, y1, x2, y2].every(Number.isFinite)) return easeInOut(clamp01(x));
+  const cx1 = clamp01(x1);
+  const cx2 = clamp01(x2);
+
+  const sampleX = (u: number) => {
+    const v = 1 - u;
+    return 3 * v * v * u * cx1 + 3 * v * u * u * cx2 + u * u * u;
+  };
+  const sampleY = (u: number) => {
+    const v = 1 - u;
+    return 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u;
+  };
+  const sampleDX = (u: number) => {
+    const v = 1 - u;
+    return 3 * v * v * cx1 + 6 * v * u * (cx2 - cx1) + 3 * u * u * (1 - cx2);
+  };
+
+  const target = clamp01(x);
+  if (target === 0) return 0;
+  if (target === 1) return 1;
+
+  // Newton-Raphson 先收敛；导数过小时退回二分
+  let u = target;
+  for (let i = 0; i < 8; i++) {
+    const dx = sampleX(u) - target;
+    if (Math.abs(dx) < 1e-7) return sampleY(u);
+    const derivative = sampleDX(u);
+    if (Math.abs(derivative) < 1e-7) break;
+    const next = u - dx / derivative;
+    if (next < 0 || next > 1) break;
+    u = next;
+  }
+
+  let lo = 0;
+  let hi = 1;
+  u = target;
+  for (let i = 0; i < 30; i++) {
+    const value = sampleX(u);
+    if (Math.abs(value - target) < 1e-7) break;
+    if (value < target) lo = u;
+    else hi = u;
+    u = (lo + hi) / 2;
+  }
+  return sampleY(u);
+}
+
+function applyEasing(t: number, easing: EasingType, handle?: [number, number, number, number]): number {
+  const clamped = clamp01(t);
   switch (easing) {
-    case 'linear': return t;
-    case 'easeIn': return easeIn(t);
-    case 'easeOut': return easeOut(t);
-    case 'easeInOut': return easeInOut(t);
+    case 'linear': return clamped;
+    case 'easeIn': return easeIn(clamped);
+    case 'easeOut': return easeOut(clamped);
+    case 'easeInOut': return easeInOut(clamped);
     case 'bezier':
-    default: return easeInOut(t);
+      return handle ? cubicBezierEasing(clamped, handle) : easeInOut(clamped);
+    default: return easeInOut(clamped);
   }
 }
 
@@ -108,12 +167,12 @@ function applyEasing(t: number, easing: EasingType): number {
 // 得 NaN，播放/导出全线受损（首帧因 prev.id===next.id 走原值分支而未暴露）。
 // 改为按 number 做 easing lerp。
 function interpolateJointTrack(a: Keyframe<number>, b: Keyframe<number>, t: number): number {
-  const alpha = applyEasing(t, b.easing);
+  const alpha = applyEasing(t, b.easing, b.bezierHandle);
   return a.value + (b.value - a.value) * alpha;
 }
 
 function interpolateCameraTrack(a: Keyframe<CameraState>, b: Keyframe<CameraState>, t: number): CameraState {
-  const alpha = applyEasing(t, b.easing);
+  const alpha = applyEasing(t, b.easing, b.bezierHandle);
   return {
     position: [
       a.value.position[0] + (b.value.position[0] - a.value.position[0]) * alpha,
@@ -245,6 +304,28 @@ export class RobotTimeline {
     return true;
   }
 
+  /** 设置/清除贝塞尔手柄；x1/x2 夹到 [0,1]，y 允许超出。 */
+  setKeyframeBezierHandle(
+    trackId: string,
+    keyframeId: string,
+    handle?: [number, number, number, number],
+  ): boolean {
+    const track = this.getTrack(trackId);
+    if (!track || track.locked) return false;
+    const kf = track.keyframes.find(k => k.id === keyframeId);
+    if (!kf) return false;
+    if (handle === undefined) {
+      delete kf.bezierHandle;
+      this.updatedAt = Date.now();
+      return true;
+    }
+    if (handle.length !== 4 || !handle.every(Number.isFinite)) return false;
+    const [x1, y1, x2, y2] = handle;
+    kf.bezierHandle = [clamp01(x1), y1, clamp01(x2), y2];
+    this.updatedAt = Date.now();
+    return true;
+  }
+
   setKeyframeValue<T>(trackId: string, keyframeId: string, value: T): boolean {
     const track = this.getTrack<T>(trackId);
     if (!track || track.locked || typeof value !== 'number' || !Number.isFinite(value)) return false;
@@ -279,7 +360,7 @@ export class RobotTimeline {
     }
 
     // Generic lerp for numeric / simple values
-    const alpha = applyEasing(t, next.easing);
+    const alpha = applyEasing(t, next.easing, next.bezierHandle);
     if (typeof prev.value === 'number' && typeof next.value === 'number') {
       return (prev.value + (next.value - prev.value) * alpha) as unknown as T;
     }

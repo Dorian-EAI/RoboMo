@@ -45,7 +45,7 @@ npm run build
 # 预览构建结果
 npm run preview
 
-# 运行全部测试套件（28 套，esbuild 打包后于 node 子进程运行）
+# 运行全部测试套件（29 套，esbuild 打包后于 node 子进程运行）
 npm test
 
 # 黄金链路：导入 MicroDuck → 3 关键帧 → 机位 → 720p24 出片（需先 build）

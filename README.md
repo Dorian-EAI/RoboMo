@@ -28,7 +28,7 @@ RoboMo 以 Apache-2.0 开源。它不做 3D 生成、不做物理仿真引擎、
 | URDF / GLB 模型加载 | ✅ | URDF 解析、STL 网格、GLTF/GLB |
 | FK 关节编辑 | ✅ | 视口 gizmo + 关节滑块 |
 | IK 求解 | ✅ | DLS 阻尼最小二乘 + 奇异处理 |
-| 关键帧时间线 | ✅ | 多轨道、slerp 插值、缓动曲线 |
+| 关键帧时间线 | ✅ | 多轨道、slerp 插值、cubic-bezier 缓动 |
 | 相机关键帧与轨迹 | ⚠️ | 位置 / FOV / 轨迹预览；缺独立自动化验收 |
 | 碰撞检测 | ✅ | Rapier 3D + 碰撞体可视化 |
 | 物理属性推断与校准 | ✅ | 质量、惯性、摩擦 |
@@ -69,7 +69,7 @@ npm run dev
 
 | 命令 | 覆盖范围 | 当前结果（2026-12-03） |
 | --- | --- | --- |
-| `npm test` | Web 单元与回归 | 28/28 套件通过 |
+| `npm test` | Web 单元与回归 | 29/29 套件通过 |
 | `npm run verify` | 跨端 FK 对拍 + 抓取可达 | 8160 个矩阵元素 0 失败；15 个目标全部可达，最差残差 0.095 mm |
 | `npx tsc --noEmit` | 类型检查 | 通过 |
 | `npm run smoke:golden-path` | 导入 MicroDuck → 3 关键帧 → 环绕机位 → 720p24 导出 | 24.3s 出片；12 帧可解码（先 `npm run build`） |
