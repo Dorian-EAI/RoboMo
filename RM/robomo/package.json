@@ -16,6 +16,7 @@
     "smoke:antara-room": "node scripts/smoke-antara-room-preview.mjs",
     "smoke:export-delivery": "node scripts/smoke-export-delivery.mjs",
     "smoke:golden-path": "node scripts/smoke-golden-path.mjs",
+    "smoke:ui-modes": "node scripts/smoke-ui-modes.mjs",
     "smoke:task-center": "node scripts/smoke-task-center.mjs",
     "verify:reach": "node scripts/check-grasp-reach.mjs",
     "verify": "npm run verify:assets && npm run verify:reach",

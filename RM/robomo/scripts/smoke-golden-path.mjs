@@ -160,6 +160,21 @@ try {
   const frameCountText = await page.getByTestId('export-frame-count').innerText();
   assert.equal(frameCountText, '12', `导出帧数应为 12，实际 ${frameCountText}`);
 
+  // U5：记录导出每帧实际使用的相机，证明相机关键帧进入导出
+  await page.evaluate(() => {
+    const original = window.__renderExportFrame;
+    window.__goldenCameraProbe = [];
+    window.__renderExportFrame = (...args) => {
+      const camera = args[2];
+      window.__goldenCameraProbe.push({
+        time: args[5],
+        position: [...camera.position],
+        fov: camera.fov,
+      });
+      return original(...args);
+    };
+  });
+
   const exportStart = Date.now();
   await page.evaluate(() => {
     const button = [...document.querySelectorAll('button')].find(candidate => candidate.textContent?.includes('导出视频'));
@@ -175,12 +190,21 @@ try {
   const result = await page.evaluate(() => ({
     saveCalls: window.__saveCalls,
     savedBase64: window.__savedBase64,
+    cameraProbe: window.__goldenCameraProbe,
     delivery: document.querySelector('[role="status"]')?.textContent,
     activeTab: document.querySelector('.right-tabs .panel-tab.active')?.textContent,
   }));
   assert.equal(result.saveCalls.length, 1, '一次导出应只保存一次');
   assert.ok(result.saveCalls[0].byteLength > 1000, '导出的视频为空');
   assert.ok(result.savedBase64, '没有拿到保存的视频字节');
+
+  assert.equal(result.cameraProbe.length, 12, `相机采样帧数应为 12，实际 ${result.cameraProbe.length}`);
+  const firstCamera = result.cameraProbe[0];
+  const lastCamera = result.cameraProbe[result.cameraProbe.length - 1];
+  const cameraMoved = firstCamera.position.some((value, index) => Math.abs(value - lastCamera.position[index]) > 1e-3);
+  assert.ok(cameraMoved, '相机轨迹没有进入导出帧');
+  assert.ok(Math.abs(firstCamera.time) < 1e-9, `首帧时间应为 0，实际 ${firstCamera.time}`);
+  assert.ok(Math.abs(lastCamera.time - 11 / 24) < 1e-9, `末帧时间应为 11/24，实际 ${lastCamera.time}`);
 
   const videoPath = join(outputDir, 'golden-path.mp4');
   writeFileSync(videoPath, Buffer.from(result.savedBase64, 'base64'));
@@ -208,6 +232,12 @@ try {
     asset: 'public/models/microduck/microduck.urdf',
     timings: { pageReadyMs, importMs, editMs, exportMs, totalMs },
     edit,
+    camera: {
+      keyframes: edit.cameraKeyframes,
+      first: firstCamera,
+      last: lastCamera,
+      moved: cameraMoved,
+    },
     export: { frameCountText, saveCalls: result.saveCalls, stream },
     video: videoPath,
     errors,

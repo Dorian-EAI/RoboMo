@@ -50,6 +50,9 @@ npm test
 
 # 黄金链路：导入 MicroDuck → 3 关键帧 → 机位 → 720p24 出片（需先 build）
 npm run smoke:golden-path
+
+# 简单/专业模式分区与持久化验收（需先 build）
+npm run smoke:ui-modes
 ```
 
 - **构建产物已配置 `base: './'`**：`dist/` 可直接丢到任意静态托管（GitHub Pages 子目录、Netlify Drop、对象存储），无需改配置。
