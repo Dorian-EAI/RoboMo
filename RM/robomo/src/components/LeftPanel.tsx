@@ -455,6 +455,40 @@ export function LeftPanel() {
 
   return (
     <div className={`left-panel glass-panel ${uiMode === 'simple' ? 'simple-mode' : 'pro-mode'}`}>
+      {uiMode === 'simple' && (
+        <div className="panel-section">
+          <div className="section__header">
+            <span className="section__icon"><Box size={16} strokeWidth={1.8} /></span>
+            <span className="section__title">模型导入</span>
+          </div>
+          <div className="section__body">
+            <div className="hint-text" style={{ marginBottom: 8 }}>
+              当前：{robot.name} · {robotMode === 'urdf' ? 'URDF' : '程序化'}
+            </div>
+            <div className="btn-group-horizontal" style={{ marginBottom: 8 }}>
+              <button className="btn btn-sm neu-btn" style={{ flex: 1, justifyContent: 'center' }}
+                onClick={() => fileRef.current?.click()}>
+                <FolderOpen size={14} strokeWidth={1.8} style={{ marginRight: 6 }} />导入 URDF
+              </button>
+              <button className="btn btn-sm neu-btn" style={{ flex: 1, justifyContent: 'center' }}
+                onClick={() => gltfFileRef.current?.click()} disabled={gltfLoading}>
+                {gltfLoading
+                  ? <Loader size={14} strokeWidth={1.8} className="spin-icon" style={{ marginRight: 6 }} />
+                  : <Box size={14} strokeWidth={1.8} style={{ marginRight: 6 }} />}导入 GLB
+              </button>
+            </div>
+            <button className="btn btn-sm neu-btn" style={{ width: '100%', justifyContent: 'center' }}
+              onClick={loadSampleURDF}>
+              <Dna size={14} strokeWidth={1.8} style={{ marginRight: 6 }} />载入 URDF 示例
+            </button>
+            {gltfError && (
+              <div className="error-text" style={{ marginTop: 8 }}>
+                <AlertTriangle size={12} strokeWidth={1.8} style={{ marginRight: 4, verticalAlign: 'middle' }} />{gltfError}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
       <div className={`panel-section ${uiMode === 'simple' ? 'hidden-simple' : ''}`}>
         <div className="section__header" onClick={() => setExp(e => ({...e, model: !e.model}))}>
           <span className="section__icon"><Dna size={16} strokeWidth={1.8} /></span>

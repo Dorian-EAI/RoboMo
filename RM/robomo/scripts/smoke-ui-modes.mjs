@@ -92,8 +92,15 @@ try {
   for (const title of PRO_ONLY) {
     assert.ok(!simpleTitles.includes(title), `简单模式仍显示专业分区「${title}」：${simpleTitles.join(' / ')}`);
   }
-  assert.equal(proTitles.length - simpleTitles.length, PRO_ONLY.length, `可见分区数量差应为 ${PRO_ONLY.length}`);
+  assert.ok(simpleTitles.includes('模型导入'), `简单模式缺少模型导入入口：${simpleTitles.join(' / ')}`);
+  assert.equal(proTitles.length - simpleTitles.length, PRO_ONLY.length - 1, '专业分区隐藏 5 个、补回 1 个模型导入入口');
   assert.ok(simpleTitles.includes('宣发模板'), `简单模式应保留宣发模板：${simpleTitles.join(' / ')}`);
+
+  // 简单模式的导入入口必须真的能唤起文件选择器
+  const chooserPromise = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: '导入 URDF', exact: true }).click();
+  const chooser = await chooserPromise;
+  await chooser.setFiles([]);
 
   // 简单模式下核心动作仍可用：K 加关键帧、Cmd/Ctrl+E 打开导出
   const keyframesBefore = await page.evaluate(() =>

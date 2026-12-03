@@ -75,7 +75,7 @@ npm run dev
 | `npm run verify` | 跨端 FK 对拍 + 抓取可达 | 8160 个矩阵元素 0 失败；15 个目标全部可达，最差残差 0.095 mm |
 | `npx tsc --noEmit` | 类型检查 | 通过 |
 | `npm run smoke:golden-path` | 导入 MicroDuck → 3 关键帧 → 环绕机位 → 720p24 导出 | 24.8s 出片；12 帧可解码；相机轨迹进入导出（先 `npm run build`） |
-| `npm run smoke:ui-modes` | 简单/专业模式分区与持久化 | pro 12 / simple 7 个分区；5 个专业分区隐藏；持久化通过（先 `npm run build`） |
+| `npm run smoke:ui-modes` | 简单/专业模式分区与持久化 | pro 12 / simple 8 个分区；5 个专业分区隐藏；模型导入入口可用；持久化通过（先 `npm run build`） |
 | `npm run smoke:heron-shot` | Web 录制 → Blender → QA 端到端 | 需本机 Blender；历史通过 |
 
 ## Agent 场景回编
