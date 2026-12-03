@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import {
   Film, Camera, Search, Upload, Video, Sparkles, RotateCcw,
@@ -13,10 +13,11 @@ import type { LucideIcon } from 'lucide-react';
 import { useAppStore } from '../store';
 import { MOTION_LIBRARY, getAllCategories } from '../robot/motion-library';
 import { generateCameraShot } from '../robot/robot-timeline';
-import type { ShotTemplate } from '../robot/robot-timeline';
+import type { CameraState, ShotTemplate } from '../robot/robot-timeline';
 import { exportVideo, downloadBlob, getQualitySize, exportFromFrames, type ExportFormat, type ExportQuality, type ExportOrientation } from '../robot/video-export';
 import { robomoAI } from '../ai';
 import { runQualityControl, type QCReport } from '../robot/quality-control';
+import { buildExportPlan, formatBytes } from '../robot/export-plan';
 
 type ShotDef = { name: string; template: 'orbit' | 'push_in' | 'pull_out' | 'pan_left' | 'pan_right' | 'follow' | 'fixed'; duration: number };
 
@@ -46,6 +47,19 @@ export function RightPanel() {
   const [qcError, setQcError] = useState<string>('');
   const [precision, setPrecision] = useState<any>(null);
   const [qcLoading, setQcLoading] = useState(false);
+  const [delivery, setDelivery] = useState<{
+    phase: 'idle' | 'saving' | 'saved' | 'cancelled' | 'failed' | 'download-started';
+    message: string;
+    path?: string;
+    filename?: string;
+  }>({ phase: 'idle', message: '' });
+  const pendingSaveRef = useRef<{ blob: Blob; filename: string } | null>(null);
+  const exportRunningRef = useRef(false);
+  useEffect(() => {
+    const openExport = () => setTab('export');
+    window.addEventListener('robomo:open-export', openExport);
+    return () => window.removeEventListener('robomo:open-export', openExport);
+  }, []);
   const applyTemplate = useAppStore(s => s.applyMotionTemplate);
   const ikTarget = useAppStore(s => s.ikTarget);
   const [rlGenState, setRlGenState] = useState<'idle' | 'running' | 'done' | 'error'>('idle');
@@ -69,8 +83,20 @@ export function RightPanel() {
   const startExport = useAppStore(s => s.startExport);
   const updateProgress = useAppStore(s => s.updateExportProgress);
   const finishExport = useAppStore(s => s.finishExport);
+  const setPreviewRange = useAppStore(s => s.setPreviewRange);
+  const setExportRange = useAppStore(s => s.setExportRange);
   const tl = useAppStore(s => s.timeline);
   const curTime = useAppStore(s => s.currentTime);
+  const projectDuration = tl.tracks.some(t => t.enabled && t.keyframes.length > 0) ? tl.duration : 2;
+  const exportRange = exp.exportRange ?? { start: 0, end: projectDuration };
+  const previewRange = exp.previewRange ?? { start: 0, end: projectDuration };
+  const exportPlanResult = useMemo(() => {
+    try {
+      return { plan: buildExportPlan({ ...exp, outputFps: exp.fps, projectDuration, range: exportRange }), error: '' };
+    } catch (error) {
+      return { plan: null, error: error instanceof Error ? error.message : String(error) };
+    }
+  }, [exp.format, exp.quality, exp.fps, exp.orientation, projectDuration, exportRange.start, exportRange.end]);
   const sceneObjects = useAppStore(s => s.sceneObjects);
   const physicsIR = useAppStore(s => s.physicsIR);
   const qcReport = qcResult?.inputs.timeline === tl && qcResult.inputs.robot === robot
@@ -120,7 +146,7 @@ export function RightPanel() {
           environment_preset: state.environmentPreset,
           scene_objects: state.sceneObjects,
           effects: state.effects,
-        }, state.urdfPlacementOffset ?? [0, 0, 0]);
+        }, state.urdfPlacementOffset ?? [0, 0, 0], state.urdfRobot);
         downloadBlob(new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' }), name + '.scenespec.json');
       } else {
         const { downloadSceneSpec } = await import('../robot/scenespec');
@@ -163,7 +189,7 @@ export function RightPanel() {
   const handleExportMJCF = () => {
     import('../robot/mjcf-export').then(({ downloadMJCF }) => {
       const s = useAppStore.getState();
-      downloadMJCF({ robot, physics: s.physicsIR, sceneObjects, modelName: s.projectName || robot.name });
+      downloadMJCF({ robot, physics: s.physicsIR, sceneObjects, urdf: s.urdfRobot, modelName: s.projectName || robot.name });
     });
   };
 
@@ -390,7 +416,7 @@ export function RightPanel() {
       await sim.init();
       if (!sim.isInitialized()) throw new Error('MuJoCo WASM 初始化失败（详见控制台）');
       setMjSimInfo('编译 MJCF 模型…');
-      const xml = buildMJCF({ robot, physics: s.physicsIR, sceneObjects, modelName: s.projectName || robot.name });
+      const xml = buildMJCF({ robot, physics: s.physicsIR, sceneObjects, urdf: s.urdfRobot, modelName: s.projectName || robot.name });
       await sim.loadModelFromXML(xml);
       if (!sim.isRealPhysics()) throw new Error('MJCF 编译失败（详见控制台）');
       setMjSimStatus('running');
@@ -405,7 +431,7 @@ export function RightPanel() {
 
   const setMjSimRefAndRun = (sim: any) => {
     const dt = 1 / 60;
-    const modeledJoints = robot.joints.slice(0, 5); // FK 链模型上限，与动力学一致
+    const modeledJoints = robot.type === 'urdf' ? robot.joints : robot.joints.slice(0, 5);
     // 场景动态物体（与 MJCF 导出同口径：非 static 且非 plane → freejoint）
     const st0 = useAppStore.getState();
     const dynamicObjects = st0.sceneObjects.filter(
@@ -544,11 +570,62 @@ export function RightPanel() {
     }
   };
 
-  const handleExport = async () => {
+  const deliverBlob = async (blob: Blob, filename: string) => {
+    pendingSaveRef.current = { blob, filename };
+    setDelivery({ phase: 'saving', message: '编码完成，等待保存…' });
+    updateProgress(99, '等待保存...');
+    const result = await downloadBlob(blob, filename);
+    if (result.status === 'saved') {
+      pendingSaveRef.current = null;
+      setDelivery({ phase: 'saved', message: '视频已保存', path: result.path, filename });
+      finishExport('已保存');
+    } else if (result.status === 'cancelled') {
+      setDelivery({ phase: 'cancelled', message: '已取消保存，编码结果已保留，可重试保存。' });
+      finishExport('已取消保存');
+    } else if (result.status === 'failed') {
+      setDelivery({ phase: 'failed', message: `保存失败：${result.error}` });
+      finishExport('保存失败');
+    } else {
+      pendingSaveRef.current = null;
+      setDelivery({ phase: 'download-started', message: `已开始浏览器下载：${filename}`, filename });
+      finishExport('已开始下载');
+    }
+  };
+
+  const retrySave = async () => {
+    const pending = pendingSaveRef.current;
+    if (!pending || exportRunningRef.current) return;
+    exportRunningRef.current = true;
     startExport();
     try {
-      const renderFn = (window as any).__renderFrame;
-      if (!renderFn) throw new Error('渲染器未就绪');
+      await deliverBlob(pending.blob, pending.filename);
+    } finally {
+      exportRunningRef.current = false;
+    }
+  };
+
+  const handleExport = async () => {
+    if (exportRunningRef.current || exp.isExporting || !exportPlanResult.plan) return;
+    exportRunningRef.current = true;
+    pendingSaveRef.current = null;
+    setDelivery({ phase: 'idle', message: '' });
+    startExport();
+    try {
+      const state = useAppStore.getState();
+      const timeline = state.timeline.clone();
+      const baseJointState = { ...state.jointState };
+      const fallbackCamera = {
+        ...state.cameraState,
+        position: [...state.cameraState.position] as [number, number, number],
+        target: [...state.cameraState.target] as [number, number, number],
+        up: state.cameraState.up ? [...state.cameraState.up] as [number, number, number] : undefined,
+      };
+      const captureSnapshot = (window as any).__captureExportScene;
+      const renderSnapshot = (window as any).__renderExportFrame;
+      if (!captureSnapshot || !renderSnapshot) throw new Error('导出快照渲染器未就绪');
+      const snapshot = captureSnapshot(timeline);
+      const renderFn = (js: Record<string, number>, cam: CameraState, w: number, h: number, time = 0) =>
+        renderSnapshot(snapshot, js, cam, w, h, time);
       const size = getQualitySize(exp.quality, exp.orientation);
 
       // Helper: load image from data URL
@@ -560,25 +637,24 @@ export function RightPanel() {
           img.src = src;
         });
 
-      const hasKeyframes = tl.tracks.some(track => track.enabled && track.keyframes.length > 0);
-      const duration = hasKeyframes ? tl.duration : 2;
+      const plan = buildExportPlan({ ...exp, outputFps: exp.fps, projectDuration, range: exportRange });
+      const duration = plan.duration;
 
       // AI 补帧模式：渲染关键帧 → AI 增强 → AI 插值补全 → 合成视频
       if (exp.aiInterpolate) {
         updateProgress(3, 'AI 补帧模式...');
         const keyframeFps = Math.min(exp.keyframeFps, exp.fps);
-        const totalKeyframes = Math.ceil(duration * keyframeFps) + 1;
+        const totalKeyframes = Math.min(plan.frameCount, Math.ceil(duration * keyframeFps) + 1);
         const keyframes: string[] = [];
 
         // 步骤 1：渲染关键帧
         updateProgress(5, `渲染关键帧 (0/${totalKeyframes})`);
         for (let i = 0; i < totalKeyframes; i++) {
-          const time = (i / keyframeFps);
-          const state = useAppStore.getState();
-          const js = state.timeline.getJointStateAtTime(time);
-          const cam = state.timeline.getCameraStateAtTime(time) ?? state.cameraState;
+          const time = Math.min(plan.range.end - 1 / plan.outputFps, plan.range.start + i / keyframeFps);
+          const js = timeline.getJointStateAtTime(time);
+          const cam = timeline.getCameraStateAtTime(time) ?? fallbackCamera;
 
-          const mergedJS = { ...state.jointState };
+          const mergedJS = { ...baseJointState };
           for (const [k, v] of Object.entries(js)) {
             mergedJS[k] = v;
           }
@@ -605,10 +681,10 @@ export function RightPanel() {
         // 步骤 2：AI 插值生成完整帧序列
         updateProgress(42, 'AI 插值补帧中...');
         const allFrames: string[] = [];
-        const totalFrames = Math.ceil(duration * exp.fps);
+        const totalFrames = plan.frameCount;
 
         for (let i = 0; i < totalFrames; i++) {
-          const exactTime = i / exp.fps;
+          const exactTime = i / plan.outputFps;
           const kfIndex = exactTime * keyframeFps;
           const kf1Idx = Math.floor(kfIndex);
           const kf2Idx = Math.min(kf1Idx + 1, totalKeyframes - 1);
@@ -664,8 +740,7 @@ export function RightPanel() {
         });
 
         const filename = `robomo-ai-${Date.now()}.${exp.format}`;
-        downloadBlob(blob, filename);
-        finishExport();
+        await deliverBlob(blob, filename);
         return;
       }
 
@@ -675,11 +750,10 @@ export function RightPanel() {
       if (exp.aiEnhance) {
         updateProgress(5, 'AI 初始化...');
         frameProvider = async (time, width, height) => {
-          const state = useAppStore.getState();
-          const js = state.timeline.getJointStateAtTime(time);
-          const cam = state.timeline.getCameraStateAtTime(time) ?? state.cameraState;
+          const js = timeline.getJointStateAtTime(time);
+          const cam = timeline.getCameraStateAtTime(time) ?? fallbackCamera;
 
-          const mergedJS = { ...state.jointState };
+          const mergedJS = { ...baseJointState };
           for (const [k, v] of Object.entries(js)) {
             mergedJS[k] = v;
           }
@@ -696,11 +770,10 @@ export function RightPanel() {
         };
       } else {
         frameProvider = (time, width, height) => {
-          const state = useAppStore.getState();
-          const js = state.timeline.getJointStateAtTime(time);
-          const cam = state.timeline.getCameraStateAtTime(time) ?? state.cameraState;
+          const js = timeline.getJointStateAtTime(time);
+          const cam = timeline.getCameraStateAtTime(time) ?? fallbackCamera;
 
-          const mergedJS = { ...state.jointState };
+          const mergedJS = { ...baseJointState };
           for (const [k, v] of Object.entries(js)) {
             mergedJS[k] = v;
           }
@@ -719,18 +792,22 @@ export function RightPanel() {
           quality: exp.quality,
           fps: exp.fps,
           duration,
+          range: plan.range,
           orientation: exp.orientation,
           watermark: watermarkOpt,
           onProgress: (p, stage) => updateProgress(p, stage),
         }
       );
       const filename = `robomo-${Date.now()}.${exp.format}`;
-      downloadBlob(blob, filename);
-      finishExport();
+      await deliverBlob(blob, filename);
     } catch (err) {
       console.error('导出失败', err);
-      finishExport();
+      pendingSaveRef.current = null;
+      setDelivery({ phase: 'failed', message: '导出失败：' + (err as Error).message });
+      finishExport('导出失败');
       alert('导出失败：' + (err as Error).message);
+    } finally {
+      exportRunningRef.current = false;
     }
   };
 
@@ -1160,6 +1237,22 @@ export function RightPanel() {
               </div>
               <div className="section__body">
                 <div className="export-section">
+                  <div className="label-sm">导出预设</div>
+                  <div className="segmented-control">
+                    {[
+                      { label: '720p30', quality: '720p' as const, fps: 30 },
+                      { label: '1080p30', quality: '1080p' as const, fps: 30 },
+                      { label: '4K60', quality: '4k' as const, fps: 60 },
+                    ].map(preset => (
+                      <button key={preset.label} className={`seg-btn ${exp.quality === preset.quality && exp.fps === preset.fps ? 'active' : ''}`}
+                        onClick={() => { setQuality(preset.quality); setFps(preset.fps); }}>
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="hint-text" style={{ marginTop: 6 }}>预设只调整输出参数，不修改项目帧率或时长。</div>
+                </div>
+                <div className="export-section">
                   <div className="label-sm">输出格式</div>
                   <div className="segmented-control">
                     {(['mp4','gif','webm'] as ExportFormat[]).map(f => (
@@ -1320,14 +1413,39 @@ export function RightPanel() {
                   )}
                 </div>
                 <div className="export-section">
-                  <div className="label-sm">时长</div>
-                  <div className="export-duration mono">
-                    {tl.tracks.some(t => t.keyframes.length > 0) ? `${tl.duration.toFixed(1)} 秒` : '将使用当前状态生成 2 秒视频'}
+                  <div className="label-sm">预览范围（秒）</div>
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    <input aria-label="预览开始秒数" className="input-sm" type="number" min="0" max={projectDuration} step="0.01" value={previewRange.start}
+                      onChange={e => setPreviewRange({ ...previewRange, start: Number(e.target.value) })} />
+                    <span>至</span>
+                    <input aria-label="预览结束秒数" className="input-sm" type="number" min="0" max={projectDuration} step="0.01" value={previewRange.end}
+                      onChange={e => setPreviewRange({ ...previewRange, end: Number(e.target.value) })} />
+                    <button className="btn btn-sm neu-btn" onClick={() => setPreviewRange(null)}>全程</button>
+                  </div>
+                  <div className="hint-text" style={{ marginTop: 6 }}>预览只影响播放；项目 {tl.duration.toFixed(2)} 秒 / {tl.fps} fps 保持不变。</div>
+                </div>
+                <div className="export-section">
+                  <div className="label-sm">导出范围（结束时间不含）</div>
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    <input aria-label="导出开始秒数" className="input-sm" type="number" min="0" max={projectDuration} step="0.01" value={exportRange.start}
+                      onChange={e => setExportRange({ ...exportRange, start: Number(e.target.value) })} />
+                    <span>至</span>
+                    <input aria-label="导出结束秒数" className="input-sm" type="number" min="0" max={projectDuration} step="0.01" value={exportRange.end}
+                      onChange={e => setExportRange({ ...exportRange, end: Number(e.target.value) })} />
+                    <button className="btn btn-sm neu-btn" onClick={() => setExportRange(null)}>全程</button>
                   </div>
                 </div>
+                <div className="export-duration mono" style={{ lineHeight: 1.7 }}>
+                  {exportPlanResult.plan ? (
+                    <>帧数 <strong data-testid="export-frame-count">{exportPlanResult.plan.frameCount}</strong> · {exportPlanResult.plan.width}×{exportPlanResult.plan.height}<br />
+                      首帧 {exportPlanResult.plan.range.start.toFixed(3)}s · 末帧 {(exportPlanResult.plan.range.start + (exportPlanResult.plan.frameCount - 1) / exp.fps).toFixed(3)}s<br />
+                      预计 {formatBytes(exportPlanResult.plan.estimatedBytes)}（按 {exportPlanResult.plan.bitrateMbps} Mbps 估算）</>
+                  ) : <span style={{ color: '#dc2626' }}>{exportPlanResult.error}</span>}
+                </div>
+                {!tl.tracks.some(t => t.enabled && t.keyframes.length > 0) && <div className="hint-text">当前无关键帧，将使用当前状态生成 2 秒视频。</div>}
                 <button className="btn btn-primary btn-full neu-btn-primary"
                   onClick={handleExport}
-                  disabled={exp.isExporting}>
+                  disabled={exp.isExporting || !exportPlanResult.plan}>
                   <Film size={14} strokeWidth={1.8} style={{ marginRight: 6 }} />
                   {exp.isExporting ? `${exp.progress}% ${exp.stage}` : '导出视频'}
                 </button>
@@ -1336,6 +1454,45 @@ export function RightPanel() {
                       <div className="export-progress-fill" style={{width:`${exp.progress}%`}}/>
                     </div>
                   )}
+                {delivery.phase !== 'idle' && (
+                  <div role="status" style={{
+                    marginTop: 10,
+                    padding: '10px 12px',
+                    borderRadius: 8,
+                    background: delivery.phase === 'failed' ? 'rgba(239,68,68,0.12)' : 'rgba(34,197,94,0.10)',
+                    color: delivery.phase === 'failed' ? '#dc2626' : 'var(--text-secondary)',
+                    fontSize: 12,
+                    lineHeight: 1.5,
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      {delivery.phase === 'failed' ? <AlertTriangle size={14} /> : <CheckCircle size={14} />}
+                      <span>{delivery.message}</span>
+                    </div>
+                    {delivery.path && <div className="mono" style={{ marginTop: 6, wordBreak: 'break-all', opacity: 0.8 }}>{delivery.path}</div>}
+                    {delivery.filename && !delivery.path && <div className="mono" style={{ marginTop: 6, wordBreak: 'break-all', opacity: 0.8 }}>{delivery.filename}</div>}
+                    {delivery.phase === 'saved' && delivery.path && (window as any).robomoDesktop && (
+                      <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+                        <button className="btn btn-sm neu-btn" onClick={() => {
+                          const desktop = (window as any).robomoDesktop;
+                          void Promise.resolve(desktop.openSavedFile(delivery.path)).catch(error => {
+                            setDelivery(current => ({ ...current, phase: 'failed', message: `打开失败：${error instanceof Error ? error.message : String(error)}` }));
+                          });
+                        }}>打开产物</button>
+                        <button className="btn btn-sm neu-btn" onClick={() => {
+                          const desktop = (window as any).robomoDesktop;
+                          void Promise.resolve(desktop.revealSavedFile(delivery.path)).catch(error => {
+                            setDelivery(current => ({ ...current, phase: 'failed', message: `Finder 定位失败：${error instanceof Error ? error.message : String(error)}` }));
+                          });
+                        }}>Finder 定位</button>
+                      </div>
+                    )}
+                    {(delivery.phase === 'cancelled' || delivery.phase === 'failed') && pendingSaveRef.current && (
+                      <button className="btn btn-sm neu-btn" style={{ marginTop: 8, justifyContent: 'center' }} onClick={retrySave}>
+                        重试保存
+                      </button>
+                    )}
+                  </div>
+                )}
                 <div className="panel-divider" style={{margin:'12px 0'}}/>
                 <div>
                   <div className="label-sm" style={{display:'flex', alignItems:'center', justifyContent:'space-between'}}>

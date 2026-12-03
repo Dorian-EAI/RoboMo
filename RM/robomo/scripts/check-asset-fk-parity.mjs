@@ -55,8 +55,8 @@ const loadRig = (filePath) => {
 
 /**
  * 同一份 SceneSpec 走工作台自身加载器（importAgentSceneSpec → URDF → Three），
- * 与 GLB 直驱的关节位姿逐连杆对比。工作台对 prismatic 也按“度”存时间线，
- * 所以这里必须按 度→(π/180) 换回米，顺便把这个约定钉住。
+ * 与 GLB 直驱的关节位姿逐连杆对比。工作台对 revolute 按“度”存时间线，
+ * prismatic 保持米制；这里按关节类型换回 URDF 原生 rad/m。
  */
 export function computeSceneSpecRoundtrip(filePath) {
   const { rig, assetId } = loadRig(filePath);
@@ -88,8 +88,9 @@ export function computeSceneSpecRoundtrip(filePath) {
     const toThree = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
     samples.forEach((sample, index) => {
       const state = loaded.timeline.getJointStateAtTime(index);
-      const degrees = state[joint.name] ?? 0;
-      setURDFJointAngle(urdfRig, joint.name, degrees * Math.PI / 180);
+      const displayValue = state[joint.name] ?? 0;
+      const prismatic = joint.type === 'prismatic';
+      setURDFJointAngle(urdfRig, joint.name, prismatic ? displayValue : displayValue * Math.PI / 180);
       urdfRig.root.updateMatrixWorld(true);
       const directRoot = buildArticulatedRigNodes(rig);
       applyArticulatedJointPose(directRoot, rig, { ...zeros, [joint.name]: sample.value });
@@ -105,7 +106,8 @@ export function computeSceneSpecRoundtrip(filePath) {
       }
       rows.push({
         joint: joint.name, label: sample.label, value: sample.value,
-        declared_degrees: sample.value * 180 / Math.PI, timeline_degrees: degrees, max_diff: maxDiff,
+        declared_display: prismatic ? sample.value : sample.value * 180 / Math.PI,
+        timeline_display: displayValue, max_diff: maxDiff,
       });
     });
   }
@@ -245,17 +247,17 @@ for (const target of targets) {
   try {
     const roundtrip = computeSceneSpecRoundtrip(target);
     let worstRoundtrip = { diff: 0, joint: '', label: '' };
-    let degreeMismatch = 0;
+    let valueMismatch = 0;
     for (const row of roundtrip.rows) {
-      if (Math.abs(row.declared_degrees - row.timeline_degrees) > 1e-9) degreeMismatch++;
+      if (Math.abs(row.declared_display - row.timeline_display) > 1e-9) valueMismatch++;
       if (row.max_diff > worstRoundtrip.diff) {
         worstRoundtrip = { diff: row.max_diff, joint: row.joint, label: row.label };
       }
     }
-    const ok = worstRoundtrip.diff <= tolerance && degreeMismatch === 0;
+    const ok = worstRoundtrip.diff <= tolerance && valueMismatch === 0;
     console.log(`   ${ok ? '✅' : '❌'} SceneSpec 往返：${roundtrip.rows.length} 姿态 × ${asset.links.length} 连杆，` +
       `最大偏差 ${worstRoundtrip.diff.toExponential(2)}` +
-      `（${worstRoundtrip.joint}/${worstRoundtrip.label}），时间线读数偏差 ${degreeMismatch} 处`);
+      `（${worstRoundtrip.joint}/${worstRoundtrip.label}），时间线读数偏差 ${valueMismatch} 处`);
     if (!ok) failures++;
   } catch (error) {
     failures++;

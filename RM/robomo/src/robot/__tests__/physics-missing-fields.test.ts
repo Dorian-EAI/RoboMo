@@ -9,7 +9,12 @@ import { createDefaultPhysicsIR, evaluatePhysicsLevel, type PhysicsIR } from '..
 import { runQualityControl } from '../quality-control';
 import { createDefaultTimeline } from '../robot-timeline';
 import { exportAgentSceneSpec } from '../agent-scenespec';
+import { buildMJCF } from '../mjcf-export';
+import { buildSDF } from '../sdf-export';
+import { runPhysicsCompletion } from '../physics-completion';
+import * as THREE from 'three';
 import type { RobotConfig } from '../../store';
+import type { SceneObject } from '../../scene/scene-manager';
 
 let passed = 0, failed = 0;
 function assert(cond: boolean, msg: string) {
@@ -43,6 +48,13 @@ function joint(extra: Record<string, unknown> = {}) {
     ...extra,
   } as PhysicsIR['joints'][string];
 }
+
+const exportRobot = {
+  id: 'p02_robot', name: 'P02', type: 'arm',
+  joints: [{ key: 'joint_1', name: 'j1', type: 'revolute', lower: -90, upper: 90 }],
+  baseHeight: 0.1,
+  linkLengths: { shoulder: 0.28, upperarm: 0.26, forearm: 0.24, wrist: 0.12, endeffector: 0.08 },
+} as unknown as RobotConfig;
 
 function finalize(physics: PhysicsIR): PhysicsIR {
   physics.level = evaluatePhysicsLevel(physics);
@@ -90,6 +102,17 @@ console.log('[1] 五类对照输入的物理等级');
   // 真实零质量 ≠ 缺失：缺速度上限也不该连累动力学级
   assert(evaluatePhysicsLevel(fixture('zero_mass')) !== evaluatePhysicsLevel(fixture('missing_inertia')),
     '真实零质量与显式缺失被区分');
+  const calibratedButMissing = {
+    ...fixture('missing_inertia'),
+    calibration: {
+      calibrated: true,
+      calibrationDate: '2026-11-25T00:00:00.000Z',
+      method: 'urdf-import',
+      accuracy: 0.95,
+    },
+  };
+  assert(evaluatePhysicsLevel(calibratedButMissing) === 2,
+    '校准标记不能把缺失惯量的资产继续提升到 L5');
 }
 
 console.log('[2] 等级变化真的改变 QC 门控');
@@ -164,6 +187,123 @@ console.log('[4] SceneSpec 导出后仍能定位到原缺失字段');
     'SceneSpec.metadata.robomo_web.physics_ir 保留 link 缺失标记');
   assert(carried?.links.link_1.mass.source === 'default' && carried.level === 2,
     '来源与降级后的等级一起写入交换表示');
+}
+
+console.log('[5] MJCF/SDF 对缺失与非法动力学字段 fail-closed');
+{
+  const build = (physics: PhysicsIR) => [
+    () => buildMJCF({ robot: exportRobot, physics, sceneObjects: [] }),
+    () => buildSDF({ robot: exportRobot, physics, sceneObjects: [] }),
+  ];
+  const rejected = (physics: PhysicsIR, pattern: RegExp, label: string) => {
+    for (const exportFn of build(physics)) {
+      let message = '';
+      try { exportFn(); } catch (err) { message = String(err); }
+      assert(pattern.test(message), `${label}: ${message || '未拒绝'}`);
+    }
+  };
+
+  const normal = build(fixture('normal'));
+  assert(normal.every(exportFn => exportFn().includes('<inertial')), '正常动力学在 MJCF/SDF 均写 inertial');
+  rejected(fixture('missing_inertia'), /缺少可用质量|缺少可用惯量/, '显式缺失质量/惯量');
+  rejected({
+    ...fixture('normal'),
+    links: { link_1: link(1, I, ['centerOfMass']) },
+  }, /缺少可用质心/, '显式缺失质心');
+  rejected(fixture('invalid_inertia'), /惯量不是正定有限张量/, '负对角惯量');
+  rejected({
+    ...fixture('normal'),
+    links: { link_1: link(1, { ...I, ixx: Number.POSITIVE_INFINITY }) },
+  }, /惯量不是正定有限张量/, '非有限惯量');
+  rejected(fixture('zero_mass'), /质量必须为有限正数/, '真实零质量不能冒充可编译动力学');
+
+  const optionalFixed = fixture('normal');
+  optionalFixed.links.base = { ...link(0, I, ['mass', 'inertia'], 'default'), id: 'base', name: 'base' };
+  assert(build(optionalFixed).every(exportFn => exportFn().includes('固定体不写 inertial')),
+    '固定体缺动力学时显式注释而不是静默省略');
+  optionalFixed.links.base = { ...link(1, BAD_I), id: 'base', name: 'base' };
+  rejected(optionalFixed, /惯量不是正定有限张量/, '固定体非法惯量也不能静默降级');
+
+  const dynamicObject: SceneObject = {
+    id: 'cube', name: 'dynamic cube', type: 'box', position: [0, 1, 0], rotation: [0, 0, 0],
+    scale: [0.1, 0.1, 0.1], material: { color: '#fff', roughness: 0.5, metalness: 0, opacity: 1, transparent: false },
+    visible: true, castShadow: true, receiveShadow: true,
+  };
+  const withObject = (mass: number | undefined, isStatic = false) => {
+    const physics = fixture('normal');
+    physics.objects = {
+      cube: {
+        mass: { value: mass as number, source: 'default' }, colliders: [],
+        material: { value: 'steel', source: 'default' }, isStatic,
+      },
+    };
+    return physics;
+  };
+  const objectBuild = (physics: PhysicsIR) => [
+    () => buildMJCF({ robot: exportRobot, physics, sceneObjects: [dynamicObject] }),
+    () => buildSDF({ robot: exportRobot, physics, sceneObjects: [dynamicObject] }),
+  ];
+  const validObject = objectBuild(withObject(2));
+  assert(validObject[0]().includes('mass="2"') && validObject[1]().includes('<mass>2</mass>'),
+    '动态场景物体质量进入 MJCF/SDF 惯性');
+  for (const [mass, label, pattern] of [
+    [undefined, '动态场景物体缺质量', /缺少可用质量/],
+    [0, '动态场景物体零质量', /质量必须为有限正数/],
+    [Number.NaN, '动态场景物体非有限质量', /质量必须为有限正数/],
+  ] as const) {
+    for (const exportFn of objectBuild(withObject(mass))) {
+      let message = '';
+      try { exportFn(); } catch (err) { message = String(err); }
+      assert(pattern.test(message), `${label}: ${message || '未拒绝'}`);
+    }
+  }
+  assert(objectBuild(withObject(undefined, true)).every(exportFn => exportFn().length > 0),
+    '静态场景物体不要求质量');
+}
+
+console.log('[6] 物理补全逐字段识别 missingFields 且不覆盖可用值');
+{
+  const collider = {
+    id: 'box', shape: 'box' as const, position: [0, 0, 0] as [number, number, number],
+    rotation: [0, 0, 0, 1] as [number, number, number, number],
+    size: [0.1, 0.2, 0.3] as [number, number, number], source: 'estimated' as const,
+  };
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.2, 0.3));
+  const mixed = fixture('normal');
+  mixed.links.link_1.mass = { value: 2, source: 'measured' };
+  mixed.links.link_1.centerOfMass = { value: [0.01, 0.02, 0.03], source: 'measured' };
+  mixed.links.link_1.inertia = { value: { ixx: 0, ixy: 0, ixz: 0, iyy: 0, iyz: 0, izz: 0 }, source: 'default' };
+  mixed.links.link_1.colliders = [collider];
+  mixed.links.link_1.missingFields = ['inertia', 'custom'];
+  const mixedResult = runPhysicsCompletion(mixed, { link_1: mesh });
+  assert(mixedResult.success && mixedResult.physics.links.link_1.mass.value === 2,
+    '质量已实测时补全仍成功且质量不被覆盖');
+  assert(JSON.stringify(mixedResult.physics.links.link_1.centerOfMass.value) === '[0.01,0.02,0.03]',
+    '质心已实测时不被覆盖');
+  assert(mixedResult.physics.links.link_1.inertia.value.ixx > 0
+    && mixedResult.physics.links.link_1.inertia.value.iyy > 0
+    && mixedResult.physics.links.link_1.inertia.value.izz > 0,
+    '仅缺惯量时补出正定张量');
+  assert(mixedResult.physics.links.link_1.missingFields?.join(',') === 'custom',
+    '只清除已补字段，保留无关缺失标记');
+
+  const allMissing = fixture('missing_inertia');
+  allMissing.links.link_1.colliders = [collider];
+  const filled = runPhysicsCompletion(allMissing, { link_1: mesh });
+  assert(filled.success && filled.physics.links.link_1.mass.value > 0
+    && filled.physics.links.link_1.inertia.value.ixx > 0,
+    '质量与惯量都缺失时可同时补齐');
+  assert(filled.physics.links.link_1.missingFields === undefined,
+    '全部动力学字段补齐后移除 missingFields');
+
+  const noGeometry = fixture('normal');
+  noGeometry.links.link_1.inertia = { value: { ixx: 0, ixy: 0, ixz: 0, iyy: 0, iyz: 0, izz: 0 }, source: 'default' };
+  noGeometry.links.link_1.missingFields = ['inertia'];
+  const unresolved = runPhysicsCompletion(noGeometry, {});
+  assert(!unresolved.success && unresolved.physics.links.link_1.missingFields?.includes('inertia') === true,
+    '无几何可推断时保持缺失并返回未改变');
+  assert(unresolved.warnings.some(warning => warning.includes('保持缺失')),
+    '无法补齐时给出可定位警告');
 }
 
 console.log(`\n${passed}/${passed + failed} 通过`);

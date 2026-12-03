@@ -3,12 +3,16 @@
 // 输出与 robomo 内置运动学等价的 MuJoCo 模型：
 //   - 串联臂按 RobotConfig 关节链构建 body 树（几何与 ik-solver-dls FK 一致）
 //   - 关节限位/阻尼/摩擦/力矩上限来自 PhysicsIR（优先校准值）
-//   - 连杆惯量来自 PhysicsIR.links（无数据时由 geom 密度自动计算）
+//   - 连杆惯量来自 PhysicsIR.links；运动体缺失或非法动力学直接拒绝导出
 //   - 场景物体按功能语义决定固定/自由体
 
+import * as THREE from 'three';
 import type { RobotConfig } from '../store';
 import type { PhysicsIR } from './physics-ir';
+import { assertLinkDynamicsUsable, assertSceneObjectMassUsable, inspectLinkDynamics } from './physics-ir';
 import type { SceneObject } from '../scene/scene-manager';
+import type { URDFJoint, URDFLink, URDFRobot } from './urdf-loader';
+import { validateURDFMimics } from './urdf-loader';
 
 const esc = (s: string) => s.replace(/[<>&"']/g, c => (
   { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c] ?? c
@@ -27,14 +31,19 @@ function objectSize(obj: SceneObject): [number, number, number] {
         : [obj.scale[0], obj.scale[1], obj.scale[2]];
 }
 
-interface MJCFExportInput {
+export interface MJCFExportInput {
   robot: RobotConfig;
   physics: PhysicsIR;
   sceneObjects: SceneObject[];
+  urdf?: URDFRobot | null;
   modelName?: string;
 }
 
 export function buildMJCF(input: MJCFExportInput): string {
+  return input.urdf ? buildArticulatedMJCF(input) : buildProceduralMJCF(input);
+}
+
+function buildProceduralMJCF(input: MJCFExportInput): string {
   const { robot, physics, sceneObjects, modelName } = input;
   const name = esc(modelName ?? robot.name ?? 'robomo_model');
   const L = robot.linkLengths;
@@ -58,10 +67,7 @@ export function buildMJCF(input: MJCFExportInput): string {
   // ---- 机械臂 body 链（Y-up → Z-up：世界 y → mj z） ----
   // base 固定于世界原点，覆盖 0..baseHeight；link_1 从 baseHeight 起挂 joint_1（腰转）
   lines.push('    <body name="base" pos="0 0 0">');
-  const baseLp = physics.links['base'];
-  if (baseLp?.mass?.value && (baseLp.mass?.value ?? 0) > 0) {
-    lines.push(`      <inertial pos="0 0 ${f3(baseHeight / 2)}" mass="${f3(baseLp.mass.value)}" diaginertia="0.001 0.001 0.001"/>`);
-  }
+  appendProceduralInertial(lines, physics, 'base', false);
   lines.push(`      <geom name="base_geom" type="cylinder" size="0.1 ${f3(Math.max(baseHeight / 2, 0.01))}" rgba="0.25 0.25 0.35 1"/>`);
   appendLinkBody(lines, robot, physics, 0, baseHeight);
   lines.push('    </body>');
@@ -91,6 +97,25 @@ export function buildMJCF(input: MJCFExportInput): string {
   // 内部：递归构建连杆 body
   // ============================================================
 
+  function appendProceduralInertial(lines: string[], phys: PhysicsIR, linkName: string, required: boolean): boolean {
+    const link = phys.links[linkName];
+    if (!link) {
+      if (required) assertLinkDynamicsUsable(linkName, link);
+      lines.push(`      <!-- ${linkName}: 无 PhysicsIR 动力学记录，按运动学体导出 -->`);
+      return false;
+    }
+    const state = inspectLinkDynamics(link);
+    if (!required && Object.values(state).some(value => value === 'missing')) {
+      lines.push(`      <!-- ${linkName}: 动力学字段缺失，固定体不写 inertial -->`);
+      return false;
+    }
+    assertLinkDynamicsUsable(linkName, link);
+    const inertia = link.inertia.value;
+    const com = link.centerOfMass.value;
+    lines.push(`      <inertial pos="${com.map(f9).join(' ')}" mass="${f9(link.mass.value)}" fullinertia="${f9(inertia.ixx)} ${f9(inertia.iyy)} ${f9(inertia.izz)} ${f9(inertia.ixy)} ${f9(inertia.ixz)} ${f9(inertia.iyz)}"/>`);
+    return true;
+  }
+
   function appendLinkBody(lines: string[], cfg: RobotConfig, phys: PhysicsIR, jointIdx: number, parentOffset: number) {
     const joint = cfg.joints[jointIdx];
     if (!joint) return;
@@ -117,44 +142,34 @@ export function buildMJCF(input: MJCFExportInput): string {
 
     lines.push(`      <body name="${esc(linkName)}" pos="0 0 ${f3(parentOffset)}">`);
     lines.push(`        <joint name="${esc(joint.key)}" type="hinge" axis="${axis}"${rangeAttr}${damping != null ? ` damping="${f3(damping)}"` : ''}${friction != null ? ` frictionloss="${f3(friction)}"` : ''}/>`);
-    appendLinkGeoms(lines, phys, linkName, segLen);
+    appendLinkGeoms(lines, phys, linkName, segLen, true);
 
     if (jointIdx + 1 < cfg.joints.length) {
       appendLinkBody(lines, cfg, phys, jointIdx + 1, segLen);
     } else {
       // 末端执行器
       lines.push(`        <body name="end_effector" pos="0 0 ${f3(segLen)}">`);
-      appendLinkGeoms(lines, phys, 'end_effector', 0.04);
+      appendLinkGeoms(lines, phys, 'end_effector', 0.04, false);
       lines.push('        </body>');
     }
     lines.push('      </body>');
   }
 
-  function appendLinkGeoms(lines: string[], phys: PhysicsIR, linkName: string, segLen: number) {
+  function appendLinkGeoms(lines: string[], phys: PhysicsIR, linkName: string, segLen: number, required: boolean) {
     const lp = phys.links[linkName];
     const colliders = lp?.colliders?.length ? lp.colliders : [];
-    const mass = lp?.mass?.value;
-    const inertia = lp?.inertia?.value;
-    const hasInertia = inertia && (inertia.ixx + inertia.iyy + inertia.izz) > 0;
-
-    if (hasInertia && mass && mass > 0) {
-      const i = inertia!;
-      // MuJoCo fullinertia 顺序: ixx iyy izz ixy ixz iyz
-      lines.push(`        <inertial pos="0 0 0" mass="${f3(mass)}" fullinertia="${f3(i.ixx)} ${f3(i.iyy)} ${f3(i.izz)} ${f3(i.ixy)} ${f3(i.ixz)} ${f3(i.iyz)}"/>`);
-    }
+    appendProceduralInertial(lines, phys, linkName, required);
 
     if (colliders.length === 0) {
       // 兜底几何：沿轴的细长盒
       const size = Math.max(segLen / 2, 0.02);
-      const massAttr = mass && mass > 0 && !hasInertia ? ` mass="${f3(mass)}"` : '';
-      lines.push(`        <geom name="${esc(linkName)}_geom" type="capsule" fromto="0 0 0 0 0 ${f3(size * 2)}" size="0.03"${massAttr}/>`);
+      lines.push(`        <geom name="${esc(linkName)}_geom" type="capsule" fromto="0 0 0 0 0 ${f3(size * 2)}" size="0.03"/>`);
       return;
     }
 
     const c = colliders[0];
     let typeStr = 'box';
     let sizeAttr = '';
-    let geomMass = mass && mass > 0 && !hasInertia ? ` mass="${f3(mass)}"` : '';
 
     switch (c.shape) {
       case 'sphere':
@@ -182,8 +197,208 @@ export function buildMJCF(input: MJCFExportInput): string {
       }
     }
 
-    lines.push(`        <geom name="${esc(c.id)}" type="${typeStr}"${sizeAttr} rgba="0.3 0.35 0.5 1"${geomMass}/>`);
+    lines.push(`        <geom name="${esc(c.id)}" type="${typeStr}"${sizeAttr} rgba="0.3 0.35 0.5 1"/>`);
   }
+}
+
+const f9 = (n: number) => Number(n.toFixed(9)).toString();
+
+function finiteNumber(value: unknown, label: string): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error(`${label} 必须是有限数`);
+  return value;
+}
+
+function finiteVec3(value: [number, number, number] | undefined, label: string): [number, number, number] {
+  const v = value ?? [0, 0, 0];
+  if (v.length !== 3 || !v.every(Number.isFinite)) throw new Error(`${label} 必须是有限三维向量`);
+  return v;
+}
+
+function vec3Attr(value: [number, number, number]): string {
+  return value.map(f9).join(' ');
+}
+
+function quatAttr(rpy: [number, number, number] | undefined): string {
+  const [x, y, z] = finiteVec3(rpy, 'URDF rpy');
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, 'ZYX'));
+  return [q.w, q.x, q.y, q.z].map(f9).join(' ');
+}
+
+function positive(value: number, label: string): number {
+  finiteNumber(value, label);
+  if (value <= 0) throw new Error(`${label} 必须大于 0`);
+  return value;
+}
+
+function inertiaAttr(linkName: string, physics: PhysicsIR, rpy?: [number, number, number]): string {
+  const link = physics.links[linkName];
+  assertLinkDynamicsUsable(linkName, link);
+  const mass = link.mass.value;
+  const inertia = link.inertia.value;
+  const { ixx, ixy, ixz, iyy, iyz, izz } = inertia;
+  const rotation = new THREE.Matrix3().setFromMatrix4(
+    new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...finiteVec3(rpy, `${linkName} 惯性姿态`), 'ZYX')),
+  );
+  const tensor = new THREE.Matrix3().set(ixx, ixy, ixz, ixy, iyy, iyz, ixz, iyz, izz);
+  const bodyTensor = rotation.clone().multiply(tensor).multiply(rotation.clone().transpose());
+  const e = bodyTensor.elements;
+  const bodyInertia = [e[0], e[4], e[8], (e[1] + e[3]) / 2, (e[2] + e[6]) / 2, (e[5] + e[7]) / 2];
+  const com = finiteVec3(link.centerOfMass.value, `${linkName} 质心`);
+  return `pos="${vec3Attr(com)}" mass="${f9(mass)}" fullinertia="${bodyInertia.map(f9).join(' ')}"`;
+}
+
+function appendURDFInertial(lines: string[], indent: string, linkName: string, link: URDFLink, physics: PhysicsIR, required: boolean): void {
+  const rec = physics.links[linkName];
+  if (!rec) {
+    if (required) assertLinkDynamicsUsable(linkName, rec);
+    lines.push(`${indent}<!-- ${linkName}: 无 PhysicsIR 动力学记录，固定体不写 inertial -->`);
+    return;
+  }
+  const state = inspectLinkDynamics(rec);
+  if (!required && Object.values(state).some(value => value === 'missing')) {
+    lines.push(`${indent}<!-- ${linkName}: 动力学字段缺失，固定体不写 inertial -->`);
+    return;
+  }
+  lines.push(`${indent}<inertial ${inertiaAttr(linkName, physics, link.inertial?.origin?.rpy)}/>`);
+}
+
+function appendURDFColliders(lines: string[], indent: string, linkName: string, link: URDFLink, physics: PhysicsIR, required: boolean): void {
+  if (link.collisions.length === 0) {
+    if (required) throw new Error(`${linkName} 是运动连杆但没有碰撞体，无法验证接触`);
+    return;
+  }
+  const friction = physics.links[linkName]?.friction?.value;
+  if (friction !== undefined && (!Number.isFinite(friction) || friction < 0)) throw new Error(`${linkName} 摩擦系数非法`);
+  const frictionAttr = friction === undefined ? '' : ` friction="${f9(friction)}"`;
+  link.collisions.forEach((collision, index) => {
+    const name = `${linkName}_collision_${index}`;
+    const pos = vec3Attr(finiteVec3(collision.origin?.xyz, `${name} 位置`));
+    const quat = quatAttr(collision.origin?.rpy);
+    const geometry = collision.geometry;
+    let shape: string;
+    if (geometry.type === 'box') {
+      const size = finiteVec3(geometry.size, `${name} 尺寸`);
+      if (size.some(v => v <= 0)) throw new Error(`${name} 盒尺寸必须大于 0`);
+      shape = `type="box" size="${size.map(v => f9(v / 2)).join(' ')}"`;
+    } else if (geometry.type === 'sphere') {
+      shape = `type="sphere" size="${f9(positive(geometry.radius, `${name} 半径`))}"`;
+    } else if (geometry.type === 'cylinder') {
+      shape = `type="cylinder" size="${f9(positive(geometry.radius, `${name} 半径`))} ${f9(positive(geometry.length, `${name} 长度`) / 2)}"`;
+    } else {
+      throw new Error(`${name} 使用未支持的 mesh 碰撞体；请先提供可解析的盒/球/圆柱碰撞代理`);
+    }
+    lines.push(`${indent}<geom name="${esc(name)}" ${shape} pos="${pos}" quat="${quat}"${frictionAttr} rgba="0.35 0.45 0.6 1"/>`);
+  });
+}
+
+function buildArticulatedMJCF(input: MJCFExportInput): string {
+  const { robot, physics, sceneObjects, urdf, modelName } = input;
+  if (!urdf) throw new Error('缺少 URDF 机构');
+  validateURDFMimics(urdf);
+  if (!urdf.links.has(urdf.rootLink)) throw new Error(`URDF 根连杆不存在: ${urdf.rootLink}`);
+
+  const children = new Map<string, Array<[string, URDFJoint]>>();
+  const childParent = new Map<string, string>();
+  for (const [name, joint] of urdf.joints) {
+    if (!urdf.links.has(joint.parent) || !urdf.links.has(joint.child)) throw new Error(`关节 ${name} 引用了不存在的连杆`);
+    if (childParent.has(joint.child) || joint.child === urdf.rootLink) throw new Error(`连杆 ${joint.child} 有多个父关节或成为根`);
+    if (!['fixed', 'revolute', 'continuous', 'prismatic'].includes(joint.type)) throw new Error(`关节 ${name} 类型暂不支持: ${joint.type}`);
+    childParent.set(joint.child, name);
+    const list = children.get(joint.parent) ?? [];
+    list.push([name, joint]);
+    children.set(joint.parent, list);
+  }
+  const visited = new Set<string>();
+  const visit = (name: string): void => {
+    if (visited.has(name)) throw new Error(`URDF 机构存在环: ${name}`);
+    visited.add(name);
+    for (const [, joint] of children.get(name) ?? []) visit(joint.child);
+  };
+  visit(urdf.rootLink);
+  if (visited.size !== urdf.links.size) throw new Error('URDF 机构存在从根不可达的连杆');
+
+  const movable: Array<[string, URDFJoint]> = [];
+  for (const [name, joint] of urdf.joints) {
+    if (joint.type === 'fixed') continue;
+    const lower = joint.limit?.lower;
+    const upper = joint.limit?.upper;
+    if (joint.type !== 'continuous' && (lower == null || upper == null || !Number.isFinite(lower) || !Number.isFinite(upper) || lower >= upper)) {
+      throw new Error(`关节 ${name} 缺少有效限位`);
+    }
+    const effort = physics.joints[name]?.torqueLimit?.value;
+    if (!joint.mimic && joint.limit?.effort != null && effort == null) throw new Error(`关节 ${name} 缺少校准后的力矩/力上限`);
+    if (effort !== undefined && (!Number.isFinite(effort) || effort < 0)) throw new Error(`关节 ${name} 力矩/力上限非法`);
+    const damping = physics.joints[name]?.damping?.value;
+    const friction = physics.joints[name]?.friction?.value;
+    if (damping !== undefined && (!Number.isFinite(damping) || damping < 0)) throw new Error(`关节 ${name} 阻尼非法`);
+    if (friction !== undefined && (!Number.isFinite(friction) || friction < 0)) throw new Error(`关节 ${name} 摩擦非法`);
+    movable.push([name, joint]);
+  }
+
+  const gravity = physics.simulator?.gravity ?? [0, -9.81, 0];
+  const timestep = positive(physics.simulator?.timestep ?? 0.002, '仿真步长');
+  const lines = [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<!-- Generated by RoboMo — articulated URDF MJCF export -->',
+    `<mujoco model="${esc(modelName ?? robot.name ?? urdf.name)}">`,
+    '  <compiler angle="radian" autolimits="true"/>',
+    `  <option timestep="${f9(timestep)}" gravity="0 0 ${f9(-Math.abs(gravity[1] || 9.81))}"/>`,
+    '  <worldbody>',
+    '    <geom name="ground" type="plane" size="3 3 0.1" rgba="0.2 0.2 0.25 1"/>',
+    '    <light pos="0 0 3" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>',
+  ];
+
+  const appendBody = (linkName: string, indent: string, parentMoving: boolean, joint?: URDFJoint): void => {
+    const link = urdf.links.get(linkName)!;
+    const moving = parentMoving || (joint !== undefined && joint.type !== 'fixed');
+    if (joint) {
+      const xyz = finiteVec3(joint.origin?.xyz, `关节 ${joint.name} 原点`);
+      const quat = quatAttr(joint.origin?.rpy);
+      if (joint.type === 'fixed') {
+        lines.push(`${indent}<body name="${esc(linkName)}" pos="${vec3Attr(xyz)}" quat="${quat}">`);
+      } else {
+        const axis = finiteVec3(joint.axis ?? [1, 0, 0], `关节 ${joint.name} 轴向`);
+        const length = Math.hypot(...axis);
+        if (!Number.isFinite(length) || length <= 1e-12) throw new Error(`关节 ${joint.name} 轴向为零`);
+        const normalized = axis.map(v => v / length) as [number, number, number];
+        const jp = physics.joints[joint.name];
+        const type = joint.type === 'prismatic' ? 'slide' : 'hinge';
+        const range = joint.type === 'continuous' ? '' : ` limited="true" range="${f9(joint.limit!.lower)} ${f9(joint.limit!.upper)}"`;
+        const damping = jp?.damping?.value;
+        const friction = jp?.friction?.value;
+        lines.push(`${indent}<body name="${esc(linkName)}" pos="${vec3Attr(xyz)}" quat="${quat}">`);
+        lines.push(`${indent}  <joint name="${esc(joint.name)}" type="${type}" axis="${vec3Attr(normalized)}"${range}${damping !== undefined ? ` damping="${f9(damping)}"` : ''}${friction !== undefined ? ` frictionloss="${f9(friction)}"` : ''}/>`);
+      }
+    } else {
+      lines.push(`${indent}<body name="${esc(linkName)}">`);
+    }
+    appendURDFInertial(lines, `${indent}  `, linkName, link, physics, moving);
+    appendURDFColliders(lines, `${indent}  `, linkName, link, physics, joint?.type !== 'fixed' && joint !== undefined);
+    for (const [name, childJoint] of children.get(linkName) ?? []) appendBody(childJoint.child, `${indent}  `, moving, { ...childJoint, name });
+    lines.push(`${indent}</body>`);
+  };
+
+  appendBody(urdf.rootLink, '    ', false);
+  const objectsSection = buildSceneObjectsSection(sceneObjects, physics);
+  if (objectsSection) lines.push(objectsSection);
+  lines.push('  </worldbody>', '');
+  const mimics = movable.filter(([, joint]) => joint.mimic);
+  if (mimics.length) {
+    lines.push('  <equality>');
+    for (const [name, joint] of mimics) {
+      const mimic = joint.mimic!;
+      lines.push(`    <joint joint1="${esc(name)}" joint2="${esc(mimic.joint)}" polycoef="${f9(mimic.offset)} ${f9(mimic.multiplier)} 0 0"/>`);
+    }
+    lines.push('  </equality>', '');
+  }
+  lines.push('  <actuator>');
+  for (const [name, joint] of movable) {
+    if (joint.mimic) continue;
+    const effort = physics.joints[name].torqueLimit?.value ?? 0;
+    lines.push(`    <motor name="${esc(name)}" joint="${esc(name)}" ctrlrange="${f9(-effort)} ${f9(effort)}"/>`);
+  }
+  lines.push('  </actuator>', '', '</mujoco>');
+  return lines.join('\n');
 }
 
 /** 场景物体 → MJCF worldbody 追加段（独立复用，保持主函数简洁） */
@@ -194,6 +409,7 @@ export function buildSceneObjectsSection(sceneObjects: SceneObject[], physics: P
     const rec = physics.objects?.[obj.id];
     const isStatic = rec?.isStatic ?? obj.type === 'plane';
     const mass = rec?.mass?.value;
+    if (!isStatic) assertSceneObjectMassUsable(obj.name || obj.id, mass);
     const [sx, sy, sz] = objectSize(obj);
     // 世界 Y-up → MJ Z-up：pos (x, y, z) → (x, -z, y)
     const pos = `${f3(obj.position[0])} ${f3(-obj.position[2])} ${f3(obj.position[1])}`;

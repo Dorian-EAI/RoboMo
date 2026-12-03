@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoboMotion Agent — 机器人运动程序生产台</title>
+<meta name="description" content="RoboMo — Robotic Motion Movie。面向工程可信机器人影片生产的开源编排层。From Motion to Movie.">
+<title>RoboMo — Robotic Motion Movie | Agent 工作台</title>
 <style>
   :root {
     --bg: #05080f;
@@ -56,6 +57,14 @@
     padding: 22px 28px; max-width: 1500px; margin: 0 auto;
   }
   @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    header { padding: 12px 14px; gap: 10px; }
+    .logo { display: flex; flex-direction: column; font-size: 19px; line-height: 1.15; }
+    .logo span { font-size: 10px; letter-spacing: 0; }
+    .badge { display: none; }
+    .header-right { gap: 8px; }
+    .env-dot { font-size: 11px; }
+  }
 
   .panel {
     background: var(--panel); border: 1px solid var(--border);
@@ -254,7 +263,7 @@
 <body>
 
 <header>
-  <div class="logo">🤖 RoboMotion <span>Agent</span></div>
+  <div class="logo">RoboMo <span>Robotic Motion Movie</span></div>
   <span class="badge">Agent 编排 · Blender 编译 · 运动程序交付</span>
   <div class="header-right">
     <div class="env-dot" id="env-blender"><i></i><span>Blender</span></div>

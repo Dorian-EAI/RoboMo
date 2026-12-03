@@ -1,7 +1,7 @@
-import { useRef, useEffect, useState } from 'react';
+import { useCallback, useRef, useEffect, useState } from 'react';
 import {
   FileText, FolderOpen, Folder, Pencil, Save, Upload,
-  SlidersHorizontal, Sparkles, Brain, Settings, Check
+  SlidersHorizontal, Sparkles, Brain, Settings, Check, Box, ListTodo
 } from 'lucide-react';
 import { Viewport } from './components/Viewport';
 import { LeftPanel } from './components/LeftPanel';
@@ -10,6 +10,8 @@ import { Timeline } from './components/Timeline';
 import { SettingsDialog } from './components/SettingsDialog';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { LatentLab } from './components/LatentLab';
+import { RoomPreview } from './room/RoomPreview';
+import { TaskCenter } from './components/TaskCenter';
 import { useAppStore } from './store';
 
 export default function App() {
@@ -29,6 +31,9 @@ export default function App() {
   const [editingName, setEditingName] = useState(false);
   const [tempName, setTempName] = useState('');
   const [showLatentLab, setShowLatentLab] = useState(false);
+  const [showRoomPreview, setShowRoomPreview] = useState(false);
+  const [showTaskCenter, setShowTaskCenter] = useState(false);
+  const closeTaskCenter = useCallback(() => setShowTaskCenter(false), []);
 
   // 首次加载显示欢迎页
   useEffect(() => {
@@ -81,7 +86,7 @@ export default function App() {
     const file = files.find(candidate => /\.json$/i.test(candidate.name));
     if (file) {
       try {
-        await loadProject(file, files.filter(candidate => /\.stl$/i.test(candidate.name)));
+        await loadProject(file, files.filter(candidate => /\.(stl|glb)$/i.test(candidate.name)));
       } catch (err) {
         alert('加载项目失败：' + (err as Error).message);
       }
@@ -92,6 +97,7 @@ export default function App() {
   // 全局快捷键
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (showRoomPreview || showLatentLab || showTaskCenter) return;
       const state = useAppStore.getState();
 
       // Ctrl/Cmd + Z: 撤销
@@ -108,10 +114,12 @@ export default function App() {
         return;
       }
 
-      // Ctrl/Cmd + E: 导出
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'e' || e.key === 'E')) {
+      // Ctrl/Cmd + E: 打开导出面板
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'e' || e.key === 'E')) {
+        const target = e.target as HTMLElement | null;
+        if (showWelcome || state.isSettingsOpen || target?.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
         e.preventDefault();
-        // 打开导出面板（通过右侧面板展开）
+        window.dispatchEvent(new CustomEvent('robomo:open-export'));
         return;
       }
 
@@ -255,7 +263,7 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [showRoomPreview, showLatentLab, showWelcome, showTaskCenter]);
 
   return (
     <div className="app">
@@ -263,7 +271,7 @@ export default function App() {
       <div className="topbar">
         <div className="topbar__left">
           <div className="brand">
-            <img src="/logo-main.jpg" alt="RoboMo" className="brand__logo" />
+            <img src="/robomo-logo.svg" alt="RoboMo — Robotic Motion Movie" className="brand__logo" />
             <span className="brand__name">RoboMo</span>
             <span className="brand__badge">v1.0 Beta</span>
           </div>
@@ -298,7 +306,7 @@ export default function App() {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".robomo.json,.json,.stl"
+            accept=".robomo.json,.json,.stl,.glb"
             multiple
             style={{ display: 'none' }}
             onChange={handleFileChange}
@@ -319,6 +327,12 @@ export default function App() {
               专业
             </button>
           </div>
+          <button className="icon-btn" title="Antara 房间预览" onClick={() => setShowRoomPreview(true)}>
+            <Box size={16} strokeWidth={1.8} />
+          </button>
+          <button className="icon-btn" title="任务中心" onClick={() => setShowTaskCenter(true)}>
+            <ListTodo size={16} strokeWidth={1.8} />
+          </button>
           <button className="icon-btn" title="AI 实验室" onClick={() => setShowLatentLab(true)}>
             <Brain size={16} strokeWidth={1.8} />
           </button>
@@ -335,6 +349,8 @@ export default function App() {
       <Timeline />
       <SettingsDialog />
       <LatentLab open={showLatentLab} onClose={() => setShowLatentLab(false)} />
+      <RoomPreview open={showRoomPreview} onClose={() => setShowRoomPreview(false)} />
+      <TaskCenter open={showTaskCenter} onClose={closeTaskCenter} />
       {showWelcome && <WelcomeScreen onClose={() => setShowWelcome(false)} />}
     </div>
   );

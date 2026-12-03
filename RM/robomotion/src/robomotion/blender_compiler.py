@@ -195,7 +195,63 @@ def _mesh_path(uri, asset):
 
 
 _GLB_IMPORTS = {}
-_SPEC = {}  # 当前 SceneSpec，GLB 视觉节点的世界坐标换算用
+_GLB_NODE_WORLDS = {}
+
+
+def _glb_node_worlds(path):
+    """从原始 glTF JSON 求节点世界矩阵，绕开导入器对平移与网格的不同处理。"""
+    key = str(path)
+    if key in _GLB_NODE_WORLDS:
+        return _GLB_NODE_WORLDS[key]
+    raw = path.read_bytes()
+    if len(raw) < 20 or raw[:4] != b"glTF":
+        raise ValueError("无效 GLB 文件: " + key)
+    json_length = int.from_bytes(raw[12:16], "little")
+    json_end = 20 + json_length
+    if raw[16:20] != b"JSON" or json_end > len(raw):
+        raise ValueError("GLB 缺少有效 JSON 块: " + key)
+    document = json.loads(raw[20:json_end].decode("utf-8"))
+    nodes = document.get("nodes")
+    if not isinstance(nodes, list):
+        raise ValueError("GLB 缺少 nodes: " + key)
+    parents = {}
+    for index, node in enumerate(nodes):
+        for child in node.get("children", []):
+            parents[child] = index
+    worlds = {}
+
+    def resolve(index):
+        if index in worlds:
+            return worlds[index]
+        node = nodes[index]
+        if "matrix" in node:
+            values = node["matrix"]
+            if len(values) != 16:
+                raise ValueError("GLB 节点 matrix 长度错误: " + str(index))
+            local = Matrix([
+                [values[column * 4 + row] for column in range(4)]
+                for row in range(4)
+            ])
+        else:
+            translation = Vector(node.get("translation", [0.0, 0.0, 0.0]))
+            rotation = Quaternion(node.get("rotation", [1.0, 0.0, 0.0, 0.0]))
+            scale = Vector(node.get("scale", [1.0, 1.0, 1.0]))
+            local = (
+                Matrix.Translation(translation)
+                @ rotation.to_matrix().to_4x4()
+                @ Matrix.Diagonal((*scale, 1.0))
+            )
+        worlds[index] = resolve(parents[index]) @ local if index in parents else local
+        return worlds[index]
+
+    named = {}
+    for index, node in enumerate(nodes):
+        name = node.get("name") or "node_%d" % index
+        if name in named:
+            raise ValueError("GLB 节点名重复: " + name)
+        named[name] = resolve(index)
+    _GLB_NODE_WORLDS[key] = named
+    return named
 
 
 def _glb_mesh_objects(path):
@@ -216,7 +272,7 @@ def _glb_mesh_objects(path):
     return _GLB_IMPORTS[key]
 
 
-def _glb_visual(visual, object_name, asset, parent):
+def _glb_visual(visual, object_name, asset, parent, link_name):
     """按 visual.name 里的 `glb:<节点名>#<序号>` 复制导入网格，放到 SceneSpec 连杆帧。"""
     label = str(_pick(visual, "name", default=""))
     node_name = label[4:].rsplit("#", 1)[0] if label.startswith("glb:") else ""
@@ -230,7 +286,9 @@ def _glb_visual(visual, object_name, asset, parent):
         raise ValueError("GLB 中找不到网格节点 %r（%s）" % (node_name, path))
 
     item = source.copy()
-    item.data = source.data
+    item.data = source.data.copy()
+    # Blender glTF 导入器把 Rx(+90°) 烘焙进网格数据；还原后才能直接使用原始节点矩阵。
+    item.data.transform(Matrix.Rotation(-math.pi / 2, 4, "X"))
     item.animation_data_clear()
     # Object.copy() 只是数据块，不会自动进场景集合；不 link 就永远不渲染。
     bpy.context.scene.collection.objects.link(item)
@@ -239,16 +297,19 @@ def _glb_visual(visual, object_name, asset, parent):
     item.hide_viewport = False
     item.parent = parent
     item.matrix_parent_inverse = Matrix.Identity(4)
-    # glTF 导入器做 Rx(+90)（Y-up→Z-up）；SceneSpec 的 WORLD__SCENE 做 Rz(+90)。
-    # 先把导入网格搬回 ROS/SceneSpec 坐标，再由连杆世界矩阵求相对位姿。
-    to_spec = _world_conversion(_SPEC) @ Matrix.Rotation(math.radians(-90), 4, "X")
-    bpy.context.view_layer.update()
-    item.matrix_basis = parent.matrix_world.inverted() @ to_spec @ source.matrix_world
+    # SceneSpec 的 mesh-rig 保持 glTF 局部轴向，与滑轨和 AABB 代理一致。
+    node_worlds = _glb_node_worlds(path)
+    link_world = node_worlds.get("link__" + link_name)
+    if link_world is None:
+        raise ValueError("GLB 中找不到连杆节点 link__%s（%s）" % (link_name, path))
+    relative = link_world.inverted() @ node_worlds[node_name]
+    scale = _vector(_pick(visual, "mesh_scale"), 3, (1.0, 1.0, 1.0))
+    item.matrix_basis = relative @ Matrix.Diagonal((*scale, 1.0))
     item["robomotion_glb_node"] = node_name
     return item
 
 
-def _create_visual(visual, object_name, asset, parent=None):
+def _create_visual(visual, object_name, asset, parent=None, link_name=None):
     kind = str(_pick(visual, "kind", "geometry_type", "type", default=""))
     if kind == "box":
         size = _vector(_pick(visual, "box_size_m", "size", "dimensions"), 3,
@@ -266,7 +327,7 @@ def _create_visual(visual, object_name, asset, parent=None):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=radius)
         item = bpy.context.object
     elif kind == "mesh" and str(_pick(visual, "name", default="")).startswith("glb:"):
-        return _glb_visual(visual, object_name, asset, parent)
+        return _glb_visual(visual, object_name, asset, parent, link_name)
     elif kind == "mesh":
         path = _mesh_path(_pick(visual, "mesh_uri"), asset)
         if path.suffix.lower() != ".stl":
@@ -294,7 +355,7 @@ def _create_link_visuals(links, link_objects, asset):
         for index, visual in enumerate(_pick(link, "visuals", default=[]) or []):
             visual_name = _pick(visual, "name", default=str(index))
             object_name = "V__" + _safe_name(link_name) + "__" + _safe_name(visual_name)
-            item = _create_visual(visual, object_name, asset, parent)
+            item = _create_visual(visual, object_name, asset, parent, link_name)
             if item is None:
                 continue
             item.parent = parent
@@ -391,18 +452,26 @@ def _display_placement(world_root):
     交换格式的相机是 spec 坐标；rig 与相机同加此放置后，构图与 Web 显示一致。
     """
     bpy.context.view_layer.update()
+    to_spec = world_root.matrix_world.inverted()
     mins = None
     maxs = None
     for obj in bpy.context.scene.objects:
         if not obj.name.startswith("V__"):
             continue
-        for corner in obj.bound_box:
-            world = obj.matrix_world @ Vector(corner)
+        for vertex in obj.data.vertices if obj.type == "MESH" else ():
+            world = to_spec @ obj.matrix_world @ vertex.co
             mins = world if mins is None else Vector(map(min, mins, world))
             maxs = world if maxs is None else Vector(map(max, maxs, world))
+        if obj.type != "MESH":
+            for corner in obj.bound_box:
+                world = to_spec @ obj.matrix_world @ Vector(corner)
+                mins = world if mins is None else Vector(map(min, mins, world))
+                maxs = world if maxs is None else Vector(map(max, maxs, world))
     if mins is None:
         return Vector((0.0, 0.0, 0.0))
-    placement = Vector((-(mins.x + maxs.x) / 2.0, -(mins.y + maxs.y) / 2.0, -mins.z))
+    center = (mins + maxs) / 2.0
+    placement_spec = Vector((-center.x, -center.y, -mins.z))
+    placement = world_root.matrix_world.to_3x3() @ placement_spec
     world_root.location = placement
     return placement
 
@@ -630,8 +699,6 @@ def main():
     spec_path = Path(args.spec).expanduser().resolve()
     with spec_path.open("r", encoding="utf-8") as stream:
         spec = json.load(stream)
-    global _SPEC
-    _SPEC = spec
     canonical = json.dumps(
         spec,
         ensure_ascii=False,

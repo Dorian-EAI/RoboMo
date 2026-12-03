@@ -35,6 +35,15 @@ const robot = {
 console.log('[1] Bug#8 — SDF 限位必须是弧度');
 {
   const physics = createDefaultPhysicsIR();
+  for (let i = 1; i <= robot.joints.length; i++) {
+    physics.links[`link_${i}`] = {
+      id: `link_${i}`, name: `link_${i}`,
+      mass: { value: 1, source: 'measured' },
+      centerOfMass: { value: [0, 0, 0], source: 'measured' },
+      inertia: { value: { ixx: 0.01, ixy: 0, ixz: 0, iyy: 0.01, iyz: 0, izz: 0.01 }, source: 'measured' },
+      colliders: [], material: { value: 'steel', source: 'manual' },
+    };
+  }
   const sdf = buildSDF({ robot, physics, sceneObjects: [], modelName: 'T' });
   const m = sdf.match(/<lower>([-\d.]+)<\/lower>/g) ?? [];
   const allRad = m.every(s => Math.abs(parseFloat(s.match(/([-\d.]+)/)![1])) < Math.PI + 0.01);

@@ -8,6 +8,7 @@ import { RobotTimeline, type CameraState, type Track } from './robot-timeline';
 import type { AgentSceneSpec } from './agent-scenespec';
 import type { PhysicsIR } from './physics-ir';
 import type { URDFJoint, URDFLink, URDFMaterial, URDFRobot } from './urdf-loader';
+import { validateURDFMimics } from './urdf-loader';
 
 type SerializedURDF = Pick<URDFRobot, 'name' | 'rootLink'> & {
   links: Array<[string, URDFLink]>;
@@ -17,6 +18,9 @@ type SerializedURDF = Pick<URDFRobot, 'name' | 'rootLink'> & {
 
 export interface RobomoProject {
   version: string;
+  projectId?: string;
+  projectRevision?: number;
+  gltfAsset?: Omit<import('../store').ProjectModelAsset, 'bytes'> | null;
   urdf?: SerializedURDF;
   agentSceneSpec?: AgentSceneSpec;
   physicsIR?: PhysicsIR;
@@ -75,10 +79,13 @@ export function serializeProject(
   exportSettings: any,
   uiMode: 'simple' | 'pro',
   currentTime: number,
-  extras?: { urdf: URDFRobot | null; agentSceneSpec: AgentSceneSpec | null; physicsIR: PhysicsIR; cameraState: CameraState },
+  extras?: { urdf: URDFRobot | null; agentSceneSpec: AgentSceneSpec | null; physicsIR: PhysicsIR; cameraState: CameraState; projectId?: string; projectRevision?: number; gltfAsset?: Omit<import('../store').ProjectModelAsset, 'bytes'> | null },
 ): RobomoProject {
   const urdf = extras?.urdf;
   return {
+    projectId: extras?.projectId,
+    projectRevision: extras?.projectRevision,
+    gltfAsset: extras?.gltfAsset,
     urdf: urdf ? {
       name: urdf.name,
       rootLink: urdf.rootLink,
@@ -141,18 +148,33 @@ export function deserializeProject(data: RobomoProject): {
     ...track, targetId: track.targetId ?? track.targetJoint ?? track.name,
   }));
 
+  const urdf = data.urdf ? {
+    ...data.urdf,
+    links: new Map(data.urdf.links),
+    joints: new Map(data.urdf.joints),
+    materials: new Map(data.urdf.materials),
+  } : null;
+  let robot = data.robot.config;
+  let jointState = data.robot.jointState;
+  if (urdf) {
+    validateURDFMimics(urdf);
+    robot = {
+      ...robot,
+      joints: robot.joints.filter(joint => !urdf.joints.get(joint.key)?.mimic),
+    };
+    jointState = Object.fromEntries(Object.entries(jointState)
+      .filter(([name]) => !urdf.joints.get(name)?.mimic));
+    timeline.tracks = timeline.tracks.filter(track =>
+      track.type !== 'joint' || !urdf.joints.get(track.targetId)?.mimic);
+  }
+
   return {
-    robot: data.robot.config,
+    robot,
     agentSceneSpec: data.agentSceneSpec ?? null,
     physicsIR: data.physicsIR,
     cameraState: data.cameraState,
-    urdf: data.urdf ? {
-      ...data.urdf,
-      links: new Map(data.urdf.links),
-      joints: new Map(data.urdf.joints),
-      materials: new Map(data.urdf.materials),
-    } : null,
-    jointState: data.robot.jointState,
+    urdf,
+    jointState,
     timeline,
     sceneObjects: data.scene.objects,
     environmentPreset: data.scene.environmentPreset,

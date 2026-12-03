@@ -4,7 +4,11 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { useAppStore } from '../store';
 import { buildRobotArm, applyJointAngles, type RobotRig3D } from '../robot/robot-model';
-import { buildURDFRobot, computeURDFPlacement, loadURDFMeshGeometries, setURDFJointAngle, type URDFRig } from '../robot/urdf-loader';
+import {
+  buildURDFRobot, computeURDFPlacement, disposeURDFVisualResources,
+  loadURDFVisualResources, setURDFJointAngle,
+  type URDFRig, type URDFVisualResources,
+} from '../robot/urdf-loader';
 import { initPhysics, stepPhysics, createGround, createPickableObject, disposePhysics, getPhysicsWorld } from '../robot/physics-engine';
 import { getCachedGLTF, getCachedArticulated, setArticulatedJointValues, type GLTFModelInfo } from '../robot/gltf-loader';
 import { getPresetById, applyEnvironmentPreset, environmentPresets } from '../robot/environment-presets';
@@ -14,6 +18,7 @@ import { buildColliderVisualization, createColliderMesh } from '../robot/collide
 import { computeGraspQuality, type GraspQualityResult } from '../robot/grasp-quality';
 import { computeInverseDynamics } from '../robot/dynamics';
 import { PHYSICS_LEVELS } from '../robot/physics-ir';
+import { applyExportSceneSnapshotFrame, captureExportSceneSnapshot, type ExportSceneSnapshot } from '../robot/export-scene-snapshot';
 
 // ===== 工具函数 =====
 
@@ -115,6 +120,7 @@ export function Viewport({ canvasRef }: ViewportProps) {
   const physicsInitRef = useRef(false);
   const gltfModelRef = useRef<THREE.Group | null>(null);
   const gltfInfoRef = useRef<GLTFModelInfo | null>(null);
+  const urdfResourcesRef = useRef<URDFVisualResources | null>(null);
   const setGLTFModel = useAppStore(s => s.setGLTFModel);
   const environmentPreset = useAppStore(s => s.environmentPreset);
   const setEnvironmentPreset = useAppStore(s => s.setEnvironmentPreset);
@@ -411,15 +417,16 @@ export function Viewport({ canvasRef }: ViewportProps) {
       raycasterRef.current.setFromCamera(mouse, cameraRef.current);
       const intersectPoint = new THREE.Vector3();
       if (raycasterRef.current.ray.intersectPlane(groundPlaneRef.current, intersectPoint)) {
-        // 限制在工作空间范围内
-        const maxDist = 1.5;
-        const dist = Math.sqrt(intersectPoint.x ** 2 + intersectPoint.z ** 2);
-        if (dist > maxDist) {
-          const scale = maxDist / dist;
-          intersectPoint.x *= scale;
-          intersectPoint.z *= scale;
+        if (useAppStore.getState().robotMode === 'procedural') {
+          const maxDist = 1.5;
+          const dist = Math.sqrt(intersectPoint.x ** 2 + intersectPoint.z ** 2);
+          if (dist > maxDist) {
+            const scale = maxDist / dist;
+            intersectPoint.x *= scale;
+            intersectPoint.z *= scale;
+          }
+          intersectPoint.y = Math.max(0, Math.min(1.5, intersectPoint.y));
         }
-        intersectPoint.y = Math.max(0, Math.min(1.5, intersectPoint.y));
         solveIK([intersectPoint.x, intersectPoint.y, intersectPoint.z]);
       }
     };
@@ -448,12 +455,15 @@ export function Viewport({ canvasRef }: ViewportProps) {
       // 播放控制（必须读 s 里的最新值：这个 animate 挂在空依赖 effect 上，
       // 直接用外层 isPlaying/playSpeed/loopPlay 会永远拿到首帧的 false/1/false）
       if (s.isPlaying) {
+        const previewRange = s.exportState.previewRange;
+        const rangeStart = previewRange?.start ?? 0;
+        const rangeEnd = previewRange?.end ?? s.timeline.duration;
         const newTime = s.currentTime + dt * s.playSpeed;
-        if (newTime >= s.timeline.duration) {
+        if (newTime >= rangeEnd) {
           if (s.loopPlay) {
-            setTime(0);
+            setTime(rangeStart);
           } else {
-            setTime(s.timeline.duration);
+            setTime(rangeEnd);
             useAppStore.setState({ isPlaying: false });
           }
         } else {
@@ -680,11 +690,14 @@ export function Viewport({ canvasRef }: ViewportProps) {
               el.style.transform = `translate(${x}px, ${y}px)`;
 
               // 更新关节角度数值
-              const angle = jointState[key]?.toFixed(1) || '0.0';
+              const joint = robot.joints.find(item => item.key === key);
+              const prismatic = joint?.type === 'prismatic';
+              const value = jointState[key] ?? 0;
+              const display = prismatic ? value.toFixed(3) : value.toFixed(1);
               const nameEl = el.querySelector('.joint-data-name');
               const valEl = el.querySelector('.joint-data-value');
               if (nameEl) nameEl.textContent = key.replace('joint_', 'J');
-              if (valEl) valEl.textContent = `${angle}°`;
+              if (valEl) valEl.textContent = `${display}${prismatic ? 'm' : '°'}`;
             } else {
               el.style.display = 'none';
             }
@@ -957,9 +970,9 @@ export function Viewport({ canvasRef }: ViewportProps) {
     while (group.children.length > 0) group.remove(group.children[0]);
 
     /** 用解析好的模型构建机器人并居中、抬到地面 */
-    const buildURDFIntoGroup = (meshCache?: Awaited<ReturnType<typeof loadURDFMeshGeometries>>) => {
+    const buildURDFIntoGroup = (resources: URDFVisualResources) => {
       if (!urdfRobot) return;
-      const urdfRig = buildURDFRobot(urdfRobot, meshCache);
+      const urdfRig = buildURDFRobot(urdfRobot, resources.meshCache, resources.glbSources);
       // 居中并抬到地面；放置偏移发布到 store：交换格式相机是 spec 坐标，显示与导出都按它换算
       const placement = computeURDFPlacement(urdfRig);
       urdfRig.root.position.set(...placement);
@@ -968,6 +981,7 @@ export function Viewport({ canvasRef }: ViewportProps) {
       group.add(urdfRig.root);
       urdfRigRef.current = urdfRig;
       rigRef.current = null;
+      urdfResourcesRef.current = resources;
       // 调整相机距离
       if (cameraRef.current && controlsRef.current && !useAppStore.getState().timeline.getCameraStateAtTime(0)) {
         const size = new THREE.Vector3();
@@ -981,11 +995,15 @@ export function Viewport({ canvasRef }: ViewportProps) {
     };
 
     if (robotMode === 'urdf' && urdfRobot) {
-      // 网格是异步资源：先加载 STL，再构建整机
-      loadURDFMeshGeometries(urdfRobot).then(cache => {
-        if (cancelled || !robotGroupRef.current) return;
+      loadURDFVisualResources(urdfRobot).then(resources => {
+        if (cancelled || !robotGroupRef.current) {
+          disposeURDFVisualResources(resources);
+          return;
+        }
         while (group.children.length > 0) group.remove(group.children[0]);
-        buildURDFIntoGroup(cache);
+        buildURDFIntoGroup(resources);
+      }).catch(error => {
+        if (!cancelled) console.error('URDF 视觉资源加载失败：', error);
       });
     } else {
       const rig = buildRobotArm(robot);
@@ -993,9 +1011,16 @@ export function Viewport({ canvasRef }: ViewportProps) {
       group.add(rig.root);
       rigRef.current = rig;
       urdfRigRef.current = null;
+      urdfResourcesRef.current = null;
     }
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      if (urdfResourcesRef.current) {
+        disposeURDFVisualResources(urdfResourcesRef.current);
+        urdfResourcesRef.current = null;
+      }
+    };
   }, [robotMode, urdfRobot, robot]);
 
   // 更新关节标签数据
@@ -1020,8 +1045,9 @@ export function Viewport({ canvasRef }: ViewportProps) {
     if (rigRef.current) {
       applyJointAngles(rigRef.current, jointState as any);
     } else if (urdfRigRef.current) {
-      for (const [name] of urdfRigRef.current.joints) {
-        setURDFJointAngle(urdfRigRef.current, name, (jointState[name] ?? 0) * Math.PI / 180);
+      for (const [name, entry] of urdfRigRef.current.joints) {
+        setURDFJointAngle(urdfRigRef.current, name,
+          entry.joint.type === 'prismatic' ? (jointState[name] ?? 0) : (jointState[name] ?? 0) * Math.PI / 180);
       }
     }
     applyArticulatedFromJointState(jointState);
@@ -1401,73 +1427,50 @@ export function Viewport({ canvasRef }: ViewportProps) {
     camKfGroup.visible = kfs.length > 0;
   }, [tl, showCameraPath]);
 
-  // 导出渲染帧函数
+  // 导出使用独立场景快照，不读取或改写工作台实时状态。
   useEffect(() => {
-    (window as any).__renderFrame = (js: Record<string, number>, cam: CameraState, w: number, h: number, time = 0): string => {
-      if (!rendererRef.current || !sceneRef.current || !cameraRef.current) return '';
-      const scene = sceneRef.current;
-      const camera = cameraRef.current;
+    const globals = window as any;
+    globals.__captureExportScene = (timeline = useAppStore.getState().timeline): ExportSceneSnapshot => {
+      if (!sceneRef.current || !cameraRef.current) throw new Error('导出场景尚未就绪');
+      const cached = getCachedArticulated();
+      return captureExportSceneSnapshot({
+        scene: sceneRef.current,
+        camera: cameraRef.current,
+        robotRoot: robotGroupRef.current,
+        proceduralRig: rigRef.current,
+        urdfRig: urdfRigRef.current,
+        articulated: cached ? { root: cached.root, rig: cached.rig } : null,
+        timeline,
+      });
+    };
+    globals.__renderExportFrame = (
+      snapshot: ExportSceneSnapshot,
+      js: Record<string, number>,
+      cam: CameraState,
+      w: number,
+      h: number,
+      time = 0,
+    ): string => {
       const renderer = rendererRef.current;
-
-      // 保存当前状态
-      const prevSize = new THREE.Vector2();
-      renderer.getSize(prevSize);
-      const prevPos = camera.position.clone();
-      const prevTarget = controlsRef.current?.target.clone() || new THREE.Vector3();
-      const prevFov = camera.fov;
+      if (!renderer) return '';
+      const prevSize = renderer.getSize(new THREE.Vector2());
       const prevPixelRatio = renderer.getPixelRatio();
-      const prevRotation = camera.quaternion.clone();
-      const prevUp = camera.up.clone();
-      const prevRootPos = robotGroupRef.current?.position.clone();
-      const prevRootYaw = robotGroupRef.current?.rotation.y ?? 0;
-
-      // 整机根运动
-      if (robotGroupRef.current) {
-        const rootMotion = sampleRootMotion(useAppStore.getState().timeline, time);
-        robotGroupRef.current.position.set(rootMotion?.x ?? 0, rootMotion?.y ?? 0, rootMotion?.z ?? 0);
-        robotGroupRef.current.rotation.y = rootMotion?.yaw ?? 0;
+      try {
+        applyExportSceneSnapshotFrame(snapshot, js, cam, time);
+        snapshot.camera.aspect = w / h;
+        snapshot.camera.updateProjectionMatrix();
+        renderer.setPixelRatio(1);
+        renderer.setSize(w, h, false);
+        renderer.render(snapshot.scene, snapshot.camera);
+        return renderer.domElement.toDataURL('image/png');
+      } finally {
+        renderer.setPixelRatio(prevPixelRatio);
+        renderer.setSize(prevSize.x, prevSize.y, false);
       }
-
-      // 设置导出分辨率
-      renderer.setPixelRatio(1);
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.position.set(cam.position[0], cam.position[1], cam.position[2]);
-      if (controlsRef.current) controlsRef.current.target.set(cam.target[0], cam.target[1], cam.target[2]);
-      camera.up.set(...(cam.up ?? [0, 1, 0]));
-      camera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
-      camera.fov = cam.fov ?? 45;
-      camera.updateProjectionMatrix();
-
-      // 应用关节角度
-      if (rigRef.current) {
-        applyJointAngles(rigRef.current, js as any);
-      } else if (urdfRigRef.current) {
-        for (const [name] of urdfRigRef.current.joints) {
-          setURDFJointAngle(urdfRigRef.current, name, (js[name] ?? 0) * Math.PI / 180);
-        }
-      }
-      applyArticulatedFromJointState(js);
-
-      renderer.render(scene, camera);
-      const dataUrl = renderer.domElement.toDataURL('image/png');
-
-      // 恢复
-      renderer.setPixelRatio(prevPixelRatio);
-      renderer.setSize(prevSize.x, prevSize.y, false);
-      camera.position.copy(prevPos);
-      camera.quaternion.copy(prevRotation);
-      camera.up.copy(prevUp);
-      if (controlsRef.current) controlsRef.current.target.copy(prevTarget);
-      camera.fov = prevFov;
-      camera.aspect = prevSize.x / prevSize.y;
-      camera.updateProjectionMatrix();
-      if (robotGroupRef.current && prevRootPos) {
-        robotGroupRef.current.position.copy(prevRootPos);
-        robotGroupRef.current.rotation.y = prevRootYaw;
-      }
-
-      return dataUrl;
+    };
+    return () => {
+      delete globals.__captureExportScene;
+      delete globals.__renderExportFrame;
     };
   }, []);
 

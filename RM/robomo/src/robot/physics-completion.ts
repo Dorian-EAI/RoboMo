@@ -16,6 +16,8 @@ import {
   MATERIAL_LIBRARY,
   getMaterial,
   evaluatePhysicsLevel,
+  inspectLinkDynamics,
+  type LinkDynamicsField,
   type PhysicsLevel,
   type PropertySource,
 } from './physics-ir';
@@ -353,6 +355,7 @@ export function runPhysicsCompletion(
   const steps: FullCompletionResult['steps'] = [];
   const warnings: string[] = [];
   const previousLevel = currentPhysics.level;
+  let changed = false;
 
   // 复制当前状态（深拷贝）
   const physics: PhysicsIR = JSON.parse(JSON.stringify(currentPhysics));
@@ -375,6 +378,8 @@ export function runPhysicsCompletion(
           physics.links[linkName] = createEmptyLinkPhysics(linkName);
         }
         physics.links[linkName].colliders = result.colliders;
+        physics.links[linkName].missingFields = physics.links[linkName].missingFields?.filter(field => field !== 'colliders');
+        changed = true;
       }
 
       steps.push({ name: '碰撞几何补全', status: 'done', detail: `${Object.keys(linkGeometries).length} 个连杆` });
@@ -386,13 +391,17 @@ export function runPhysicsCompletion(
     steps.push({ name: '碰撞几何补全', status: 'skipped', detail: '已有碰撞体' });
   }
 
-  // Step 2: 动力学属性推断
-  const needsDynamics = Object.values(physics.links).every(
-    l => l.mass?.source === 'default' || l.mass?.value === 0
-  );
-  if (needsDynamics) {
+  // Step 2: 动力学属性推断（逐 link、逐字段补齐，不覆盖已有可用值）
+  const dynamicsFields: LinkDynamicsField[] = ['mass', 'centerOfMass', 'inertia'];
+  const completionTargets = Object.entries(physics.links)
+    .map(([linkName, link]) => ({
+      linkName,
+      link,
+      fields: dynamicsFields.filter(field => inspectLinkDynamics(link)[field] !== 'usable'),
+    }))
+    .filter(target => target.fields.length > 0);
+  if (completionTargets.length > 0) {
     try {
-      // 收集每个 link 的碰撞体和 bbox
       const linkGeometries: Record<string, { colliders: ColliderDef[]; bbox: THREE.Box3 }> = {};
       for (const [linkName, link] of Object.entries(physics.links)) {
         const mesh = linkMeshes[linkName];
@@ -401,36 +410,71 @@ export function runPhysicsCompletion(
       }
 
       const dynResult = completeDynamics(linkGeometries, options.materialId ?? 'aluminum');
+      let filledFields = 0;
+      const unresolved: string[] = [];
 
-      // 合并结果
-      for (const [linkName, linkPhys] of Object.entries(dynResult.links)) {
-        if (!physics.links[linkName]) {
-          physics.links[linkName] = createEmptyLinkPhysics(linkName);
+      for (const { linkName, link, fields } of completionTargets) {
+        const generated = dynResult.links[linkName];
+        if (!generated) {
+          unresolved.push(`${linkName}: ${fields.join('/')}`);
+          continue;
         }
-        physics.links[linkName].mass = linkPhys.mass;
-        physics.links[linkName].centerOfMass = linkPhys.centerOfMass;
-        physics.links[linkName].inertia = linkPhys.inertia;
-        physics.links[linkName].material = linkPhys.material;
-        physics.links[linkName].friction = linkPhys.friction;
-        physics.links[linkName].restitution = linkPhys.restitution;
+        const missing = new Set(link.missingFields ?? []);
+        const generatedState = inspectLinkDynamics(generated);
+        if (link.material?.source === 'default') link.material = generated.material;
+        if (!link.friction || link.friction.source === 'default') link.friction = generated.friction;
+        if (!link.restitution || link.restitution.source === 'default') link.restitution = generated.restitution;
+        let effectiveMass = inspectLinkDynamics(link).mass === 'usable' ? link.mass.value : 0;
+
+        if (fields.includes('mass') && generatedState.mass === 'usable') {
+          link.mass = generated.mass;
+          effectiveMass = generated.mass.value;
+          missing.delete('mass');
+          filledFields++;
+        }
+        if (fields.includes('centerOfMass') && generatedState.centerOfMass === 'usable') {
+          link.centerOfMass = generated.centerOfMass;
+          missing.delete('centerOfMass');
+          filledFields++;
+        }
+        if (fields.includes('inertia') && generatedState.inertia === 'usable') {
+          const inertia = { ...generated.inertia.value };
+          if (effectiveMass > 0 && generated.mass.value > 0) {
+            const scale = effectiveMass / generated.mass.value;
+            inertia.ixx *= scale; inertia.ixy *= scale; inertia.ixz *= scale;
+            inertia.iyy *= scale; inertia.iyz *= scale; inertia.izz *= scale;
+          }
+          link.inertia = { ...generated.inertia, value: inertia };
+          missing.delete('inertia');
+          filledFields++;
+        }
+
+        link.missingFields = missing.size > 0 ? Array.from(missing) : undefined;
+        const remaining = dynamicsFields.filter(field => inspectLinkDynamics(link)[field] !== 'usable');
+        if (remaining.length > 0) unresolved.push(`${linkName}: ${remaining.join('/')}`);
       }
 
-      // 整机质量
+      const totalMass = Object.values(physics.links).reduce(
+        (sum, link) => sum + (inspectLinkDynamics(link).mass === 'usable' ? link.mass.value : 0),
+        0,
+      );
       if (!physics.robot) physics.robot = {};
-      physics.robot.totalMass = {
-        value: dynResult.totalMass,
-        source: 'estimated',
-        confidence: 0.65,
-      };
+      physics.robot.totalMass = { value: totalMass, source: 'estimated', confidence: 0.65 };
 
       warnings.push(...dynResult.warnings);
-      steps.push({ name: '动力学属性推断', status: 'done', detail: `总质量 ${dynResult.totalMass.toFixed(3)} kg` });
+      if (filledFields > 0) {
+        changed = true;
+        steps.push({ name: '动力学属性推断', status: 'done', detail: `补齐 ${filledFields} 个字段，总质量 ${totalMass.toFixed(3)} kg` });
+      } else {
+        steps.push({ name: '动力学属性推断', status: 'skipped', detail: '没有可推断的动力学字段' });
+      }
+      if (unresolved.length > 0) warnings.push(`以下字段缺少几何或有效估计，保持缺失：${unresolved.join('；')}`);
     } catch (err) {
       steps.push({ name: '动力学属性推断', status: 'error', detail: String(err) });
       warnings.push('动力学推断失败：' + String(err));
     }
   } else {
-    steps.push({ name: '动力学属性推断', status: 'skipped', detail: '已有动力学数据' });
+    steps.push({ name: '动力学属性推断', status: 'skipped', detail: '已有可用动力学数据' });
   }
 
   // Step 3: 关节力矩限制估计（从连杆质量和尺寸粗略估计）
@@ -459,6 +503,7 @@ export function runPhysicsCompletion(
           value: 180, // 默认 180°/s
           source: 'default',
         };
+        changed = true;
       }
 
       steps.push({ name: '关节力矩限制估计', status: 'done', detail: `${jointNames.length} 个关节（低置信度）` });
@@ -480,7 +525,7 @@ export function runPhysicsCompletion(
   };
 
   return {
-    success: physics.level > previousLevel,
+    success: changed,
     physics,
     previousLevel,
     newLevel: physics.level,

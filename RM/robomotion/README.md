@@ -1,5 +1,9 @@
-# RoboMo 机器人 AI 动画工作台
+# RoboMo — Robotic Motion Movie
 
+> **From Motion to Movie.**
+>
+> 面向工程可信机器人影片生产的开源编排层。
+>
 > 从机器人模型 → 姿势编辑 → 动画生成 → AI 渲染出片 的完整技术栈。
 
 ## 项目概览

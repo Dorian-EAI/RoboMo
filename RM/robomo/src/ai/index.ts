@@ -55,6 +55,10 @@ export interface RoboMoAI {
   model: {
     /** 文字生成 3D 模型（Meshy，无 Key 自动降级为程序化模拟） */
     textTo3D: (options: TextTo3DOptions) => AIJob<TextTo3DResult>;
+    /** 按持久任务 ID 恢复同一 Meshy operation，不重复创建 */
+    resumeTextTo3D: (taskId: string, options: TextTo3DOptions) => Promise<AIJob<TextTo3DResult>>;
+    /** 人工确认 provider operation 后解除 create-unknown */
+    recoverTextTo3DOperation: (taskId: string, operationId: string) => Promise<void>;
   };
   embedding: {
     /** 图像 → 特征向量（DINOv2/CLIP） */

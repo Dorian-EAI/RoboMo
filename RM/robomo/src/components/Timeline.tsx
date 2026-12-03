@@ -527,8 +527,7 @@ function TrackRow({
 function KeyframeEditor() {
   const timeline = useAppStore((s) => s.timeline);
   const selected = useAppStore((s) => s.selectedKeyframe);
-  const jointState = useAppStore((s) => s.jointState);
-  const setJointValue = useAppStore((s) => s.setJointValue);
+  const updateSelectedKeyframeValue = useAppStore((s) => s.updateSelectedKeyframeValue);
   const robot = useAppStore((s) => s.robot);
 
   if (!selected) return null;
@@ -541,6 +540,11 @@ function KeyframeEditor() {
 
   const isJointTrack = track.type === 'joint';
   const isCameraTrack = track.type === 'camera';
+  const selectedJoint = isJointTrack
+    ? robot.joints.find(joint => joint.key === track.targetId)
+    : undefined;
+  const selectedValue = typeof kf.value === 'number' ? kf.value : 0;
+  const prismatic = selectedJoint?.type === 'prismatic';
 
   return (
     <div className="kf-editor glass-panel">
@@ -554,24 +558,21 @@ function KeyframeEditor() {
       <div className="kf-editor-body glass-inset">
         {isJointTrack && (
           <div className="kf-editor-section">
-            <div className="kf-editor-section-title">关节角度</div>
+            <div className="kf-editor-section-title">关节位置</div>
             <div className="kf-joint-grid">
-              {robot.joints.map((j) => {
-                const val = jointState[j.key] ?? 0;
-                return (
-                  <div key={j.key} className="kf-joint-item">
-                    <span className="kf-joint-name">{j.name.slice(0, 4)}</span>
-                    <input
-                      type="number"
-                      className="input-num"
-                      value={Math.round(val * 10) / 10}
-                      onChange={(e) => setJointValue(j.key, parseFloat(e.target.value) || 0)}
-                      style={{ flex: 1, minWidth: 0 }}
-                    />
-                    <span className="kf-joint-unit">°</span>
-                  </div>
-                );
-              })}
+              <div className="kf-joint-item">
+                <span className="kf-joint-name">{selectedJoint?.name ?? track.targetId}</span>
+                <input
+                  type="number"
+                  className="input-num"
+                  aria-label="选中关键帧关节值"
+                  step={prismatic ? 0.001 : 0.1}
+                  value={prismatic ? Math.round(selectedValue * 1000) / 1000 : Math.round(selectedValue * 10) / 10}
+                  onChange={(e) => updateSelectedKeyframeValue(parseFloat(e.target.value))}
+                  style={{ flex: 1, minWidth: 0 }}
+                />
+                <span className="kf-joint-unit">{prismatic ? 'm' : '°'}</span>
+              </div>
             </div>
           </div>
         )}

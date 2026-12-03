@@ -18,14 +18,31 @@ import type {
   SimJointDef,
   SimCollisionEvent,
 } from './simulator-adapter';
+import {
+  MuJoCoTraceRecorder,
+  type MuJoCoTrace,
+  type MuJoCoTraceContact,
+  type MuJoCoTraceFailureFrame,
+  type MuJoCoTraceJoint,
+  type MuJoCoTraceJointType,
+  type MuJoCoTraceMetadata,
+  type MuJoCoTraceNumber,
+} from './mujoco-trace';
 
 /** mjtObj.mjOBJ_JOINT（MuJoCo 枚举值） */
 const MJ_OBJ_JOINT = 3;
+/** mjtObj.mjOBJ_BODY（MuJoCo 枚举值） */
+const MJ_OBJ_BODY = 1;
+/** mjtObj.mjOBJ_GEOM（MuJoCo 枚举值） */
+const MJ_OBJ_GEOM = 5;
 /** mjtJoint：free=0, ball=1, slide=2, hinge=3 */
 const MJ_JNT_HINGE = 3;
 const MJ_JNT_SLIDE = 2;
 /** mjtTrn：joint=0 */
 const MJ_TRN_JOINT = 0;
+/** mjtEq：joint equality type=2；eq_objtype 的 joint 枚举值为 0（不是 mjOBJ_JOINT） */
+const MJ_EQ_JOINT = 2;
+const MJ_EQ_OBJ_JOINT = 0;
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
@@ -54,6 +71,8 @@ export class MuJoCoSimulator implements ISimulator {
   private _actuatorOfJoint = new Map<string, number>();
   /** joint name → 自适应 PD 增益（按关节对角惯量标定，保证数值稳定） */
   private _gains = new Map<string, { kp: number; kd: number }>();
+  /** joint equality 的从动关节；由约束求解器派生，不再施加独立 PD 控制 */
+  private _coupledJointNames = new Set<string>();
   /** MJ body name → free joint qposadr（场景动态物体，qpos 布局 [x y z qw qx qy qz]） */
   private _freeBodyIndex = new Map<string, { qposadr: number; dofadr: number; bodyId: number }>();
   /** 当前抓取的物体（PD 弹簧吸附到末端执行器） */
@@ -68,6 +87,8 @@ export class MuJoCoSimulator implements ISimulator {
   private _bodyDefs = new Map<string, SimBodyDef>();
   private _gravity = new THREE.Vector3(0, -9.81, 0);
   private _collisionEvents: SimCollisionEvent[] = [];
+  private _trace: MuJoCoTraceRecorder | null = null;
+  private _traceStepIndex = 0;
 
   async init(): Promise<void> {
     if (this._initialized) return;
@@ -98,6 +119,8 @@ export class MuJoCoSimulator implements ISimulator {
   }
 
   dispose(): void {
+    this._trace = null;
+    this._traceStepIndex = 0;
     try {
       if (!this._degraded && this._data && typeof this._data.delete === 'function') this._data.delete();
       if (!this._degraded && this._model && typeof this._model.delete === 'function') this._model.delete();
@@ -107,9 +130,12 @@ export class MuJoCoSimulator implements ISimulator {
     this._bodyDefs.clear();
     this._jointIndex.clear();
     this._actuatorOfJoint.clear();
+    this._gains.clear();
+    this._coupledJointNames.clear();
     this._freeBodyIndex.clear();
     this._grasped = null;
     this._eeBodyId = -1;
+    this._collisionEvents = [];
     this._mj = null;
     this._model = null;
     this._data = null;
@@ -125,15 +151,71 @@ export class MuJoCoSimulator implements ISimulator {
     return this._initialized && !this._degraded && !!this._data;
   }
 
+  startTrace(metadata: MuJoCoTraceMetadata): void {
+    if (!this.isRealPhysics() || !this._model?.opt) throw new Error('真实 MuJoCo 模型加载后才能记录轨迹');
+    if (this._trace) throw new Error('已有轨迹正在记录');
+    this._trace = new MuJoCoTraceRecorder(this._model.opt.timestep, metadata);
+    this._traceStepIndex = 0;
+  }
+
+  stopTrace(): MuJoCoTrace | null {
+    if (!this._trace) return null;
+    const trace = this._trace.finish();
+    this._trace = null;
+    return trace;
+  }
+
+  isTracing(): boolean {
+    return this._trace !== null;
+  }
+
+  private _traceSimulationTime(): number {
+    return typeof this._data?.time === 'number' ? this._data.time : this._simTime;
+  }
+
+  private _traceDetails(details?: Record<string, string | number | boolean | null>):
+    Record<string, string | number | boolean | null> | undefined {
+    if (!details) return undefined;
+    return Object.fromEntries(Object.entries(details).map(([key, value]) =>
+      [key, typeof value === 'number' ? this._traceNumber(value) : value]));
+  }
+
+  captureFailureFrame(reason: string, details?: Record<string, string | number | boolean | null>): boolean {
+    if (!this._trace || !this._model?.opt) return false;
+    const snapshot = this._traceFailureSnapshot();
+    this._trace.captureFailure(
+      { reason, ...(details ? { details: this._traceDetails(details) } : {}), ...snapshot },
+      this._traceStepIndex,
+      this._traceStepIndex * this._model.opt.timestep,
+      this._traceSimulationTime(),
+    );
+    return true;
+  }
+
+  failTrace(reason: string, details?: Record<string, string | number | boolean | null>): boolean {
+    if (!this._trace || !this._model?.opt) return false;
+    const snapshot = this._traceFailureSnapshot();
+    this._trace.fail(
+      reason,
+      { ...(details ? { details: this._traceDetails(details) } : {}), ...snapshot },
+      this._traceStepIndex,
+      this._traceStepIndex * this._model.opt.timestep,
+      this._traceSimulationTime(),
+    );
+    return true;
+  }
+
   /**
    * 从 MJCF XML 字符串加载模型（mj_compile / from_xml_string）
    * MuJoCo 相比 Rapier 的核心优势：完整的机器人模型（关节树/执行器/接触）
    *
    * 单位约定：无论 XML 是否声明 angle="degree"（该选项只影响 XML 解析），
-   * MuJoCo 内部 qpos/qvel 恒为弧度。本适配器对外统一「度」：
-   * setJointTarget 收角度、getJointPosition/Velocity 返回角度，内部自行换算。
+   * MuJoCo 内部 hinge 为弧度、slide 为米。适配器沿用工作台的显示约定：
+   * 两种关节都以「度样」数值交换，即 native × 180/π；滑动关节因此用米值编码，
+   * 不是物理角度，MJCF 中的限位和 qpos 始终保持真实米/弧度。
    */
   async loadModelFromXML(xml: string): Promise<void> {
+    if (this._trace) throw new Error('请先停止当前轨迹记录再加载模型');
     await this.init();
     if (this._degraded || !this._mj) {
       console.debug('[MuJoCo] loadModelFromXML（存根模式）', xml.length, 'bytes');
@@ -147,9 +229,11 @@ export class MuJoCoSimulator implements ISimulator {
       this._jointIndex.clear();
       this._actuatorOfJoint.clear();
       this._gains.clear();
+      this._coupledJointNames.clear();
       this._freeBodyIndex.clear();
       this._grasped = null;
       this._eeBodyId = -1;
+      this._collisionEvents = [];
 
       const model = this._mj.from_xml_string(xml); // 编译失败会抛异常
       const data = new this._mj.MjData(model);
@@ -161,8 +245,7 @@ export class MuJoCoSimulator implements ISimulator {
       // 注意：@mujoco/mujoco 的 model/data 数组是 TypedArray（下标访问），
       // 仅 data.contact（MjContactVec）等少数容器是 embind 对象（.get(i)）
       for (let j = 0; j < model.njnt; j++) {
-        const name = this._mj.mj_id2name(model, MJ_OBJ_JOINT, j);
-        if (!name) continue;
+        const name = this._mj.mj_id2name(model, MJ_OBJ_JOINT, j) ?? `joint_${j}`;
         this._jointIndex.set(name, {
           name,
           id: j,
@@ -183,6 +266,14 @@ export class MuJoCoSimulator implements ISimulator {
             break;
           }
         }
+      }
+
+      // joint equality 的 obj1 是从动关节；它的位置由约束求解器派生，不再接受 PD 施力。
+      for (let i = 0; i < (model.neq ?? 0); i++) {
+        if (model.eq_type[i] !== MJ_EQ_JOINT || model.eq_objtype[i] !== MJ_EQ_OBJ_JOINT) continue;
+        const jointId = model.eq_obj1id[i];
+        const name = this._mj.mj_id2name(model, MJ_OBJ_JOINT, jointId);
+        if (name) this._coupledJointNames.add(name);
       }
 
       // 应用当前重力设置 + 计算自适应 PD 增益
@@ -232,6 +323,27 @@ export class MuJoCoSimulator implements ISimulator {
   removeBody(id: string): void {
     this._bodies.delete(id);
     this._bodyDefs.delete(id);
+  }
+
+  getBodyPose(bodyName: string): { position: THREE.Vector3; rotation: THREE.Quaternion } | null {
+    if (!this.isRealPhysics()) return null;
+    const bodyId = this._mj.mj_name2id(this._model, MJ_OBJ_BODY, bodyName);
+    if (typeof bodyId !== 'number' || bodyId < 0) return null;
+    this._mj.mj_kinematics(this._model, this._data);
+    const position = new THREE.Vector3(
+      this._data.xpos[3 * bodyId],
+      this._data.xpos[3 * bodyId + 2],
+      -this._data.xpos[3 * bodyId + 1],
+    );
+    const qmj = new THREE.Quaternion(
+      this._data.xquat[4 * bodyId + 1],
+      this._data.xquat[4 * bodyId + 2],
+      this._data.xquat[4 * bodyId + 3],
+      this._data.xquat[4 * bodyId],
+    );
+    const qA = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
+    const rotation = qA.clone().invert().multiply(qmj).multiply(qA);
+    return { position, rotation };
   }
 
   /**
@@ -338,12 +450,13 @@ export class MuJoCoSimulator implements ISimulator {
   }
 
   setJointTarget(jointId: string, target: number): void {
+    if (this._coupledJointNames.has(jointId)) return;
     const joint = this._joints.get(jointId);
     if (joint) joint.target = target;
   }
 
   getJointPosition(jointId: string): number {
-    // 模型优先：从 data.qpos 读（弧度）→ 对外返回度
+    // 模型优先：hinge 弧度或 slide 米 → 对外返回度样数值
     if (this.isRealPhysics()) {
       const idx = this._jointIndex.get(jointId);
       if (idx) return this._data.qpos[idx.qposadr] * RAD2DEG;
@@ -357,6 +470,27 @@ export class MuJoCoSimulator implements ISimulator {
       if (idx) return this._data.qvel[idx.dofadr] * RAD2DEG;
     }
     return this._joints.get(jointId)?.velocity ?? 0;
+  }
+
+  reset(): void {
+    if (!this.isRealPhysics()) return;
+    this._mj.mj_resetData(this._model, this._data);
+    this._simTime = 0;
+    this.releaseBody();
+    this._collisionEvents = [];
+    this._joints.forEach(joint => {
+      joint.position = 0;
+      joint.velocity = 0;
+      joint.target = 0;
+    });
+    this._bodies.forEach((state, id) => {
+      const def = this._bodyDefs.get(id);
+      if (!def) return;
+      state.position.copy(def.position);
+      state.rotation.identity();
+      state.linearVelocity?.set(0, 0, 0);
+      state.angularVelocity?.set(0, 0, 0);
+    });
   }
 
   // ===== 仿真步进 =====
@@ -384,11 +518,12 @@ export class MuJoCoSimulator implements ISimulator {
           const qvel = data.qvel[idx.dofadr];
           joint.position = qpos * RAD2DEG;
           joint.velocity = qvel * RAD2DEG;
+          if (this._coupledJointNames.has(name)) return;
 
           const gains = this._gains.get(name) ?? { kp: 1, kd: 0.1 };
-          // 目标为度，qpos/qvel 为 MuJoCo 内部弧度 → 统一换算到弧度域计算力矩
-          const targetRad = joint.target * DEG2RAD;
-          const tau = gains.kp * (targetRad - qpos) - gains.kd * qvel;
+          // 目标与 qpos 都换回 native 域：hinge 用 rad，slide 用 m
+          const targetNative = joint.target * DEG2RAD;
+          const tau = gains.kp * (targetNative - qpos) - gains.kd * qvel;
 
           const actuatorId = this._actuatorOfJoint.get(name);
           if (actuatorId !== undefined && actuatorId >= 0) {
@@ -436,9 +571,15 @@ export class MuJoCoSimulator implements ISimulator {
           }
         }
 
-        this._mj.mj_step(model, data);
+        try {
+          this._mj.mj_step(model, data);
+        } catch (error) {
+          this.failTrace('MuJoCo 物理步进失败', { error: String(error) });
+          throw error;
+        }
         this._simTime += h;
         remaining -= h;
+        this._recordTraceSubstep(h);
       }
 
       // 接触事件
@@ -456,6 +597,150 @@ export class MuJoCoSimulator implements ISimulator {
         state.linearVelocity!.y = Math.abs(state.linearVelocity!.y) * 0.3;
       }
     });
+  }
+
+  private _traceNumber(value: number): MuJoCoTraceNumber {
+    if (Number.isNaN(value)) return 'NaN';
+    if (value === Infinity) return 'Infinity';
+    if (value === -Infinity) return '-Infinity';
+    return value;
+  }
+
+  private _isFiniteTraceValue(value: MuJoCoTraceNumber): boolean {
+    return typeof value === 'number' && Number.isFinite(value);
+  }
+
+  private _traceJointType(type: number): MuJoCoTraceJointType {
+    if (type === 0) return 'free';
+    if (type === 1) return 'ball';
+    if (type === MJ_JNT_SLIDE) return 'slide';
+    return 'hinge';
+  }
+
+  private _readTraceJoints(): MuJoCoTraceJoint[] {
+    const model = this._model;
+    const data = this._data;
+    return [...this._jointIndex.values()].map(idx => {
+      const type = this._traceJointType(idx.type);
+      const nq = type === 'free' ? 7 : type === 'ball' ? 4 : 1;
+      const nv = type === 'free' ? 6 : type === 'ball' ? 3 : 1;
+      const joint: MuJoCoTraceJoint = {
+        name: idx.name,
+        type,
+        qpos: Array.from({ length: nq }, (_, i) => this._traceNumber(data.qpos[idx.qposadr + i])),
+        qvel: Array.from({ length: nv }, (_, i) => this._traceNumber(data.qvel[idx.dofadr + i])),
+        appliedForce: Array.from({ length: nv }, (_, i) => this._traceNumber(data.qfrc_applied[idx.dofadr + i])),
+      };
+      if (type === 'slide' || type === 'hinge') {
+        const runtime = this._joints.get(idx.name);
+        if (runtime) joint.target = this._traceNumber(runtime.target * DEG2RAD);
+        const lower = model.jnt_range[2 * idx.id];
+        const upper = model.jnt_range[2 * idx.id + 1];
+        // 当前 wasm 绑定无法读取 jnt_limited；非零 range 是已设限位关节的稳定特征。
+        if (lower !== 0 || upper !== 0) {
+          joint.limit = [this._traceNumber(lower), this._traceNumber(upper)];
+        }
+        const actuatorId = this._actuatorOfJoint.get(idx.name);
+        if (actuatorId !== undefined) joint.control = this._traceNumber(data.ctrl[actuatorId]);
+      }
+      return joint;
+    });
+  }
+
+  private _readTraceContacts(): MuJoCoTraceContact[] {
+    const model = this._model;
+    const data = this._data;
+    const geomNames = new Map<number, string>();
+    const bodyNames = new Map<number, string>();
+    const geomName = (id: number): string => {
+      if (!geomNames.has(id)) geomNames.set(id, this._mj.mj_id2name(model, MJ_OBJ_GEOM, id) ?? `geom_${id}`);
+      return geomNames.get(id)!;
+    };
+    const bodyName = (id: number): string => {
+      if (!bodyNames.has(id)) bodyNames.set(id, this._mj.mj_id2name(model, 1, id) ?? `body_${id}`);
+      return bodyNames.get(id)!;
+    };
+    return Array.from({ length: data.ncon }, (_, index) => {
+      const contact = data.contact.get(index);
+      const geomA = contact.geom1;
+      const geomB = contact.geom2;
+      const bodyA = model.geom_bodyid[geomA];
+      const bodyB = model.geom_bodyid[geomB];
+      const frame = Array.from({ length: 6 }, (_, i) => this._traceNumber(contact.frame[i]));
+      const distance = this._traceNumber(contact.dist);
+      const result: MuJoCoTraceContact = {
+        geomA: geomName(geomA),
+        geomB: geomName(geomB),
+        bodyA: bodyName(bodyA),
+        bodyB: bodyName(bodyB),
+        position: [
+          this._traceNumber(contact.pos[0]),
+          this._traceNumber(contact.pos[1]),
+          this._traceNumber(contact.pos[2]),
+        ],
+        normal: [frame[0], frame[1], frame[2]],
+        frame: frame as MuJoCoTraceContact['frame'],
+        distance,
+        penetration: typeof distance === 'number' ? Math.max(0, -distance) : distance,
+      };
+      const efcAddress = contact.efc_address;
+      if (typeof efcAddress === 'number' && efcAddress >= 0) {
+        result.normalForce = this._traceNumber(Math.abs(data.efc_force[efcAddress]));
+      }
+      return result;
+    });
+  }
+
+  private _traceFailureSnapshot(): Pick<MuJoCoTraceFailureFrame,
+    'qpos' | 'qvel' | 'joints' | 'contacts'> {
+    const data = this._data;
+    let joints: MuJoCoTraceJoint[] = [];
+    let contacts: MuJoCoTraceContact[] = [];
+    try { joints = this._readTraceJoints(); } catch { /* 保留可读取的失败帧 */ }
+    try { contacts = this._readTraceContacts(); } catch { /* 保留可读取的失败帧 */ }
+    return {
+      qpos: Array.from({ length: data.qpos.length }, (_, i) => this._traceNumber(data.qpos[i])),
+      qvel: Array.from({ length: data.qvel.length }, (_, i) => this._traceNumber(data.qvel[i])),
+      joints,
+      contacts,
+    };
+  }
+
+  private _recordTraceSubstep(dtSeconds: number): void {
+    if (!this._trace || !this._model?.opt) return;
+    const h = this._model.opt.timestep;
+    try {
+      const joints = this._readTraceJoints();
+      const contacts = this._readTraceContacts();
+      const stepIndex = this._traceStepIndex;
+      this._trace.record({
+        index: stepIndex,
+        dtSeconds,
+        timeSeconds: stepIndex * h,
+        simulationTimeSeconds: this._traceSimulationTime(),
+        joints,
+        contacts,
+      });
+      const invalidJoint = joints.find(joint =>
+        [...joint.qpos, ...joint.qvel, ...joint.appliedForce, ...(joint.limit ?? []),
+          ...(joint.target === undefined ? [] : [joint.target]),
+          ...(joint.control === undefined ? [] : [joint.control])]
+          .some(value => !this._isFiniteTraceValue(value)));
+      const invalidContact = contacts.find(contact =>
+        [...contact.position, ...contact.normal, ...contact.frame, contact.distance, contact.penetration,
+          ...(contact.normalForce === undefined ? [] : [contact.normalForce])]
+          .some(value => !this._isFiniteTraceValue(value)));
+      if (invalidJoint || invalidContact) {
+        this.failTrace('仿真子步包含非有限关节或接触状态', {
+          source: invalidJoint ? 'joint' : 'contact',
+          name: invalidJoint?.name ?? invalidContact?.geomA ?? '',
+        });
+      }
+    } catch (error) {
+      this.failTrace('轨迹状态读取失败', { error: String(error) });
+    } finally {
+      this._traceStepIndex++;
+    }
   }
 
   /**
@@ -502,11 +787,16 @@ export class MuJoCoSimulator implements ISimulator {
           // contact.frame 前 3 分量为接触法线（Z-up 世界系）
           nx = contact.frame[0]; ny = contact.frame[1]; nz = contact.frame[2];
         } catch { /* frame 不可读则取零向量 */ }
+        const efcAddress = contact.efc_address;
+        const force = typeof efcAddress === 'number' && efcAddress >= 0
+          ? Math.abs(data.efc_force[efcAddress])
+          : undefined;
         events.push({
           bodyA: bodyName(b1),
           bodyB: bodyName(b2),
           normal: new THREE.Vector3(nx, -nz, ny), // Z-up → Y-up
           depth: Math.abs(contact.dist),
+          force,
         });
       }
     } catch { /* 接触结构不可读则跳过 */ }

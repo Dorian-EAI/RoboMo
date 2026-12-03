@@ -245,6 +245,16 @@ export class RobotTimeline {
     return true;
   }
 
+  setKeyframeValue<T>(trackId: string, keyframeId: string, value: T): boolean {
+    const track = this.getTrack<T>(trackId);
+    if (!track || track.locked || typeof value !== 'number' || !Number.isFinite(value)) return false;
+    const kf = track.keyframes.find(k => k.id === keyframeId);
+    if (!kf) return false;
+    kf.value = value;
+    this.updatedAt = Date.now();
+    return true;
+  }
+
   // ===== Value Retrieval =====
 
   getValueAtTime<T>(trackId: string, time: number): T | null {

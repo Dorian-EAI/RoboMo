@@ -2,6 +2,7 @@
 // 视频导出引擎 v2 - ffmpeg.wasm + 多格式 + 横竖屏 + 水印 + 批量拼接
 // ffmpeg.wasm 体积大（~400KB min），按需动态导入：仅在用户点击导出视频时加载
 import type { FFmpeg } from '@ffmpeg/ffmpeg';
+import { buildExportPlan, getExportDimensions, type TimeRange } from './export-plan';
 
 export type ExportFormat = 'mp4' | 'gif' | 'webm';
 export type ExportQuality = '720p' | '1080p' | '4k';
@@ -21,6 +22,7 @@ export interface ExportOptions {
   quality: ExportQuality;
   fps: number;
   duration: number;
+  range?: TimeRange | null;
   orientation?: ExportOrientation;
   crf?: number;
   watermark?: WatermarkOptions;
@@ -38,24 +40,9 @@ export interface ConcatOptions {
   onProgress?: (percent: number, stage: string) => void;
 }
 
-const QUALITY_SIZES: Record<ExportQuality, { w: number; h: number }> = {
-  '720p': { w: 1280, h: 720 },
-  '1080p': { w: 1920, h: 1080 },
-  '4k': { w: 3840, h: 2160 },
-};
-
 function getExportSize(quality: ExportQuality, orientation: ExportOrientation = 'landscape'): { w: number; h: number } {
-  const base = QUALITY_SIZES[quality];
-  switch (orientation) {
-    case 'portrait':
-      return { w: base.h, h: base.w };
-    case 'square': {
-      const s = Math.min(base.w, base.h);
-      return { w: s, h: s };
-    }
-    default:
-      return base;
-  }
+  const { width, height } = getExportDimensions(quality, orientation);
+  return { w: width, h: height };
 }
 
 // ffmpeg.wasm 单例
@@ -144,9 +131,12 @@ export async function exportVideo(
   frameProvider: FrameProvider,
   options: ExportOptions,
 ): Promise<Blob> {
-  const { format, quality, fps, duration, crf = 23, orientation = 'landscape', watermark, onProgress } = options;
+  const { format, quality, fps, duration, range = null, crf = 23, orientation = 'landscape', watermark, onProgress } = options;
   const { w, h } = getExportSize(quality, orientation);
-  const totalFrames = Math.ceil(fps * duration);
+  const plan = buildExportPlan({
+    quality, orientation, format, outputFps: fps, projectDuration: range?.end ?? duration, range,
+  });
+  const totalFrames = plan.frameCount;
 
   const ffmpeg = await loadFFmpeg(onProgress);
 
@@ -157,7 +147,7 @@ export async function exportVideo(
     onProgress?.(15, `渲染帧 (0/${totalFrames})`);
 
     for (let i = 0; i < totalFrames; i++) {
-      const time = i / fps;
+      const time = plan.range.start + i / plan.outputFps;
       const dataUrl = await frameProvider(time, w, h);
       const fileName = `frame_${String(i).padStart(6, '0')}.png`;
       frameFiles.push(fileName);
@@ -380,12 +370,7 @@ export async function exportFromFrames(
   return blob;
 }
 
-export function downloadBlob(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+export { downloadBlob, type BlobSaveResult } from './blob-download';
 
 export function getQualitySize(q: ExportQuality, orientation: ExportOrientation = 'landscape') {
   return getExportSize(q, orientation);

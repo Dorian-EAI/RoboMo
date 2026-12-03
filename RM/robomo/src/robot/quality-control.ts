@@ -798,6 +798,17 @@ function checkDynamicsConsistency(
   physics: PhysicsIR,
   sampleFps: number,
 ): QCIssue[] {
+  if (robot.type === 'urdf') {
+    return [{
+      id: 'phy-dynamics-consistency-skip',
+      type: 'dynamics_consistency',
+      category: 'physics',
+      severity: 'skipped',
+      message: '通用 URDF 机构跳过程序化 FK 动力学检查',
+      detail: '当前数值动力学仅覆盖五关节串联臂；真实关节树请使用 MuJoCo 操作回归验证。',
+      requiredPhysicsLevel: 3,
+    }];
+  }
   const dt = 1 / sampleFps;
   const duration = timeline.duration;
   if (duration <= 0 || duration < 2 * dt) {

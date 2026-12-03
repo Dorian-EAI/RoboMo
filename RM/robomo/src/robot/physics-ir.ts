@@ -175,6 +175,58 @@ export interface LinkPhysics {
   missingFields?: string[];
 }
 
+export type LinkDynamicsField = 'mass' | 'centerOfMass' | 'inertia';
+export type LinkDynamicsFieldState = 'usable' | 'missing' | 'invalid';
+
+export function isPositiveDefiniteInertia(value: LinkPhysics['inertia']['value'] | undefined): boolean {
+  if (!value) return false;
+  const { ixx, ixy, ixz, iyy, iyz, izz } = value;
+  if (![ixx, ixy, ixz, iyy, iyz, izz].every(Number.isFinite)) return false;
+  if (ixx <= 0 || ixx * iyy - ixy * ixy <= 0) return false;
+  const det = ixx * (iyy * izz - iyz * iyz)
+    - ixy * (ixy * izz - iyz * ixz)
+    + ixz * (ixy * iyz - iyy * ixz);
+  const scale = Math.max(ixx, iyy, izz, 1e-12);
+  return det > 16 * Number.EPSILON * scale ** 3;
+}
+
+export function inspectLinkDynamics(link: LinkPhysics | undefined): Record<LinkDynamicsField, LinkDynamicsFieldState> {
+  const missing = new Set(link?.missingFields ?? []);
+  const mass = link?.mass?.value;
+  const com = link?.centerOfMass?.value;
+  const inertia = link?.inertia?.value;
+  return {
+    mass: missing.has('mass') || mass == null
+      ? 'missing'
+      : Number.isFinite(mass) && mass > 0 ? 'usable' : 'invalid',
+    centerOfMass: missing.has('centerOfMass') || com == null
+      ? 'missing'
+      : Array.isArray(com) && com.length === 3 && com.every(Number.isFinite) ? 'usable' : 'invalid',
+    inertia: missing.has('inertia') || inertia == null
+      ? 'missing'
+      : isPositiveDefiniteInertia(inertia) ? 'usable' : 'invalid',
+  };
+}
+
+export function isLinkDynamicsUsable(link: LinkPhysics | undefined): boolean {
+  return Object.values(inspectLinkDynamics(link)).every(state => state === 'usable');
+}
+
+export function assertLinkDynamicsUsable(linkName: string, link: LinkPhysics | undefined): void {
+  const state = inspectLinkDynamics(link);
+  if (state.mass === 'missing') throw new Error(`${linkName} 缺少可用质量，无法编译真实动力学`);
+  if (state.mass === 'invalid') throw new Error(`${linkName} 质量必须为有限正数`);
+  if (state.centerOfMass === 'missing') throw new Error(`${linkName} 缺少可用质心，无法编译真实动力学`);
+  if (state.centerOfMass === 'invalid') throw new Error(`${linkName} 质心必须是有限三维向量`);
+  if (state.inertia === 'missing') throw new Error(`${linkName} 缺少可用惯量，无法编译真实动力学`);
+  if (state.inertia === 'invalid') throw new Error(`${linkName} 惯量不是正定有限张量`);
+}
+
+export function assertSceneObjectMassUsable(objectName: string, mass: number | undefined): void {
+  if (mass == null) throw new Error(`${objectName} 缺少可用质量，无法编译动态自由体`);
+  if (!Number.isFinite(mass) || mass <= 0) throw new Error(`${objectName} 质量必须为有限正数`);
+}
+
 // ============================================================
 // 关节物理属性
 // ============================================================
@@ -317,14 +369,6 @@ export function evaluatePhysicsLevel(physics: Partial<PhysicsIR>): PhysicsLevel 
   const linkCount = Object.keys(links).length;
   const jointCount = Object.keys(joints).length;
 
-  // Level 5: 有校准信息
-  if (physics.calibration?.calibrated) return 5;
-
-  // Level 4: 有功能语义
-  const objects = physics.objects || {};
-  const hasFunctional = Object.values(objects).some(o => o.functional && o.functional.role.value !== 'unknown');
-  if (hasFunctional) return 4;
-
   // Level 3: 有质量 + 惯性 + 力矩限制
   // 仅「字段存在」不够：missingFields 明确标记的缺失值和非有限/负对角惯量
   // 都不能把空占位 0 当成动力学级数据，否则 L3 质检会在假数据上空转。
@@ -340,6 +384,21 @@ export function evaluatePhysicsLevel(physics: Partial<PhysicsIR>): PhysicsLevel 
   const hasInertia = linkCount > 0 && Object.values(links).every(
     l => l.inertia?.value != null && !l.missingFields?.includes('inertia') && inertiaUsable(l.inertia.value),
   );
+  // 校准标记不能越过已声明连杆的缺失/非法动力学字段；无机型连杆的知识库校准仍可成立。
+  const hasInvalidDynamics = linkCount > 0 && Object.values(links).some(link =>
+    link.mass?.value == null
+    || link.missingFields?.includes('mass')
+    || !link.inertia?.value
+    || link.missingFields?.includes('inertia')
+    || !inertiaUsable(link.inertia.value),
+  );
+  if (physics.calibration?.calibrated && !hasInvalidDynamics) return 5;
+
+  // Level 4: 有功能语义
+  const objects = physics.objects || {};
+  const hasFunctional = Object.values(objects).some(o => o.functional && o.functional.role.value !== 'unknown');
+  if (hasFunctional) return 4;
+
   const hasTorqueLimit = jointCount > 0 && Object.values(joints).every(j => j.torqueLimit?.value != null);
   if (hasMass && hasInertia && hasTorqueLimit) return 3;
 

@@ -69,6 +69,7 @@ export interface SimCollisionEvent {
   bodyB: string;
   normal: THREE.Vector3;
   depth: number;
+  force?: number;
 }
 
 /** 统一仿真器接口 */

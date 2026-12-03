@@ -1,11 +1,13 @@
-# RoboMo — 机器人内容生产的物理理解层与运动编排引擎
+# RoboMo — Robotic Motion Movie
 
 | 项目 | 内容 |
 | --- | --- |
 | 产品名称 | RoboMo |
+| 英文全称 | Robotic Motion Movie |
+| 品牌 Slogan | From Motion to Movie. |
 | 版本 | **v6.1（隐空间表征学习升级）** |
 | 状态 | Web 工作台 MVP 开发中 |
-| 核心定位 | 物体级 3D 生成（Meshy）与世界级时空生成（Atlas）之间的物理理解层与运动编排引擎 |
+| 核心定位 | 面向工程可信机器人影片生产的开源编排层 |
 | 技术栈 | React 18 + TypeScript + Vite + Three.js + Zustand + Rapier |
 
 > 本文档是 RoboMo Web 工作台的子项目 README。
@@ -15,11 +17,11 @@
 
 ## 产品定位
 
-RoboMo 是**物体级 3D 生成（Meshy 等）与世界级时空生成（Atlas / Marble 等）之间的物理理解层与运动编排引擎**——专门服务于机器人内容生产。
+RoboMo 是**面向工程可信机器人影片生产的开源编排层**，连接机器人资产、运动编排、物理验证、镜头设计与渲染，将结构化机器运动转化为可控、可复现的影片。
 
-导入机器人模型（URDF / GLB），调关键帧，系统自动补全物理属性、运行全链路质检，输出工程可信的宣发视频和工程数据。
+导入机器人模型（URDF / GLB），调关键帧，系统自动补全物理属性、运行全链路质检，输出影片和工程数据；工程可信度与具体物理等级、数据来源及质检结果绑定。
 
-**核心原则**：不做 3D 生成、不做物理仿真、不做渲染器，而是做**最佳外部工具的编排器 + 物理语义的注入层**。
+**核心原则**：不做 3D 生成、不做物理仿真、不做渲染器，而是做**外部工具的编排层 + 物理语义的注入层**。
 
 技术底座：SceneSpec 唯一真相源（扩展 PhysicsIR 物理理解层 + VisualLatent 视觉隐空间层）、物理理解体系、运动学确定性求解、四级质检防线、外部工具 Adapter 架构、隐空间表征学习基础设施。
 
@@ -102,19 +104,19 @@ src/
 │   │   └── mjcf-export.ts        # MJCF 格式导出
 │   └── 交互
 │       └── pose-capture.ts       # 姿势捕获
-├── ai/                     # AI 能力层（v6.1 新增隐空间学习模块）
+├── ai/                     # AI 能力层（隐空间模块为 mock 骨架）
 │   ├── index.ts            # AI 入口（createRoboMoAI）
 │   ├── types.ts            # 类型定义
-│   ├── pose-estimation.ts  # 姿态估计（MediaPipe + PnP）
+│   ├── pose-estimation.ts  # 图片姿态估计（模拟）
 │   ├── core/
 │   │   └── job.ts          # 异步任务调度
 │   └── domains/
 │       ├── image.ts        # 图像增强 / 风格化
 │       ├── video.ts        # 视频插值 / 扩展
 │       ├── model3d.ts      # 3D 模型生成
-│       ├── embedding.ts    # ⭐ 语义编码器（DINOv2/CLIP/V-JEPA）
-│       ├── retrieval.ts    # ⭐ 向量检索引擎（动作/资产/模板检索）
-│       └── vision-infer.ts # ⭐ 视觉推断任务头（材料/角色分类）
+│       ├── embedding.ts    # ⭐ 语义编码器（mock，规划 DINOv2/CLIP/V-JEPA）
+│       ├── retrieval.ts    # ⭐ 向量检索引擎（本地实现，未接 UI）
+│       └── vision-infer.ts # ⭐ 视觉推断任务头（mock）
 ├── scene/                  # 场景管理
 │   └── scene-manager.ts    # 场景管理器
 ├── simulator/              # 仿真器适配层
@@ -212,16 +214,18 @@ SceneSpec 是唯一真相源，所有端（Web / Blender / 仿真器）从 Scene
 | | Blender 导出 | ✅ |
 | | MJCF 导出 | ✅ |
 | | 工程格式导出 | ✅ |
-| **AI** | 姿态估计（MediaPipe + PnP） | ✅ |
+| **AI** | 摄像头动作捕捉（MediaPipe，启发式映射） | ✅ |
+| | 图片姿态估计（模拟） | 🧪 |
 | | AI 任务调度框架 | ✅ |
-| | 图像 / 视频 / 3D 领域接口 | 🔌 |
+| | 图像 / 视频增强（Canvas 模拟） | 🧪 |
+| | 3D 模型生成（Meshy，无 Key 走模拟） | ✅ / 🧪 |
 | **存储** | IndexedDB 本地持久化 | ✅ |
 | | 项目文件导入导出 | ✅ |
 | **交互** | 撤销 / 重做 | ✅ |
 | | 宣发模板 | ✅ |
 | | 环境预设 | ✅ |
 
-> ✅ = 已实现 · 🔌 = 接口就绪待接入
+> ✅ = 已实现 · 🧪 = 模拟实现 · 🔌 = 接口就绪待接入
 
 ***
 
@@ -320,4 +324,4 @@ npm run build          # → dist/
 
 ***
 
-*RoboMo — 让机器人内容生产"真的对"*
+*RoboMo — Robotic Motion Movie · From Motion to Movie.*

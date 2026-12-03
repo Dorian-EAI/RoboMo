@@ -58,10 +58,10 @@ export function buildShotSpec(glbPath, outPath) {
   const drawer = 'drawer_r1c1_slide';
   const drawerTrack = timeline.tracks.find(track => track.targetId === drawer);
   if (!drawerTrack) throw new Error('缺少抽屉关节：' + drawer);
-  // 时间线对 prismatic 按“度”存：0.18 m ↔ 10.31°
+  // 时间线与 SceneSpec 的 prismatic 统一使用米制：0→0.18 m
   drawerTrack.keyframes = [
     { id: 'drawer-closed', time: 0, value: 0, easing: 'linear' },
-    { id: 'drawer-open', time: duration, value: 0.18 * 180 / Math.PI, easing: 'easeInOut' },
+    { id: 'drawer-open', time: duration, value: 0.18, easing: 'easeInOut' },
   ];
   const cameraState = {
     position: [0.45, 0.55, 1.3],
@@ -96,15 +96,14 @@ export function buildShotSpec(glbPath, outPath) {
     Object.fromEntries(movable.map(name => [name, 0])),
     cameraState,
     {
-      // 与 loadURDF 同 convention：限位按“度”存，prismatic 也 ×180/π；
-      // 运动学级（L2）PhysicsIR 让 Web 数值质检真正运行而非整体跳过
+      // 与 loadURDF 同 convention：prismatic 限位保持米制，其余保持 rad
       physics_ir: createKinematicPhysicsIR(
         rig.joints.filter(joint => joint.type !== 'fixed').map(joint => {
           if (!joint.limit) throw new Error('关节缺少限位：' + joint.name);
           return {
             key: joint.name, name: joint.name,
-            lower: joint.limit.lower * 180 / Math.PI,
-            upper: joint.limit.upper * 180 / Math.PI,
+            lower: joint.limit.lower,
+            upper: joint.limit.upper,
           };
         }),
         rig.links.map(link => link.name),
@@ -169,12 +168,12 @@ try {
   });
   await page.goto(origin);
   await page.locator('.welcome-overlay').getByTitle('关闭').click();
-  await page.locator('input[accept$=".stl"][multiple]').setInputFiles({
+  await page.locator('input[accept$=".glb"][multiple]').setInputFiles({
     name: 'heron.scenespec.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(spec)),
   });
   await page.locator('.project-name').filter({ hasText: shot.assetName }).waitFor({ timeout: 60_000 });
   const drawerRow = page.locator('.joint-row').filter({ hasText: shot.drawer });
-  await drawerRow.locator('.joint-row__value').getByText('0.0°').waitFor({ timeout: 30_000 });
+  await drawerRow.locator('.joint-row__value').filter({ hasText: /0\.000\s*m/ }).waitFor({ timeout: 30_000 });
 
   await page.getByRole('button', { name: '质检', exact: true }).click();
   await page.locator('.qc-title').waitFor({ timeout: 60_000 });

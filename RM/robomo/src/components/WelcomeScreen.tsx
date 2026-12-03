@@ -136,10 +136,10 @@ export function WelcomeScreen({ onClose }: WelcomeScreenProps) {
         {/* 头部 */}
         <div className="welcome-header">
           <div className="welcome-logo">
-            <div className="welcome-logo-icon"><Bot size={32} strokeWidth={1.8} /></div>
+            <div className="welcome-logo-icon"><img src="/robomo-logo.svg" alt="RoboMo — Robotic Motion Movie" style={{ width: 32, height: 32, objectFit: 'contain' }} /></div>
             <div>
               <div className="welcome-title gradient-text">RoboMo</div>
-              <div className="welcome-subtitle">机器人 AI 视频生产工具</div>
+              <div className="welcome-subtitle">Robotic Motion Movie · 从机器运动到影像创作</div>
             </div>
           </div>
           <button className="welcome-close neu-btn" onClick={onClose} title="关闭"><X size={18} strokeWidth={1.8} /></button>

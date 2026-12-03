@@ -8,7 +8,6 @@
  */
 import { build } from 'esbuild';
 import { readdirSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -38,9 +37,17 @@ if (allTests.length === 0) {
   process.exit(1);
 }
 
-const tmp = mkdtempSync(join(tmpdir(), 'robomo-tests-'));
+const tmp = mkdtempSync(join(root, 'node_modules', '.robomo-tests-'));
 const results = [];
 let failed = 0;
+
+const stubMujocoWasmUrl = {
+  name: 'stub-mujoco-wasm-url',
+  setup(build) {
+    build.onResolve({ filter: /mujoco-wasm-url$/ }, () => ({ path: 'mujoco-wasm-url', namespace: 'test-stub' }));
+    build.onLoad({ filter: /.*/, namespace: 'test-stub' }, () => ({ contents: 'export default "";', loader: 'js' }));
+  },
+};
 
 for (const test of allTests) {
   const name = basename(test, '.test.ts');
@@ -52,6 +59,8 @@ for (const test of allTests) {
       bundle: true,
       platform: 'node',
       format: 'esm',
+      external: ['@mujoco/mujoco', '@mujoco/mujoco/*'],
+      plugins: [stubMujocoWasmUrl],
       outfile,
       logLevel: 'silent',
     });

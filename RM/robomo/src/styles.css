@@ -1384,6 +1384,53 @@ textarea.input-sm {
   flex-shrink: 0;
 }
 
+/* ===== Task center ===== */
+.task-center {
+  width: min(860px, 92vw);
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--glass-strong);
+  backdrop-filter: var(--blur-lg);
+  border: 0.5px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--neu-out-lg);
+  color: var(--text-1);
+}
+.task-center__header { display: flex; justify-content: space-between; gap: 16px; padding: 20px 22px 14px; }
+.task-center__header h2 { margin: 0 0 4px; font-size: 19px; }
+.task-center__header p { margin: 0; font-size: 12px; color: var(--text-2); }
+.task-center__header-actions { display: flex; gap: 8px; }
+.task-center__project { padding: 10px 22px; font-size: 12px; color: var(--text-2); border-block: 0.5px solid var(--border); }
+.task-center__project span { margin-left: 12px; }
+.task-center__notice { margin: 12px 22px 0; padding: 10px 12px; border-radius: 8px; background: rgba(34, 197, 94, 0.12); font-size: 12px; }
+.task-center__notice--error { background: rgba(239, 68, 68, 0.12); color: var(--error, #dc2626); }
+.task-center__list { padding: 14px 22px 22px; overflow: auto; display: grid; gap: 12px; }
+.task-center__empty { padding: 48px 0; text-align: center; color: var(--text-2); font-size: 13px; }
+.task-card { border: 0.5px solid var(--glass-border); border-radius: 12px; padding: 14px; background: var(--surface-1); }
+.task-card__top { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--text-2); }
+.task-card__time { margin-left: auto; }
+.task-card h3 { margin: 10px 0; font: 11px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; color: var(--text-2); }
+.task-status { padding: 3px 8px; border-radius: 999px; background: rgba(100, 116, 139, 0.14); }
+.task-status--succeeded { background: rgba(34, 197, 94, 0.16); color: #15803d; }
+.task-status--failed, .task-status--create-unknown { background: rgba(239, 68, 68, 0.14); color: #b91c1c; }
+.task-status--running, .task-status--validating { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; }
+.task-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; font-size: 12px; }
+.task-card dl div { min-width: 0; }
+.task-card dt { color: var(--text-2); margin-bottom: 2px; }
+.task-card dd { margin: 0; overflow-wrap: anywhere; }
+.task-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.task-card__actions button { display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; border: 0.5px solid var(--glass-border); border-radius: 8px; background: var(--surface-2); color: var(--text-1); cursor: pointer; font-size: 12px; }
+.task-card__actions button:hover { color: var(--brand); }
+.task-card__actions button:disabled { opacity: 0.45; cursor: wait; }
+.task-card__warning { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; color: #b45309; font-size: 12px; }
+@media (max-width: 600px) {
+  .task-center { width: 96vw; max-height: 90vh; }
+  .task-center__header, .task-center__list { padding-inline: 14px; }
+  .task-card dl { grid-template-columns: 1fr; }
+}
+
 /* ===== Welcome screen ===== */
 .welcome-overlay {
   position: fixed;
@@ -4052,3 +4099,84 @@ label { line-height: 1.5; }
 
 /* 分区小标题（物理校准/物理功能/仿真引擎）节奏一致 */
 .left-panel .section-subtitle { margin: 4px 0 6px; }
+
+/* ---------- Antara 独立房间预览 ---------- */
+.room-preview-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.room-preview-dialog {
+  width: min(1440px, 100%); height: min(940px, calc(100vh - 48px));
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--radius-xl); border: 0.5px solid var(--glass-border);
+  background: var(--glass-strong); box-shadow: 0 28px 80px rgba(15,23,42,.34);
+}
+.room-preview-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 18px; border-bottom: 0.5px solid var(--glass-border);
+}
+.room-preview-title { display: flex; align-items: center; gap: 10px; }
+.room-preview-title > div { display: flex; flex-direction: column; gap: 2px; }
+.room-preview-title strong { font-size: 15px; color: var(--text-1); }
+.room-preview-title span:not(.room-preview-icon) { font-size: 10px; color: var(--text-3); }
+.room-preview-icon {
+  width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10px; color: white; background: var(--gradient-brand);
+}
+.room-preview-header-actions { display: flex; align-items: center; gap: 10px; }
+.room-preview-badge {
+  padding: 3px 8px; border-radius: var(--radius-full); font: 9px var(--font-mono);
+  letter-spacing: .08em; color: var(--brand-dark); background: var(--brand-subtle);
+}
+.room-preview-toolbar {
+  display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 18px;
+  border-bottom: 0.5px solid var(--glass-border);
+}
+.room-preview-toolbar-spacer { flex: 1; }
+.room-preview-package { font-size: 10px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-preview-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 250px; }
+.room-preview-stage {
+  position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: #101722; overflow: hidden;
+}
+.room-preview-canvas { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; position: relative; }
+.room-preview-canvas canvas { display: block; width: 100% !important; height: 100% !important; object-fit: contain; }
+.room-preview-empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 30px; text-align: center; color: #aeb9c8; background: #101722;
+}
+.room-preview-empty strong { font-size: 14px; color: #e6edf5; }
+.room-preview-empty span { max-width: 560px; font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+.room-preview-empty--error svg, .room-preview-empty--error strong { color: #fda4af; }
+.room-preview-watermark {
+  position: absolute; left: 30px; bottom: 28px; padding: 4px 8px; border-radius: 4px;
+  font-size: 9px; letter-spacing: .04em; color: rgba(255,255,255,.72); background: rgba(15,23,42,.48);
+  pointer-events: none;
+}
+.room-preview-inspector { padding: 16px; overflow-y: auto; border-left: 0.5px solid var(--glass-border); }
+.room-preview-inspector section + section { margin-top: 22px; }
+.room-preview-inspector h3 { margin: 0 0 9px; font-size: 11px; color: var(--text-2); letter-spacing: .04em; }
+.room-preview-inspector dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.room-preview-inspector dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.room-preview-inspector dt { font-size: 10px; color: var(--text-3); flex-shrink: 0; }
+.room-preview-inspector dd { margin: 0; font: 9px var(--font-mono); color: var(--text-2); text-align: right; overflow-wrap: anywhere; }
+.room-preview-inspector .state-success { color: var(--success); }
+.room-preview-note { margin: 22px 0 0; padding: 10px; border-radius: var(--radius-md); background: var(--surface-1); font-size: 10px; line-height: 1.65; color: var(--text-3); }
+.room-preview-timeline {
+  display: flex; align-items: center; gap: 9px; min-height: 56px; padding: 10px 18px;
+  border-top: 0.5px solid var(--glass-border);
+}
+.room-preview-timeline input[type='range'] { flex: 1; min-width: 80px; accent-color: var(--brand); }
+.room-preview-frame-label, .room-preview-time { flex-shrink: 0; font: 10px var(--font-mono); color: var(--text-2); }
+.room-preview-samples { display: flex; gap: 4px; max-width: 42%; overflow-x: auto; }
+@media (max-width: 900px) {
+  .room-preview-overlay { padding: 0; }
+  .room-preview-dialog { width: 100%; height: 100vh; border-radius: 0; }
+  .room-preview-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .room-preview-inspector { display: none; }
+  .room-preview-stage { padding: 8px; }
+  .room-preview-toolbar, .room-preview-timeline { padding-left: 10px; padding-right: 10px; }
+  .room-preview-package { display: none; }
+  .room-preview-samples { max-width: 36%; }
+}

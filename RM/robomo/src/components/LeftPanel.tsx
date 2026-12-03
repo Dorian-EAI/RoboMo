@@ -34,7 +34,9 @@ export function LeftPanel() {
   const loadURDF = useAppStore(s => s.loadURDF);
   const ikMode = useAppStore(s => s.ikMode);
   const setIKMode = useAppStore(s => s.setIKMode);
+  const solveIK = useAppStore(s => s.solveIKToTarget);
   const ikSingularity = useAppStore(s => s.ikSingularityScore);
+  const ikError = useAppStore(s => s.ikError);
   const poseActive = useAppStore(s => s.poseCaptureActive);
   const setPoseActive = useAppStore(s => s.setPoseCaptureActive);
   const physicsEnabled = useAppStore(s => s.physicsEnabled);
@@ -177,6 +179,9 @@ export function LeftPanel() {
   const gltfFileRef = useRef<HTMLInputElement>(null);
   const [gltfLoading, setGltfLoading] = useState(false);
   const [gltfError, setGltfError] = useState<string | null>(null);
+  const [ikTargetFields, setIkTargetFields] = useState(['0', '0.5', '0']);
+  const [ikTCPFields, setIkTCPFields] = useState(['0', '0', '0']);
+  const [ikEndLink, setIkEndLink] = useState('');
   const gltfModel = useAppStore(s => s.gltfModel);
   const setGLTFModel = useAppStore(s => s.setGLTFModel);
   const [articulated, setArticulated] = useState<ReturnType<typeof getCachedArticulated>>(null);
@@ -356,19 +361,10 @@ export function LeftPanel() {
       const result = await job.wait();
       offProgress();
 
-      if (!result.glbBuffer) throw new Error('生成结果未包含模型数据');
-      setMeshyMessage(result.isMock ? '模拟生成完成，加载模型…' : 'AI 生成完成，加载模型…');
-      await cacheGLBFromBuffer(result.glbBuffer, result.name);
-      setGLTFModel(result.name);
-
-      // Meshy 产物无物理语义：加载后自动走 L0→L3 物理补全
-      setMeshyMessage('模型已加载，正在自动补全物理属性…');
-      await useAppStore.getState().runPhysicsCompletion();
-
       setMeshyProgress(100);
       setMeshyMessage(result.isMock
-        ? '模拟模型已就绪（程序化生成，无 API Key）'
-        : 'AI 模型已就绪，物理属性已自动补全');
+        ? '模拟模型已生成；请打开任务中心显式应用到当前项目。'
+        : '模型已入库；请打开任务中心显式应用到当前项目。');
     } catch (err: any) {
       console.error('Meshy 生成失败', err);
       setMeshyError(err?.message ?? '生成失败，请重试');
@@ -438,6 +434,17 @@ export function LeftPanel() {
     } finally {
       setMocapLoading(false);
     }
+  };
+
+  const ikTargetNumbers = ikTargetFields.map(value => Number(value));
+  const ikTCPNumbers = ikTCPFields.map(value => value.trim() === '' ? 0 : Number(value));
+  const ikCoordinatesValid = ikTargetNumbers.every(Number.isFinite) && ikTCPNumbers.every(Number.isFinite);
+  const solveIKCoordinates = () => {
+    if (!ikCoordinatesValid) return;
+    solveIK(ikTargetNumbers as [number, number, number], {
+      endLink: ikEndLink.trim() || undefined,
+      tcp: ikTCPNumbers as [number, number, number],
+    });
   };
 
   useEffect(() => {
@@ -591,7 +598,7 @@ export function LeftPanel() {
               <div className="error-text" style={{ marginBottom: 4 }}><AlertTriangle size={12} strokeWidth={1.8} style={{ marginRight: 4, verticalAlign: 'middle' }} />{meshyError}</div>
             )}
             <div className="hint-text" style={{ fontSize: 10 }}>
-              未配置 API Key 时使用内置程序化模拟；生成完成后自动加载并补全物理属性
+              未配置 API Key 时使用内置程序化模拟；结果先进入任务中心，由你显式应用
             </div>
           </div>
         )}
@@ -989,15 +996,50 @@ export function LeftPanel() {
             </button>
             <div className="hint-text" style={{marginTop:8, lineHeight:1.5}}>
               {ikMode
-                ? '点击视口中的任意位置，机械臂将自动移动到目标点'
+                ? '点击视口地面参考平面，机械臂将自动移动到目标点'
                 : '开启后，可通过点击场景来控制机械臂末端位置'}
             </div>
+
+            {robotMode === 'urdf' && ikMode && (
+              <div className="ik-info-box glass-inset">
+                <div className="ik-info-title">URDF 坐标目标</div>
+                <label style={{display:'block', fontSize:11, marginBottom:4}}>末端连杆（留空自动选择）</label>
+                <input className="input-num" aria-label="IK 末端连杆" value={ikEndLink}
+                  placeholder="自动选择最深末端" onChange={e => setIkEndLink(e.target.value)}
+                  style={{width:'100%', marginBottom:8}} />
+                <label style={{display:'block', fontSize:11, marginBottom:4}}>目标 XYZ（显示坐标，米）</label>
+                <div style={{display:'flex', gap:6, marginBottom:8}}>
+                  {ikTargetFields.map((value, index) => (
+                    <input key={index} className="input-num" type="number" step="0.01" required
+                      aria-label={`IK 目标 ${['X', 'Y', 'Z'][index]}`} value={value}
+                      onChange={e => setIkTargetFields(fields => fields.map((item, i) => i === index ? e.target.value : item))}
+                      style={{flex:1, minWidth:0}} />
+                  ))}
+                </div>
+                <label style={{display:'block', fontSize:11, marginBottom:4}}>TCP（末端连杆本地 URDF 坐标，米）</label>
+                <div style={{display:'flex', gap:6, marginBottom:8}}>
+                  {ikTCPFields.map((value, index) => (
+                    <input key={index} className="input-num" type="number" step="0.01"
+                      aria-label={`IK TCP ${['X', 'Y', 'Z'][index]}`} value={value}
+                      onChange={e => setIkTCPFields(fields => fields.map((item, i) => i === index ? e.target.value : item))}
+                      style={{flex:1, minWidth:0}} />
+                  ))}
+                </div>
+                <button className="btn btn-sm neu-btn" style={{width:'100%'}}
+                  disabled={!ikCoordinatesValid} onClick={solveIKCoordinates}>求解坐标目标</button>
+                {ikError && (
+                  <div className="error-text" role="alert" style={{marginTop:8, lineHeight:1.4}}>
+                    <AlertTriangle size={12} strokeWidth={1.8} style={{ marginRight: 4, verticalAlign: 'middle' }} />{ikError}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="ik-info-box glass-inset">
               <div className="ik-info-title">算法信息</div>
               <div className="ik-info-row">
                 <span>求解算法</span>
-                <span className="ik-info-val">DLS 阻尼最小二乘</span>
+                <span className="ik-info-val">{robotMode === 'urdf' ? 'URDF 树 + DLS' : '解析法 + DLS 回退'}</span>
               </div>
               <div className="ik-info-row">
                 <span>奇异处理</span>
@@ -1005,9 +1047,15 @@ export function LeftPanel() {
               </div>
               <div className="ik-info-row">
                 <span>关节限位</span>
-                <span className="ik-info-val ok">软限位夹紧</span>
+                <span className="ik-info-val ok">{robotMode === 'urdf' ? '硬限位夹紧' : '软限位夹紧'}</span>
               </div>
             </div>
+
+            {ikError && robotMode !== 'urdf' && (
+              <div className="error-text" role="alert" style={{marginTop:8, lineHeight:1.4}}>
+                <AlertTriangle size={12} strokeWidth={1.8} style={{ marginRight: 4, verticalAlign: 'middle' }} />{ikError}
+              </div>
+            )}
 
             {ikMode && (
               <div className="ik-singularity">
@@ -1075,17 +1123,37 @@ export function LeftPanel() {
         </div>
         {exp.joints && (
           <div className="section__body" style={{maxHeight: '220px', overflowY: 'auto'}}>
-            {robot.joints.map(j => (
+            {robot.joints.map(j => {
+              const prismatic = j.type === 'prismatic';
+              return (
               <div key={j.key} className="joint-row">
                 <div className="joint-row__inner">
                   <span className="joint-row__name">{j.name}</span>
-                  <span className="joint-row__value">{(jointState[j.key]??0).toFixed(1)}°</span>
+                  <span className="joint-row__value">{(jointState[j.key]??0).toFixed(prismatic ? 3 : 1)}{prismatic ? 'm' : '°'}</span>
                 </div>
-                <input type="range" className="joint-row__slider" min={j.lower} max={j.upper} step={0.5}
-                  value={jointState[j.key]??0}
-                  onChange={e => setJointValue(j.key, parseFloat(e.target.value))} />
+                {j.type === 'continuous' ? (
+                  <input
+                    type="number"
+                    className="joint-row__slider"
+                    aria-label={`${j.name} 连续关节位置（度）`}
+                    step="0.5"
+                    value={jointState[j.key] ?? 0}
+                    onChange={e => setJointValue(j.key, parseFloat(e.target.value))}
+                  />
+                ) : (
+                  <input
+                    type="range"
+                    className="joint-row__slider"
+                    min={j.lower}
+                    max={j.upper}
+                    step={prismatic ? 0.001 : 0.5}
+                    value={jointState[j.key] ?? 0}
+                    onChange={e => setJointValue(j.key, parseFloat(e.target.value))}
+                  />
+                )}
               </div>
-            ))}
+              );
+            })}
             <div style={{height:8}}/>
             <button className="btn btn-sm neu-btn" style={{width:'100%', justifyContent:'center'}} onClick={resetJoints}>
               <RotateCcw size={14} strokeWidth={1.8} style={{ marginRight: 4 }} />复位到零位

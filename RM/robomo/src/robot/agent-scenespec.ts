@@ -92,11 +92,28 @@ function aspectRatio(spec: AgentSceneSpec): number {
   return width && height && width > 0 && height > 0 ? width / height : 16 / 9;
 }
 
-function geometryToURDF(value: Geometry): URDFGeometry {
+function geometryToURDF(value: Geometry, sourceSha256?: string): URDFGeometry {
+  if (value.kind === 'mesh') {
+    if (value.name?.startsWith('glb:')) {
+      const match = /^glb:(.+)#(\d+)$/.exec(value.name);
+      if (!match || !Number.isSafeInteger(Number(match[2])) || Number(match[2]) < 0) {
+        throw new Error('SceneSpec 包含无效的 GLB 视觉节点标识');
+      }
+      if (!value.mesh_uri?.toLowerCase().endsWith('.glb')) {
+        throw new Error('SceneSpec GLB 视觉必须引用 .glb 文件');
+      }
+      if (!sourceSha256 || !/^[a-f0-9]{64}$/.test(sourceSha256)) {
+        throw new Error('SceneSpec GLB 视觉缺少源文件 SHA-256');
+      }
+      return {
+        type: 'mesh', filename: value.mesh_uri, scale: value.mesh_scale,
+        glb_node: match[1], glb_source_sha256: sourceSha256,
+      };
+    }
+    if (value.mesh_uri) return { type: 'mesh', filename: value.mesh_uri, scale: value.mesh_scale };
+    throw new Error('SceneSpec 包含不完整的几何体');
+  }
   switch (value.kind) {
-    case 'mesh':
-      if (value.mesh_uri) return { type: 'mesh', filename: value.mesh_uri, scale: value.mesh_scale };
-      break;
     case 'box':
       if (value.box_size_m) return { type: 'box', size: value.box_size_m };
       break;
@@ -138,7 +155,7 @@ export function importAgentSceneSpec(value: unknown) {
     name: link.name,
     visuals: link.visuals.map(visual => ({
       origin: { xyz: visual.origin.xyz_m, rpy: visual.origin.rpy_rad },
-      geometry: geometryToURDF(visual),
+      geometry: geometryToURDF(visual, spec.asset.source_sha256),
       material: visual.rgba ? { name: visual.material_name ?? link.name, color: visual.rgba } : undefined,
     })),
     collisions: link.collisions.map(collision => ({
@@ -199,12 +216,12 @@ export function importAgentSceneSpec(value: unknown) {
       time_seconds: keyframe.time_seconds, positions: keyframe.joint_positions,
     })) ?? [];
     for (const track of timeline.getTracksByType('joint')) {
-      // The existing URDF viewport expects q * 180/pi for all joints, including metres.
+      const prismatic = urdf.joints.get(track.targetId)?.type === 'prismatic';
       track.keyframes = samples.flatMap((sample, index) => {
         const position = sample.positions[track.targetId];
         if (position === undefined) return [];
         if (!Number.isFinite(position)) throw new Error('SceneSpec 包含无效关节位置');
-        return [{ id: track.id + '-' + index, time: sample.time_seconds, value: MathUtils.radToDeg(position), easing: 'linear' }];
+        return [{ id: track.id + '-' + index, time: sample.time_seconds, value: prismatic ? position : MathUtils.radToDeg(position), easing: 'linear' }];
       });
     }
     const cameraTrack = timeline.getTracksByType('camera')[0];
@@ -274,7 +291,12 @@ export function exportAgentSceneSpec(
   cameraState: CameraState,
   web: Pick<WebSceneState, 'physics_ir' | 'environment_preset' | 'scene_objects' | 'effects'>,
   displayPlacement: [number, number, number] = [0, 0, 0],
+  urdfRobot: URDFRobot | null = null,
 ): AgentSceneSpec {
+  if (source.rig.joints.some(joint => 'mimic' in joint && joint.mimic)
+    || (urdfRobot && [...urdfRobot.joints.values()].some(joint => joint.mimic))) {
+    throw new Error('SceneSpec 尚不支持 URDF mimic 约束；拒绝导出以避免从动关节被重解释为独立自由度');
+  }
   const fps = timeline.fps;
   const frameCount = Math.max(1, Math.ceil(timeline.duration * fps - 1e-9));
   const duration_seconds = frameCount / fps;
@@ -293,7 +315,9 @@ export function exportAgentSceneSpec(
     const positions = timeline.getJointStateAtTime(time_seconds) as Record<string, number>;
     if (joints.length) {
       jointSamples.push({ time_seconds, positions: Object.fromEntries(joints.map(joint => [
-        joint.name, MathUtils.degToRad(positions[joint.name] ?? jointState[joint.name] ?? 0),
+        joint.name, joint.joint_type === 'prismatic'
+          ? (positions[joint.name] ?? jointState[joint.name] ?? 0)
+          : MathUtils.degToRad(positions[joint.name] ?? jointState[joint.name] ?? 0),
       ])) });
     }
     const camera = timeline.getCameraStateAtTime(time_seconds) ?? cameraState;

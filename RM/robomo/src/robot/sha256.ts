@@ -13,7 +13,10 @@ const rotr = (x: number, n: number) => (x >>> n) | (x << (32 - n));
 
 // 浏览器导出是同步路径，crypto.subtle 只有异步；内容指纹非安全用途，测试与 node:crypto 交叉校验
 export function sha256Hex(text: string): string {
-  const data = new TextEncoder().encode(text);
+  return sha256Bytes(new TextEncoder().encode(text));
+}
+
+export function sha256Bytes(data: Uint8Array): string {
   const bitLength = data.length * 8;
   const padded = new Uint8Array((((data.length + 8) >> 6) + 1) << 6);
   padded.set(data);

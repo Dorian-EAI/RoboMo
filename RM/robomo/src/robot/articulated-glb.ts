@@ -546,9 +546,8 @@ export function toSceneSpecRig(rig: ArticulatedRig): AgentSceneSpec['rig'] {
 /**
  * 保真版 rig：visuals 改为直接引用 GLB 里的具名网格节点，碰撞仍用 AABB 盒。
  *
- * `name` 用 `glb:<node>#<index>` 携带节点名（Python VisualGeometry 不允许额外字段），
- * Blender 编译器据此从一次性导入的 GLB 中取对应网格；Web 侧仍会因为没有 STL
- * 而回退占位盒，运动学/质检走既有路径。
+ * `name` 用 `glb:<node>#<index>` 携带节点名（Python VisualGeometry 不允许额外字段）。
+ * Blender 与 Web 都按该节点子树渲染；碰撞仍使用运动学 AABB 代理。
  */
 export function toSceneSpecRigWithGLBMeshes(
   rig: ArticulatedRig,

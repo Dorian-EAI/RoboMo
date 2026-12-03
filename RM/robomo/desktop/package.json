@@ -1,0 +1,89 @@
+{
+  "name": "robomo-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RoboMo macOS desktop workbench",
+  "type": "module",
+  "main": "main.mjs",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:web": "npm --prefix .. run build",
+    "build": "npm run build:web && node scripts/prepare-app.mjs",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron .",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:packaged": "node scripts/smoke-packaged.mjs",
+    "dist": "npm run build && electron-builder --mac",
+    "dist:arm64": "npm run build && electron-builder --mac --arm64",
+    "dist:x64": "npm run build && electron-builder --mac --x64",
+    "dist:universal": "npm run build && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --universal --dir && node scripts/package-dmg.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.60.0"
+  },
+  "build": {
+    "appId": "com.robomo.desktop",
+    "productName": "RoboMo",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.mjs",
+      "download-bridge.js",
+      "preload.cjs",
+      "static-server.mjs",
+      "file-selection.mjs",
+      "settings.mjs",
+      "environment.mjs",
+      "app/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "minimumSystemVersion": "11.0",
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "target": "dmg"
+    },
+    "dmg": {
+      "title": "RoboMo ${version}",
+      "window": {
+        "width": 660,
+        "height": 400
+      },
+      "contents": [
+        {
+          "x": 180,
+          "y": 220,
+          "type": "file",
+          "path": "RoboMo.app"
+        },
+        {
+          "x": 480,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "fileAssociations": [
+      {
+        "ext": "robomo.json",
+        "name": "RoboMo Project",
+        "role": "Editor",
+        "rank": "Owner"
+      }
+    ]
+  }
+}

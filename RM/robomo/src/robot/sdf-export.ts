@@ -10,6 +10,7 @@
 
 import type { RobotConfig } from '../store';
 import type { PhysicsIR, ColliderDef } from './physics-ir';
+import { assertLinkDynamicsUsable, assertSceneObjectMassUsable, inspectLinkDynamics } from './physics-ir';
 import type { SceneObject } from '../scene/scene-manager';
 
 const esc = (s: string) => s.replace(/[<>&"']/g, c => (
@@ -50,6 +51,28 @@ export function buildSDF(input: SDFExportInput): string {
   lines.push('<!-- 重力/时间步长为 Gazebo world 级设置，模型文件内不含 -->');
   lines.push('<sdf version="1.9">');
 
+  function appendInertial(lines: string[], phys: PhysicsIR, linkName: string, required: boolean): void {
+    const link = phys.links[linkName];
+    if (!link) {
+      if (required) assertLinkDynamicsUsable(linkName, link);
+      lines.push(`      <!-- ${linkName}: 无 PhysicsIR 动力学记录，按运动学体导出 -->`);
+      return;
+    }
+    const state = inspectLinkDynamics(link);
+    if (!required && Object.values(state).some(value => value === 'missing')) {
+      lines.push(`      <!-- ${linkName}: 动力学字段缺失，固定体不写 inertial -->`);
+      return;
+    }
+    assertLinkDynamicsUsable(linkName, link);
+    const com = link.centerOfMass.value;
+    const inertia = link.inertia.value;
+    lines.push('      <inertial>');
+    lines.push(`        <pose>${f3(com[0])} ${f3(com[2])} ${f3(com[1])} 0 0 0</pose>`);
+    lines.push(`        <mass>${f3(link.mass.value)}</mass>`);
+    lines.push(`        <inertia><ixx>${f3(inertia.ixx)}</ixx><ixy>${f3(inertia.ixy)}</ixy><ixz>${f3(inertia.ixz)}</ixz><iyy>${f3(inertia.iyy)}</iyy><iyz>${f3(inertia.iyz)}</iyz><izz>${f3(inertia.izz)}</izz></inertia>`);
+    lines.push('      </inertial>');
+  }
+
   if (withGround) {
     lines.push('  <model name="ground">');
     lines.push('    <static>true</static>');
@@ -72,15 +95,7 @@ export function buildSDF(input: SDFExportInput): string {
   lines.push('    <self_collide>true</self_collide>');
 
   lines.push('    <link name="base">');
-  const baseLp = physics.links['base'];
-  const baseMass = baseLp?.mass?.value ?? 0;
-  if (baseMass > 0) {
-    lines.push('      <inertial>');
-    lines.push(`        <pose>0 0 ${f3(baseHeight / 2)} 0 0 0</pose>`);
-    lines.push(`        <mass>${f3(baseMass)}</mass>`);
-    lines.push('        <inertia><ixx>0.001</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.001</iyy><iyz>0</iyz><izz>0.001</izz></inertia>');
-    lines.push('      </inertial>');
-  }
+  appendInertial(lines, physics, 'base', false);
   lines.push('      <collision name="base_collision">');
   lines.push('        <geometry>');
   lines.push(`          <cylinder><radius>0.1</radius><length>${f3(Math.max(baseHeight, 0.02))}</length></cylinder>`);
@@ -103,7 +118,7 @@ export function buildSDF(input: SDFExportInput): string {
     lines.push(`      <pose relative_to="${lastLink}">0 0 ${f3(lastSegLen)} 0 0 0</pose>`);
     lines.push('    </joint>');
     lines.push('    <link name="end_effector">');
-    appendLinkBody(lines, physics, 'end_effector', 0.04);
+    appendLinkBody(lines, physics, 'end_effector', 0.04, false);
     lines.push('    </link>');
   }
 
@@ -165,7 +180,7 @@ export function buildSDF(input: SDFExportInput): string {
     lines.push('    </joint>');
 
     lines.push(`    <link name="${linkName}">`);
-    appendLinkBody(lines, phys, linkName, segLen);
+    appendLinkBody(lines, phys, linkName, segLen, true);
     lines.push('    </link>');
 
     if (jointIdx + 1 < cfg.joints.length) {
@@ -173,26 +188,10 @@ export function buildSDF(input: SDFExportInput): string {
     }
   }
 
-  function appendLinkBody(lines: string[], phys: PhysicsIR, linkName: string, segLen: number) {
+  function appendLinkBody(lines: string[], phys: PhysicsIR, linkName: string, segLen: number, required: boolean) {
     const lp = phys.links[linkName];
     const colliders = lp?.colliders?.length ? lp.colliders : [];
-    const mass = lp?.mass?.value;
-    const inertia = lp?.inertia?.value;
-    const com = lp?.centerOfMass?.value;
-    const hasInertia = inertia && (inertia.ixx + inertia.iyy + inertia.izz) > 0;
-
-    if (mass && mass > 0) {
-      lines.push('      <inertial>');
-      // PhysicsIR 质心为 Y-up link 系 → SDF Z-up：(x, z, y)
-      lines.push(`        <pose>${com ? `${f3(com[0])} ${f3(com[2])} ${f3(com[1])}` : '0 0 0'} 0 0 0</pose>`);
-      lines.push(`        <mass>${f3(mass)}</mass>`);
-      if (hasInertia) {
-        const i = inertia!;
-        // SDF 惯量元与 PhysicsIR 同义（相对质心、link 坐标系方向）
-        lines.push(`        <inertia><ixx>${f3(i.ixx)}</ixx><ixy>${f3(i.ixy)}</ixy><ixz>${f3(i.ixz)}</ixz><iyy>${f3(i.iyy)}</iyy><iyz>${f3(i.iyz)}</iyz><izz>${f3(i.izz)}</izz></inertia>`);
-      }
-      lines.push('      </inertial>');
-    }
+    appendInertial(lines, phys, linkName, required);
 
     if (colliders.length === 0) {
       const size = Math.max(segLen / 2, 0.02);
@@ -253,6 +252,7 @@ export function buildSceneObjectsSection(sceneObjects: SceneObject[], physics: P
     const rec = physics.objects?.[obj.id];
     const isStatic = rec?.isStatic ?? obj.type === 'plane';
     const mass = rec?.mass?.value;
+    if (!isStatic) assertSceneObjectMassUsable(obj.name || obj.id, mass);
     const [sx, sy, sz] = objectSize(obj);
     // 世界 Y-up → SDF Z-up：pos (x, y, z) → (x, -z, y)
     const pos = `${f3(obj.position[0])} ${f3(-obj.position[2])} ${f3(obj.position[1])}`;

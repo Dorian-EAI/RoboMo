@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import { RobotTimeline, createDefaultTimeline, generateCameraShot } from './robot/robot-timeline';
 import type { CameraState, ShotTemplate, Keyframe } from './robot/robot-timeline';
-import { parseURDF, resolveURDFMeshUrl, type URDFRobot } from './robot/urdf-loader';
+import { parseURDF, resolveURDFMeshUrl, validateURDFMimics, type URDFRobot } from './robot/urdf-loader';
 import type { AgentSceneSpec } from './robot/agent-scenespec';
 import { solveIK } from './robot/ik-solver-dls';
 import { solveIKAnalytic } from './robot/ik-solver-analytic';
+import { displayToNativeJointValue, nativeToDisplayJointValue, solveURDFIK } from './robot/urdf-ik';
 import { applyRemoteCommand as execRemoteCommand } from './robot/remote-ops';
 import type { RemoteCommand as RemoteCommandType, RemoteResult } from './robot/remote-ops';
 import { HistoryManager } from './store/history';
@@ -43,13 +44,15 @@ import type { FunctionalRole } from './robot/physics-ir';
 import { runQualityControl, type QCReport } from './robot/quality-control';
 import { simulatorManager } from './simulator/simulator-manager';
 import type { SimulatorType } from './simulator/simulator-adapter';
+import { sha256Bytes, sha256Hex } from './robot/sha256';
+import type { TaskSceneVersion } from './ai/core/task-ledger';
 
 // ===== Types =====
 
 export interface RobotJointDef {
   key: string;
   name: string;
-  type: 'revolute' | 'prismatic';
+  type: 'revolute' | 'continuous' | 'prismatic';
   lower: number;
   upper: number;
 }
@@ -66,6 +69,19 @@ export interface RobotConfig {
 export type ExportFormat = 'mp4' | 'gif' | 'webm';
 export type ExportQuality = '720p' | '1080p' | '4k';
 export type ExportOrientation = 'landscape' | 'portrait' | 'square';
+
+export interface ProjectModelAsset {
+  id: string;
+  name: string;
+  sha256: string;
+  bytes: ArrayBuffer;
+  artifactId?: string;
+  taskId?: string;
+}
+
+export interface ProjectTaskContext extends TaskSceneVersion {
+  projectName: string;
+}
 
 interface ExportState {
   isExporting: boolean;
@@ -86,6 +102,8 @@ interface ExportState {
   aiInterpolate: boolean;
   aiInterpolateModel: 'veo' | 'kling' | 'rife';
   keyframeFps: number;
+  previewRange: { start: number; end: number } | null;
+  exportRange: { start: number; end: number } | null;
 }
 
 interface SettingsState {
@@ -140,6 +158,7 @@ interface AppState {
   ikMode: boolean;
   ikTarget: [number, number, number] | null;
   ikSingularityScore: number;
+  ikError: string | null;
   collisionState: { hasCollision: boolean; pairs: Array<{ objectA: string; objectB: string; severity: string }>; minDistance: number };
   poseCaptureActive: boolean;
   physicsEnabled: boolean;
@@ -150,6 +169,7 @@ interface AppState {
   semanticInference: SemanticInferenceResult | null;
   calibrationReport: CalibrationReport | null;
   gltfModel: string | null;
+  gltfAsset: ProjectModelAsset | null;
   environmentPreset: string;
   sceneObjects: SceneObject[];
   selectedSceneObjectId: string | null;
@@ -160,6 +180,7 @@ interface AppState {
   // UI Mode
   uiMode: 'simple' | 'pro';
   currentProjectId: string | null;
+  projectRevision: number;
   projectName: string;
   // History
   canUndo: boolean;
@@ -182,6 +203,7 @@ interface AppState {
   addCameraKeyframeAtCurrent: () => void;
   deleteSelectedKeyframe: () => void;
   selectKeyframe: (trackId: string | null, keyframeId: string | null, additive?: boolean) => void;
+  updateSelectedKeyframeValue: (value: number) => boolean;
   moveKeyframe: (trackId: string, keyframeId: string, newTime: number) => void;
   moveSelectedKeyframes: (deltaTime: number) => void;
   deleteSelectedKeyframes: () => void;
@@ -216,14 +238,16 @@ interface AppState {
   setAIInterpolate: (enabled: boolean) => void;
   setAIInterpolateModel: (model: 'veo' | 'kling' | 'rife') => void;
   setKeyframeFps: (fps: number) => void;
+  setPreviewRange: (range: { start: number; end: number } | null) => void;
+  setExportRange: (range: { start: number; end: number } | null) => void;
   startExport: () => void;
   updateExportProgress: (progress: number, stage: string) => void;
-  finishExport: () => void;
+  finishExport: (stage?: string) => void;
 
   // IK
   setIKMode: (enabled: boolean) => void;
   setIKTarget: (pos: [number, number, number] | null) => void;
-  solveIKToTarget: (target: [number, number, number]) => void;
+  solveIKToTarget: (target: [number, number, number], options?: { endLink?: string; tcp?: [number, number, number] }) => boolean;
 
   // Misc
   setPoseCaptureActive: (active: boolean) => void;
@@ -241,7 +265,10 @@ interface AppState {
   calibratePhysicsFromKnowledgeBase: () => CalibrationReport | null;
   clearCalibrationReport: () => void;
   runQualityControl: () => void;
-  setGLTFModel: (name: string | null) => void;
+  setGLTFModel: (name: string | null, asset?: ProjectModelAsset | null) => void;
+  ensureProjectIdentity: () => string;
+  getTaskSceneContext: () => ProjectTaskContext;
+  applyProjectModelAsset: (asset: ProjectModelAsset) => Promise<void>;
   setEnvironmentPreset: (id: string) => void;
 
   // Scene objects
@@ -315,7 +342,68 @@ const timelineHistory = new HistoryManager<{
   jointState: Record<string, number>;
   cameraState: CameraState;
   currentTime: number;
+  gltfAsset: ProjectModelAsset | null;
+  physicsIR: PhysicsIR;
+  semanticInference: SemanticInferenceResult | null;
+  calibrationReport: CalibrationReport | null;
 }>(50);
+
+function createProjectId(): string {
+  return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? `proj_${crypto.randomUUID()}`
+    : `proj_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function cloneModelAsset(asset: ProjectModelAsset | null): ProjectModelAsset | null {
+  return asset ? { ...asset, bytes: asset.bytes.slice(0) } : null;
+}
+
+function projectHistorySnapshot(state: AppState) {
+  return {
+    timeline: state.timeline.clone(),
+    jointState: { ...state.jointState },
+    cameraState: { ...state.cameraState },
+    currentTime: state.currentTime,
+    gltfAsset: cloneModelAsset(state.gltfAsset),
+    physicsIR: structuredClone(state.physicsIR),
+    semanticInference: structuredClone(state.semanticInference),
+    calibrationReport: structuredClone(state.calibrationReport),
+  };
+}
+
+function pushHistory(
+  snapshot: {
+    timeline: RobotTimeline;
+    jointState: Record<string, number>;
+    cameraState: CameraState;
+    currentTime: number;
+  },
+  label: string,
+): void {
+  timelineHistory.push(projectHistorySnapshot({
+    ...useAppStore.getState(),
+    ...snapshot,
+  }), label);
+  bumpProjectRevision();
+}
+
+function bumpProjectRevision(): void {
+  useAppStore.setState(state => ({ projectRevision: state.projectRevision + 1 }));
+}
+
+let modelRestoreGeneration = 0;
+
+async function restoreProjectModelCache(asset: ProjectModelAsset | null): Promise<void> {
+  const generation = ++modelRestoreGeneration;
+  if (!asset) {
+    const { clearCachedGLTF } = await import('./robot/gltf-loader');
+    if (generation === modelRestoreGeneration) clearCachedGLTF();
+    return;
+  }
+  const { cacheGLBFromBuffer } = await import('./robot/gltf-loader');
+  await cacheGLBFromBuffer(asset.bytes.slice(0), asset.name);
+  if (generation !== modelRestoreGeneration) return;
+}
 
 // ===== Store =====
 
@@ -341,6 +429,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     watermark: { enabled: false, text: 'RoboMo', position: 'bottom-right' },
     aiEnhance: false, aiEnhanceQuality: 'medium', aiStyle: 'cinematic',
     aiInterpolate: false, aiInterpolateModel: 'rife', keyframeFps: 6,
+    previewRange: null, exportRange: null,
   },
   settings: {
     showGrid: true, showFloor: true, showAxis: false, showWorkspace: false,
@@ -355,6 +444,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   ikMode: false,
   ikTarget: null,
   ikSingularityScore: 0,
+  ikError: null,
   collisionState: { hasCollision: false, pairs: [], minDistance: Infinity },
   poseCaptureActive: false,
   physicsEnabled: false,
@@ -368,12 +458,14 @@ export const useAppStore = create<AppState>((set, get) => ({
   qcReport: null,
   qcRunning: false,
   gltfModel: null,
+  gltfAsset: null,
   environmentPreset: 'minimal-white',
   sceneObjects: [],
   selectedSceneObjectId: null,
   effects: [],
   uiMode: 'pro',
   currentProjectId: null,
+  projectRevision: 1,
   projectName: '未命名项目',
   canUndo: false,
   canRedo: false,
@@ -383,22 +475,34 @@ export const useAppStore = create<AppState>((set, get) => ({
   // ===== Joint & Camera =====
 
   setJointValue: (key, value) => {
-    set(s => ({ jointState: { ...s.jointState, [key]: value } }));
+    if (!Number.isFinite(value)) return;
+    bumpProjectRevision();
+    set(s => {
+      const joint = s.robot.joints.find(item => item.key === key);
+      if (!joint || joint.type === 'continuous') {
+        return { jointState: { ...s.jointState, [key]: value } };
+      }
+      const clamped = THREE.MathUtils.clamp(value, joint.lower, joint.upper);
+      return { jointState: { ...s.jointState, [key]: clamped } };
+    });
   },
 
   resetJoints: () => {
     const s = get();
+    bumpProjectRevision();
     const zeros: Record<string, number> = {};
-    s.robot.joints.forEach(j => zeros[j.key] = 0);
-    if (s.urdfRobot) {
-      s.urdfRobot.joints.forEach((joint, name) => {
-        if (joint.type !== 'fixed') zeros[name] = 0;
-      });
+    for (const joint of s.robot.joints) {
+      zeros[joint.key] = joint.type === 'continuous'
+        ? 0
+        : THREE.MathUtils.clamp(0, joint.lower, joint.upper);
     }
     set({ jointState: zeros });
   },
 
-  setCameraState: (cameraState) => set({ cameraState }),
+  setCameraState: (cameraState) => {
+    bumpProjectRevision();
+    set({ cameraState });
+  },
 
   // ===== Time & Playback =====
 
@@ -425,7 +529,14 @@ export const useAppStore = create<AppState>((set, get) => ({
     });
   },
 
-  togglePlay: () => set(s => ({ isPlaying: !s.isPlaying })),
+  togglePlay: () => set(s => {
+    if (s.isPlaying) return { isPlaying: false };
+    const range = s.exportState.previewRange;
+    if (range && (s.currentTime < range.start || s.currentTime >= range.end)) {
+      return { isPlaying: true, currentTime: range.start };
+    }
+    return { isPlaying: true };
+  }),
   toggleLoop: () => set(s => ({ loopPlay: !s.loopPlay })),
 
   // ===== Keyframe Operations =====
@@ -444,7 +555,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const { timeline, currentTime, jointState } = state;
 
     // Save to history before modifying
-    timelineHistory.push(
+    pushHistory(
       { timeline: timeline.clone(), jointState: { ...state.jointState }, cameraState: { ...state.cameraState }, currentTime: state.currentTime },
       '添加关键帧'
     );
@@ -476,7 +587,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const state = get();
     const { timeline, currentTime, cameraState } = state;
 
-    timelineHistory.push(
+    pushHistory(
       { timeline: timeline.clone(), jointState: { ...state.jointState }, cameraState: { ...state.cameraState }, currentTime: state.currentTime },
       '添加相机关键帧'
     );
@@ -505,7 +616,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const { timeline, selectedKeyframe } = state;
     if (!selectedKeyframe) return;
 
-    timelineHistory.push(
+    pushHistory(
       { timeline: timeline.clone(), jointState: { ...state.jointState }, cameraState: { ...state.cameraState }, currentTime: state.currentTime },
       '删除关键帧'
     );
@@ -557,6 +668,37 @@ export const useAppStore = create<AppState>((set, get) => ({
         get().setCurrentTime(kf.time);
       }
     }
+  },
+
+  updateSelectedKeyframeValue: (value) => {
+    const state = get();
+    const selected = state.selectedKeyframe;
+    if (!selected || !Number.isFinite(value)) return false;
+    const track = state.timeline.getTrack(selected.trackId);
+    if (!track || track.type !== 'joint' || track.locked) return false;
+    const keyframe = track.keyframes.find(k => k.id === selected.keyframeId);
+    if (!keyframe || typeof keyframe.value !== 'number') return false;
+    const joint = state.robot.joints.find(item => item.key === track.targetId);
+    const nextValue = joint && joint.type !== 'continuous'
+      ? THREE.MathUtils.clamp(value, joint.lower, joint.upper)
+      : value;
+    if (nextValue === keyframe.value) return true;
+
+    pushHistory({
+      timeline: state.timeline.clone(),
+      jointState: { ...state.jointState },
+      cameraState: { ...state.cameraState },
+      currentTime: state.currentTime,
+    }, '修订关键帧');
+
+    const timeline = state.timeline.clone();
+    if (!timeline.setKeyframeValue(selected.trackId, selected.keyframeId, nextValue)) return false;
+    set({
+      timeline,
+      jointState: { ...state.jointState, [track.targetId]: nextValue },
+    });
+    updateHistoryState();
+    return true;
   },
 
   moveSelectedKeyframes: (deltaTime) => {
@@ -710,7 +852,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const state = get();
     const { robot, cameraState } = state;
 
-    timelineHistory.push(
+    pushHistory(
       { timeline: state.timeline.clone(), jointState: { ...state.jointState }, cameraState: { ...state.cameraState }, currentTime: state.currentTime },
       '应用动作模板'
     );
@@ -754,7 +896,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const { timeline } = state;
     const dur = duration ?? timeline.duration;
 
-    timelineHistory.push(
+    pushHistory(
       { timeline: timeline.clone(), jointState: { ...state.jointState }, cameraState: { ...state.cameraState }, currentTime: state.currentTime },
       '应用相机运镜'
     );
@@ -789,7 +931,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const template = PROMOTIONAL_TEMPLATES.find((t: any) => t.id === templateId);
     if (!template) return;
 
-    timelineHistory.push(
+    pushHistory(
       { timeline: timeline.clone(), jointState: { ...state.jointState }, cameraState: { ...state.cameraState }, currentTime: state.currentTime },
       '应用宣发模板'
     );
@@ -831,16 +973,23 @@ export const useAppStore = create<AppState>((set, get) => ({
   // ===== URDF / Robot Mode =====
 
   loadURDF: (urdf) => {
+    validateURDFMimics(urdf);
     const joints: RobotJointDef[] = [];
     const js: Record<string, number> = {};
     const jointNames: string[] = [];
 
     urdf.joints.forEach((joint, name) => {
-      if (joint.type === 'fixed') return;
-      const lower = joint.limit ? (joint.limit.lower * 180) / Math.PI : -180;
-      const upper = joint.limit ? (joint.limit.upper * 180) / Math.PI : 180;
-      joints.push({ key: name, name, type: joint.type as any, lower, upper });
-      js[name] = 0;
+      if (joint.mimic) return;
+      if (joint.type !== 'revolute' && joint.type !== 'continuous' && joint.type !== 'prismatic') return;
+      const isPrismatic = joint.type === 'prismatic';
+      const lower = joint.limit
+        ? (isPrismatic ? joint.limit.lower : (joint.limit.lower * 180) / Math.PI)
+        : (isPrismatic ? 0 : -180);
+      const upper = joint.limit
+        ? (isPrismatic ? joint.limit.upper : (joint.limit.upper * 180) / Math.PI)
+        : (isPrismatic ? 0 : 180);
+      joints.push({ key: name, name, type: joint.type, lower, upper });
+      js[name] = THREE.MathUtils.clamp(0, lower, upper);
       jointNames.push(name);
     });
 
@@ -863,6 +1012,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       urdfRobot: urdf,
       urdfPlacementOffset: null,
       gltfModel: null,
+      gltfAsset: null,
+      projectRevision: get().projectRevision + 1,
       agentSceneSpec: null,
       robotMode: 'urdf',
       robot: newConfig,
@@ -871,6 +1022,10 @@ export const useAppStore = create<AppState>((set, get) => ({
       physicsIR,
       currentTime: 0,
       selectedKeyframe: null,
+      selectedKeyframes: [],
+      ikMode: false,
+      ikTarget: null,
+      ikError: null,
     });
 
     updateHistoryState();
@@ -887,6 +1042,10 @@ export const useAppStore = create<AppState>((set, get) => ({
         jointState: { ...initJS },
         timeline: createDefaultTimeline(DEFAULT_ROBOT.joints.map(j => j.key), 'default-arm'),
         selectedKeyframe: null,
+        selectedKeyframes: [],
+        ikMode: false,
+        ikTarget: null,
+        ikError: null,
       });
       updateHistoryState();
     } else if (mode === 'urdf' && get().urdfRobot) {
@@ -909,34 +1068,72 @@ export const useAppStore = create<AppState>((set, get) => ({
   setAIInterpolate: (enabled) => set(s => ({ exportState: { ...s.exportState, aiInterpolate: enabled } })),
   setAIInterpolateModel: (model) => set(s => ({ exportState: { ...s.exportState, aiInterpolateModel: model } })),
   setKeyframeFps: (fps) => set(s => ({ exportState: { ...s.exportState, keyframeFps: fps } })),
+  setPreviewRange: (range) => set(s => ({ exportState: { ...s.exportState, previewRange: range ? { ...range } : null } })),
+  setExportRange: (range) => set(s => ({ exportState: { ...s.exportState, exportRange: range ? { ...range } : null } })),
   startExport: () => set(s => ({ exportState: { ...s.exportState, isExporting: true, progress: 0, stage: '准备中...' } })),
   updateExportProgress: (progress, stage) => set(s => ({ exportState: { ...s.exportState, progress, stage } })),
-  finishExport: () => set(s => ({ exportState: { ...s.exportState, isExporting: false, progress: 100, stage: '完成' } })),
+  finishExport: (stage = '完成') => set(s => ({ exportState: { ...s.exportState, isExporting: false, progress: 100, stage } })),
 
   // ===== IK =====
 
-  setIKMode: (enabled) => set({ ikMode: enabled, ikTarget: enabled ? null : null }),
+  setIKMode: (enabled) => set({ ikMode: enabled, ikTarget: null, ikError: null }),
   setIKTarget: (pos) => set({ ikTarget: pos }),
 
-  solveIKToTarget: (target) => {
+  solveIKToTarget: (target, options) => {
     const s = get();
-    if (s.robotMode !== 'procedural') return;
+    if (s.robotMode === 'urdf') {
+      if (!s.urdfRobot) {
+        set({ ikError: 'URDF 机构尚未加载' });
+        return false;
+      }
+      const placement = s.urdfPlacementOffset ?? [0, 0, 0];
+      const initial = Object.fromEntries(Object.entries(s.jointState).map(([name, value]) => [
+        name, displayToNativeJointValue(s.urdfRobot!.joints.get(name)?.type ?? 'revolute', value),
+      ]));
+      const result = solveURDFIK(s.urdfRobot, new THREE.Vector3(
+        target[0] - placement[0], target[1] - placement[1], target[2] - placement[2],
+      ), initial, options);
+      if (!result.success) {
+        set({ ikError: result.message ?? 'IK 求解失败' });
+        return false;
+      }
+      pushHistory({
+        timeline: s.timeline.clone(), jointState: { ...s.jointState },
+        cameraState: { ...s.cameraState }, currentTime: s.currentTime,
+      }, 'URDF IK');
+      const jointState = Object.fromEntries(Object.entries(result.jointPositions).map(([name, value]) => [
+        name, nativeToDisplayJointValue(s.urdfRobot!.joints.get(name)?.type ?? 'revolute', value),
+      ]));
+      set({ jointState, ikTarget: target, ikSingularityScore: result.singularityScore, ikError: null });
+      updateHistoryState();
+      return true;
+    }
+
     const targetVec = new THREE.Vector3(target[0], target[1], target[2]);
     // 解析法优先：O(1) 闭式解，无迭代发散；不可行时回退 DLS
     const result = solveIKAnalytic(s.robot, targetVec, s.jointState, { maxIterations: 50, tolerance: 0.002 });
     if (result.success || result.error < 0.05) {
-      set({ jointState: result.jointAngles, ikTarget: target, ikSingularityScore: result.singularityScore });
+      set({ jointState: result.jointAngles, ikTarget: target, ikSingularityScore: result.singularityScore, ikError: null });
+      return true;
     }
+    set({ ikError: `目标不可达或未收敛（末端误差 ${(result.error * 1000).toFixed(1)} mm）` });
+    return false;
   },
 
   // ===== Misc =====
 
   setPoseCaptureActive: (active) => set({ poseCaptureActive: active }),
   setPhysicsEnabled: (enabled) => set({ physicsEnabled: enabled }),
-  setPhysicsIR: (physics) => set({ physicsIR: physics }),
-  setPhysicsSimulator: (engine) => set((s) => ({
-    physicsIR: { ...s.physicsIR, simulator: { ...s.physicsIR.simulator, engine } },
-  })),
+  setPhysicsIR: (physics) => {
+    const state = get();
+    pushHistory(projectHistorySnapshot(state), '修改物理配置');
+    set({ physicsIR: structuredClone(physics) });
+  },
+  setPhysicsSimulator: (engine) => {
+    const state = get();
+    pushHistory(projectHistorySnapshot(state), '切换物理求解器');
+    set({ physicsIR: { ...state.physicsIR, simulator: { ...state.physicsIR.simulator, engine } } });
+  },
 
   switchSimulator: async (type) => {
     const s = get();
@@ -944,9 +1141,9 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ simulatorSwitching: true });
     try {
       await simulatorManager.switchTo(type);
-      set((state) => ({
-        physicsIR: { ...state.physicsIR, simulator: { ...state.physicsIR.simulator, engine: type } },
-      }));
+      const state = get();
+      pushHistory(projectHistorySnapshot(state), '切换物理求解器');
+      set({ physicsIR: { ...state.physicsIR, simulator: { ...state.physicsIR.simulator, engine: type } } });
     } finally {
       set({ simulatorSwitching: false });
     }
@@ -1027,10 +1224,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     });
 
     // 更新 physicsIR
-    set((state) => ({
-      physicsIR: result.physics,
-      physicsCompletionRunning: false,
-    }));
+    pushHistory(projectHistorySnapshot(get()), '补全物理字段');
+    set({ physicsIR: result.physics, physicsCompletionRunning: false });
 
     // 清理临时 mesh
     for (const mesh of Object.values(linkMeshes)) {
@@ -1045,6 +1240,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       robotBase: [0, 0, 0],
       workspaceRadius: (s.physicsIR.robot?.reach?.value ?? 0.85),
     });
+    pushHistory(projectHistorySnapshot(s), '推断场景语义');
     set({ physicsIR: physics, semanticInference: result });
     return result;
   },
@@ -1055,6 +1251,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const next = setManualRole(s.physicsIR, objectId, role, obj
       ? (s.physicsIR.objects?.[objectId]?.mass?.value ?? estimateObjMass(obj, role))
       : undefined);
+    pushHistory(projectHistorySnapshot(s), '修改物体角色');
     set({ physicsIR: next });
   },
 
@@ -1066,6 +1263,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const s = get();
     if (!s.urdfRobot) return null;
     const { physics, report } = calibrateFromURDF(s.physicsIR, s.urdfRobot);
+    pushHistory(projectHistorySnapshot(s), '从 URDF 校准物理');
     set({ physicsIR: physics, calibrationReport: report });
     return report;
   },
@@ -1073,6 +1271,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   calibratePhysicsFromMeasured: (data) => {
     const s = get();
     const { physics, report } = calibrateFromMeasured(s.physicsIR, data);
+    pushHistory(projectHistorySnapshot(s), '应用实测物理校准');
     set({ physicsIR: physics, calibrationReport: report });
     return report;
   },
@@ -1081,11 +1280,15 @@ export const useAppStore = create<AppState>((set, get) => ({
     const s = get();
     if (!s.physicsIR.kbMatch) return null;
     const { physics, report } = calibrateFromKnowledgeBase(s.physicsIR, s.physicsIR.kbMatch);
+    pushHistory(projectHistorySnapshot(s), '应用知识库物理校准');
     set({ physicsIR: physics, calibrationReport: report });
     return report;
   },
 
-  clearCalibrationReport: () => set({ calibrationReport: null }),
+  clearCalibrationReport: () => {
+    pushHistory(projectHistorySnapshot(get()), '清除物理校准报告');
+    set({ calibrationReport: null });
+  },
 
   runQualityControl: () => {
     const s = get();
@@ -1103,20 +1306,77 @@ export const useAppStore = create<AppState>((set, get) => ({
     }, 200);
   },
 
-  setGLTFModel: (name) => set({ gltfModel: name }),
+  setGLTFModel: (name, asset = null) => set(state => ({
+    gltfModel: name,
+    gltfAsset: asset ? cloneModelAsset(asset) : null,
+    projectRevision: state.projectRevision + (asset || state.gltfAsset !== null ? 1 : 0),
+  })),
+
+  ensureProjectIdentity: () => {
+    const existing = get().currentProjectId;
+    if (existing) return existing;
+    const id = createProjectId();
+    set({ currentProjectId: id });
+    return id;
+  },
+
+  getTaskSceneContext: () => {
+    const s = get();
+    const projectId = s.ensureProjectIdentity();
+    const scene = {
+      robot: s.robot,
+      jointState: s.jointState,
+      timeline: s.timeline,
+      sceneObjects: s.sceneObjects,
+      physicsIR: s.physicsIR,
+      gltfAsset: s.gltfAsset?.sha256 ?? null,
+    };
+    const assetSha256 = s.gltfAsset?.sha256 ?? sha256Hex(JSON.stringify(scene));
+    return {
+      projectId,
+      revision: s.projectRevision,
+      assetId: s.gltfAsset?.id ?? `scene-${sha256Hex(JSON.stringify({ robot: s.robot.id, urdf: s.urdfRobot?.name ?? null }))}`,
+      assetSha256,
+      projectName: s.projectName,
+    };
+  },
+
+  applyProjectModelAsset: async (asset) => {
+    const bytes = asset.bytes.slice(0);
+    const actualHash = sha256Bytes(new Uint8Array(bytes));
+    if (actualHash !== asset.sha256) throw new Error('模型资产哈希校验失败');
+    const { cacheGLBFromBuffer } = await import('./robot/gltf-loader');
+    await cacheGLBFromBuffer(bytes.slice(0), asset.name);
+    pushHistory({
+      timeline: get().timeline.clone(),
+      jointState: { ...get().jointState },
+      cameraState: { ...get().cameraState },
+      currentTime: get().currentTime,
+    }, '应用生成模型');
+    const current = get();
+    const projectId = current.ensureProjectIdentity();
+    set({
+      gltfModel: asset.name,
+      gltfAsset: { ...asset, bytes },
+      currentProjectId: projectId,
+      projectRevision: current.projectRevision,
+    });
+  },
 
   setEnvironmentPreset: (id) => set({ environmentPreset: id }),
 
   addSceneObject: (type) => {
     const newObj = createSceneObject(type, [0, 0.3, 0.5]);
-    set((s) => ({ sceneObjects: [...s.sceneObjects, newObj], selectedSceneObjectId: newObj.id }));
+    set((s) => ({ sceneObjects: [...s.sceneObjects, newObj], selectedSceneObjectId: newObj.id, projectRevision: s.projectRevision + 1 }));
   },
   removeSceneObject: (id) => set((s) => ({
     sceneObjects: s.sceneObjects.filter(o => o.id !== id),
     selectedSceneObjectId: s.selectedSceneObjectId === id ? null : s.selectedSceneObjectId,
+    projectRevision: s.projectRevision + 1,
   })),
   updateSceneObject: (id, updates) => set((s) => ({
     sceneObjects: s.sceneObjects.map(o => o.id === id ? { ...o, ...updates } : o),
+    projectRevision: s.projectRevision + 1,
   })),
   selectSceneObject: (id) => set({ selectedSceneObjectId: id }),
 
@@ -1134,6 +1394,9 @@ export const useAppStore = create<AppState>((set, get) => ({
   // Project file
   saveProject: () => {
     const s = get();
+    if (s.gltfAsset && !s.gltfAsset.artifactId) {
+      throw new Error('当前模型来自本地文件且未绑定持久产物；请使用“保存到本地”以保留模型字节');
+    }
     const project = serializeProject(
       s.projectName || 'robomo-project',
       s.robot,
@@ -1150,6 +1413,12 @@ export const useAppStore = create<AppState>((set, get) => ({
         agentSceneSpec: s.agentSceneSpec,
         physicsIR: s.physicsIR,
         cameraState: s.cameraState,
+        projectId: s.currentProjectId ?? undefined,
+        projectRevision: s.projectRevision,
+        gltfAsset: s.gltfAsset ? {
+          id: s.gltfAsset.id, name: s.gltfAsset.name, sha256: s.gltfAsset.sha256,
+          artifactId: s.gltfAsset.artifactId, taskId: s.gltfAsset.taskId,
+        } : null,
       },
     );
     downloadProject(project);
@@ -1158,30 +1427,41 @@ export const useAppStore = create<AppState>((set, get) => ({
   loadProject: async (file, meshFiles = []) => {
     const input = JSON.parse(await file.text());
     const meshes = new Map(meshFiles.map(mesh => [mesh.name, mesh]));
-    if (meshes.size !== meshFiles.length) throw new Error('STL 文件名重复，无法匹配网格');
+    if (meshes.size !== meshFiles.length) throw new Error('网格文件名重复，无法匹配视觉源');
     if (input?.schema_version !== undefined) {
       const { importAgentSceneSpec } = await import('./robot/agent-scenespec');
       const { spec, urdf, timeline, web } = importAgentSceneSpec(input);
       if (meshes.size) urdf.meshFiles = meshes;
       if (!web?.tracks) {
         // spec 相机是 spec 坐标；显示坐标系 = spec + 渲染放置偏移（与 Viewport 同一约定）
-        const { buildURDFRobot, computeURDFPlacement, loadURDFMeshGeometries } = await import('./robot/urdf-loader');
-        const cache = await loadURDFMeshGeometries(urdf);
-        const [ox, oy, oz] = computeURDFPlacement(buildURDFRobot(urdf, cache));
-        for (const track of timeline.getTracksByType('camera')) {
-          for (const kf of track.keyframes) {
-            const cam = kf.value;
-            kf.value = {
-              ...cam,
-              position: [cam.position[0] + ox, cam.position[1] + oy, cam.position[2] + oz],
-              target: [cam.target[0] + ox, cam.target[1] + oy, cam.target[2] + oz],
-            };
+        const {
+          buildURDFRobot, computeURDFPlacement, loadURDFVisualResources, disposeURDFVisualResources,
+        } = await import('./robot/urdf-loader');
+        const resources = await loadURDFVisualResources(urdf);
+        try {
+          const [ox, oy, oz] = computeURDFPlacement(buildURDFRobot(urdf, resources.meshCache, resources.glbSources));
+          for (const track of timeline.getTracksByType('camera')) {
+            for (const kf of track.keyframes) {
+              const cam = kf.value;
+              kf.value = {
+                ...cam,
+                position: [cam.position[0] + ox, cam.position[1] + oy, cam.position[2] + oz],
+                target: [cam.target[0] + ox, cam.target[1] + oy, cam.target[2] + oz],
+              };
+            }
           }
+        } finally {
+          disposeURDFVisualResources(resources);
         }
+      } else {
+        const { loadGLBVisualSources, disposeGLBVisualSources } = await import('./robot/glb-visual-source');
+        const sources = await loadGLBVisualSources(urdf);
+        disposeGLBVisualSources(sources);
       }
       get().loadURDF(urdf);
       set({
-        currentProjectId: null,
+        currentProjectId: createProjectId(),
+        projectRevision: 1,
         projectName: spec.asset.name,
         agentSceneSpec: spec,
         timeline,
@@ -1211,11 +1491,30 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
     if (result.urdf && meshes.size) result.urdf = { ...result.urdf, meshFiles: meshes };
 
+    let restoredAsset: ProjectModelAsset | null = null;
+    const assetRef = input.gltfAsset;
+    if (assetRef && /^[a-f0-9]{64}$/i.test(assetRef.sha256)) {
+      let bytes: ArrayBuffer | null = null;
+      if (assetRef.artifactId) {
+        const { ModelTaskLedger } = await import('./ai/core/task-ledger');
+        const { createIndexedDBTaskLedgerStore } = await import('./ai/core/task-ledger-indexeddb');
+        const artifact = await new ModelTaskLedger(createIndexedDBTaskLedgerStore()).getArtifact(assetRef.artifactId);
+        if (artifact) bytes = artifact.bytes.slice().buffer as ArrayBuffer;
+      } else {
+        const mesh = meshes.get(assetRef.name);
+        if (mesh) bytes = await mesh.arrayBuffer();
+      }
+      if (!bytes || sha256Bytes(new Uint8Array(bytes)) !== assetRef.sha256) throw new Error('项目模型产物缺失或哈希不匹配；请同时选择对应 GLB 文件');
+      restoredAsset = { ...assetRef, bytes };
+      await restoreProjectModelCache(restoredAsset);
+    }
+
     // Reset history
     timelineHistory.clear();
 
     set({
-      currentProjectId: null,
+      currentProjectId: input.projectId || createProjectId(),
+      projectRevision: Number.isInteger(input.projectRevision) && input.projectRevision > 0 ? input.projectRevision : 1,
       projectName: result.meta.name,
       robot: result.robot,
       urdfRobot: result.urdf,
@@ -1224,7 +1523,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       physicsIR: result.physicsIR ?? (result.urdf
         ? createKinematicPhysicsIR(result.robot.joints, [...result.urdf.links.keys()])
         : createDefaultPhysicsIR()),
-      gltfModel: null,
+      gltfModel: restoredAsset?.name ?? null,
+      gltfAsset: restoredAsset,
       cameraState: result.cameraState ?? { ...initCam },
       isPlaying: false,
       jointState: result.jointState,
@@ -1255,6 +1555,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     timelineHistory.clear();
 
     set({
+      currentProjectId: createProjectId(),
+      projectRevision: 1,
+      projectName: '未命名项目',
+      gltfModel: null,
+      gltfAsset: null,
       timeline: defaultTl,
       jointState: s.robot.joints.reduce((a, j) => ({ ...a, [j.key]: 0 }), {}),
       cameraState: { ...initCam },
@@ -1265,6 +1570,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       selectedSceneObjectId: null,
     });
     get().setCurrentTime(0);
+    void restoreProjectModelCache(null);
     updateHistoryState();
   },
 
@@ -1295,6 +1601,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       robotType: s.robot.type,
       robotName: s.robot.name,
       data: {
+        projectRevision: s.projectRevision,
+        gltfAsset: s.gltfAsset ? cloneModelAsset(s.gltfAsset) : null,
         robot: s.robot,
         urdfRobot: s.robotMode === 'urdf' ? s.urdfRobot : null,
         agentSceneSpec: s.agentSceneSpec,
@@ -1329,21 +1637,41 @@ export const useAppStore = create<AppState>((set, get) => ({
     const newTl = new RobotTimeline(stored.data.timeline.id || 'loaded-timeline');
     newTl.duration = stored.data.timeline.duration;
     newTl.fps = stored.data.timeline.fps;
-    (newTl as any).tracks = stored.data.timeline.tracks;
+    const urdfRobot = stored.data.urdfRobot ?? null;
+    let robot = stored.data.robot;
+    let jointState = stored.data.jointState;
+    if (urdfRobot) {
+      validateURDFMimics(urdfRobot);
+      robot = {
+        ...robot,
+        joints: robot.joints.filter(joint => !urdfRobot.joints.get(joint.key)?.mimic),
+      };
+      jointState = Object.fromEntries(Object.entries(jointState)
+        .filter(([name]) => !urdfRobot.joints.get(name)?.mimic));
+    }
+    (newTl as any).tracks = stored.data.timeline.tracks.filter(track =>
+      track.type !== 'joint' || !urdfRobot?.joints.get(track.targetId)?.mimic);
 
     timelineHistory.clear();
+    const restoredAsset = stored.data.gltfAsset ? cloneModelAsset(stored.data.gltfAsset) : null;
+    if (restoredAsset && sha256Bytes(new Uint8Array(restoredAsset.bytes)) !== restoredAsset.sha256) {
+      throw new Error('本地项目模型哈希校验失败');
+    }
+    await restoreProjectModelCache(restoredAsset);
 
     set({
       currentProjectId: stored.id,
+      projectRevision: stored.data.projectRevision ?? 1,
       projectName: stored.name,
-      robot: stored.data.robot,
-      urdfRobot: stored.data.urdfRobot ?? null,
-      robotMode: stored.data.urdfRobot ? 'urdf' : 'procedural',
+      robot,
+      urdfRobot,
+      robotMode: urdfRobot ? 'urdf' : 'procedural',
       agentSceneSpec: stored.data.agentSceneSpec ?? null,
       physicsIR: stored.data.physicsIR ?? createDefaultPhysicsIR(),
-      gltfModel: null,
+      gltfModel: restoredAsset?.name ?? null,
+      gltfAsset: restoredAsset,
       isPlaying: false,
-      jointState: stored.data.jointState,
+      jointState,
       timeline: newTl,
       cameraState: stored.data.cameraState,
       sceneObjects: stored.data.sceneObjects || [],
@@ -1375,7 +1703,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
   },
 
-  setProjectName: (name) => set({ projectName: name }),
+  setProjectName: (name) => set(state => ({ projectName: name, projectRevision: state.projectRevision + 1 })),
 
   openSettings: () => set({ isSettingsOpen: true }),
   closeSettings: () => set({ isSettingsOpen: false }),
@@ -1391,17 +1719,33 @@ export const useAppStore = create<AppState>((set, get) => ({
       jointState: { ...state.jointState },
       cameraState: { ...state.cameraState },
       currentTime: state.currentTime,
+      gltfAsset: cloneModelAsset(state.gltfAsset),
+      physicsIR: structuredClone(state.physicsIR),
+      semanticInference: structuredClone(state.semanticInference),
+      calibrationReport: structuredClone(state.calibrationReport),
     });
 
     if (prev) {
       set({
-        timeline: prev.timeline,
+        timeline: restoreTimeline(prev.timeline),
         jointState: prev.jointState,
         cameraState: prev.cameraState,
         currentTime: prev.currentTime,
+        gltfAsset: cloneModelAsset(prev.gltfAsset),
+        gltfModel: prev.gltfAsset?.name ?? null,
+        physicsIR: structuredClone(prev.physicsIR),
+        semanticInference: structuredClone(prev.semanticInference),
+        calibrationReport: structuredClone(prev.calibrationReport),
+        projectRevision: state.projectRevision + 1,
         selectedKeyframe: null,
+        selectedKeyframes: [],
+        ikError: null,
+        ikTarget: null,
       });
       updateHistoryState();
+      void restoreProjectModelCache(prev.gltfAsset).catch(error => {
+        console.error('恢复模型资产失败', error);
+      });
     }
   },
 
@@ -1412,22 +1756,47 @@ export const useAppStore = create<AppState>((set, get) => ({
       jointState: { ...state.jointState },
       cameraState: { ...state.cameraState },
       currentTime: state.currentTime,
+      gltfAsset: cloneModelAsset(state.gltfAsset),
+      physicsIR: structuredClone(state.physicsIR),
+      semanticInference: structuredClone(state.semanticInference),
+      calibrationReport: structuredClone(state.calibrationReport),
     });
 
     if (next) {
       set({
-        timeline: next.timeline,
+        timeline: restoreTimeline(next.timeline),
         jointState: next.jointState,
         cameraState: next.cameraState,
         currentTime: next.currentTime,
+        gltfAsset: cloneModelAsset(next.gltfAsset),
+        gltfModel: next.gltfAsset?.name ?? null,
+        physicsIR: structuredClone(next.physicsIR),
+        semanticInference: structuredClone(next.semanticInference),
+        calibrationReport: structuredClone(next.calibrationReport),
+        projectRevision: state.projectRevision + 1,
         selectedKeyframe: null,
+        selectedKeyframes: [],
+        ikError: null,
+        ikTarget: null,
       });
       updateHistoryState();
+      void restoreProjectModelCache(next.gltfAsset).catch(error => {
+        console.error('恢复模型资产失败', error);
+      });
     }
   },
 }));
 
 // ===== Helper: Update history state flags =====
+
+function restoreTimeline(value: RobotTimeline): RobotTimeline {
+  const timeline = new RobotTimeline();
+  const clone = typeof structuredClone === 'function'
+    ? structuredClone(value)
+    : JSON.parse(JSON.stringify(value));
+  Object.assign(timeline, clone);
+  return timeline;
+}
 
 function updateHistoryState() {
   useAppStore.setState({

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Settings, X, Eye, Gamepad2, Palette, Keyboard, Info, Bot,
+  Settings, X, Eye, Gamepad2, Palette, Keyboard, Info,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAppStore } from '../store';
@@ -189,11 +189,12 @@ export function SettingsDialog() {
 
           {tab === 'about' && (
             <div className="settings-section about-section">
-              <div className="about-logo"><Bot size={48} strokeWidth={1.8} /></div>
+              <img className="about-logo" src="/robomo-logo.svg" alt="RoboMo — Robotic Motion Movie" />
               <div className="about-name">RoboMo</div>
-              <div className="about-version">v1.0.0-beta</div>
+              <div className="about-version">Robotic Motion Movie · v1.0.0-beta</div>
               <div className="about-desc">
-                机器人公司的 AI 视频生产工具
+                面向工程可信机器人影片生产的开源编排层<br/>
+                From Motion to Movie.
               </div>
               <div className="about-info-grid">
                 <div>

@@ -116,7 +116,11 @@ def test_generated_script_is_standalone_and_contains_required_build_steps() -> N
     assert 'item.keyframe_insert(data_path="location"' in script
     assert "camera.matrix_world = Matrix.Translation(placement) @ conversion @ matrix" in script
     assert "def _display_placement(world_root):" in script
+    assert "to_spec = world_root.matrix_world.inverted()" in script
+    assert "placement_spec = Vector((-center.x, -center.y, -mins.z))" in script
     assert "world_root.location = placement" in script
+    assert "item.data = source.data.copy()" in script
+    assert 'item.data.transform(Matrix.Rotation(-math.pi / 2, 4, "X"))' in script
     assert "action_get_channelbag_for_slot" in script
     assert 'getattr(animation_data, "action_slot", None)' in script
     assert 'getattr(action, "fcurves", None)' in script
@@ -129,6 +133,16 @@ def test_generated_script_is_standalone_and_contains_required_build_steps() -> N
     assert "bpy.ops.render.render(animation=True)" in script
     assert 'DEFAULT_BLEND_PATH = "output/robot.blend"' in script
     assert "DEFAULT_RENDER = True" in script
+    assert "def _glb_node_worlds(path):" in script
+    assert 'raw[16:20] != b"JSON"' in script
+    assert "[values[column * 4 + row] for column in range(4)]" in script
+    assert 'link_world = node_worlds.get("link__" + link_name)' in script
+    assert "relative = link_world.inverted() @ node_worlds[node_name]" in script
+    assert "item.matrix_basis = relative @ Matrix.Diagonal((*scale, 1.0))" in script
+    assert 'for vertex in obj.data.vertices if obj.type == "MESH" else ():' in script
+    assert "parent.matrix_world.inverted() @ to_spec @ relative" not in script
+    assert "_world_conversion(_SPEC)" not in script
+    assert "source.matrix_world" not in script
 
 
 def test_script_generation_is_deterministic_and_pins_spec_hash() -> None:

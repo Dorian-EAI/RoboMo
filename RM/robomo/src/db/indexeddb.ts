@@ -1,7 +1,7 @@
 // ===== IndexedDB 本地项目持久化存储 =====
 // 完整的项目 CRUD + 缩略图 + 自动保存
 
-import type { RobotConfig } from '../store';
+import type { RobotConfig, ProjectModelAsset } from '../store';
 import type { AgentSceneSpec } from '../robot/agent-scenespec';
 import type { PhysicsIR } from '../robot/physics-ir';
 import type { URDFRobot } from '../robot/urdf-loader';
@@ -26,6 +26,8 @@ export interface StoredProject {
   robotName: string;
   // 完整项目数据
   data: {
+    projectRevision?: number;
+    gltfAsset?: ProjectModelAsset | null;
     robot: RobotConfig;
     agentSceneSpec?: AgentSceneSpec | null;
     urdfRobot?: URDFRobot | null;

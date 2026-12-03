@@ -1,0 +1,7 @@
+node_modules/
+app/
+release/
+.smoke/
+.smoke-packaged/
+*.log
+.DS_Store

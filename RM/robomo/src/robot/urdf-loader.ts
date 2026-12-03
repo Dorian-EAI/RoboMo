@@ -1,6 +1,18 @@
 // URDF 解析器 - 轻量级 URDF → Three.js 转换
 import * as THREE from 'three';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import {
+  createGLBVisualObject,
+  disposeGLBVisualSources,
+  loadGLBVisualSources,
+  type GLBVisualSourceRegistry,
+} from './glb-visual-source';
+
+export interface URDFMimic {
+  joint: string;
+  multiplier: number;
+  offset: number;
+}
 
 export interface URDFJoint {
   name: string;
@@ -11,6 +23,7 @@ export interface URDFJoint {
   axis?: [number, number, number];
   limit?: { lower: number; upper: number; effort?: number; velocity?: number };
   dynamics?: { damping?: number; friction?: number };
+  mimic?: URDFMimic;
 }
 
 export interface URDFInertial {
@@ -43,7 +56,8 @@ export type URDFGeometry =
   | { type: 'box'; size: [number, number, number] }
   | { type: 'cylinder'; radius: number; length: number }
   | { type: 'sphere'; radius: number }
-  | { type: 'mesh'; filename: string; scale?: [number, number, number] };
+  | { type: 'mesh'; filename: string; scale?: [number, number, number];
+      glb_node?: string; glb_source_sha256?: string };
 
 export interface URDFMaterial {
   name: string;
@@ -58,6 +72,72 @@ export interface URDFRobot {
   materials: Map<string, URDFMaterial>;
   rootLink: string;
   meshFiles?: Map<string, File>;
+}
+
+export function validateURDFMimics(urdf: URDFRobot): void {
+  const resolved = new Map<string, { lower: number; upper: number }>();
+  const visiting = new Set<string>();
+  const visit = (name: string): { lower: number; upper: number } => {
+    const cached = resolved.get(name);
+    if (cached) return cached;
+    if (visiting.has(name)) throw new Error(`URDF mimic 存在循环: ${name}`);
+    visiting.add(name);
+    const joint = urdf.joints.get(name);
+    if (!joint) throw new Error(`URDF mimic 引用了不存在的关节: ${name}`);
+    const mimic = joint.mimic;
+    let range: { lower: number; upper: number };
+    if (!mimic) {
+      range = joint.type === 'continuous' || !joint.limit
+        || !Number.isFinite(joint.limit.lower) || !Number.isFinite(joint.limit.upper)
+        || joint.limit.lower > joint.limit.upper
+        ? { lower: -Infinity, upper: Infinity }
+        : { lower: joint.limit.lower, upper: joint.limit.upper };
+    } else {
+      const driver = urdf.joints.get(mimic.joint);
+      if (!driver) throw new Error(`关节 ${name} 的 mimic 引用了不存在的关节: ${mimic.joint}`);
+      if (mimic.joint === name) throw new Error(`关节 ${name} 不能 mimic 自身`);
+      if (!['revolute', 'continuous', 'prismatic'].includes(joint.type)
+        || driver.type !== joint.type) {
+        throw new Error(`关节 ${name} 的 mimic 必须与驱动器同为 revolute/continuous/prismatic`);
+      }
+      if (!Number.isFinite(mimic.multiplier) || !Number.isFinite(mimic.offset)) {
+        throw new Error(`关节 ${name} 的 mimic 参数必须是有限数`);
+      }
+      const driverRange = visit(mimic.joint);
+      if (joint.type !== 'continuous'
+        && (!joint.limit || !Number.isFinite(joint.limit.lower) || !Number.isFinite(joint.limit.upper)
+          || joint.limit.lower > joint.limit.upper)) {
+        throw new Error(`关节 ${name} 缺少有效限位`);
+      }
+      if (!Number.isFinite(driverRange.lower) || !Number.isFinite(driverRange.upper)) {
+        if (driver.type !== 'continuous') {
+          throw new Error(`关节 ${name} 的 mimic 驱动器缺少有效限位`);
+        }
+        if (joint.type !== 'continuous' && mimic.multiplier !== 0) {
+          throw new Error(`关节 ${name} 的 mimic 行程无法由 continuous 驱动器证明`);
+        }
+        range = mimic.multiplier === 0
+          ? { lower: mimic.offset, upper: mimic.offset }
+          : { lower: -Infinity, upper: Infinity };
+      } else {
+        const endpoints = [driverRange.lower, driverRange.upper]
+          .map(value => mimic.multiplier * value + mimic.offset);
+        if (endpoints.some(value => !Number.isFinite(value))) {
+          throw new Error(`关节 ${name} 的 mimic 行程必须是有限数`);
+        }
+        range = { lower: Math.min(...endpoints), upper: Math.max(...endpoints) };
+      }
+      if (joint.type !== 'continuous') {
+        if (range.lower < joint.limit!.lower || range.upper > joint.limit!.upper) {
+          throw new Error(`关节 ${name} 的 mimic 行程与驱动器限位不兼容`);
+        }
+      }
+    }
+    visiting.delete(name);
+    resolved.set(name, range);
+    return range;
+  };
+  for (const name of urdf.joints.keys()) visit(name);
 }
 
 /**
@@ -101,7 +181,9 @@ export function parseURDF(xml: string): URDFRobot {
   }
   if (!rootLink && links.size > 0) rootLink = links.keys().next().value ?? '';
 
-  return { name, links, joints, materials, rootLink };
+  const robot = { name, links, joints, materials, rootLink };
+  validateURDFMimics(robot);
+  return robot;
 }
 
 function parseLink(el: Element, globalMaterials: Map<string, URDFMaterial>): URDFLink {
@@ -187,7 +269,22 @@ function parseJoint(el: Element): URDFJoint {
     };
   }
 
-  return { name, type, parent, child, origin, axis, limit, dynamics };
+  const mimicEl = el.querySelector('mimic');
+  let mimic: URDFMimic | undefined;
+  if (mimicEl) {
+    const driver = mimicEl.getAttribute('joint');
+    if (!driver) throw new Error(`关节 ${name} 的 mimic 缺少 joint 引用`);
+    const multiplier = mimicEl.hasAttribute('multiplier')
+      ? parseFloat(mimicEl.getAttribute('multiplier') ?? '') : 1;
+    const offset = mimicEl.hasAttribute('offset')
+      ? parseFloat(mimicEl.getAttribute('offset') ?? '') : 0;
+    if (!Number.isFinite(multiplier) || !Number.isFinite(offset)) {
+      throw new Error(`关节 ${name} 的 mimic 参数必须是有限数`);
+    }
+    mimic = { joint: driver, multiplier, offset };
+  }
+
+  return { name, type, parent, child, origin, axis, limit, dynamics, mimic };
 }
 
 function parseOrigin(el: Element | null): { xyz: [number, number, number]; rpy: [number, number, number] } | undefined {
@@ -296,7 +393,10 @@ export async function loadURDFMeshGeometries(
   const filenames = new Set<string>();
   urdf.links.forEach(link => {
     link.visuals.forEach(visual => {
-      if (visual.geometry.type === 'mesh') filenames.add(visual.geometry.filename);
+      if (visual.geometry.type === 'mesh') {
+        const geometry = visual.geometry;
+        if (!geometry.glb_node) filenames.add(geometry.filename);
+      }
     });
   });
 
@@ -327,9 +427,29 @@ export async function loadURDFMeshGeometries(
   return cache;
 }
 
+export interface URDFVisualResources {
+  meshCache: URDFMeshCache;
+  glbSources: GLBVisualSourceRegistry;
+}
+
+export async function loadURDFVisualResources(urdf: URDFRobot): Promise<URDFVisualResources> {
+  const [meshCache, glbSources] = await Promise.all([
+    loadURDFMeshGeometries(urdf),
+    loadGLBVisualSources(urdf),
+  ]);
+  return { meshCache, glbSources };
+}
+
+export function disposeURDFVisualResources(resources: URDFVisualResources): void {
+  for (const geometry of resources.meshCache.values()) geometry.dispose();
+  resources.meshCache.clear();
+  disposeGLBVisualSources(resources.glbSources);
+}
+
 // ============ Three.js 构建 ============
 
 export interface URDFRig {
+  urdf: URDFRobot;
   root: THREE.Group;
   joints: Map<string, { object: THREE.Object3D; joint: URDFJoint; value: number }>;
   linkMeshes: Map<string, THREE.Object3D>;
@@ -338,7 +458,12 @@ export interface URDFRig {
 /**
  * 将 URDF 机器人构建为 Three.js 对象
  */
-export function buildURDFRobot(urdf: URDFRobot, meshCache?: URDFMeshCache): URDFRig {
+export function buildURDFRobot(
+  urdf: URDFRobot,
+  meshCache?: URDFMeshCache,
+  glbSources?: GLBVisualSourceRegistry,
+): URDFRig {
+  validateURDFMimics(urdf);
   const root = new THREE.Group();
   root.name = urdf.name;
   const joints = new Map<string, { object: THREE.Object3D; joint: URDFJoint; value: number }>();
@@ -363,7 +488,7 @@ export function buildURDFRobot(urdf: URDFRobot, meshCache?: URDFMeshCache): URDF
 
     // 视觉元素
     for (const visual of link.visuals) {
-      const mesh = createVisualMesh(visual, meshCache);
+      const mesh = createVisualMesh(visual, meshCache, glbSources, linkName);
       if (mesh) linkGroup.add(mesh);
     }
 
@@ -391,14 +516,32 @@ export function buildURDFRobot(urdf: URDFRobot, meshCache?: URDFMeshCache): URDF
   };
 
   buildLink(urdf.rootLink, root);
-  return { root, joints, linkMeshes };
+  for (const [name, entry] of joints) {
+    if (!entry.joint.mimic) setURDFJointAngle({ urdf, root, joints, linkMeshes }, name, 0);
+  }
+  return { urdf, root, joints, linkMeshes };
 }
 
 function createVisualMesh(
   visual: URDFLink['visuals'][number],
   meshCache?: URDFMeshCache,
+  glbSources?: GLBVisualSourceRegistry,
+  linkName?: string,
 ): THREE.Object3D | null {
   const g = visual.geometry;
+  if (g.type === 'mesh' && g.glb_node) {
+    const source = glbSources?.get(g.filename);
+    if (!source) throw new Error(`GLB 视觉源未加载：${g.filename}`);
+    const object = createGLBVisualObject(source, g.glb_node, g.scale, linkName);
+    if (visual.origin) {
+      object.applyMatrix4(new THREE.Matrix4().compose(
+        urdfPoint(visual.origin.xyz),
+        urdfOriginQuaternion(visual.origin.rpy),
+        new THREE.Vector3(1, 1, 1),
+      ));
+    }
+    return object;
+  }
   let geometry: THREE.BufferGeometry | null = null;
 
   switch (g.type) {
@@ -457,23 +600,13 @@ function createVisualMesh(
   return mesh;
 }
 
-/**
- * 设置关节位置（旋转为弧度，平移为米）
- */
-export function setURDFJointAngle(rig: URDFRig, jointName: string, angle: number) {
-  const j = rig.joints.get(jointName);
-  if (!j) return;
-  j.value = angle;
-  const joint = j.joint;
-  const obj = j.object;
-
+function applyURDFJointValue(entry: NonNullable<ReturnType<URDFRig['joints']['get']>>, angle: number) {
+  const joint = entry.joint;
+  const obj = entry.object;
   if (joint.type === 'fixed') return;
 
-  const axis = joint.axis || [1, 0, 0];
-  const axisVec = urdfAxis(axis);
-
+  const axisVec = urdfAxis(joint.axis || [1, 0, 0]);
   if (joint.type === 'revolute' || joint.type === 'continuous') {
-    // 关节角绕转换后的轴旋转，并叠加 origin 旋转（与 buildURDFRobot 保持一致）
     const originQuat = joint.origin
       ? urdfOriginQuaternion(joint.origin.rpy)
       : new THREE.Quaternion();
@@ -481,9 +614,43 @@ export function setURDFJointAngle(rig: URDFRig, jointName: string, angle: number
     obj.quaternion.copy(originQuat).multiply(jointQuat);
   } else if (joint.type === 'prismatic') {
     const base = joint.origin ? urdfPoint(joint.origin.xyz) : new THREE.Vector3();
-    // 关节轴位于局部坐标系，先用 origin 的旋转将其变换到父连杆坐标系。
     if (joint.origin) axisVec.applyQuaternion(urdfOriginQuaternion(joint.origin.rpy));
     obj.position.copy(base).addScaledVector(axisVec, angle);
+  }
+}
+
+/**
+ * 设置独立关节位置（旋转为弧度，平移为米）；mimic 从动关节由驱动器递归派生。
+ */
+export function setURDFJointAngle(rig: URDFRig, jointName: string, angle: number) {
+  const entry = rig.joints.get(jointName);
+  if (!entry || entry.joint.mimic || !Number.isFinite(angle)) return;
+
+  const derived: Array<[NonNullable<ReturnType<URDFRig['joints']['get']>>, number]> = [];
+  const derivedValues = new Map<string, number>([[jointName, angle]]);
+  const visited = new Set<string>([jointName]);
+  const pending = [jointName];
+  while (pending.length) {
+    const driverName = pending.shift()!;
+    const driverValue = derivedValues.get(driverName)!;
+    for (const [name, candidate] of rig.joints) {
+      if (candidate.joint.mimic?.joint !== driverName || visited.has(name)) continue;
+      const value = candidate.joint.mimic.multiplier * driverValue + candidate.joint.mimic.offset;
+      if (!Number.isFinite(value)) {
+        throw new Error(`关节 ${name} 的 mimic 派生值必须是有限数`);
+      }
+      derived.push([candidate, value]);
+      derivedValues.set(name, value);
+      visited.add(name);
+      pending.push(name);
+    }
+  }
+
+  applyURDFJointValue(entry, angle);
+  entry.value = angle;
+  for (const [candidate, value] of derived) {
+    applyURDFJointValue(candidate, value);
+    candidate.value = value;
   }
 }
 

@@ -144,17 +144,16 @@ export function calibrateFromURDF(physics: PhysicsIR, urdf: URDFRobot): Calibrat
   // ---- 连杆：inertial → mass / CoM / inertia，collision → colliders ----
   let totalMass = 0;
   urdf.links.forEach((link, name) => {
-    const rec = next.links[name];
-    if (link.inertial && link.inertial.mass > 0) {
-      const inertial = link.inertial;
-      const target: LinkPhysics = rec ?? {
-        id: name, name,
-        mass: prop(0, 'default'),
-        centerOfMass: prop<[number, number, number]>([0, 0, 0], 'default'),
-        inertia: prop({ ixx: 0, ixy: 0, ixz: 0, iyy: 0, iyz: 0, izz: 0 }, 'default'),
-        colliders: [], material: prop('aluminum', 'default'),
-      };
-
+    const target: LinkPhysics = next.links[name] ?? {
+      id: name, name,
+      mass: prop(0, 'default'),
+      centerOfMass: prop<[number, number, number]>([0, 0, 0], 'default'),
+      inertia: prop({ ixx: 0, ixy: 0, ixz: 0, iyy: 0, iyz: 0, izz: 0 }, 'default'),
+      colliders: [], material: prop('aluminum', 'default'),
+    };
+    next.links[name] = target;
+    const inertial = link.inertial;
+    if (inertial && Number.isFinite(inertial.mass) && inertial.mass > 0) {
       fields.push({
         path: `links.${name}.mass`,
         oldValue: oldLinkMass(target),
@@ -172,36 +171,48 @@ export function calibrateFromURDF(physics: PhysicsIR, urdf: URDFRobot): Calibrat
         target.centerOfMass = prop<[number, number, number]>(
           [...inertial.origin.xyz], 'urdf',
         );
+      } else {
+        target.centerOfMass = prop<[number, number, number]>([0, 0, 0], 'default');
       }
 
       const i = inertial.inertia;
-      const inertiaSum = i.ixx + i.iyy + i.izz;
-      if (inertiaSum > 0) {
+      const components = [i.ixx, i.ixy, i.ixz, i.iyy, i.iyz, i.izz];
+      const inertiaUsable = components.every(Number.isFinite)
+        && i.ixx > 0 && i.iyy > 0 && i.izz > 0;
+      if (inertiaUsable) {
         fields.push({ path: `links.${name}.inertia`, newValue: i.ixx + i.iyy + i.izz, unit: 'kg·m²' });
         target.inertia = prop({ ...i }, 'urdf');
+      } else {
+        target.inertia = prop({ ixx: 0, ixy: 0, ixz: 0, iyy: 0, iyz: 0, izz: 0 }, 'default');
+        warnings.push(`${name} 的 URDF 惯量缺失或非法，未标记为校准`);
       }
+      target.missingFields = Array.from(new Set([
+        ...(target.missingFields ?? []).filter(field => field !== 'mass' && field !== 'inertia'),
+        ...(inertiaUsable ? [] : ['inertia']),
+      ]));
 
-      next.links[name] = target;
       linksCalibrated.push(name);
       totalMass += inertial.mass;
+    } else {
+      target.mass = prop(0, 'default');
+      target.centerOfMass = prop<[number, number, number]>([0, 0, 0], 'default');
+      target.inertia = prop({ ixx: 0, ixy: 0, ixz: 0, iyy: 0, iyz: 0, izz: 0 }, 'default');
+      target.missingFields = Array.from(new Set([...(target.missingFields ?? []), 'mass', 'inertia']));
+      warnings.push(`${name} 缺少有效 URDF inertial，未标记为动力学校准`);
     }
 
-    // 碰撞几何
-    const target = next.links[name];
-    if (target) {
-      const colliders: ColliderDef[] = [];
-      let meshCount = 0;
-      link.collisions.forEach((coll, idx) => {
-        const c = collisionToCollider(coll, idx);
-        if (c) colliders.push(c);
-        else meshCount++;
-      });
-      if (meshCount > 0) {
-        warnings.push(`${name} 有 ${meshCount} 个 mesh 碰撞体未转换，保留估算碰撞体`);
-      }
-      if (colliders.length > 0) {
-        target.colliders = colliders;
-      }
+    const colliders: ColliderDef[] = [];
+    let meshCount = 0;
+    link.collisions.forEach((coll, idx) => {
+      const c = collisionToCollider(coll, idx);
+      if (c) colliders.push(c);
+      else meshCount++;
+    });
+    if (meshCount > 0) {
+      warnings.push(`${name} 有 ${meshCount} 个 mesh 碰撞体未转换，保留估算碰撞体`);
+    }
+    if (colliders.length > 0) {
+      target.colliders = colliders;
     }
   });
 
