@@ -72,6 +72,7 @@ npm run dev
 | `npm test` | Web 单元与回归 | 28/28 套件通过 |
 | `npm run verify` | 跨端 FK 对拍 + 抓取可达 | 8160 个矩阵元素 0 失败；15 个目标全部可达，最差残差 0.095 mm |
 | `npx tsc --noEmit` | 类型检查 | 通过 |
+| `npm run smoke:golden-path` | 导入 MicroDuck → 3 关键帧 → 环绕机位 → 720p24 导出 | 24.3s 出片；12 帧可解码（先 `npm run build`） |
 | `npm run smoke:heron-shot` | Web 录制 → Blender → QA 端到端 | 需本机 Blender；历史通过 |
 
 ## Agent 场景回编
