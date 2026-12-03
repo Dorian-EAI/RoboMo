@@ -76,6 +76,7 @@ npm run dev
 | `npx tsc --noEmit` | 类型检查 | 通过 |
 | `npm run smoke:golden-path` | 导入 MicroDuck → 3 关键帧 → 环绕机位 → 720p24 导出 | 25.7s 出片；12 帧可解码；相机轨迹进入导出（先 `npm run build`） |
 | `npm run smoke:ui-modes` | 简单/专业模式差异与持久化 | pro 12 / simple 8 个分区；4/5 运镜模板；质检总览/明细切换；导入入口与持久化通过（先 `npm run build`） |
+| `npm run smoke:long-render` | 1080p30 长片计时（默认 1s 校准 + 30s 外推） | `ROBOMO_LONG_FULL=1` 实跑 30s：900 帧 / 1920×1080 / 30fps；导出 18.5 分钟；文件 3.0MB |
 | `npm run smoke:heron-shot` | Web 录制 → Blender → QA 端到端 | 需本机 Blender；历史通过 |
 
 ## Agent 场景回编

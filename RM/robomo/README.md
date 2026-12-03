@@ -53,6 +53,9 @@ npm run smoke:golden-path
 
 # 简单/专业模式分区与持久化验收（需先 build）
 npm run smoke:ui-modes
+
+# 长片计时：默认 1s 校准 + 30s 外推；ROBOMO_LONG_FULL=1 实跑 30s（需先 build）
+npm run smoke:long-render
 ```
 
 - **构建产物已配置 `base: './'`**：`dist/` 可直接丢到任意静态托管（GitHub Pages 子目录、Netlify Drop、对象存储），无需改配置。
