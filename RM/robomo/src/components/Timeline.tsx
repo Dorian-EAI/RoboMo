@@ -10,6 +10,7 @@ import type { Track } from '../robot/robot-timeline';
 
 export function Timeline() {
   const timeline = useAppStore(s => s.timeline);
+  const uiMode = useAppStore(s => s.uiMode);
   const currentTime = useAppStore(s => s.currentTime);
   const isPlaying = useAppStore(s => s.isPlaying);
   const selectedKeyframe = useAppStore(s => s.selectedKeyframe);
@@ -430,7 +431,7 @@ export function Timeline() {
         </div>
 
         {/* Keyframe Editor */}
-        {showEditor && selectedKeyframes.length > 1 && (
+        {showEditor && uiMode === 'pro' && selectedKeyframes.length > 1 && (
           <div className="kf-editor glass-panel">
             <div className="kf-editor-header">
               <span className="panel-header-icon"><Diamond size={14} strokeWidth={1.8} /></span>
@@ -447,8 +448,21 @@ export function Timeline() {
             </div>
           </div>
         )}
-        {showEditor && selectedKeyframe && selectedKeyframes.length <= 1 && (
+        {showEditor && uiMode === 'pro' && selectedKeyframe && selectedKeyframes.length <= 1 && (
           <KeyframeEditor />
+        )}
+        {showEditor && uiMode === 'simple' && selectedKeyframe && (
+          <div className="kf-editor glass-panel">
+            <div className="kf-editor-header">
+              <span className="panel-header-icon"><Diamond size={14} strokeWidth={1.8} /></span>
+              <span>关键帧已选中</span>
+            </div>
+            <div className="kf-editor-body glass-inset">
+              <div className="hint-text" style={{ lineHeight: 1.5 }}>
+                简单模式只显示关键帧标记；按 Tab 切换到专业模式编辑数值、缓动与曲线。
+              </div>
+            </div>
+          </div>
         )}
         {showEditor && !selectedKeyframe && selectedKeyframes.length === 0 && (
           <div className="kf-editor glass-panel">

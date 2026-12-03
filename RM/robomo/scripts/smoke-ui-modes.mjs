@@ -112,6 +112,49 @@ try {
     window.__robomo_store.getState().timeline.getTracksByType('joint')
       .reduce((sum, track) => sum + track.keyframes.length, 0));
   assert.ok(keyframesAfter > keyframesBefore, '简单模式下 K 键没有添加关键帧');
+
+  // U6b：时间线在简单模式只给提示，专业模式才出现缓动编辑
+  await page.evaluate(() => {
+    const store = window.__robomo_store.getState();
+    const track = store.timeline.getTracksByType('joint').find(item => item.keyframes.length > 0);
+    if (!track) throw new Error('没有可选的关节关键帧');
+    store.selectKeyframe(track.id, track.keyframes[0].id);
+  });
+  await page.locator('.kf-editor').filter({ hasText: '简单模式只显示关键帧标记' }).waitFor();
+  assert.equal(await page.getByText('缓动', { exact: true }).count(), 0, '简单模式不应出现缓动编辑');
+  await page.keyboard.press('Tab');
+  await page.locator('.left-panel.pro-mode').waitFor();
+  await page.getByText('缓动', { exact: true }).waitFor();
+  await page.keyboard.press('Tab');
+  await page.locator('.left-panel.simple-mode').waitFor();
+
+  // U6b：相机在简单模式 4 个模板、无镜头序列；专业模式 5 个模板 + 序列
+  const rightPanel = page.locator('.panel--right');
+  await page.locator('.right-tabs').getByRole('button', { name: '运镜', exact: true }).click();
+  await rightPanel.locator('.tpl-card').first().waitFor();
+  const simpleShotTemplates = await rightPanel.locator('.tpl-card').count();
+  assert.equal(simpleShotTemplates, 4, `简单模式运镜模板应为 4，实际 ${simpleShotTemplates}`);
+  assert.equal(await rightPanel.getByText('镜头序列', { exact: true }).count(), 0, '简单模式不应出现镜头序列');
+  await page.keyboard.press('Tab');
+  await page.locator('.left-panel.pro-mode').waitFor();
+  await page.waitForFunction(() => document.querySelectorAll('.panel--right .tpl-card').length === 5);
+  await rightPanel.getByText('镜头序列', { exact: true }).waitFor();
+  const proShotTemplates = await rightPanel.locator('.tpl-card').count();
+  await page.keyboard.press('Tab');
+  await page.locator('.left-panel.simple-mode').waitFor();
+
+  // U6b：质检在简单模式只给总览，专业模式才有明细与 MuJoCo 预览
+  await page.locator('.right-tabs').getByRole('button', { name: '质检', exact: true }).click();
+  await page.waitForTimeout(150);
+  assert.equal(await rightPanel.getByText('检查项说明', { exact: true }).count(), 0, '简单模式不应出现检查项说明');
+  assert.equal(await rightPanel.getByText('MuJoCo 仿真预览', { exact: true }).count(), 0, '简单模式不应出现 MuJoCo 预览');
+  await page.keyboard.press('Tab');
+  await page.locator('.left-panel.pro-mode').waitFor();
+  await rightPanel.getByText('检查项说明', { exact: true }).waitFor();
+  await rightPanel.getByText('MuJoCo 仿真预览', { exact: true }).waitFor();
+  await page.keyboard.press('Tab');
+  await page.locator('.left-panel.simple-mode').waitFor();
+
   await page.keyboard.press('Control+e');
   await page.locator('.right-tabs .panel-tab.active').filter({ hasText: '导出' }).waitFor();
 
@@ -145,6 +188,16 @@ try {
     restoredTitles,
     keyframesBefore,
     keyframesAfter,
+    modeProbes: {
+      simpleTimelineHint: true,
+      proTimelineEditor: true,
+      simpleShotTemplates,
+      proShotTemplates,
+      simpleShotSequence: false,
+      proShotSequence: true,
+      simpleQcDetails: false,
+      proQcDetails: true,
+    },
     projectId,
     errors,
   };

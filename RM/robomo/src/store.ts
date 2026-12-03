@@ -217,7 +217,7 @@ interface AppState {
 
   // Timeline operations
   applyMotionTemplate: (keyframes: Array<{ time: number; jointState: Record<string, number> }>) => void;
-  applyCameraShot: (template: ShotTemplate, duration?: number) => void;
+  applyCameraShot: (template: ShotTemplate, duration?: number, center?: [number, number, number], dist?: number, height?: number) => void;
   applyPromoTemplate: (templateId: string) => void;
   setTimeline: (timeline: RobotTimeline) => void;
   setTimelineDuration: (duration: number) => void;
@@ -954,7 +954,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     updateHistoryState();
   },
 
-  applyCameraShot: (template, duration) => {
+  applyCameraShot: (template, duration, center, dist, height) => {
     const state = get();
     const { timeline } = state;
     const dur = duration ?? timeline.duration;
@@ -965,7 +965,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     );
 
     const newTl = timeline.clone();
-    const camKeyframes = generateCameraShot(template, dur);
+    const camKeyframes = generateCameraShot(template, dur, center, dist, height);
 
     // Replace camera track keyframes
     const camTracks = newTl.getTracksByType('camera');

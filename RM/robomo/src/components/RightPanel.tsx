@@ -86,6 +86,7 @@ export function RightPanel() {
   const setPreviewRange = useAppStore(s => s.setPreviewRange);
   const setExportRange = useAppStore(s => s.setExportRange);
   const tl = useAppStore(s => s.timeline);
+  const uiMode = useAppStore(s => s.uiMode);
   const curTime = useAppStore(s => s.currentTime);
   const projectDuration = tl.tracks.some(t => t.enabled && t.keyframes.length > 0) ? tl.duration : 2;
   const exportRange = exp.exportRange ?? { start: 0, end: projectDuration };
@@ -120,7 +121,7 @@ export function RightPanel() {
   };
 
   const applyShot = (shot: ShotDef) => {
-    applyCameraShot(shot.template as ShotTemplate, shot.duration);
+    applyCameraShot(shot.template as ShotTemplate, shot.duration, undefined, camDistance, camHeight);
   };
 
   const handleExportEngJSON = () => {
@@ -512,6 +513,8 @@ export function RightPanel() {
   }>>([
     { id: 'shot-1', name: '环绕展示', type: 'orbit', duration: 5 },
   ]);
+  const [camDistance, setCamDistance] = useState(1.8);
+  const [camHeight, setCamHeight] = useState(0.6);
 
   const addCameraShotToSequence = () => {
     const templates = ['orbit', 'push_in', 'pull_out', 'pan_left', 'pan_right', 'fixed', 'follow'];
@@ -873,7 +876,7 @@ export function RightPanel() {
               </div>
               <div className="section__body">
                 <div className="pose-grid">
-                  {SHOT_TEMPLATES.map(s => (
+                  {(uiMode === 'simple' ? SHOT_TEMPLATES.slice(0, 4) : SHOT_TEMPLATES).map(s => (
                     <div key={s.name} className="tpl-card" onClick={() => applyShot(s)}>
                       <div className="tpl-card__icon"><Video size={24} strokeWidth={1.8} /></div>
                       <div className="tpl-card__name">{s.name}</div>
@@ -883,10 +886,20 @@ export function RightPanel() {
                 <div className="hint-text" style={{marginTop:8}}>
                   运镜模板会自动生成相机关键帧，配合时间线播放
                 </div>
+                {uiMode === 'simple' && (
+                  <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <label className="label-sm">距离 {camDistance.toFixed(1)}</label>
+                    <input type="range" min="0.8" max="3" step="0.1" value={camDistance}
+                      onChange={event => setCamDistance(Number(event.target.value))} />
+                    <label className="label-sm">高度 {camHeight.toFixed(1)}</label>
+                    <input type="range" min="0.1" max="1.5" step="0.1" value={camHeight}
+                      onChange={event => setCamHeight(Number(event.target.value))} />
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* 镜头序列 */}
+            {uiMode === 'pro' && (
             <div className="section">
               <div className="section__header">
                 <span className="section__icon"><Film size={16} strokeWidth={1.8} /></span>
@@ -935,10 +948,12 @@ export function RightPanel() {
                 )}
               </div>
             </div>
+            )}
           </div>
         )}
         {tab === 'qc' && (
           <div className="tab-scroll">
+            {uiMode === 'pro' && (
             <div className="section">
               <div className="section__header">
                 <span className="section__icon"><Atom size={16} strokeWidth={1.8} /></span>
@@ -972,12 +987,13 @@ export function RightPanel() {
                 )}
               </div>
             </div>
+            )}
             <div className="panel-divider" style={{ margin: '12px 0' }} />
             <div className="section">
               <div className="section__header">
                 <span className="section__icon"><Search size={16} strokeWidth={1.8} /></span>
                 <span className="section__title">质量检查</span>
-                {qcReport && (
+                {uiMode === 'pro' && qcReport && (
                   <button className="btn btn-xs neu-btn" onClick={() => {
                     downloadBlob(new Blob([JSON.stringify(qcReport, null, 2)], { type: 'application/json' }), 'qa-report.json');
                   }}>下载报告</button>
@@ -1028,8 +1044,14 @@ export function RightPanel() {
                       </div>
                     </div>
 
+                    {uiMode === 'simple' && (
+                      <div className="hint-text" style={{marginTop:10, lineHeight:1.5}}>
+                        简单模式只显示质检总览；按 Tab 切换专业模式查看速度曲线、轨迹精度与问题详情。
+                      </div>
+                    )}
+
                     {/* 速度曲线 */}
-                    {qcReport.velocityData && qcReport.velocityData.length > 0 && (
+                    {uiMode === 'pro' && qcReport.velocityData && qcReport.velocityData.length > 0 && (
                       <div style={{marginTop: 12}}>
                         <div className="label-sm" style={{marginBottom:8}}>关节速度曲线</div>
                         <div className="velocity-chart">
@@ -1079,7 +1101,7 @@ export function RightPanel() {
                     )}
 
                     {/* 轨迹精度（演进方向第 6 条） */}
-                    {!qcLoading && precision && (
+                    {uiMode === 'pro' && !qcLoading && precision && (
                       <div style={{marginTop: 12}}>
                         <div className="label-sm" style={{marginBottom:8, display:'flex', justifyContent:'space-between'}}>
                           <span>轨迹精度</span>
@@ -1147,7 +1169,7 @@ export function RightPanel() {
                       </div>
                     )}
 
-                    {qcReport.issues.length > 0 && (
+                    {uiMode === 'pro' && qcReport.issues.length > 0 && (
                       <div style={{marginTop:12}}>
                         <div className="label-sm" style={{marginBottom:8}}>问题详情</div>
                         <div className="qc-issues">
@@ -1188,6 +1210,7 @@ export function RightPanel() {
               </div>
             </div>
 
+            {uiMode === 'pro' && (
             <div className="section">
               <div className="section__header">
                 <span className="section__icon"><ClipboardList size={16} strokeWidth={1.8} /></span>
@@ -1226,6 +1249,7 @@ export function RightPanel() {
                 </div>
               </div>
             </div>
+            )}
           </div>
         )}
         {tab === 'export' && (
