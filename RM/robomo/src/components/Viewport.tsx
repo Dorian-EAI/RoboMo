@@ -1,5 +1,6 @@
+import { EnvironmentEditor } from './EnvironmentEditor';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Target, AlertTriangle, Zap, MonitorPlay, Layers, Move3d, Video } from 'lucide-react';
+import { Target, AlertTriangle, Zap, Palette, Layers, Move3d, Video } from 'lucide-react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { useAppStore } from '../store';
@@ -11,7 +12,7 @@ import {
 } from '../robot/urdf-loader';
 import { initPhysics, stepPhysics, createGround, createPickableObject, disposePhysics, getPhysicsWorld } from '../robot/physics-engine';
 import { getCachedGLTF, getCachedArticulated, setArticulatedJointValues, type GLTFModelInfo } from '../robot/gltf-loader';
-import { getPresetById, applyEnvironmentPreset, environmentPresets } from '../robot/environment-presets';
+import { resolveEnvironment, applyEnvironmentPreset, applyRobotMaterialPreset } from '../robot/environment-presets';
 import { sampleRootMotion, type CameraState } from '../robot/robot-timeline';
 import { createThreeMesh, updateMeshFromObject } from '../scene/scene-manager';
 import { buildColliderVisualization, createColliderMesh } from '../robot/collider-visualization';
@@ -123,7 +124,18 @@ export function Viewport({ canvasRef }: ViewportProps) {
   const urdfResourcesRef = useRef<URDFVisualResources | null>(null);
   const setGLTFModel = useAppStore(s => s.setGLTFModel);
   const environmentPreset = useAppStore(s => s.environmentPreset);
-  const setEnvironmentPreset = useAppStore(s => s.setEnvironmentPreset);
+  const overrides = useAppStore(s => s.environmentOverrides);
+  const envPreset = useMemo(() => resolveEnvironment(environmentPreset, overrides), [environmentPreset, overrides]);
+  const [editingEnv, setEditingEnv] = useState(false);
+  const envPanel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!editingEnv) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!envPanel.current?.contains(event.target as Node)) setEditingEnv(false);
+    };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [editingEnv]);
   const sceneObjects = useAppStore(s => s.sceneObjects);
   const sceneLightsRef = useRef<{
     ambient: THREE.AmbientLight | null;
@@ -217,12 +229,6 @@ export function Viewport({ canvasRef }: ViewportProps) {
     const violetRim = new THREE.PointLight(0x8b5cf6, 0.5, 5, 2);
     violetRim.position.set(1.5, 2, -1.5);
     scene.add(violetRim);
-    // 粉色氛围光（赛博第三色）
-    const pinkAmbient = new THREE.PointLight(0xec4899, 0.25, 4, 2);
-    pinkAmbient.position.set(0, 0.5, 1.5);
-    scene.add(pinkAmbient);
-
-    // 地面 — 深色赛博风格
     const groundGeo = new THREE.CircleGeometry(4, 64);
     const groundMat = new THREE.MeshStandardMaterial({ 
       color: 0x0a0f1e, 
@@ -242,20 +248,6 @@ export function Viewport({ canvasRef }: ViewportProps) {
       rimLight: violetRim,
       ground,
     };
-
-    // 应用初始环境预设
-    const initialPreset = getPresetById(environmentPreset) || environmentPresets[0];
-    applyEnvironmentPreset(scene, initialPreset, {
-      ambient,
-      keyLight,
-      fillLight: cyanFill,
-      rimLight: violetRim,
-    });
-    // 应用地面材质
-    const groundStdMat = groundMat as THREE.MeshStandardMaterial;
-    groundStdMat.color.setHex(initialPreset.ground.color);
-    groundStdMat.metalness = initialPreset.ground.metalness;
-    groundStdMat.roughness = initialPreset.ground.roughness;
 
     // 网格 — 蓝紫双色
     const grid = new THREE.GridHelper(4, 20, 0x3b82f6, 0xc7d2fe);
@@ -1194,9 +1186,7 @@ export function Viewport({ canvasRef }: ViewportProps) {
   // 环境预设切换
   useEffect(() => {
     if (!sceneRef.current) return;
-    const preset = getPresetById(environmentPreset);
-    if (!preset) return;
-
+    const preset = envPreset;
     const lights = sceneLightsRef.current;
     applyEnvironmentPreset(sceneRef.current, preset, {
       ambient: lights.ambient ?? undefined,
@@ -1204,10 +1194,6 @@ export function Viewport({ canvasRef }: ViewportProps) {
       fillLight: lights.fillLight ?? undefined,
       rimLight: lights.rimLight ?? undefined,
     });
-
-    // 强制浅色背景（玻璃新拟态风格）
-    sceneRef.current.background = new THREE.Color(0xf5f8ff);
-    sceneRef.current.fog = null;
 
     // 更新地面材质
     if (lights.ground) {
@@ -1218,34 +1204,14 @@ export function Viewport({ canvasRef }: ViewportProps) {
       mat.needsUpdate = true;
     }
 
-    // 更新机器人材质（如果是程序化模型）
-    if (robotGroupRef.current) {
-      const robotGroup = robotGroupRef.current;
-      robotGroup.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) {
-          const mesh = child as THREE.Mesh;
-          const mat = mesh.material as THREE.MeshStandardMaterial;
-          if (mat.isMeshStandardMaterial) {
-            // 只修改非关节球体的材质（关节球用强调色）
-            if (mesh.name.startsWith('joint_')) {
-              mat.color.setHex(preset.accent.color);
-              mat.emissive.setHex(preset.accent.color);
-              mat.emissiveIntensity = 0.4;
-            } else {
-              mat.color.setHex(preset.robot.color);
-              mat.metalness = preset.robot.metalness;
-              mat.roughness = preset.robot.roughness;
-              if (preset.robot.emissive !== undefined) {
-                mat.emissive.setHex(preset.robot.emissive);
-                mat.emissiveIntensity = preset.robot.emissiveIntensity ?? 0;
-              }
-            }
-            mat.needsUpdate = true;
-          }
-        }
-      });
+  }, [envPreset]);
+
+  // Only the built-in arm owns themeable materials. Imported meshes retain their source appearance.
+  useEffect(() => {
+    if (robotMode !== 'urdf' && rigRef.current) {
+      applyRobotMaterialPreset(rigRef.current.root, resolveEnvironment(environmentPreset));
     }
-  }, [environmentPreset]);
+  }, [environmentPreset, robot, robotMode]);
 
   // Apply timeline camera on seek/import. Manual orbit updates the camera only
   // when there is no animated camera at the current playhead.
@@ -1475,8 +1441,6 @@ export function Viewport({ canvasRef }: ViewportProps) {
   }, []);
 
   // HUD 胶囊标签数据
-  const envPreset = getPresetById(environmentPreset);
-  const environmentPresetLabel = envPreset ? `${envPreset.name}环境` : '工作室环境';
   const physicsLevel = typeof physicsIR?.level === 'number' ? physicsIR.level : 0;
   const physicsLevelName = PHYSICS_LEVELS[physicsLevel]?.name ?? 'Visual Proxy';
   const exportQualityLabel = useAppStore(s => s.exportState?.quality ?? '1080p');
@@ -1551,11 +1515,22 @@ export function Viewport({ canvasRef }: ViewportProps) {
       </div>
 
       {/* HUD — 四角胶囊（设计稿 vp-chip 规格） */}
-      <div className="vp-overlay vp-top-left">
-        <div className="vp-chip vp-chip--brand">
-          <MonitorPlay size={13} strokeWidth={1.8} />
-          {environmentPresetLabel}
-        </div>
+      <div className="vp-overlay vp-top-left env-launcher" ref={envPanel}
+        onKeyDown={event => {
+          if (event.key === 'Escape') {
+            setEditingEnv(false);
+            envPanel.current?.querySelector('button')?.focus();
+          }
+          event.stopPropagation();
+        }}>
+        <button className="vp-chip vp-chip--brand" title="编辑场景主题" aria-expanded={editingEnv}
+          onClick={() => setEditingEnv(open => !open)}>
+          <Palette size={13} strokeWidth={1.8} />
+          {envPreset.name}环境{Object.keys(overrides).length > 0 && ' · 自定义'} {editingEnv ? '▴' : '▾'}
+        </button>
+        {editingEnv && <div className="env-flyout" role="region" aria-label="场景主题">
+          <EnvironmentEditor />
+        </div>}
       </div>
       <div className="vp-overlay vp-top-right">
         <div className="vp-chip vp-chip--accent">

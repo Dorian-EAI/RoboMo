@@ -145,13 +145,14 @@ export function RightPanel() {
         const spec = exportAgentSceneSpec(state.agentSceneSpec, state.timeline, state.jointState, state.cameraState, {
           physics_ir: state.physicsIR,
           environment_preset: state.environmentPreset,
+          environment_overrides: state.environmentOverrides,
           scene_objects: state.sceneObjects,
           effects: state.effects,
         }, state.urdfPlacementOffset ?? [0, 0, 0], state.urdfRobot);
         downloadBlob(new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' }), name + '.scenespec.json');
       } else {
         const { downloadSceneSpec } = await import('../robot/scenespec');
-        downloadSceneSpec(name, state.robot, state.timeline, state.sceneObjects, state.environmentPreset, state.effects);
+        downloadSceneSpec(name, state.robot, state.timeline, state.sceneObjects, state.environmentPreset, state.effects, state.environmentOverrides);
       }
     } catch (error) {
       alert('SceneSpec 导出失败：' + (error as Error).message);

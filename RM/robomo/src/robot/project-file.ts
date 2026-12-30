@@ -38,6 +38,7 @@ export interface RobomoProject {
   scene: {
     objects: SceneObject[];
     environmentPreset: string;
+    environmentOverrides?: import('./environment-presets').EnvironmentOverrides;
   };
   timeline: {
     duration: number;
@@ -79,7 +80,7 @@ export function serializeProject(
   exportSettings: any,
   uiMode: 'simple' | 'pro',
   currentTime: number,
-  extras?: { urdf: URDFRobot | null; agentSceneSpec: AgentSceneSpec | null; physicsIR: PhysicsIR; cameraState: CameraState; projectId?: string; projectRevision?: number; gltfAsset?: Omit<import('../store').ProjectModelAsset, 'bytes'> | null },
+  extras?: { environmentOverrides?: import('./environment-presets').EnvironmentOverrides; urdf: URDFRobot | null; agentSceneSpec: AgentSceneSpec | null; physicsIR: PhysicsIR; cameraState: CameraState; projectId?: string; projectRevision?: number; gltfAsset?: Omit<import('../store').ProjectModelAsset, 'bytes'> | null },
 ): RobomoProject {
   const urdf = extras?.urdf;
   return {
@@ -110,6 +111,7 @@ export function serializeProject(
     scene: {
       objects: sceneObjects,
       environmentPreset,
+      environmentOverrides: extras?.environmentOverrides,
     },
     timeline: {
       duration: timeline.duration,
@@ -131,6 +133,7 @@ export function deserializeProject(data: RobomoProject): {
   timeline: RobotTimeline;
   sceneObjects: SceneObject[];
   environmentPreset: string;
+  environmentOverrides?: import('./environment-presets').EnvironmentOverrides;
   effects: TemplateEffect[];
   exportSettings: any;
   uiMode: 'simple' | 'pro';
@@ -178,6 +181,7 @@ export function deserializeProject(data: RobomoProject): {
     timeline,
     sceneObjects: data.scene.objects,
     environmentPreset: data.scene.environmentPreset,
+    environmentOverrides: data.scene.environmentOverrides,
     effects: data.effects,
     exportSettings: data.exportSettings,
     uiMode: data.ui?.uiMode || 'pro',

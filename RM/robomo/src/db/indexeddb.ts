@@ -42,6 +42,7 @@ export interface StoredProject {
     cameraState: any;
     sceneObjects: SceneObject[];
     environmentPreset: string;
+    environmentOverrides?: import('../robot/environment-presets').EnvironmentOverrides;
     effects: TemplateEffect[];
     exportSettings: {
       format: string;

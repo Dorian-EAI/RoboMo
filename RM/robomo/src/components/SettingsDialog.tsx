@@ -3,6 +3,7 @@ import {
   Settings, X, Eye, Gamepad2, Palette, Keyboard, Info,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { AppearancePicker, useAppearance } from './AppearancePicker';
 import { useAppStore } from '../store';
 
 export function SettingsDialog() {
@@ -12,6 +13,8 @@ export function SettingsDialog() {
   const toggle = useAppStore(s => s.toggleSetting);
   const setValue = useAppStore(s => s.setSettingValue);
   const [tab, setTab] = useState<'display' | 'controls' | 'render' | 'shortcuts' | 'about'>('display');
+
+  const appearance = useAppearance();
 
   if (!isOpen) return null;
 
@@ -99,6 +102,7 @@ export function SettingsDialog() {
         <div className="modal-body settings-body glass-inset">
           {tab === 'display' && (
             <div className="settings-section">
+              <AppearancePicker {...appearance} />
               <ToggleRow label="网格" desc="显示地面网格线" settingKey="showGrid"/>
               <ToggleRow label="地面" desc="显示地面平面" settingKey="showFloor"/>
               <ToggleRow label="坐标轴" desc="显示 XYZ 坐标轴辅助线" settingKey="showAxis"/>

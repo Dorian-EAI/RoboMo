@@ -1,0 +1,100 @@
+.appearance-picker {
+  min-width: 0;
+  padding: 8px 10px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+.appearance-picker p { color: var(--text-2); font-size: 11px; margin-top: 8px; }
+.appearance-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 6px;
+}
+.appearance-options label { position: relative; cursor: pointer; }
+.appearance-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.appearance-options span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: var(--surface-1);
+  font-size: 12px;
+  color: var(--text-2);
+}
+.appearance-options label:hover span { border-color: var(--brand); }
+.appearance-options input:checked + span {
+  color: var(--brand-dark);
+  border-color: var(--brand);
+  background: var(--brand-subtle);
+  font-weight: 600;
+}
+.appearance-options input:focus-visible + span { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .appearance-options span { flex-direction: column; }
+  .settings-modal .settings-tabs { overflow-x: auto; white-space: nowrap; }
+}
+
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --background: #141c2c;
+  --bg-primary: var(--background);
+  --bg-secondary: #1a2437;
+  --bg-tertiary: #222e44;
+  --bg-elevated: #202c41;
+  --bg-hover: #30405b;
+  --body-bg: linear-gradient(135deg, #091426, #16182b 60%, #24192e);
+  --gradient-bg: var(--body-bg);
+  --muted: #10192a;
+  --glass-bg: rgb(25 35 55 / 90%);
+  --glass-panel: rgb(23 32 51 / 96%);
+  --glass-strong: rgb(28 39 60 / 98%);
+  --surface-1: #1e293e;
+  --surface-2: #293853;
+  --card: var(--surface-1);
+  --glass-border: rgb(158 182 232 / 20%);
+  --border: var(--glass-border);
+  --border-light: rgb(158 182 232 / 30%);
+  --input: #101a2d;
+  --text-1: #f3f6ff;
+  --text-2: #c6d3ea;
+  --text-3: #a4b5d1;
+  --text-primary: var(--text-1);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --muted-foreground: var(--text-3);
+  --foreground: var(--text-1);
+  --card-foreground: var(--text-1);
+  --brand: #90bdff;
+  --brand-dark: #b6d5ff;
+  --brand-mid: #76abfd;
+  --brand-light: #273d60;
+  --brand-subtle: rgb(98 166 255 / 16%);
+  --accent: #c2acff;
+  --accent-dark: #d4c3ff;
+  --accent-light: #3a325b;
+  --tertiary: #ff99cf;
+  --gradient-brand: linear-gradient(135deg, #2659cb, #7441ce);
+  --neu-dark: rgb(4 9 18 / 45%);
+  --neu-light: rgb(65 83 120 / 16%);
+  --neu-highlight: rgb(164 185 223 / 12%);
+  --neu-inset: var(--neu-in);
+  --state-success: #52dfa9;
+  --state-warning: #facc70;
+  --state-error: #ff889a;
+  --state-info: var(--brand);
+}
+:root[data-appearance="dark"] :is(.task-status--succeeded, .badge--success, .physics-level-badge) { color: var(--state-success); }
+:root[data-appearance="dark"] :is(.task-status--failed, .task-status--create-unknown) { color: var(--state-error); }
+:root[data-appearance="dark"] :is(.task-status--running, .task-status--validating) { color: var(--state-info); }
+:root[data-appearance="dark"] .task-card__warning { color: var(--state-warning); }
+
+:root[data-appearance="dark"] .toggle:not(.toggle--on)::after,
+:root[data-appearance="dark"] .toggle-switch:not(.on) .toggle-knob,
+:root[data-appearance="dark"] :is(.left-panel, .right-panel) input[type="checkbox"]:not(:checked)::after {
+  background: var(--text-3);
+}
+:root[data-appearance="dark"] .setting-slider::-webkit-slider-thumb { background: var(--brand); }

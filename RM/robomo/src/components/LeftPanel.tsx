@@ -1,3 +1,4 @@
+import { EnvironmentEditor } from './EnvironmentEditor';
 import { useState, useRef, useEffect, useMemo } from 'react';
 import {
   Dna, FolderOpen, Box, X, Check, Microscope, Settings,
@@ -185,8 +186,6 @@ export function LeftPanel() {
   const gltfModel = useAppStore(s => s.gltfModel);
   const setGLTFModel = useAppStore(s => s.setGLTFModel);
   const [articulated, setArticulated] = useState<ReturnType<typeof getCachedArticulated>>(null);
-  const environmentPreset = useAppStore(s => s.environmentPreset);
-  const setEnvironmentPreset = useAppStore(s => s.setEnvironmentPreset);
   const sceneObjects = useAppStore(s => s.sceneObjects);
   const selectedSceneObjectId = useAppStore(s => s.selectedSceneObjectId);
   const addSceneObject = useAppStore(s => s.addSceneObject);
@@ -1678,24 +1677,7 @@ export function LeftPanel() {
         </div>
         {exp.env && (
           <div className="section__body">
-            <div className="env-grid">
-              {[
-                { id: 'studio', name: '工作室', Icon: Lightbulb },
-                { id: 'tech-blue', name: '科技蓝', Icon: Circle },
-                { id: 'industrial', name: '工业橙', Icon: Circle },
-                { id: 'neon-purple', name: '霓虹紫', Icon: Circle },
-                { id: 'minimal-white', name: '简约白', Icon: Circle },
-                { id: 'sunset', name: '日落金', Icon: Circle },
-              ].map(p => (
-                <div key={p.id}
-                  className={`env-swatch ${environmentPreset === p.id ? 'env-swatch--active' : ''}`}
-                  onClick={() => setEnvironmentPreset(p.id)}
-                  title={p.name}>
-                  <div className="env-swatch__dot"><p.Icon size={24} strokeWidth={1.8} /></div>
-                  <div className="env-swatch__name">{p.name}</div>
-                </div>
-              ))}
-            </div>
+            <EnvironmentEditor />
           </div>
         )}
       </div>

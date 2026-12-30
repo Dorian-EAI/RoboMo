@@ -1,0 +1,104 @@
+.env-editor {
+  color: var(--text-1);
+  font-size: 12px;
+  line-height: 1.5;
+  min-width: 0;
+  container-type: inline-size;
+}
+.env-editor button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.env-editor :is(button, input):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.env-options, .env-colors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.env-options button {
+  position: relative;
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  background: var(--surface-1);
+  padding: 3px;
+}
+.env-options button:hover { border-color: var(--brand); }
+.env-options button[aria-pressed=true] {
+  background: var(--brand-subtle);
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+  font-weight: 600;
+}
+.env-options svg {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px;
+  color: white;
+  background: #2563eb;
+  border-radius: 50%;
+}
+.env-preview {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  margin-bottom: 2px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.env-preview span { width: 22px; height: 22px; border-radius: 50%; }
+.env-editor p { font-size: 11px; margin: 6px 0; color: var(--text-2); }
+.env-adjust, .env-adjust button, .env-colors label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.env-adjust {
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding: 5px 0;
+}
+.env-adjust button {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  color: var(--brand);
+}
+.env-adjust button:disabled { color: var(--text-2); cursor: default; }
+.env-adjust button:enabled:hover { text-decoration: underline; }
+.env-colors label {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.env-colors input {
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  cursor: pointer;
+}
+.env-colors input::-webkit-color-swatch-wrapper { padding: 0; }
+.env-colors input::-webkit-color-swatch { border: 0; }
+.env-slider {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) 2.5em;
+  align-items: center;
+  gap: 6px;
+  min-height: 29px;
+}
+.env-slider input { width: 100%; min-width: 0; accent-color: var(--brand); cursor: pointer; }
+.env-slider span { text-align: right; font-variant-numeric: tabular-nums; }
+@container (max-width: 185px) {
+  .env-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .env-colors label { flex-direction: column; }
+}

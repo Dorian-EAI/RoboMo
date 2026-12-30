@@ -178,10 +178,8 @@ export function applyRobotMaterialPreset(
           mat.color.setHex(preset.robot.color);
           mat.metalness = preset.robot.metalness;
           mat.roughness = preset.robot.roughness;
-          if (preset.robot.emissive !== undefined) {
-            mat.emissive.setHex(preset.robot.emissive);
-            mat.emissiveIntensity = preset.robot.emissiveIntensity ?? 0;
-          }
+          mat.emissive.setHex(preset.robot.emissive ?? 0);
+          mat.emissiveIntensity = preset.robot.emissiveIntensity ?? 0;
         }
         mat.needsUpdate = true;
       }
@@ -194,4 +192,36 @@ export function applyRobotMaterialPreset(
  */
 export function getPresetById(id: string): EnvironmentPreset | undefined {
   return environmentPresets.find(p => p.id === id);
+}
+
+const limits = {
+  background: 0xffffff, ground: 0xffffff, keyColor: 0xffffff,
+  ambient: 3, keyLight: 3, fillLight: 3, rimLight: 3, roughness: 1,
+};
+export type EnvironmentOverrides = Partial<Record<keyof typeof limits, number>>;
+
+export function readEnvironmentOverrides(input: unknown): EnvironmentOverrides {
+  const result: EnvironmentOverrides = {};
+  if (!input || typeof input !== 'object') return result;
+  for (const key of Object.keys(limits) as (keyof typeof limits)[]) {
+    const value = (input as EnvironmentOverrides)[key];
+    if (typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= limits[key]
+      && (limits[key] !== 0xffffff || Number.isInteger(value))) result[key] = value;
+  }
+  return result;
+}
+
+export function resolveEnvironment(id: string, overrides: EnvironmentOverrides = {}): EnvironmentPreset {
+  const base = getPresetById(id) ?? environmentPresets[0];
+  const o = readEnvironmentOverrides(overrides);
+  const background = o.background ?? base.background;
+  return {
+    ...base, background,
+    fog: base.fog && { ...base.fog, color: o.background ?? base.fog.color },
+    ground: { ...base.ground, color: o.ground ?? base.ground.color, roughness: o.roughness ?? base.ground.roughness },
+    ambient: { ...base.ambient, intensity: o.ambient ?? base.ambient.intensity },
+    keyLight: { ...base.keyLight, color: o.keyColor ?? base.keyLight.color, intensity: o.keyLight ?? base.keyLight.intensity },
+    fillLight: { ...base.fillLight, intensity: o.fillLight ?? base.fillLight.intensity },
+    rimLight: { ...base.rimLight, intensity: o.rimLight ?? base.rimLight.intensity },
+  };
 }

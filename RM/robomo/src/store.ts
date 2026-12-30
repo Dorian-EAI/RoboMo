@@ -1,3 +1,4 @@
+import { readEnvironmentOverrides, resolveEnvironment, type EnvironmentOverrides } from './robot/environment-presets';
 import { create } from 'zustand';
 import { RobotTimeline, createDefaultTimeline, generateCameraShot } from './robot/robot-timeline';
 import type { CameraState, ShotTemplate, Keyframe, EasingType } from './robot/robot-timeline';
@@ -171,6 +172,8 @@ interface AppState {
   gltfModel: string | null;
   gltfAsset: ProjectModelAsset | null;
   environmentPreset: string;
+  environmentOverrides: EnvironmentOverrides;
+  setEnvironmentOverrides: (values: EnvironmentOverrides) => void;
   sceneObjects: SceneObject[];
   selectedSceneObjectId: string | null;
   effects: TemplateEffect[];
@@ -470,6 +473,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   gltfModel: null,
   gltfAsset: null,
   environmentPreset: 'minimal-white',
+  environmentOverrides: {},
   sceneObjects: [],
   selectedSceneObjectId: null,
   effects: [],
@@ -1426,7 +1430,12 @@ export const useAppStore = create<AppState>((set, get) => ({
     });
   },
 
-  setEnvironmentPreset: (id) => set({ environmentPreset: id }),
+  setEnvironmentPreset: (id) => set(s => ({
+    environmentPreset: resolveEnvironment(id).id, environmentOverrides: {}, projectRevision: s.projectRevision + 1,
+  })),
+  setEnvironmentOverrides: (values) => set(s => ({
+    environmentOverrides: readEnvironmentOverrides(values), projectRevision: s.projectRevision + 1,
+  })),
 
   addSceneObject: (type) => {
     const newObj = createSceneObject(type, [0, 0.3, 0.5]);
@@ -1472,6 +1481,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       s.uiMode,
       s.currentTime,
       {
+        environmentOverrides: s.environmentOverrides,
         urdf: s.robotMode === 'urdf' ? s.urdfRobot : null,
         agentSceneSpec: s.agentSceneSpec,
         physicsIR: s.physicsIR,
@@ -1531,7 +1541,8 @@ export const useAppStore = create<AppState>((set, get) => ({
         physicsIR: web?.physics_ir ?? get().physicsIR,
         cameraState: timeline.getCameraStateAtTime(0) ?? { ...initCam },
         sceneObjects: web?.scene_objects ?? [],
-        environmentPreset: web?.environment_preset ?? 'minimal-white',
+        environmentPreset: resolveEnvironment(web?.environment_preset ?? 'minimal-white').id,
+        environmentOverrides: readEnvironmentOverrides(web?.environment_overrides),
         effects: web?.effects ?? [],
         selectedSceneObjectId: null,
         isPlaying: false,
@@ -1593,7 +1604,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       jointState: result.jointState,
       timeline: result.timeline,
       sceneObjects: result.sceneObjects,
-      environmentPreset: result.environmentPreset,
+      environmentPreset: resolveEnvironment(result.environmentPreset).id,
+      environmentOverrides: readEnvironmentOverrides(result.environmentOverrides),
       effects: result.effects,
       exportState: {
         ...get().exportState,
@@ -1629,6 +1641,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       currentTime: 0,
       selectedKeyframe: null,
       sceneObjects: [],
+      environmentPreset: 'minimal-white',
+      environmentOverrides: {},
       effects: [],
       selectedSceneObjectId: null,
     });
@@ -1680,6 +1694,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         cameraState: s.cameraState,
         sceneObjects: s.sceneObjects,
         environmentPreset: s.environmentPreset,
+        environmentOverrides: s.environmentOverrides,
         effects: s.effects,
         exportSettings: s.exportState as any,
         uiMode: s.uiMode,
@@ -1738,7 +1753,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       timeline: newTl,
       cameraState: stored.data.cameraState,
       sceneObjects: stored.data.sceneObjects || [],
-      environmentPreset: stored.data.environmentPreset || 'minimal-white',
+      environmentPreset: resolveEnvironment(stored.data.environmentPreset || 'minimal-white').id,
+      environmentOverrides: readEnvironmentOverrides(stored.data.environmentOverrides),
       effects: stored.data.effects || [],
       exportState: {
         ...get().exportState,

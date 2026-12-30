@@ -1,3 +1,4 @@
+import { readEnvironmentOverrides, type EnvironmentOverrides } from './environment-presets';
 // ===== SceneSpec JSON 导出 =====
 // RoboMo 核心中间表示：SceneSpec v1.0
 // 包含 AssetIR / RigIR / MotionIR / ShotIR / TimelineIR
@@ -31,6 +32,7 @@ export interface SceneSpecV1 {
     };
     environment: {
       preset: string;
+      overrides?: EnvironmentOverrides;
       lighting: string;
     };
     objects: SceneSpecObject[];
@@ -145,6 +147,7 @@ export function exportSceneSpec(
   sceneObjects: SceneObject[],
   environmentPreset: string,
   effects: TemplateEffect[],
+  overrides?: EnvironmentOverrides,
   options?: {
     sourceLevel?: 'procedural' | 'urdf' | 'photogrammetry' | 'neural';
     confidence?: number;
@@ -241,7 +244,8 @@ export function exportSceneSpec(
       },
       environment: {
         preset: environmentPreset,
-        lighting: 'studio',
+        lighting: environmentPreset,
+        overrides,
       },
       objects: specObjects,
     },
@@ -298,8 +302,9 @@ export function downloadSceneSpec(
   sceneObjects: SceneObject[],
   environmentPreset: string,
   effects: TemplateEffect[],
+  overrides?: EnvironmentOverrides,
 ) {
-  const spec = exportSceneSpec(name, robot, timeline, sceneObjects, environmentPreset, effects);
+  const spec = exportSceneSpec(name, robot, timeline, sceneObjects, environmentPreset, effects, overrides);
   const json = JSON.stringify(spec, null, 2);
   const blob = new Blob([json], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -318,6 +323,7 @@ export function importSceneSpec(data: SceneSpecV1): {
   timeline: any;
   sceneObjects: SceneObject[];
   environmentPreset: string;
+  environmentOverrides: EnvironmentOverrides;
 } {
   // 转换关节角度从弧度到角度
   const jointState: Record<string, number> = {};
@@ -364,5 +370,6 @@ export function importSceneSpec(data: SceneSpecV1): {
       receiveShadow: true,
     } as unknown)) as unknown as SceneObject[],
     environmentPreset: data.assetIR.environment.preset,
+    environmentOverrides: readEnvironmentOverrides(data.assetIR.environment.overrides),
   };
 }

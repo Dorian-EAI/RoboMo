@@ -44,6 +44,7 @@ interface WebSceneState {
   tracks: Track[];
   physics_ir: PhysicsIR;
   environment_preset: string;
+  environment_overrides?: import('./environment-presets').EnvironmentOverrides;
   scene_objects: SceneObject[];
   effects: TemplateEffect[];
   root_trajectory: Array<{ time_seconds: number; position_m: Vec3; yaw_rad: number }>;
@@ -289,7 +290,7 @@ export function exportAgentSceneSpec(
   timeline: RobotTimeline,
   jointState: Record<string, number>,
   cameraState: CameraState,
-  web: Pick<WebSceneState, 'physics_ir' | 'environment_preset' | 'scene_objects' | 'effects'>,
+  web: Pick<WebSceneState, 'physics_ir' | 'environment_preset' | 'environment_overrides' | 'scene_objects' | 'effects'>,
   displayPlacement: [number, number, number] = [0, 0, 0],
   urdfRobot: URDFRobot | null = null,
 ): AgentSceneSpec {
