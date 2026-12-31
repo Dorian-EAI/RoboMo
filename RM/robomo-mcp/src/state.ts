@@ -110,11 +110,20 @@ export function loadDemo(name: string = 'gravity-test'): ServerState {
   };
 
   const physics = createDefaultPhysicsIR();
+  // 真实动力学导出（export_mjcf / export_blender）要求每个运动连杆都有可用质量、质心与正定惯量；
+  // demo 之前只填了 link_2 且惯量全 0，会被 assertLinkDynamicsUsable 拒绝，这里补全。
+  physics.links['link_1'] = {
+    id: 'link_1', name: 'link_1',
+    mass: { value: 2, source: 'manual' },
+    centerOfMass: { value: [0, 0.1, 0], source: 'manual' },
+    inertia: { value: { ixx: 0.01, ixy: 0, ixz: 0, iyy: 0.01, iyz: 0, izz: 0.02 }, source: 'manual' },
+    colliders: [], material: { value: 'aluminum', source: 'default' },
+  };
   physics.links['link_2'] = {
     id: 'link_2', name: 'link_2',
     mass: { value: 1, source: 'manual' },
     centerOfMass: { value: [0, 0.5, 0], source: 'manual' },
-    inertia: { value: { ixx: 0, ixy: 0, ixz: 0, iyy: 0, iyz: 0, izz: 0 }, source: 'manual' },
+    inertia: { value: { ixx: 0.02, ixy: 0, ixz: 0, iyy: 0.02, iyz: 0, izz: 0.004 }, source: 'manual' },
     colliders: [], material: { value: 'aluminum', source: 'default' },
   };
   for (const key of ['joint_1', 'joint_2']) {
