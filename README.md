@@ -49,7 +49,7 @@ RoboMo 以 Apache-2.0 开源。它不做 3D 生成、不做物理仿真引擎、
 
 ## 快速开始
 
-要求 Node.js 20+。
+要求 Node.js 20+（CI 使用 Node 22）。
 
 ```bash
 git clone https://github.com/Dorian-EAI/RoboMo.git
@@ -67,12 +67,20 @@ npm run dev
 | `npm run preview` | 预览构建产物 |
 | `npm test` | 运行测试套件 |
 
+### 其他子项目
+
+| 子项目 | 安装 | 验证 |
+| --- | --- | --- |
+| `RM/robomo-mcp` | 无独立依赖，构建复用 `RM/robomo/node_modules` 里的 esbuild（先装 Web 依赖） | `npm run build && npm test` |
+| `RM/robomotion` | `uv sync --locked` | `uv run --locked pytest` |
+| `RM/robomo/desktop` | `npm install`（Electron 45） | `npm test`；`npm run dist:universal` 打包 DMG |
+
 ## 工程验收
 
-| 命令 | 覆盖范围 | 当前结果（2026-12-03） |
+| 命令 | 覆盖范围 | 当前结果（`npm test` / `npm run verify` 于 2026-12-08 复验，其余为 2026-12-03 记录） |
 | --- | --- | --- |
 | `npm test` | Web 单元与回归 | 29/29 套件通过 |
-| `npm run verify` | 跨端 FK 对拍 + 抓取可达 | 8160 个矩阵元素 0 失败；15 个目标全部可达，最差残差 0.095 mm |
+| `npm run verify` | 跨端 FK 对拍 + 抓取可达 | 8160 个矩阵元素 0 失败；15 个目标全部可达，最差残差 0.096 mm |
 | `npx tsc --noEmit` | 类型检查 | 通过 |
 | `npm run smoke:golden-path` | 导入 MicroDuck → 3 关键帧 → 环绕机位 → 720p24 导出 | 25.7s 出片；12 帧可解码；相机轨迹进入导出（先 `npm run build`） |
 | `npm run smoke:ui-modes` | 简单/专业模式差异与持久化 | pro 12 / simple 8 个分区；4/5 运镜模板；质检总览/明细切换；导入入口与持久化通过（先 `npm run build`） |
@@ -96,10 +104,14 @@ uv run robomotion recompile --scene-spec /path/edited.scenespec.json --out out/r
 
 ```
 RM/robomo        Web 工作台（React + Vite + Three.js）
+RM/robomo/desktop  macOS Electron 壳（可选）
 RM/robomotion   Python Agent、SceneSpec 复编与 Blender 渲染
 RM/robomo-mcp   物理分析与导出 MCP 服务
 assets/model     示例机器人模型
 prd.md           产品定义与技术方案
+hands-off.md     交接与缺口清单
+AGENTS.md        多 agent 协作公约与沟通板
+research/        调研与验收证据
 ```
 
 ## 技术栈
