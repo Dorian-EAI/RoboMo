@@ -1,0 +1,779 @@
+{
+  "schema": "robomo.room-replay-receipt.v1",
+  "taskId": "task-5e6bbc2a",
+  "pkgId": "mpkg-work-98a6323f",
+  "candidateId": "option-work-9ce49c3b",
+  "mode": "work",
+  "simulated": true,
+  "deviceDispatched": false,
+  "engine": {
+    "name": "@dimforge/rapier3d-compat",
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ],
+    "dt": 0.016666666666666666,
+    "order": "plan-order",
+    "textileColliders": "sensor"
+  },
+  "coordinateContract": "antara floor-xz-y-up / meters / radians / origin SW corner; rapier (x, y_up, z) 同轴直映; rotation about +Y = Antara yaw; facing (sin yaw, cos yaw); yawOrder 跟随计划 (rotate-first/last/at-via)",
+  "roundTrip": {
+    "maxPosM": 2.132480599880018e-7,
+    "maxYawDeg": 0.000007698194386297616,
+    "ok": true
+  },
+  "expected": {
+    "steps": 6,
+    "assetOrder": [
+      "sofa",
+      "desk",
+      "chair",
+      "shelf",
+      "side",
+      "rug"
+    ]
+  },
+  "executedStepCount": 6,
+  "completed": true,
+  "outcome": "completed",
+  "interruptedAtStep": null,
+  "events": [
+    {
+      "kind": "step_start",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 30,
+      "observed": {
+        "x": 3.5,
+        "z": 1.7000000476837158,
+        "yaw": 0
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 60,
+      "observed": {
+        "x": 3.5,
+        "z": 1.7000000476837158,
+        "yaw": 0.5156397990202115
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 90,
+      "observed": {
+        "x": 3.5,
+        "z": 1.7000000476837158,
+        "yaw": 1.0309973330779714
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 120,
+      "observed": {
+        "x": 3.5,
+        "z": 1.7000000476837158,
+        "yaw": 1.5463553714038927
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 151,
+      "observed": {
+        "x": 3.315615653991699,
+        "z": 1.8964766263961792,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 181,
+      "observed": {
+        "x": 3.1313014030456543,
+        "z": 2.092878580093384,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 211,
+      "observed": {
+        "x": 2.9469871520996094,
+        "z": 2.289280652999878,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 241,
+      "observed": {
+        "x": 2.7626729011535645,
+        "z": 2.485682725906372,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 271,
+      "observed": {
+        "x": 2.5783586502075195,
+        "z": 2.682081460952759,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 301,
+      "observed": {
+        "x": 2.3940443992614746,
+        "z": 2.87847900390625,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 349,
+      "observed": {
+        "x": 2.0194029808044434,
+        "z": 3.049513816833496,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 379,
+      "observed": {
+        "x": 1.7553772926330566,
+        "z": 3.10276460647583,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 409,
+      "observed": {
+        "x": 1.4913513660430908,
+        "z": 3.156015396118164,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 439,
+      "observed": {
+        "x": 1.227325439453125,
+        "z": 3.209266185760498,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 469,
+      "observed": {
+        "x": 0.9632994532585144,
+        "z": 3.2625176906585693,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 499,
+      "observed": {
+        "x": 0.6992735266685486,
+        "z": 3.31577205657959,
+        "yaw": 1.569667412883473
+      }
+    },
+    {
+      "kind": "step_settled",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 561,
+      "observed": {
+        "x": 0.4754662811756134,
+        "z": 3.5914344787597656,
+        "yaw": 1.569667412883473
+      },
+      "detail": "posErr=0.0086m yawErr=0.065deg yawOrder=rotate-first"
+    },
+    {
+      "kind": "step_result",
+      "index": 0,
+      "assetId": "sofa",
+      "tick": 561,
+      "observed": {
+        "x": 0.4754662811756134,
+        "z": 3.5914344787597656,
+        "yaw": 1.569667412883473
+      },
+      "result": "ok"
+    },
+    {
+      "kind": "step_start",
+      "index": 1,
+      "assetId": "desk",
+      "tick": 561,
+      "observed": {
+        "x": 6.599999904632568,
+        "z": 3.4000000953674316,
+        "yaw": -1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 1,
+      "assetId": "desk",
+      "tick": 591,
+      "observed": {
+        "x": 6.501070976257324,
+        "z": 3.1493725776672363,
+        "yaw": -1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 1,
+      "assetId": "desk",
+      "tick": 621,
+      "observed": {
+        "x": 6.402179718017578,
+        "z": 2.8988399505615234,
+        "yaw": -1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 1,
+      "assetId": "desk",
+      "tick": 651,
+      "observed": {
+        "x": 6.303279876708984,
+        "z": 2.6483073234558105,
+        "yaw": -1.570796461153735
+      }
+    },
+    {
+      "kind": "step_settled",
+      "index": 1,
+      "assetId": "desk",
+      "tick": 663,
+      "observed": {
+        "x": 6.303317546844482,
+        "z": 2.648402452468872,
+        "yaw": -1.570796461153735
+      },
+      "detail": "posErr=0.0090m yawErr=0.000deg yawOrder=rotate-first"
+    },
+    {
+      "kind": "step_result",
+      "index": 1,
+      "assetId": "desk",
+      "tick": 663,
+      "observed": {
+        "x": 6.303317546844482,
+        "z": 2.648402452468872,
+        "yaw": -1.570796461153735
+      },
+      "result": "ok"
+    },
+    {
+      "kind": "step_start",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 663,
+      "observed": {
+        "x": 5.599999904632568,
+        "z": 1.600000023841858,
+        "yaw": -1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 693,
+      "observed": {
+        "x": 5.585689544677734,
+        "z": 1.869066834449768,
+        "yaw": -1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 723,
+      "observed": {
+        "x": 5.571384429931641,
+        "z": 2.138031482696533,
+        "yaw": -1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 753,
+      "observed": {
+        "x": 5.557079315185547,
+        "z": 2.406996250152588,
+        "yaw": -1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 797,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": -1.9351058478496517
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 827,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": -2.298626639150015
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 857,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": -2.6621471271181676
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 887,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": -3.025667506456337
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 917,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": 2.8939969861320716
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 947,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": 2.53047600596341
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 977,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": 2.1669553743753474
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 1007,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": 1.803434233243332
+      }
+    },
+    {
+      "kind": "step_settled",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 1038,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": 1.5794673574738871
+      },
+      "detail": "posErr=0.0076m yawErr=0.497deg yawOrder=rotate-last"
+    },
+    {
+      "kind": "step_result",
+      "index": 2,
+      "assetId": "chair",
+      "tick": 1038,
+      "observed": {
+        "x": 5.550404071807861,
+        "z": 2.5324110984802246,
+        "yaw": 1.5794673574738871
+      },
+      "result": "ok"
+    },
+    {
+      "kind": "step_start",
+      "index": 3,
+      "assetId": "shelf",
+      "tick": 1038,
+      "observed": {
+        "x": 5.400000095367432,
+        "z": 5.800000190734863,
+        "yaw": 3.141592653589793
+      }
+    },
+    {
+      "kind": "step_settled",
+      "index": 3,
+      "assetId": "shelf",
+      "tick": 1057,
+      "observed": {
+        "x": 5.458012104034424,
+        "z": 5.775827884674072,
+        "yaw": 3.141592653589793
+      },
+      "detail": "posErr=0.0022m yawErr=0.000deg yawOrder=rotate-first"
+    },
+    {
+      "kind": "step_result",
+      "index": 3,
+      "assetId": "shelf",
+      "tick": 1057,
+      "observed": {
+        "x": 5.458012104034424,
+        "z": 5.775827884674072,
+        "yaw": 3.141592653589793
+      },
+      "result": "ok"
+    },
+    {
+      "kind": "step_start",
+      "index": 4,
+      "assetId": "side",
+      "tick": 1057,
+      "observed": {
+        "x": 1.600000023841858,
+        "z": 1.7000000476837158,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 4,
+      "assetId": "side",
+      "tick": 1087,
+      "observed": {
+        "x": 1.3750240802764893,
+        "z": 1.8482788801193237,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 4,
+      "assetId": "side",
+      "tick": 1117,
+      "observed": {
+        "x": 1.1501333713531494,
+        "z": 1.9965013265609741,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 4,
+      "assetId": "side",
+      "tick": 1147,
+      "observed": {
+        "x": 0.92524254322052,
+        "z": 2.1447298526763916,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 4,
+      "assetId": "side",
+      "tick": 1204,
+      "observed": {
+        "x": 0.45580998063087463,
+        "z": 2.242701292037964,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_settled",
+      "index": 4,
+      "assetId": "side",
+      "tick": 1224,
+      "observed": {
+        "x": 0.38470780849456787,
+        "z": 2.233285427093506,
+        "yaw": 1.570796461153735
+      },
+      "detail": "posErr=0.0098m yawErr=0.000deg yawOrder=rotate-first"
+    },
+    {
+      "kind": "step_result",
+      "index": 4,
+      "assetId": "side",
+      "tick": 1224,
+      "observed": {
+        "x": 0.38470780849456787,
+        "z": 2.233285427093506,
+        "yaw": 1.570796461153735
+      },
+      "result": "ok"
+    },
+    {
+      "kind": "step_start",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1224,
+      "observed": {
+        "x": 3.5,
+        "z": 3,
+        "yaw": 0
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1254,
+      "observed": {
+        "x": 3.5,
+        "z": 3,
+        "yaw": 0.5999990492182614
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1284,
+      "observed": {
+        "x": 3.5,
+        "z": 3,
+        "yaw": 1.1999978719483568
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1333,
+      "observed": {
+        "x": 3.7990341186523438,
+        "z": 2.9760818481445312,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1363,
+      "observed": {
+        "x": 4.0980682373046875,
+        "z": 2.9521636962890625,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1393,
+      "observed": {
+        "x": 4.397102355957031,
+        "z": 2.9282455444335938,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1423,
+      "observed": {
+        "x": 4.696136474609375,
+        "z": 2.904327392578125,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1453,
+      "observed": {
+        "x": 4.995170593261719,
+        "z": 2.880401611328125,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_progress",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1483,
+      "observed": {
+        "x": 5.2942047119140625,
+        "z": 2.8564701080322266,
+        "yaw": 1.570796461153735
+      }
+    },
+    {
+      "kind": "step_settled",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1515,
+      "observed": {
+        "x": 5.493560791015625,
+        "z": 2.84051513671875,
+        "yaw": 1.570796461153735
+      },
+      "detail": "posErr=0.0065m yawErr=0.000deg yawOrder=rotate-first"
+    },
+    {
+      "kind": "step_result",
+      "index": 5,
+      "assetId": "rug",
+      "tick": 1515,
+      "observed": {
+        "x": 5.493560791015625,
+        "z": 2.84051513671875,
+        "yaw": 1.570796461153735
+      },
+      "result": "ok"
+    }
+  ],
+  "observedFinal": [
+    {
+      "id": "sofa",
+      "x": 0.4754662811756134,
+      "z": 3.5914344787597656,
+      "yaw": 1.569667412883473,
+      "y": 0.3749827742576599,
+      "movable": true
+    },
+    {
+      "id": "bed",
+      "x": 2,
+      "z": 5.199999809265137,
+      "yaw": 3.141592653589793,
+      "y": 0.24998320639133453,
+      "movable": true
+    },
+    {
+      "id": "desk",
+      "x": 6.303317546844482,
+      "z": 2.648402452468872,
+      "yaw": -1.570796461153735,
+      "y": 0.37498152256011963,
+      "movable": true
+    },
+    {
+      "id": "chair",
+      "x": 5.550404071807861,
+      "z": 2.5324110984802246,
+      "yaw": 1.5794673574738871,
+      "y": 0.44998279213905334,
+      "movable": true
+    },
+    {
+      "id": "cabinet",
+      "x": 0.23000000417232513,
+      "z": 1.399999976158142,
+      "yaw": 1.5707962925663537,
+      "y": 0.8999999761581421,
+      "movable": false
+    },
+    {
+      "id": "shelf",
+      "x": 5.458012104034424,
+      "z": 5.775827884674072,
+      "yaw": 3.141592653589793,
+      "y": 0.800000011920929,
+      "movable": true
+    },
+    {
+      "id": "side",
+      "x": 0.38470780849456787,
+      "z": 2.233285427093506,
+      "yaw": 1.570796461153735,
+      "y": 0.27498263120651245,
+      "movable": true
+    },
+    {
+      "id": "rug",
+      "x": 5.493560791015625,
+      "z": 2.84051513671875,
+      "yaw": 1.570796461153735,
+      "y": -384.7868347167969,
+      "movable": true
+    }
+  ],
+  "recheck": {
+    "ok": true,
+    "movedMaxPosM": 0.009792541477059083,
+    "movedMaxYawDeg": 0.49681346193461534,
+    "fixedUnchanged": true,
+    "fixedMaxDriftM": 2.42041831367154e-8,
+    "boundsOk": true,
+    "mismatches": []
+  }
+}

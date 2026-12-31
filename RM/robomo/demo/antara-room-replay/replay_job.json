@@ -1,0 +1,436 @@
+{
+  "schema": "antara.room-replay-job.v1",
+  "taskId": "task-5e6bbc2a",
+  "pkgId": "mpkg-work-98a6323f",
+  "candidateId": "option-work-9ce49c3b",
+  "mode": "work",
+  "coordinateContract": "antara floor-xz-y-up / meters / radians / origin SW corner",
+  "room": {
+    "id": "fpi-8441b1606ebb6415",
+    "width": 7,
+    "depth": 6,
+    "ceilingHeight": 2.7,
+    "openings": [
+      {
+        "id": "H1",
+        "wall": "S",
+        "center": 3.5,
+        "width": 0.9000000000000004,
+        "type": "door",
+        "height": 2.1,
+        "sill": 0
+      }
+    ],
+    "fixedZones": []
+  },
+  "baseAssets": [
+    {
+      "id": "sofa",
+      "name": "双人沙发",
+      "category": "seating",
+      "footprint": {
+        "width": 2,
+        "depth": 0.85,
+        "height": 0.75
+      },
+      "mass": 65,
+      "movable": true,
+      "pose": {
+        "x": 3.5,
+        "z": 1.7,
+        "yaw": 0
+      }
+    },
+    {
+      "id": "bed",
+      "name": "双人床",
+      "category": "bed",
+      "footprint": {
+        "width": 2,
+        "depth": 1.5,
+        "height": 0.5
+      },
+      "mass": 80,
+      "movable": true,
+      "pose": {
+        "x": 2,
+        "z": 5.2,
+        "yaw": 3.141592653589793
+      }
+    },
+    {
+      "id": "desk",
+      "name": "书桌",
+      "category": "table",
+      "footprint": {
+        "width": 1.4,
+        "depth": 0.7,
+        "height": 0.75
+      },
+      "mass": 35,
+      "movable": true,
+      "pose": {
+        "x": 6.6,
+        "z": 3.4,
+        "yaw": -1.5707963267948966
+      }
+    },
+    {
+      "id": "chair",
+      "name": "工作椅",
+      "category": "seating",
+      "footprint": {
+        "width": 0.55,
+        "depth": 0.55,
+        "height": 0.9
+      },
+      "mass": 8,
+      "movable": true,
+      "pose": {
+        "x": 5.6,
+        "z": 1.6,
+        "yaw": -1.5707963267948966
+      }
+    },
+    {
+      "id": "cabinet",
+      "name": "衣柜",
+      "category": "storage",
+      "footprint": {
+        "width": 1.2,
+        "depth": 0.45,
+        "height": 1.8
+      },
+      "mass": 55,
+      "movable": false,
+      "pose": {
+        "x": 0.23,
+        "z": 1.4,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "shelf",
+      "name": "书架",
+      "category": "storage",
+      "footprint": {
+        "width": 0.9,
+        "depth": 0.35,
+        "height": 1.6
+      },
+      "mass": 25,
+      "movable": true,
+      "pose": {
+        "x": 5.4,
+        "z": 5.8,
+        "yaw": 3.141592653589793
+      }
+    },
+    {
+      "id": "side",
+      "name": "边几",
+      "category": "table",
+      "footprint": {
+        "width": 0.45,
+        "depth": 0.45,
+        "height": 0.55
+      },
+      "mass": 7,
+      "movable": true,
+      "pose": {
+        "x": 1.6,
+        "z": 1.7,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "rug",
+      "name": "地毯",
+      "category": "textile",
+      "footprint": {
+        "width": 2.4,
+        "depth": 1.6,
+        "height": 0.02
+      },
+      "mass": 12,
+      "movable": true,
+      "pose": {
+        "x": 3.5,
+        "z": 3,
+        "yaw": 0
+      }
+    }
+  ],
+  "targetAssets": [
+    {
+      "id": "sofa",
+      "name": "双人沙发",
+      "category": "seating",
+      "footprint": {
+        "width": 2,
+        "depth": 0.85,
+        "height": 0.75
+      },
+      "mass": 65,
+      "movable": true,
+      "pose": {
+        "x": 0.47500000000000003,
+        "z": 3.5999999999999996,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "bed",
+      "name": "双人床",
+      "category": "bed",
+      "footprint": {
+        "width": 2,
+        "depth": 1.5,
+        "height": 0.5
+      },
+      "mass": 80,
+      "movable": true,
+      "pose": {
+        "x": 2,
+        "z": 5.2,
+        "yaw": 3.141592653589793
+      }
+    },
+    {
+      "id": "desk",
+      "name": "书桌",
+      "category": "table",
+      "footprint": {
+        "width": 1.4,
+        "depth": 0.7,
+        "height": 0.75
+      },
+      "mass": 35,
+      "movable": true,
+      "pose": {
+        "x": 6.300000000000001,
+        "z": 2.64,
+        "yaw": -1.5707963267948966
+      }
+    },
+    {
+      "id": "chair",
+      "name": "工作椅",
+      "category": "seating",
+      "footprint": {
+        "width": 0.55,
+        "depth": 0.55,
+        "height": 0.9
+      },
+      "mass": 8,
+      "movable": true,
+      "pose": {
+        "x": 5.550000000000001,
+        "z": 2.54,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "cabinet",
+      "name": "衣柜",
+      "category": "storage",
+      "footprint": {
+        "width": 1.2,
+        "depth": 0.45,
+        "height": 1.8
+      },
+      "mass": 55,
+      "movable": false,
+      "pose": {
+        "x": 0.23,
+        "z": 1.4,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "shelf",
+      "name": "书架",
+      "category": "storage",
+      "footprint": {
+        "width": 0.9,
+        "depth": 0.35,
+        "height": 1.6
+      },
+      "mass": 25,
+      "movable": true,
+      "pose": {
+        "x": 5.46,
+        "z": 5.775,
+        "yaw": 3.141592653589793
+      }
+    },
+    {
+      "id": "side",
+      "name": "边几",
+      "category": "table",
+      "footprint": {
+        "width": 0.45,
+        "depth": 0.45,
+        "height": 0.55
+      },
+      "mass": 7,
+      "movable": true,
+      "pose": {
+        "x": 0.375,
+        "z": 2.232,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "rug",
+      "name": "地毯",
+      "category": "textile",
+      "footprint": {
+        "width": 2.4,
+        "depth": 1.6,
+        "height": 0.02
+      },
+      "mass": 12,
+      "movable": true,
+      "pose": {
+        "x": 5.500000000000001,
+        "z": 2.8400000000000003,
+        "yaw": 1.5707963267948966
+      }
+    }
+  ],
+  "steps": [
+    {
+      "assetId": "sofa",
+      "from": {
+        "x": 3.5,
+        "z": 1.7,
+        "yaw": 0
+      },
+      "to": {
+        "x": 0.47500000000000003,
+        "z": 3.5999999999999996,
+        "yaw": 1.5707963267948966
+      },
+      "waypoints": [
+        {
+          "x": 2.28,
+          "z": 3
+        },
+        {
+          "x": 0.48,
+          "z": 3.36
+        },
+        {
+          "x": 0.47500000000000003,
+          "z": 3.5999999999999996
+        }
+      ],
+      "yawOrder": "rotate-first"
+    },
+    {
+      "assetId": "desk",
+      "from": {
+        "x": 6.6,
+        "z": 3.4,
+        "yaw": -1.5707963267948966
+      },
+      "to": {
+        "x": 6.300000000000001,
+        "z": 2.64,
+        "yaw": -1.5707963267948966
+      },
+      "waypoints": [
+        {
+          "x": 6.300000000000001,
+          "z": 2.64
+        }
+      ],
+      "yawOrder": "rotate-first"
+    },
+    {
+      "assetId": "chair",
+      "from": {
+        "x": 5.6,
+        "z": 1.6,
+        "yaw": -1.5707963267948966
+      },
+      "to": {
+        "x": 5.550000000000001,
+        "z": 2.54,
+        "yaw": 1.5707963267948966
+      },
+      "waypoints": [
+        {
+          "x": 5.550000000000001,
+          "z": 2.54
+        }
+      ],
+      "yawOrder": "rotate-last"
+    },
+    {
+      "assetId": "shelf",
+      "from": {
+        "x": 5.4,
+        "z": 5.8,
+        "yaw": 3.141592653589793
+      },
+      "to": {
+        "x": 5.46,
+        "z": 5.775,
+        "yaw": 3.141592653589793
+      },
+      "waypoints": [
+        {
+          "x": 5.46,
+          "z": 5.775
+        }
+      ],
+      "yawOrder": "rotate-first"
+    },
+    {
+      "assetId": "side",
+      "from": {
+        "x": 1.6,
+        "z": 1.7,
+        "yaw": 1.5707963267948966
+      },
+      "to": {
+        "x": 0.375,
+        "z": 2.232,
+        "yaw": 1.5707963267948966
+      },
+      "waypoints": [
+        {
+          "x": 0.72,
+          "z": 2.28
+        },
+        {
+          "x": 0.375,
+          "z": 2.232
+        }
+      ],
+      "yawOrder": "rotate-first"
+    },
+    {
+      "assetId": "rug",
+      "from": {
+        "x": 3.5,
+        "z": 3,
+        "yaw": 0
+      },
+      "to": {
+        "x": 5.500000000000001,
+        "z": 2.8400000000000003,
+        "yaw": 1.5707963267948966
+      },
+      "waypoints": [
+        {
+          "x": 5.500000000000001,
+          "z": 2.8400000000000003
+        }
+      ],
+      "yawOrder": "rotate-first"
+    }
+  ]
+}

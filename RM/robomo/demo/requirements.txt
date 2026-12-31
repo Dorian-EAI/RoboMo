@@ -1,0 +1,9 @@
+# RM/robomo/demo 独立脚本的第三方依赖
+#
+# 用法：pip install -r RM/robomo/demo/requirements.txt
+#
+# 说明：
+# - 本目录脚本是独立入口，不属于 RM/robomo 的 npm 依赖，也不属于 RM/robomotion 的 uv 锁定环境。
+# - space_transition_render.py 只需要 Pillow；其余渲染脚本在 Blender 自带 Python 中运行（bpy / mathutils 由 Blender 提供，不要用 pip 安装）。
+# - 出片需要本机已安装 ffmpeg（脚本通过 subprocess 调用）。
+Pillow>=10.0
