@@ -685,7 +685,16 @@ def _render_video(scene, destination):
     ) as folder:
         scene.render.filepath = str(Path(folder) / "video")
         try:
-            bpy.ops.render.render(animation=True)
+            try:
+                bpy.ops.render.render(animation=True)
+            except RuntimeError as error:
+                # 部分发行版 Blender（如 Ubuntu apt 的 4.0.2）未编译 OpenImageDenoise，
+                # Cycles 默认降噪会抛 "Build without OpenImageDenoiser" /
+                # "No device available to denoise on"；关闭降噪后重试一次。
+                if "denois" not in str(error).lower():
+                    raise
+                scene.cycles.use_denoising = False
+                bpy.ops.render.render(animation=True)
             files = list(Path(folder).glob("*" + destination.suffix.lower()))
             if len(files) != 1 or files[0].stat().st_size == 0:
                 raise RuntimeError("Blender did not produce exactly one video")
