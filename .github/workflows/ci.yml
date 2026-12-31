@@ -78,7 +78,12 @@ jobs:
       - name: Recompile the edited scene and decode the Blender MP4
         working-directory: RM/robomotion
         run: |
-          uv run --locked robomotion recompile \
+          if ! uv run --locked robomotion recompile \
             --scene-spec "$RUNNER_TEMP/robomo-web/edited.scenespec.json" \
-            --out "$RUNNER_TEMP/robomo-blender" --render
+            --out "$RUNNER_TEMP/robomo-blender" --render; then
+            echo "===== blender.log (tail) ====="
+            blender --version || true
+            tail -n 120 "$RUNNER_TEMP/robomo-blender/blender.log" || true
+            exit 1
+          fi
           ffmpeg -v error -xerror -i "$RUNNER_TEMP/robomo-blender/preview.mp4" -f null -
