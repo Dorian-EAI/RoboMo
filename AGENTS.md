@@ -127,6 +127,7 @@
 | Qoder · rea-ui-review-md-20261128 | REA/UI/Mac Logo 审核汇总 MD | done | 2026-11-28 | 2026-11-28 15:40 | 已新增 research/rea/rea-ui-mac-logo-review-r1.md 供 Codex 审核；引用/空白检查通过；不改生产代码；未 commit/push |
 | Qoder · repo-hygiene-20261208 | 仓库低风险完善：.gitignore 补齐 / 失效临时文件清理 / README 与依赖清单修正 | done | 2026-12-08 | 2026-12-08 17:11 | 仅 .gitignore、根 README、RM/robomo/package.json、demo/requirements.txt 与两个可再生临时文件；不改生产逻辑、不动他人未提交改动、未 commit/push；详见日志 17:11 |
 | Dude · push-20261231 | 全仓归档并推送 GitHub：协作板 / 研究证据 / room-replay / demo 产物 | done | 2026-12-31 16:31 | 2026-12-31 16:45 | 6 个提交推 origin/main；tsc 修复 room-replay.test.ts TS18048；Web 31/31 + build 通过；忽略 123MB 派生证据与 *.blend1；未改生产逻辑；详见日志 16:45 |
+| Dude · ci-fix-20261231 | 修复 push 后 CI 与 Pages 部署失败 | done | 2026-12-31 16:36 | 2026-12-31 16:45 | robomo-mcp build 补 `?url` stub；demo 补全 link_1/link_2 可用动力学；MCP 37/37；Pages 已启用（build_type=workflow）；详见日志 16:45 |
 
 
 ## 消息日志
@@ -1243,3 +1244,12 @@ dffeac9 完成工作台外观、视口场景编辑与项目保存。31/31、veri
 - 归档范围：`AGENTS.md` 协作板消息（`docs(agents)` 单提）、`research/rea/` 全部未跟踪证据与报告、`RM/robomo/src/room/room-replay.ts` + CLI + 测试、`RM/robomo/demo/` Antara 渲染脚本与产物、`public/logo-preview.html`、README/hands-off/package.json/设计稿修订。
 - `.gitignore` 追加：`research/rea/antara-bridge/robomo-model3d.evidence.json`（123MB，超 GitHub 单文件 100MB 上限）、`*.blend1`；`git rm --cached RM/robomo/tsconfig.tsbuildinfo` 让既有忽略规则生效。
 - 验收：Web `npm test` **31/31 套件**、`tsc --noEmit`、`npm run build` 通过。未跑 Python / 冒烟 / DMG 重打。
+
+### 2026-12-31 16:45 · Dude · ci-fix-20261231
+
+**push 后首次 CI 与 Pages 部署双双失败，已定位并修复。**
+
+- CI 失败点不是 Web，而是 `Build and test MCP`：`RM/robomo-mcp/build.mjs` 通过 esbuild 打包 `RM/robomo/src`，其中 `mujoco-wasm-url.ts` 的 Vite 专用 `@mujoco/mujoco/mujoco.wasm?url` 在 esbuild 下无 loader（自 ae2e59a 引入后一直坏，CI 首次跑到才暴露）。build.mjs 加 `stub-url-imports` 插件，把 `?url` 与 `mujoco-wasm-url` 替换为空字符串存根（与 `scripts/run-tests.mjs` 的 stub 一致）。
+- 修掉构建后暴露第二个问题：MCP 冒烟 `export_mjcf` 报 `link_1 缺少可用质量`。`RM/robomo-mcp/src/state.ts` 的 gravity-test demo 只填了 link_2 且惯量全 0，被 P0-2 之后的严格 `assertLinkDynamicsUsable` 拒绝。补全 link_1（2kg / CoM [0,0.1,0] / 正定惯量）并把 link_2 惯量改为正定，物理等级仍为 L3，力矩锚点 4.905 N·m 不变。MCP `npm run build && npm test` **37 通过 / 0 失败**。
+- Pages 部署失败是 `Get Pages site failed ... Not Found`：仓库未启用 Pages。已通过 API 启用，`build_type=workflow`，地址 https://dorian-eai.github.io/RoboMo/ 。
+- 后续 CI 步骤（Python pytest、Playwright/Blender/ffmpeg 冒烟）此前被 MCP 步骤挡住，本次 push 才第一次真正执行。
