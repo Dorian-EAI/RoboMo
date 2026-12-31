@@ -1,8 +1,10 @@
-# RoboMo
+<p align="center">
+  <img src="RM/robomo/public/robomo-logo-circle-van-gogh-yellow.png" width="140" alt="RoboMo">
+</p>
 
-> **RoboMo — Robotic Motion Movie**
->
-> From Motion to Movie.
+<h1 align="center">RoboMo</h1>
+
+<p align="center"><strong>RoboMo — Robotic Motion Movie</strong><br>From Motion to Movie.</p>
 
 > 浏览器里的机器人 3D 动画工作台：导入 URDF，调关节、摆关键帧、定机位，直接出片。
 
@@ -40,7 +42,10 @@ RoboMo 以 Apache-2.0 开源。它不做 3D 生成、不做物理仿真引擎、
 | 图片姿态估计 | 🧪 | 启发式模拟，未接入视觉模型 |
 | 视频导出 | ✅ | WebGL 录制 + ffmpeg.wasm |
 | Blender 导出 | ✅ | `.blend` 场景编译 |
-| 工程导出 | ✅ | URDF 轨迹、MJCF |
+| 工程导出 | ✅ | URDF 轨迹、MJCF、SDF、Gazebo 包 |
+| 导出预设与范围 | ✅ | 720p30 / 1080p30 / 4K60，独立预览与导出范围、精确帧数、体积估算 |
+| 常驻任务中心 | ✅ | 模型任务跨项目跟踪、项目修订绑定、迟到结果保护 |
+| 工作台外观与场景布光 | ✅ | 浅色 / 深色 / 系统跟随主题；布光预设与实时调节 |
 | 本地项目存储 | ✅ | IndexedDB，含撤销/重做 |
 | AI 图像增强 / 视频插值 | 🧪 | Canvas 模拟，真实服务未接入 |
 | MuJoCo 仿真 | ✅ | WASM `mj_step`，含抽屉用例 |
@@ -77,9 +82,9 @@ npm run dev
 
 ## 工程验收
 
-| 命令 | 覆盖范围 | 当前结果（`npm test` / `npm run verify` 于 2026-12-08 复验，其余为 2026-12-03 记录） |
+| 命令 | 覆盖范围 | 当前结果（`npm test` 于 2026-12-31 复验为 31/31；其余为 2026-12-08 / 2026-12-03 记录） |
 | --- | --- | --- |
-| `npm test` | Web 单元与回归 | 29/29 套件通过 |
+| `npm test` | Web 单元与回归 | 31/31 套件通过 |
 | `npm run verify` | 跨端 FK 对拍 + 抓取可达 | 8160 个矩阵元素 0 失败；15 个目标全部可达，最差残差 0.096 mm |
 | `npx tsc --noEmit` | 类型检查 | 通过 |
 | `npm run smoke:golden-path` | 导入 MicroDuck → 3 关键帧 → 环绕机位 → 720p24 导出 | 25.7s 出片；12 帧可解码；相机轨迹进入导出（先 `npm run build`） |
