@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "origin": "http://127.0.0.1:5197/",
+  "realProviderCalled": false,
+  "source": {
+    "projectId": "proj_86dc3600-f156-4ad9-92fe-7fd25c9b73fd",
+    "revision": 2
+  },
+  "target": {
+    "projectId": "proj_3eab98a1-c120-4ee7-bbad-292bd88acfc8",
+    "revision": 2
+  },
+  "generatedTask": {
+    "id": "mock-tt3d-8ff70487ccd03ff9e10f605dbb1bc0674deeed2331205803fcade5cf153ae603",
+    "status": "succeeded",
+    "projectId": "proj_86dc3600-f156-4ad9-92fe-7fd25c9b73fd",
+    "revision": 2
+  },
+  "autoApplied": false,
+  "refreshRestored": true,
+  "crossProjectDeclinePreservedProject": true,
+  "applied": {
+    "projectId": "proj_3eab98a1-c120-4ee7-bbad-292bd88acfc8",
+    "revision": 3,
+    "taskId": "mock-tt3d-8ff70487ccd03ff9e10f605dbb1bc0674deeed2331205803fcade5cf153ae603"
+  },
+  "undoRedoRestored": true,
+  "openedInNewProject": {
+    "projectId": "proj_6f1be59e-aa8f-4076-aaa2-74235507137b",
+    "revision": 2,
+    "taskId": "mock-tt3d-8ff70487ccd03ff9e10f605dbb1bc0674deeed2331205803fcade5cf153ae603"
+  },
+  "edgeStates": {
+    "createUnknown": {
+      "status": "create-unknown",
+      "operationId": null,
+      "autoResumeButton": false
+    },
+    "cancellation": {
+      "status": "cancelled",
+      "kind": "failed",
+      "error": "synthetic remote cancel failure"
+    },
+    "duplicateAndLateReceipt": {
+      "status": "succeeded",
+      "terminal": "succeeded",
+      "revision": 3
+    }
+  },
+  "mobileOverflowPx": 0,
+  "errors": []
+}

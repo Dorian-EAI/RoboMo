@@ -1,0 +1,39 @@
+{
+  "schema": "robomo.rea.p0-3.mujoco-drawer/1.0",
+  "engine": "@mujoco/mujoco 3.12.0",
+  "model": "known_drawer: cabinet + powered pusher + passive drawer",
+  "timestepSeconds": 0.004166666666666667,
+  "passed": true,
+  "assertions": {
+    "passed": 33,
+    "failed": 0
+  },
+  "approach": {
+    "beforeContactMeters": 0.12000000000099392,
+    "contactSeen": false
+  },
+  "contact": {
+    "maxNormalForceNewtons": 0.7646912184937891,
+    "maxPenetrationMillimeters": 1.2591662068798248
+  },
+  "drawer": {
+    "openMeters": 0.1799999999455716,
+    "upperLimitMeters": 0.18
+  },
+  "release": {
+    "approachMeters": -7.808611954077929e-13,
+    "driftMillimeters": -7.90678633677544e-9
+  },
+  "reset": {
+    "simulationTimeSeconds": 0,
+    "jointPositionsMeters": [
+      0,
+      0
+    ],
+    "collisionCacheCleared": true
+  },
+  "repeat": {
+    "reopenedMeters": 0.17999999995748628,
+    "deltaMeters": 1.1914691455672255e-11
+  }
+}

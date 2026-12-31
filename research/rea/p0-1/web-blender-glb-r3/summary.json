@@ -1,0 +1,20 @@
+{
+  "spec": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/scene_spec.json",
+  "video": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/blender/preview.mp4",
+  "qa_passed": true,
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "frames": 25,
+  "mesh_visuals": 9,
+  "web": {
+    "meshCount": 17,
+    "glbMeshCount": 17,
+    "materialCount": 17
+  },
+  "maxJointError": 7.152557379708213e-9,
+  "maxWorldError": 9.586801757999197e-8,
+  "maxScreenError": 2.0702509972991834e-7,
+  "visualOnly": true,
+  "engineeringValidation": false
+}

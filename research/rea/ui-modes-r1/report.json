@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "origin": "http://127.0.0.1:54929/",
+  "proOnly": [
+    "模型源",
+    "逆运动学 IK",
+    "动作捕捉",
+    "关节控制",
+    "模型信息"
+  ],
+  "proTitles": [
+    "模型源",
+    "物理理解层",
+    "逆运动学 IK",
+    "动作捕捉",
+    "关节控制",
+    "快速姿势",
+    "姿态估计",
+    "宣发模板",
+    "数据特效",
+    "场景物体",
+    "环境风格",
+    "模型信息"
+  ],
+  "simpleTitles": [
+    "模型导入",
+    "物理理解层",
+    "快速姿势",
+    "姿态估计",
+    "宣发模板",
+    "数据特效",
+    "场景物体",
+    "环境风格"
+  ],
+  "restoredTitles": [
+    "模型导入",
+    "物理理解层",
+    "快速姿势",
+    "姿态估计",
+    "宣发模板",
+    "数据特效",
+    "场景物体",
+    "环境风格"
+  ],
+  "keyframesBefore": 0,
+  "keyframesAfter": 6,
+  "modeProbes": {
+    "simpleTimelineHint": true,
+    "proTimelineEditor": true,
+    "simpleShotTemplates": 4,
+    "proShotTemplates": 5,
+    "simpleShotSequence": false,
+    "proShotSequence": true,
+    "simpleQcDetails": false,
+    "proQcDetails": true
+  },
+  "projectId": "proj_mx7h1qgi_mor7g5",
+  "errors": []
+}

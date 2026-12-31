@@ -1,0 +1,44 @@
+{
+  "spec": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/scene_spec.json",
+  "video": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/blender/preview.mp4",
+  "qa_passed": true,
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "frames": 25,
+  "sourceSha256": "424edae65401837c764815dcef52c2bd9bd77b72f3326595b58fae5a6dd280b6",
+  "meshVisuals": 14,
+  "primitiveCount": 29,
+  "web": {
+    "meshCount": 29,
+    "materialCount": 29
+  },
+  "blender": {
+    "visibleMeshObjects": 14,
+    "materialSlots": 29,
+    "materialCount": 29
+  },
+  "textures": [
+    {
+      "name": "door_wordmark_panel",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 640,
+      "sha256": "4da2ff7ae85e35a3a384b31e97784564b74649a89b8909f79b22491a931dcff1",
+      "textureIndex": 0,
+      "webPixelSha256": "f8a3754963376af133233f70f0b37826623cf74de196470dfbb2553ac3f59e25"
+    },
+    {
+      "name": "control_panel",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 614,
+      "sha256": "f0a2fef8cf1c781f871ed80d89b8b1b6d3b4b9ebed9a1cbcc1f0d62442ec6e49",
+      "textureIndex": 1,
+      "webPixelSha256": "f7f2131586e071cca6b37aa16a6b7d2cedc6645bcfef3e5d8ba22848cf0b50bc"
+    }
+  ],
+  "maxScalarError": 0,
+  "visualOnly": true,
+  "engineeringValidation": false
+}

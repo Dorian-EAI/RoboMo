@@ -1,0 +1,462 @@
+{
+  "schema": "robomo.environment-package-evidence/1.0",
+  "scope": "visual-environment-contract-and-kinematic-layout",
+  "syntheticFixtures": true,
+  "realApiCalled": false,
+  "publicSampleValidated": false,
+  "deterministic": true,
+  "coreSha256": "0e0be34dac21d2f3d3b067c6a6da238bcb788b9e6777a1c1b556446edf10d9ac",
+  "assertions": {
+    "deterministic": true,
+    "colliderCounts": true,
+    "instancesPreserved": true,
+    "approachBlockedByCoarseProxy": true,
+    "supportFloorEquivalence": true,
+    "clearApproachPasses": true,
+    "sameCameraCabinetUnchanged": true,
+    "backgroundVersionChangedFrame": true,
+    "atlasTerminalAndCancellation": true
+  },
+  "performanceMilliseconds": {
+    "firstRun": 117.13029200000003,
+    "secondRun": 78.82445799999999,
+    "note": "local synthetic timing; not an Atlas service benchmark"
+  },
+  "spark": {
+    "integrated": false,
+    "reason": "Spark 2.4.0 requires three >=0.180.0; project uses 0.160.0. No dependency upgrade or browser claim."
+  },
+  "limitations": [
+    "synthetic GLBs and camera frames only; no public Atlas sample or real generation call",
+    "software rasterizer frames prove projection/object-mask continuity, not PBR or visual quality",
+    "Atlas collider boxes are coarse OBB proxies, not mesh-accurate collision or dynamics",
+    "floor collider is represented by the existing room support; other boxes re-enter P1-2 approach checks",
+    "no Spark integration, picking, LOD, durable job store, production UI, or SceneSpec environment consumer",
+    "Atlas assetId-to-byte download/hash binding remains a caller responsibility; the resolver receives assetId but no remote asset was downloaded",
+    "visual-only output; animation/render/projection QA is not engineering validation evidence"
+  ],
+  "packages": {
+    "v1": {
+      "schema": "robomo.environment-package/1.0",
+      "environmentId": "synthetic-atlas-room",
+      "revision": 1,
+      "replacesRevision": null,
+      "source": {
+        "provider": "synthetic",
+        "task": "splats2Mesh-format-fixture",
+        "visualOnly": true
+      },
+      "transform": {
+        "sourceCoordinateSystem": "atlas-threejs-rub-v1",
+        "targetCoordinateSystem": "robomo-threejs-y-up-v1",
+        "scale": 1,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ]
+      },
+      "visual": {
+        "uri": "visual.glb",
+        "sha256": "92de9036dee5212f3f9528c5e2a2e8b349112ec428fd9eeb9f45b12034c19d95"
+      },
+      "colliders": {
+        "uri": "colliders.glb",
+        "sha256": "03e439c80ea10fb3b4a3a679136ae52896618ca00e06bae4760efde3d5a502b2"
+      }
+    },
+    "v2": {
+      "schema": "robomo.environment-package/1.0",
+      "environmentId": "synthetic-atlas-room",
+      "revision": 2,
+      "replacesRevision": 1,
+      "source": {
+        "provider": "synthetic",
+        "task": "splats2Mesh-format-fixture",
+        "visualOnly": true
+      },
+      "transform": {
+        "sourceCoordinateSystem": "atlas-threejs-rub-v1",
+        "targetCoordinateSystem": "robomo-threejs-y-up-v1",
+        "scale": 1,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ]
+      },
+      "visual": {
+        "uri": "visual.glb",
+        "sha256": "9ce233fbd7f186bb55d5c392bc04091732eadb497e76a255509856b207bfbade"
+      },
+      "colliders": {
+        "uri": "colliders.glb",
+        "sha256": "03e439c80ea10fb3b4a3a679136ae52896618ca00e06bae4760efde3d5a502b2"
+      }
+    }
+  },
+  "verification": {
+    "v1": {
+      "visualBounds": {
+        "min": [
+          -2,
+          -0.2,
+          -1.5
+        ],
+        "max": [
+          2.5,
+          3,
+          3
+        ]
+      },
+      "colliderCount": 3
+    },
+    "v2": {
+      "visualBounds": {
+        "min": [
+          -2,
+          -0.2,
+          -1.5
+        ],
+        "max": [
+          2.5,
+          3,
+          3
+        ]
+      },
+      "colliderCount": 3
+    }
+  },
+  "continuity": {
+    "instancesPreserved": true,
+    "editsPreserved": true,
+    "changedInstanceIds": [],
+    "instanceCount": 3,
+    "editCount": 2
+  },
+  "roomInteraction": {
+    "blocked": {
+      "success": false,
+      "failedStages": [
+        "approach"
+      ],
+      "obstacleIds": [
+        "route_barrier"
+      ],
+      "positionKind": "base-sample"
+    },
+    "clear": {
+      "success": true,
+      "ikErrorMetres": 0.00012438770145375936
+    },
+    "colliderOwnBox": {
+      "success": false,
+      "failedStages": [
+        "approach"
+      ],
+      "obstacleIds": [
+        "atlas_route_box"
+      ]
+    },
+    "supportFloorHandledByRoomSupport": true,
+    "supportFloorEquivalenceChecked": true
+  },
+  "sameCamera": {
+    "camera": {
+      "position": [
+        4.8,
+        3.2,
+        5.8
+      ],
+      "target": [
+        0,
+        0.8,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "verticalFovDegrees": 42,
+      "resolution": [
+        640,
+        360
+      ]
+    },
+    "frames": [
+      {
+        "revision": 1,
+        "file": "same-camera-v1.png",
+        "sha256": "03ddeb4c9502a3bb0dec9c80cfc91dcd013010a3289e239633bb50fcaeef82ab",
+        "byteLength": 2931
+      },
+      {
+        "revision": 2,
+        "file": "same-camera-v2.png",
+        "sha256": "04c165e2eef20ac7a433e1de8dc4c1233ebb7a177dfb548b4c38b6b6b4338f29",
+        "byteLength": 2942
+      }
+    ],
+    "changedPixels": 166,
+    "cabinetMaskChanges": 0,
+    "cabinetVisiblePixels": [
+      2666,
+      2666
+    ],
+    "cabinetWorldWidthMetres": 0.8,
+    "cabinetProjectedNdcBounds": {
+      "min": [
+        -0.08671834035624944,
+        -0.30314502980271363
+      ],
+      "max": [
+        0.08804400696764748,
+        0.10288064214074805
+      ]
+    },
+    "cabinetProjectedWidthPixels": 55.92395114364702,
+    "occlusionCheck": "cabinet/door object-id masks are non-empty and compared between revisions"
+  },
+  "sceneSpecUseCase": {
+    "spec": {
+      "schema_version": "1.0.0",
+      "asset": {
+        "asset_id": "synthetic-atlas-room",
+        "name": "Synthetic Atlas room visual",
+        "source_uri": "package://synthetic-atlas-room/visual.glb",
+        "mesh_uris": [
+          "visual.glb"
+        ],
+        "provenance": {
+          "source_type": "synthetic",
+          "source_uri": "internal://robomo/p1-3",
+          "notes": "visual-only environment metadata example"
+        }
+      },
+      "rig": {
+        "coordinate_system": "ros_rep_103_x_forward_y_left_z_up",
+        "root_link_names": [
+          "environment_visual"
+        ],
+        "links": [
+          {
+            "name": "environment_visual",
+            "visuals": [
+              {
+                "kind": "mesh",
+                "name": "environment_visual",
+                "origin": {
+                  "xyz_m": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rpy_rad": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "mesh_uri": "visual.glb",
+                "mesh_scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            ],
+            "collisions": []
+          }
+        ],
+        "joints": []
+      },
+      "intent": {
+        "prompt": "Read-only synthetic room background; no execution capability",
+        "visual_only": true
+      },
+      "motion": {
+        "duration_seconds": 1,
+        "kind": "static"
+      },
+      "shot": {
+        "duration_seconds": 1,
+        "sensor_width_mm": 36
+      },
+      "fps": 24,
+      "duration_seconds": 1,
+      "metadata": {
+        "resolution": [
+          640,
+          360
+        ],
+        "robomo_environment": {
+          "schema": "robomo.environment-scene-metadata/1.0",
+          "visualOnly": true,
+          "environmentId": "synthetic-atlas-room",
+          "revision": 2,
+          "source": {
+            "provider": "synthetic",
+            "task": "splats2Mesh-format-fixture",
+            "visualOnly": true
+          },
+          "transform": {
+            "sourceCoordinateSystem": "atlas-threejs-rub-v1",
+            "targetCoordinateSystem": "robomo-threejs-y-up-v1",
+            "scale": 1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "gravity": [
+              0,
+              -9.81,
+              0
+            ]
+          },
+          "visual": {
+            "uri": "visual.glb",
+            "sha256": "9ce233fbd7f186bb55d5c392bc04091732eadb497e76a255509856b207bfbade"
+          },
+          "colliders": {
+            "uri": "colliders.glb",
+            "sha256": "03e439c80ea10fb3b4a3a679136ae52896618ca00e06bae4760efde3d5a502b2"
+          },
+          "layout": {
+            "schema": "robomo.environment-layout/1.0",
+            "environmentId": "synthetic-atlas-room",
+            "revision": 2,
+            "instances": [
+              {
+                "id": "cabinet-target",
+                "kind": "furniture",
+                "assetId": "synthetic-cabinet-v1",
+                "assetVersion": "sha256:synthetic-1",
+                "supportId": "floor",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw": 0
+              },
+              {
+                "id": "cabinet-passive",
+                "kind": "furniture",
+                "assetId": "synthetic-cabinet-v1",
+                "assetVersion": "sha256:synthetic-1",
+                "supportId": "floor",
+                "position": [
+                  1.4,
+                  0,
+                  0
+                ],
+                "yaw": 0
+              },
+              {
+                "id": "synthetic-arm",
+                "kind": "robot",
+                "assetId": "synthetic-arm-v1",
+                "assetVersion": "sha256:synthetic-1",
+                "supportId": "floor",
+                "position": [
+                  0.06,
+                  0,
+                  1.3
+                ],
+                "yaw": 1.5707963267948966
+              }
+            ],
+            "edits": [
+              {
+                "id": "edit-place-cabinet",
+                "revision": 1,
+                "instanceId": "cabinet-target",
+                "kind": "place",
+                "before": null,
+                "after": {
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0
+                }
+              },
+              {
+                "id": "edit-place-robot",
+                "revision": 1,
+                "instanceId": "synthetic-arm",
+                "kind": "place",
+                "before": null,
+                "after": {
+                  "position": [
+                    0.06,
+                    0,
+                    1.3
+                  ],
+                  "yaw": 1.5707963267948966
+                }
+              }
+            ]
+          },
+          "collisionSemantics": "coarse-obb-proxy"
+        }
+      }
+    },
+    "currentWebImportConsumesExtension": false,
+    "purpose": "metadata extension example; production environment loader not implemented"
+  },
+  "atlas": {
+    "realApiCalled": false,
+    "request": {
+      "method": "POST",
+      "path": "/api/v2/tasks:splats2Mesh",
+      "idempotencyKey": "stable-synthetic-key",
+      "body": {
+        "splatAsset": {
+          "assetId": "splat_synthetic"
+        },
+        "colliderBoxes": {
+          "targetBoxes": 100
+        }
+      }
+    },
+    "cancellationRequestedSeparately": true,
+    "terminalPreservedAfterLateRunningReceipt": true,
+    "durableAssetIds": {
+      "mesh": "mesh_synthetic",
+      "colliders": "colliders_synthetic"
+    },
+    "expiringUrlPersisted": false
+  }
+}

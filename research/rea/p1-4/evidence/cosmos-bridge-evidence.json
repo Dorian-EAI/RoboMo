@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-11-26T13:53:24.432Z",
+  "source": {
+    "cosmos_transfer25": "https://github.com/nvidia-cosmos/cosmos-transfer2.5/blob/main/docs/inference.md",
+    "controlnet_spec_fields": [
+      "video_path",
+      "output_dir",
+      "prompt_path",
+      "guidance",
+      "depth.control_path",
+      "depth.control_weight",
+      "seg.control_path",
+      "seg.control_weight",
+      "edge.control_path",
+      "vis.control_weight",
+      "mask_path",
+      "num_steps"
+    ],
+    "notes": "camera_audit 不是 Cosmos 输入字段；Transfer 2.5 只吃 RGB + 控制视频 + prompt。"
+  },
+  "target": {
+    "width": 1280,
+    "height": 720,
+    "fps": 16,
+    "chunkFrames": 93,
+    "distilledFrames": 93
+  },
+  "clips": {
+    "web": {
+      "video": "/Users/dorian/Documents/troe_projects2/robomo/.screenshots/heron-shot/heron-web.mp4",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "frames": 60,
+      "fps": 30
+    },
+    "blender": {
+      "video": "/Users/dorian/Documents/troe_projects2/robomo/.screenshots/heron-shot/blender/preview.mp4",
+      "codec": "h264",
+      "width": 640,
+      "height": 360,
+      "frames": 25,
+      "fps": 12
+    },
+    "blender_glb": {
+      "video": "/Users/dorian/Documents/troe_projects2/robomo/.screenshots/heron-glb/blender/preview.mp4",
+      "codec": "h264",
+      "width": 640,
+      "height": 360,
+      "frames": 25,
+      "fps": 12
+    }
+  },
+  "gaps": {
+    "web": {
+      "scale_x": 0.6667,
+      "scale_y": 0.6667,
+      "frame_rate_ratio": 0.5333,
+      "duration_seconds": 2,
+      "frames_at_16fps": 32,
+      "frames_to_chunk": 61,
+      "chunk_count": 1
+    },
+    "blender": {
+      "scale_x": 2,
+      "scale_y": 2,
+      "frame_rate_ratio": 1.3333,
+      "duration_seconds": 2.0833,
+      "frames_at_16fps": 33,
+      "frames_to_chunk": 60,
+      "chunk_count": 1
+    },
+    "blender_glb": {
+      "scale_x": 2,
+      "scale_y": 2,
+      "frame_rate_ratio": 1.3333,
+      "duration_seconds": 2.0833,
+      "frames_at_16fps": 33,
+      "frames_to_chunk": 60,
+      "chunk_count": 1
+    }
+  },
+  "spec_hashes": {
+    "aabb": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/.screenshots/heron-shot/scene_spec.json",
+      "sha256": "5f3a542890fe6eac5686fd41cd40ca40eba2f65cff1ef29ebb766440903ae109"
+    },
+    "glb": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/.screenshots/heron-glb/blender/scene_spec.json",
+      "sha256": "20b9e7dfc8eea7d32cd49a82825f110e5be7b64d8a06ab8c1081717eefc8f356"
+    }
+  },
+  "contract_validation": "passed",
+  "verdict": {
+    "real_model_output": false,
+    "structure_preservation_verified": false,
+    "blockers": [
+      "现有片段 2 s，不足 Transfer 2.5 的 93 帧 @16 fps（5.8125 s）chunk；distilled edge 严格要求 93 帧",
+      "Web 1080p 需降采样到 720p，Blender 360p 需升采样到 720p，重采样本身会改变轮廓像素",
+      "没有 RGB/depth/seg/mask 成对控制通道；depth/seg 可选择模型现场计算，但那就失去 Ground Truth 对照",
+      "没有真实 Cosmos 输出，五类结构指标无法计算"
+    ]
+  }
+}

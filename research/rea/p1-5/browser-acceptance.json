@@ -1,0 +1,43 @@
+{
+  "schema": "robomo.model-task-ledger-browser-evidence/1.0",
+  "browser": "158.0.4370.33",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "indexedDB": true,
+  "persistedAcrossReload": true,
+  "firstWrite": {
+    "status": "succeeded",
+    "artifactSha256": "33c9ef7924f811da216c6e3ce35496e6afb37d7a456fafc6bd8b77fff7e4dc50",
+    "expectedArtifactSha256": "33c9ef7924f811da216c6e3ce35496e6afb37d7a456fafc6bd8b77fff7e4dc50",
+    "evidenceId": "browser-qa"
+  },
+  "recovered": {
+    "status": "succeeded",
+    "operationId": "op-browser",
+    "modelVersion": "2.3.4",
+    "artifactSha256": "33c9ef7924f811da216c6e3ce35496e6afb37d7a456fafc6bd8b77fff7e4dc50",
+    "artifactBytes": 72,
+    "evidenceFrame": 6,
+    "evidenceJoint": "door_hinge"
+  },
+  "synchronousOpenRecovery": {
+    "rejectedMessage": "synthetic synchronous open failure",
+    "recoveredTaskCount": 1
+  },
+  "atomicSnapshot": {
+    "result": "saved",
+    "storedTaskId": "browser-atomic",
+    "storedTaskReference": "atomic-model"
+  },
+  "tamperRejected": {
+    "taskCode": "invalid-record",
+    "artifactCode": "invalid-record"
+  },
+  "pageConsoleNetworkErrors": [],
+  "realApiCalled": false,
+  "limitations": [
+    "browser storage and evidence locator only; no production UI or model provider integration"
+  ]
+}

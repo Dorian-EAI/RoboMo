@@ -1,0 +1,46 @@
+{
+  "task": {
+    "id": "cabinet-drawer-two-candidates",
+    "initial_scene_ref": "robomo.room-interaction-evidence/1.0:24bef7aed4a6",
+    "goal": "把抽屉拉开到 0.18 m 且不与柜体/房间障碍碰撞",
+    "horizon_seconds": 2
+  },
+  "candidates": [
+    {
+      "id": "candidate-nominal",
+      "model": "HERON-WM (not executed)",
+      "action_space": "unified_v1 / synthetic",
+      "prediction": null
+    },
+    {
+      "id": "candidate-blocked-door",
+      "model": "HERON-WM (not executed)",
+      "action_space": "unified_v1 / synthetic",
+      "prediction": null
+    }
+  ],
+  "deterministic_baseline": {
+    "source_sha256": "24bef7aed4a6fafd8d1c927c42f4e2628b0c25bf1dc3cccdb321175cf89fd67b",
+    "rows": [
+      {
+        "scenario": "normal",
+        "ground_truth_success": true,
+        "failed_stages": [],
+        "worst_separation_m": 0.3900000000000001,
+        "source_stage_count": 5
+      },
+      {
+        "scenario": "door-blocked",
+        "ground_truth_success": false,
+        "failed_stages": [
+          "door-sweep"
+        ],
+        "worst_separation_m": -0.05820630459106231,
+        "source_stage_count": 5
+      }
+    ]
+  },
+  "ranking_verdict": "undetermined: no real model output; ranking intentionally withheld",
+  "real_model_output": false,
+  "structure_or_action_quality_verified": false
+}

@@ -1,0 +1,62 @@
+{
+  "contract_version": "1.0",
+  "task": {
+    "id": "cabinet-drawer-two-candidates",
+    "initial_scene_ref": "robomo.room-interaction-evidence/1.0:24bef7aed4a6",
+    "goal": "把抽屉拉开到 0.18 m 且不与柜体/房间障碍碰撞",
+    "horizon_seconds": 2
+  },
+  "candidates": [
+    {
+      "id": "candidate-nominal",
+      "model": "HERON-WM (not executed)",
+      "action_space": "unified_v1 / synthetic",
+      "action_ref": "research/rea/p1-2/room-interaction-report.json#normal",
+      "prediction": null,
+      "execution_ready": false
+    },
+    {
+      "id": "candidate-blocked-door",
+      "model": "HERON-WM (not executed)",
+      "action_space": "unified_v1 / synthetic",
+      "action_ref": "research/rea/p1-2/room-interaction-report.json#door-blocked",
+      "prediction": null,
+      "execution_ready": false
+    }
+  ],
+  "deterministic_baseline": {
+    "source": "research/rea/p1-2/room-interaction-report.json",
+    "scenario_ids": [
+      "normal",
+      "door-blocked"
+    ],
+    "ground_truth_success": [
+      true,
+      false
+    ],
+    "failed_stages": [
+      [],
+      [
+        "door-sweep"
+      ]
+    ],
+    "worst_separation_m": [
+      0.3900000000000001,
+      -0.05820630459106231
+    ]
+  },
+  "metrics": [
+    "predicted_vs_solver_success_agreement",
+    "predicted_contact_events_vs_trace",
+    "door_pixel_trajectory_rmse",
+    "gripper_position_error",
+    "failure_frame_offset",
+    "retry_and_chunk_boundary_events"
+  ],
+  "provenance": {
+    "real_model_output": false,
+    "model_version": "HERON-WM; Cosmos3-Nano-Sim-Bimanual V1.0; RoboJEPA 50M (none executed)",
+    "license": "see report r1",
+    "notes": "合成候选，prediction 全为 null；不宣称模型排序有效。"
+  }
+}

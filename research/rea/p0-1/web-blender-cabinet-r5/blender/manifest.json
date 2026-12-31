@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "blender.log": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-cabinet-r5/blender/blender.log",
+      "sha256": "f5a10029a0397ffca6653df11eb3eff699453e2c47b3b1273c2aa69d9d0eef17"
+    },
+    "build_scene.py": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-cabinet-r5/blender/build_scene.py",
+      "sha256": "1563696adab9e09bb1cd88f89ae60e479c12f53cfc5bd089867f4dae6382b32a"
+    },
+    "preview.mp4": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-cabinet-r5/blender/preview.mp4",
+      "sha256": "4115a649234d25f403ed888c92f83878f01654373cb956bebfc14ac61fb6755b"
+    },
+    "qa_report.json": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-cabinet-r5/blender/qa_report.json",
+      "sha256": "61fff256adb9b2248e801c236c44e996d8c526fcb83ddfde56c4313d112f1471"
+    },
+    "scene.blend": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-cabinet-r5/blender/scene.blend",
+      "sha256": "a1b0cd54b43f955412fb6e258bd234e5ace90ddcd91afcd20fa23f00dd73cbf4"
+    },
+    "scene_spec.json": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-cabinet-r5/blender/scene_spec.json",
+      "sha256": "c5c90e905914b4f2271d3b22aea32815b95deb0d2ba893c1338eb726dba2cd9d"
+    }
+  },
+  "blender": {
+    "binary": "/Applications/Blender.app/Contents/MacOS/Blender",
+    "status": "completed"
+  },
+  "compiler": {
+    "name": "robomotion-agent",
+    "version": "0.1.0"
+  },
+  "inputs": {
+    "scene_spec": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-cabinet-r5/scene_spec.json",
+      "sha256": "1427b70414de283a49df49746092d73748df516c6790f8f804f1b27254a059f1"
+    }
+  },
+  "manifest_version": "1.0.0",
+  "qa_passed": true,
+  "scene_fingerprint": "2ad0fd737a7910a43a6035c5938e095941405d18730043029116efb9fc9a09d1"
+}

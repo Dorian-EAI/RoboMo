@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "mode": "full",
+  "origin": "http://127.0.0.1:60579/",
+  "asset": "public/models/microduck/microduck.urdf",
+  "settings": {
+    "seconds": 30,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "frames": 900
+  },
+  "timings": {
+    "pageReadyMs": 7108,
+    "importMs": 39,
+    "editMs": 31,
+    "exportMs": 1112387,
+    "totalMs": 1123886,
+    "renderMs": 975528.1000000052,
+    "encodeMs": 136858.89999999478,
+    "perFrameMs": 1235.9855555555555
+  },
+  "projection": {
+    "targetSeconds": 30,
+    "targetFrames": 900,
+    "projectedMs": 1112387,
+    "projectedMinutes": 18.539783333333332,
+    "under30Minutes": true
+  },
+  "camera": {
+    "keyframes": 61,
+    "first": {
+      "time": 0,
+      "position": [
+        0,
+        0.6,
+        1.8
+      ],
+      "fov": 45
+    },
+    "mid": {
+      "time": 7.5,
+      "position": [
+        1.8,
+        0.6,
+        1.1021821192326179e-16
+      ],
+      "fov": 45
+    },
+    "last": {
+      "time": 29.966666666666665,
+      "position": [
+        -4.4087284769304716e-16,
+        0.6,
+        1.8
+      ],
+      "fov": 45
+    },
+    "maxDistance": 3.5802438982904405
+  },
+  "memory": {
+    "jsHeapBeforeMb": 12.332435607910156,
+    "jsHeapAfterMb": 12.028186798095703,
+    "heapDeltaMb": -0.3042488098144531,
+    "nodesBefore": 2476,
+    "nodesAfter": 2172
+  },
+  "export": {
+    "frameCountText": "900",
+    "saveCalls": [
+      {
+        "filename": "robomo-1796300315166.mp4",
+        "byteLength": 3099124
+      }
+    ],
+    "stream": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "duration": "30.000000",
+      "nb_read_frames": "900"
+    }
+  },
+  "video": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/long-render-r1/long-30s-1080p30.mp4",
+  "errors": []
+}

@@ -1,0 +1,912 @@
+{
+  "schema": "robomo.heron-oven.materials/1.0",
+  "visualOnly": true,
+  "engineeringValidation": false,
+  "sourceBlendSha256": "e347007bc83c2f6df7650dfc4ad080c56718525efcd1bc4ca72d0a9b3bd366c7",
+  "visibleMeshObjects": 14,
+  "materialSlots": 29,
+  "materials": [
+    {
+      "name": "bright_cavity_silver.040",
+      "baseColor": [
+        0.699999988079071,
+        0.7200000286102295,
+        0.7400000095367432
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.699999988079071,
+        0.7200000286102295,
+        0.7400000095367432
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.20000000298023224,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "brushed_silver",
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "brushed_silver.001",
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "brushed_silver.002",
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "brushed_silver.003",
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "brushed_silver.004",
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "brushed_silver.548",
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "cool_silver",
+      "baseColor": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.11999999731779099,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "cool_silver.001",
+      "baseColor": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.11999999731779099,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "cool_silver.002",
+      "baseColor": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.11999999731779099,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "door_glass",
+      "baseColor": [
+        0.02500000037252903,
+        0.03500000014901161,
+        0.03999999910593033
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02500000037252903,
+        0.03500000014901161,
+        0.03999999910593033
+      ],
+      "metallic": 0.019999999552965164,
+      "roughness": 0.03500000014901161,
+      "ior": 1.5,
+      "opacity": 0.054999999701976776,
+      "alphaMode": "BLEND",
+      "blendMethod": "BLEND",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "markings_carcass.037",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "baseColorLinked": true,
+      "baseColorSocketDefault": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929
+      ],
+      "metallic": 0.550000011920929,
+      "roughness": 0.3400000035762787,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": {
+        "name": "control_panel",
+        "width": 1024,
+        "height": 614,
+        "sha256": "f0a2fef8cf1c781f871ed80d89b8b1b6d3b4b9ebed9a1cbcc1f0d62442ec6e49",
+        "uvSet": "UVMap.001",
+        "uvSetIndex": 1
+      },
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "markings_door_frame.025",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "baseColorLinked": true,
+      "baseColorSocketDefault": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929
+      ],
+      "metallic": 0.550000011920929,
+      "roughness": 0.3400000035762787,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": {
+        "name": "door_wordmark_panel",
+        "width": 1024,
+        "height": 640,
+        "sha256": "4da2ff7ae85e35a3a384b31e97784564b74649a89b8909f79b22491a931dcff1",
+        "uvSet": "UVMap.001",
+        "uvSetIndex": 1
+      },
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black.202",
+      "baseColor": [
+        0.009999999776482582,
+        0.008999999612569809,
+        0.013000000268220901
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.009999999776482582,
+        0.008999999612569809,
+        0.013000000268220901
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.18000000715255737,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black.203",
+      "baseColor": [
+        0.009999999776482582,
+        0.008999999612569809,
+        0.013000000268220901
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.009999999776482582,
+        0.008999999612569809,
+        0.013000000268220901
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.18000000715255737,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.001",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.002",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.003",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.004",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.005",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.006",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.007",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.008",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "photo_black_matte.749",
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3199999928474426,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "radial_knob_silver",
+      "baseColor": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.09000000357627869,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "radial_knob_silver.001",
+      "baseColor": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.09000000357627869,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "radial_knob_silver.002",
+      "baseColor": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.09000000357627869,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    },
+    {
+      "name": "radial_knob_silver.003",
+      "baseColor": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "baseColorLinked": false,
+      "baseColorSocketDefault": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.09000000357627869,
+      "ior": 1.5,
+      "opacity": 1.0,
+      "alphaMode": "OPAQUE",
+      "blendMethod": "HASHED",
+      "doubleSided": true,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionStrength": 0.0,
+      "texture": null,
+      "useCount": 1,
+      "uvSetPresentOnAllUsers": true
+    }
+  ],
+  "textures": [
+    {
+      "name": "control_panel",
+      "width": 1024,
+      "height": 614,
+      "sha256": "f0a2fef8cf1c781f871ed80d89b8b1b6d3b4b9ebed9a1cbcc1f0d62442ec6e49",
+      "uvSet": "UVMap.001",
+      "uvSetIndex": 1
+    },
+    {
+      "name": "door_wordmark_panel",
+      "width": 1024,
+      "height": 640,
+      "sha256": "4da2ff7ae85e35a3a384b31e97784564b74649a89b8909f79b22491a931dcff1",
+      "uvSet": "UVMap.001",
+      "uvSetIndex": 1
+    }
+  ]
+}

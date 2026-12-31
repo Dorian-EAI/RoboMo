@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "origin": "http://127.0.0.1:56924/",
+  "shortcutGuards": true,
+  "concurrentCaptureCount": 1,
+  "renderedFrames": 48,
+  "editedDuringExport": true,
+  "submittedJointValue": 0,
+  "firstRenderedJointValue": 0,
+  "liveJointValueAfterEdit": 170,
+  "saveCalls": [
+    {
+      "filename": "robomo-1795866214220.mp4",
+      "byteLength": 23741,
+      "sha256": "b0601d6df97a2037ea7b6b0a763f314c830226d097e228a96a2c686de5614103",
+      "mode": "cancel"
+    },
+    {
+      "filename": "robomo-1795866214220.mp4",
+      "byteLength": 23741,
+      "sha256": "b0601d6df97a2037ea7b6b0a763f314c830226d097e228a96a2c686de5614103",
+      "mode": "fail"
+    },
+    {
+      "filename": "robomo-1795866214220.mp4",
+      "byteLength": 23741,
+      "sha256": "b0601d6df97a2037ea7b6b0a763f314c830226d097e228a96a2c686de5614103",
+      "mode": "saved"
+    }
+  ],
+  "errors": []
+}

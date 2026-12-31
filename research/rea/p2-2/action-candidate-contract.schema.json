@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robomo.local/contracts/action-candidates/1.0",
+  "title": "RoboMo action-world-model candidate contract 1.0",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "task",
+    "candidates",
+    "deterministic_baseline",
+    "metrics",
+    "provenance"
+  ],
+  "properties": {
+    "contract_version": { "const": "1.0" },
+    "task": {
+      "type": "object",
+      "required": ["id", "initial_scene_ref", "goal", "horizon_seconds"],
+      "properties": {
+        "id": { "type": "string" },
+        "initial_scene_ref": { "type": "string" },
+        "goal": { "type": "string" },
+        "horizon_seconds": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "model", "action_space", "action_ref", "prediction", "execution_ready"],
+        "properties": {
+          "id": { "type": "string" },
+          "model": { "type": "string" },
+          "action_space": { "type": "string" },
+          "action_ref": { "type": "string" },
+          "prediction": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["success_probability", "predicted_contact_events", "predicted_success"],
+                "properties": {
+                  "success_probability": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "predicted_contact_events": { "type": "array" },
+                  "predicted_success": { "type": "boolean" },
+                  "predicted_video_ref": { "type": "string" },
+                  "frame_errors": { "type": "object" }
+                }
+              }
+            ]
+          },
+          "execution_ready": { "const": false }
+        }
+      }
+    },
+    "deterministic_baseline": {
+      "type": "object",
+      "required": ["source", "scenario_ids", "ground_truth_success"],
+      "properties": {
+        "source": { "type": "string" },
+        "scenario_ids": { "type": "array", "minItems": 2 },
+        "ground_truth_success": { "type": "array", "minItems": 2 },
+        "failed_stages": { "type": "array" },
+        "worst_separation_m": { "type": "array" }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "type": "string" }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["real_model_output", "model_version", "license", "notes"],
+      "properties": {
+        "real_model_output": { "const": false },
+        "model_version": { "type": "string" },
+        "license": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

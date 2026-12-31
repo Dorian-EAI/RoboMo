@@ -1,0 +1,3556 @@
+{
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "heron-t0195-oven",
+    "name": "carcass",
+    "source_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+    "source_sha256": "424edae65401837c764815dcef52c2bd9bd77b72f3326595b58fae5a6dd280b6",
+    "mesh_uris": [
+      "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb"
+    ],
+    "provenance": {
+      "source_type": "observed",
+      "source_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+      "source_hash": "sha256:424edae65401837c764815dcef52c2bd9bd77b72f3326595b58fae5a6dd280b6"
+    },
+    "metadata": {
+      "asset_root": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models"
+    }
+  },
+  "rig": {
+    "coordinate_system": "ros_rep_103_x_forward_y_left_z_up",
+    "root_link_names": [
+      "carcass"
+    ],
+    "links": [
+      {
+        "name": "carcass",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:plus_carcass#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "carcass_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                -0.07361000770211223,
+                0.005250018090009689
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              1,
+              0.6576400073623656,
+              0.5984999760985374
+            ]
+          }
+        ]
+      },
+      {
+        "name": "crumb_tray",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:crumb_tray#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "crumb_tray_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                -0.06804001503139734,
+                -3.725290298461914e-9
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.6199999898672104,
+              0.47560000660419455,
+              0.05700000375509262
+            ]
+          }
+        ]
+      },
+      {
+        "name": "door_frame",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:plus_door_frame#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "door_frame_aabb",
+            "origin": {
+              "xyz_m": [
+                -0.001999996602535248,
+                -1.0302066755230044e-8,
+                0.26775000989437103
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.8160000145435333,
+              0.0008199894356728521,
+              0.5244999825954437
+            ]
+          }
+        ]
+      },
+      {
+        "name": "door_glass",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:door_glass#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "door_glass_aabb",
+            "origin": {
+              "xyz_m": [
+                -0.001999989151954651,
+                -1.0302066755230044e-8,
+                0.2680000066757202
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.6519999951124191,
+              0.0008199894356728521,
+              0.3799999952316284
+            ]
+          }
+        ]
+      },
+      {
+        "name": "door_handle",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:door_handle#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "door_handle_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                -0.030954995476454472,
+                0.5065000066533685
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.6000000238418579,
+              0.05288999522536997,
+              0.04899999685585499
+            ]
+          }
+        ]
+      },
+      {
+        "name": "foot_1",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:foot_1#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "foot_1_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                -0.017640024423599243,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.07500000298023224,
+              0.07789999834299088,
+              0.04500000178813934
+            ]
+          }
+        ]
+      },
+      {
+        "name": "foot_2",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:foot_2#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "foot_2_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                -0.017640024423599243,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.07500000298023224,
+              0.07789999834299088,
+              0.04500000178813934
+            ]
+          }
+        ]
+      },
+      {
+        "name": "foot_3",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:foot_3#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "foot_3_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                -0.12564000487327576,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.07500000298023224,
+              0.07789999834299088,
+              0.04500000178813934
+            ]
+          }
+        ]
+      },
+      {
+        "name": "foot_4",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:foot_4#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "foot_4_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                -0.12564000487327576,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.07500000298023224,
+              0.07789999834299088,
+              0.04500000178813934
+            ]
+          }
+        ]
+      },
+      {
+        "name": "knob_large_1",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:knob_large_1#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "knob_large_1_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                0.014842479764518428,
+                3.7598471835931235e-9
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.08888000249862671,
+              0.0498150369221676,
+              0.08888001929498635
+            ]
+          }
+        ]
+      },
+      {
+        "name": "knob_large_2",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:knob_large_2#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "knob_large_2_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                0.014842479764519684,
+                3.455688513120947e-11
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.08888000249862671,
+              0.0498150369221676,
+              0.08888001929498635
+            ]
+          }
+        ]
+      },
+      {
+        "name": "knob_small_1",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:knob_small_1#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "knob_small_1_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                0.014842479764520942,
+                -3.6907334133307046e-9
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.0727199986577034,
+              0.04981503147342164,
+              0.07272001545406395
+            ]
+          }
+        ]
+      },
+      {
+        "name": "knob_small_2",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:knob_small_2#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "knob_small_2_aabb",
+            "origin": {
+              "xyz_m": [
+                0,
+                0.01484247976451843,
+                3.7598471835931235e-9
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.0727199986577034,
+              0.04981503147342164,
+              0.07272001545406395
+            ]
+          }
+        ]
+      },
+      {
+        "name": "wire_rack",
+        "visuals": [
+          {
+            "kind": "mesh",
+            "name": "glb:wire_rack#0",
+            "origin": {
+              "xyz_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0195-oven.glb",
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "collisions": [
+          {
+            "kind": "box",
+            "name": "wire_rack_aabb",
+            "origin": {
+              "xyz_m": [
+                -1.3969838619232178e-9,
+                -0.06714001670479773,
+                0
+              ],
+              "rpy_rad": [
+                0,
+                0,
+                0
+              ]
+            },
+            "mesh_scale": [
+              1,
+              1,
+              1
+            ],
+            "box_size_m": [
+              0.6120000062510371,
+              0.48380004865420045,
+              0.012000214452229254
+            ]
+          }
+        ]
+      }
+    ],
+    "joints": [
+      {
+        "name": "door_glass_mount",
+        "parent": "door_frame",
+        "child": "door_glass",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "joint_type": "fixed",
+        "origin": {
+          "xyz_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "door_handle_mount",
+        "parent": "door_frame",
+        "child": "door_handle",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "joint_type": "fixed",
+        "origin": {
+          "xyz_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "door_hinge",
+        "parent": "carcass",
+        "child": "door_frame",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "joint_type": "revolute",
+        "origin": {
+          "xyz_m": [
+            -0.07800000160932541,
+            -0.3930000066757202,
+            -0.28200000524520874
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        "limit": {
+          "lower": 0,
+          "upper": 1.48353,
+          "position_unit": "rad",
+          "velocity_unit": "rad/s"
+        }
+      },
+      {
+        "name": "foot_1_mount",
+        "parent": "carcass",
+        "child": "foot_1",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "joint_type": "fixed",
+        "origin": {
+          "xyz_m": [
+            -0.42500001192092896,
+            -0.29499998688697815,
+            -0.3165000081062317
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "foot_2_mount",
+        "parent": "carcass",
+        "child": "foot_2",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "joint_type": "fixed",
+        "origin": {
+          "xyz_m": [
+            0.42500001192092896,
+            -0.29499998688697815,
+            -0.3165000081062317
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "foot_3_mount",
+        "parent": "carcass",
+        "child": "foot_3",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "joint_type": "fixed",
+        "origin": {
+          "xyz_m": [
+            -0.42500001192092896,
+            0.3050000071525574,
+            -0.3165000081062317
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "foot_4_mount",
+        "parent": "carcass",
+        "child": "foot_4",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "joint_type": "fixed",
+        "origin": {
+          "xyz_m": [
+            0.42500001192092896,
+            0.3050000071525574,
+            -0.3165000081062317
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "knob_large_1_spin",
+        "parent": "carcass",
+        "child": "knob_large_1",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "joint_type": "revolute",
+        "origin": {
+          "xyz_m": [
+            0.4050000011920929,
+            -0.4429999887943268,
+            0.17499999701976776
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        "limit": {
+          "lower": -2.35619,
+          "upper": 2.35619,
+          "position_unit": "rad",
+          "velocity_unit": "rad/s"
+        }
+      },
+      {
+        "name": "knob_large_2_spin",
+        "parent": "carcass",
+        "child": "knob_large_2",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "joint_type": "revolute",
+        "origin": {
+          "xyz_m": [
+            0.4050000011920929,
+            -0.4429999887943268,
+            0.04500000178813934
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        "limit": {
+          "lower": -2.35619,
+          "upper": 2.35619,
+          "position_unit": "rad",
+          "velocity_unit": "rad/s"
+        }
+      },
+      {
+        "name": "knob_small_1_spin",
+        "parent": "carcass",
+        "child": "knob_small_1",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "joint_type": "revolute",
+        "origin": {
+          "xyz_m": [
+            0.4050000011920929,
+            -0.4429999887943268,
+            -0.08500000089406967
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        "limit": {
+          "lower": -2.35619,
+          "upper": 2.35619,
+          "position_unit": "rad",
+          "velocity_unit": "rad/s"
+        }
+      },
+      {
+        "name": "knob_small_2_spin",
+        "parent": "carcass",
+        "child": "knob_small_2",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "joint_type": "revolute",
+        "origin": {
+          "xyz_m": [
+            0.4050000011920929,
+            -0.4429999887943268,
+            -0.20499999821186066
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        "limit": {
+          "lower": -2.35619,
+          "upper": 2.35619,
+          "position_unit": "rad",
+          "velocity_unit": "rad/s"
+        }
+      },
+      {
+        "name": "rack_slide",
+        "parent": "carcass",
+        "child": "wire_rack",
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "joint_type": "prismatic",
+        "origin": {
+          "xyz_m": [
+            -0.07000000029802322,
+            -0.019999999552965164,
+            -0.014999999664723873
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        "limit": {
+          "lower": 0,
+          "upper": 0.28,
+          "position_unit": "m",
+          "velocity_unit": "m/s"
+        }
+      },
+      {
+        "name": "tray_slide",
+        "parent": "carcass",
+        "child": "crumb_tray",
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "joint_type": "prismatic",
+        "origin": {
+          "xyz_m": [
+            -0.07000000029802322,
+            -0.014999999664723873,
+            -0.15199999511241913
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        "limit": {
+          "lower": 0,
+          "upper": 0.3,
+          "position_unit": "m",
+          "velocity_unit": "m/s"
+        }
+      }
+    ],
+    "rig_id": "heron-t0195-oven-rig",
+    "asset_id": "heron-t0195-oven",
+    "robot_name": "carcass",
+    "provenance": {
+      "source_type": "computed",
+      "source_uri": "internal://robomo-web/rig",
+      "generator": "robomo-web"
+    }
+  },
+  "intent": {
+    "prompt": "carcass 工作台镜头：2s @ 12fps，7 个可动关节"
+  },
+  "motion": {
+    "duration_seconds": 2,
+    "kind": "joint_keyframes",
+    "segments": [],
+    "keyframes": [
+      {
+        "time_seconds": 0,
+        "joint_positions": {
+          "door_hinge": 0,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.08333333333333333,
+        "joint_positions": {
+          "door_hinge": 0.0004292621527777777,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.16666666666666666,
+        "joint_positions": {
+          "door_hinge": 0.0034340972222222216,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.25,
+        "joint_positions": {
+          "door_hinge": 0.011590078124999998,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.3333333333333333,
+        "joint_positions": {
+          "door_hinge": 0.027472777777777773,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.4166666666666667,
+        "joint_positions": {
+          "door_hinge": 0.053657769097222224,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.5,
+        "joint_positions": {
+          "door_hinge": 0.09272062499999999,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.5833333333333334,
+        "joint_positions": {
+          "door_hinge": 0.14723691840277783,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.6666666666666666,
+        "joint_positions": {
+          "door_hinge": 0.21978222222222218,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.75,
+        "joint_positions": {
+          "door_hinge": 0.31293210937499993,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.8333333333333334,
+        "joint_positions": {
+          "door_hinge": 0.4292621527777778,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 0.9166666666666666,
+        "joint_positions": {
+          "door_hinge": 0.5713479253472221,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1,
+        "joint_positions": {
+          "door_hinge": 0.7417649999999999,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.0833333333333333,
+        "joint_positions": {
+          "door_hinge": 0.9121820746527777,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.1666666666666667,
+        "joint_positions": {
+          "door_hinge": 1.0542678472222222,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.25,
+        "joint_positions": {
+          "door_hinge": 1.1705978906249999,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.3333333333333333,
+        "joint_positions": {
+          "door_hinge": 1.2637477777777777,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.4166666666666667,
+        "joint_positions": {
+          "door_hinge": 1.3362930815972223,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.5,
+        "joint_positions": {
+          "door_hinge": 1.390809375,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.5833333333333333,
+        "joint_positions": {
+          "door_hinge": 1.4298722309027776,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.6666666666666667,
+        "joint_positions": {
+          "door_hinge": 1.4560572222222221,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.75,
+        "joint_positions": {
+          "door_hinge": 1.4719399218749998,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.8333333333333333,
+        "joint_positions": {
+          "door_hinge": 1.4800959027777778,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 1.9166666666666667,
+        "joint_positions": {
+          "door_hinge": 1.483100737847222,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      },
+      {
+        "time_seconds": 2,
+        "joint_positions": {
+          "door_hinge": 1.4835299999999998,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        },
+        "position_units": {
+          "door_hinge": "rad",
+          "knob_large_1_spin": "rad",
+          "knob_large_2_spin": "rad",
+          "knob_small_1_spin": "rad",
+          "knob_small_2_spin": "rad",
+          "rack_slide": "m",
+          "tray_slide": "m"
+        }
+      }
+    ],
+    "provenance": {
+      "source_type": "user_supplied",
+      "source_uri": "internal://robomo-web/timeline"
+    }
+  },
+  "shot": {
+    "duration_seconds": 2,
+    "sensor_width_mm": 36
+  },
+  "fps": 12,
+  "duration_seconds": 2,
+  "metadata": {
+    "resolution": [
+      640,
+      360
+    ],
+    "render_engine": "CYCLES",
+    "render_samples": 16,
+    "robomo_web": {
+      "physics_ir": {
+        "version": "1.0",
+        "level": 2,
+        "links": {
+          "carcass": {
+            "id": "carcass",
+            "name": "carcass",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "crumb_tray": {
+            "id": "crumb_tray",
+            "name": "crumb_tray",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "door_frame": {
+            "id": "door_frame",
+            "name": "door_frame",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "door_glass": {
+            "id": "door_glass",
+            "name": "door_glass",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "door_handle": {
+            "id": "door_handle",
+            "name": "door_handle",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "foot_1": {
+            "id": "foot_1",
+            "name": "foot_1",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "foot_2": {
+            "id": "foot_2",
+            "name": "foot_2",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "foot_3": {
+            "id": "foot_3",
+            "name": "foot_3",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "foot_4": {
+            "id": "foot_4",
+            "name": "foot_4",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "knob_large_1": {
+            "id": "knob_large_1",
+            "name": "knob_large_1",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "knob_large_2": {
+            "id": "knob_large_2",
+            "name": "knob_large_2",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "knob_small_1": {
+            "id": "knob_small_1",
+            "name": "knob_small_1",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "knob_small_2": {
+            "id": "knob_small_2",
+            "name": "knob_small_2",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          },
+          "wire_rack": {
+            "id": "wire_rack",
+            "name": "wire_rack",
+            "mass": {
+              "value": 0,
+              "source": "default"
+            },
+            "centerOfMass": {
+              "value": [
+                0,
+                0,
+                0
+              ],
+              "source": "default"
+            },
+            "inertia": {
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              },
+              "source": "default"
+            },
+            "colliders": [],
+            "material": {
+              "value": "aluminum",
+              "source": "default"
+            }
+          }
+        },
+        "joints": {
+          "door_hinge": {
+            "id": "door_hinge",
+            "name": "door_hinge",
+            "position": {
+              "value": 0,
+              "source": "default"
+            },
+            "velocity": {
+              "value": 0,
+              "source": "default"
+            },
+            "lowerLimit": {
+              "value": 0,
+              "source": "urdf"
+            },
+            "upperLimit": {
+              "value": 85.00000778104301,
+              "source": "urdf"
+            },
+            "velocityLimit": {
+              "value": 180,
+              "source": "default"
+            }
+          },
+          "knob_large_1_spin": {
+            "id": "knob_large_1_spin",
+            "name": "knob_large_1_spin",
+            "position": {
+              "value": 0,
+              "source": "default"
+            },
+            "velocity": {
+              "value": 0,
+              "source": "default"
+            },
+            "lowerLimit": {
+              "value": -134.99974273092943,
+              "source": "urdf"
+            },
+            "upperLimit": {
+              "value": 134.99974273092943,
+              "source": "urdf"
+            },
+            "velocityLimit": {
+              "value": 180,
+              "source": "default"
+            }
+          },
+          "knob_large_2_spin": {
+            "id": "knob_large_2_spin",
+            "name": "knob_large_2_spin",
+            "position": {
+              "value": 0,
+              "source": "default"
+            },
+            "velocity": {
+              "value": 0,
+              "source": "default"
+            },
+            "lowerLimit": {
+              "value": -134.99974273092943,
+              "source": "urdf"
+            },
+            "upperLimit": {
+              "value": 134.99974273092943,
+              "source": "urdf"
+            },
+            "velocityLimit": {
+              "value": 180,
+              "source": "default"
+            }
+          },
+          "knob_small_1_spin": {
+            "id": "knob_small_1_spin",
+            "name": "knob_small_1_spin",
+            "position": {
+              "value": 0,
+              "source": "default"
+            },
+            "velocity": {
+              "value": 0,
+              "source": "default"
+            },
+            "lowerLimit": {
+              "value": -134.99974273092943,
+              "source": "urdf"
+            },
+            "upperLimit": {
+              "value": 134.99974273092943,
+              "source": "urdf"
+            },
+            "velocityLimit": {
+              "value": 180,
+              "source": "default"
+            }
+          },
+          "knob_small_2_spin": {
+            "id": "knob_small_2_spin",
+            "name": "knob_small_2_spin",
+            "position": {
+              "value": 0,
+              "source": "default"
+            },
+            "velocity": {
+              "value": 0,
+              "source": "default"
+            },
+            "lowerLimit": {
+              "value": -134.99974273092943,
+              "source": "urdf"
+            },
+            "upperLimit": {
+              "value": 134.99974273092943,
+              "source": "urdf"
+            },
+            "velocityLimit": {
+              "value": 180,
+              "source": "default"
+            }
+          },
+          "rack_slide": {
+            "id": "rack_slide",
+            "name": "rack_slide",
+            "position": {
+              "value": 0,
+              "source": "default"
+            },
+            "velocity": {
+              "value": 0,
+              "source": "default"
+            },
+            "lowerLimit": {
+              "value": 0,
+              "source": "urdf"
+            },
+            "upperLimit": {
+              "value": 0.28,
+              "source": "urdf"
+            },
+            "velocityLimit": {
+              "value": 180,
+              "source": "default"
+            }
+          },
+          "tray_slide": {
+            "id": "tray_slide",
+            "name": "tray_slide",
+            "position": {
+              "value": 0,
+              "source": "default"
+            },
+            "velocity": {
+              "value": 0,
+              "source": "default"
+            },
+            "lowerLimit": {
+              "value": 0,
+              "source": "urdf"
+            },
+            "upperLimit": {
+              "value": 0.3,
+              "source": "urdf"
+            },
+            "velocityLimit": {
+              "value": 180,
+              "source": "default"
+            }
+          }
+        },
+        "simulator": {
+          "engine": "builtin",
+          "gravity": [
+            0,
+            -9.81,
+            0
+          ],
+          "timestep": 0.016666666666666666,
+          "isRunning": false
+        }
+      },
+      "environment_preset": "minimal-white",
+      "scene_objects": [],
+      "effects": [],
+      "version": 1,
+      "tracks": [
+        {
+          "keyframes": [
+            {
+              "id": "closed",
+              "time": 0,
+              "value": 0,
+              "easing": "linear"
+            },
+            {
+              "id": "open",
+              "time": 2,
+              "value": 85.00000778104301,
+              "easing": "easeInOut"
+            }
+          ],
+          "enabled": true,
+          "locked": false,
+          "id": "track-joint-door_hinge",
+          "type": "joint",
+          "name": "door_hinge",
+          "targetId": "door_hinge",
+          "color": "hsl(180, 80%, 60%)"
+        },
+        {
+          "keyframes": [],
+          "enabled": true,
+          "locked": false,
+          "id": "track-joint-knob_large_1_spin",
+          "type": "joint",
+          "name": "knob_large_1_spin",
+          "targetId": "knob_large_1_spin",
+          "color": "hsl(208.57142857142856, 80%, 60%)"
+        },
+        {
+          "keyframes": [],
+          "enabled": true,
+          "locked": false,
+          "id": "track-joint-knob_large_2_spin",
+          "type": "joint",
+          "name": "knob_large_2_spin",
+          "targetId": "knob_large_2_spin",
+          "color": "hsl(237.14285714285714, 80%, 60%)"
+        },
+        {
+          "keyframes": [],
+          "enabled": true,
+          "locked": false,
+          "id": "track-joint-knob_small_1_spin",
+          "type": "joint",
+          "name": "knob_small_1_spin",
+          "targetId": "knob_small_1_spin",
+          "color": "hsl(265.7142857142857, 80%, 60%)"
+        },
+        {
+          "keyframes": [],
+          "enabled": true,
+          "locked": false,
+          "id": "track-joint-knob_small_2_spin",
+          "type": "joint",
+          "name": "knob_small_2_spin",
+          "targetId": "knob_small_2_spin",
+          "color": "hsl(294.2857142857143, 80%, 60%)"
+        },
+        {
+          "keyframes": [],
+          "enabled": true,
+          "locked": false,
+          "id": "track-joint-rack_slide",
+          "type": "joint",
+          "name": "rack_slide",
+          "targetId": "rack_slide",
+          "color": "hsl(322.8571428571429, 80%, 60%)"
+        },
+        {
+          "keyframes": [],
+          "enabled": true,
+          "locked": false,
+          "id": "track-joint-tray_slide",
+          "type": "joint",
+          "name": "tray_slide",
+          "targetId": "tray_slide",
+          "color": "hsl(351.42857142857144, 80%, 60%)"
+        },
+        {
+          "keyframes": [
+            {
+              "id": "cam",
+              "time": 0,
+              "value": {
+                "position": [
+                  1.15,
+                  0.78,
+                  -1.65
+                ],
+                "target": [
+                  0,
+                  0.18,
+                  -0.08
+                ],
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "fov": 40
+              },
+              "easing": "linear"
+            }
+          ],
+          "enabled": true,
+          "locked": false,
+          "id": "track-camera-main",
+          "type": "camera",
+          "name": "Main Camera",
+          "targetId": "camera-main",
+          "color": "#8b5cf6"
+        }
+      ],
+      "root_trajectory": []
+    }
+  },
+  "joint_trajectory": {
+    "fps": 12,
+    "samples": [
+      {
+        "time_seconds": 0,
+        "positions": {
+          "door_hinge": 0,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.08333333333333333,
+        "positions": {
+          "door_hinge": 0.0004292621527777777,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.16666666666666666,
+        "positions": {
+          "door_hinge": 0.0034340972222222216,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.25,
+        "positions": {
+          "door_hinge": 0.011590078124999998,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.3333333333333333,
+        "positions": {
+          "door_hinge": 0.027472777777777773,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.4166666666666667,
+        "positions": {
+          "door_hinge": 0.053657769097222224,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.5,
+        "positions": {
+          "door_hinge": 0.09272062499999999,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.5833333333333334,
+        "positions": {
+          "door_hinge": 0.14723691840277783,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.6666666666666666,
+        "positions": {
+          "door_hinge": 0.21978222222222218,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.75,
+        "positions": {
+          "door_hinge": 0.31293210937499993,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.8333333333333334,
+        "positions": {
+          "door_hinge": 0.4292621527777778,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 0.9166666666666666,
+        "positions": {
+          "door_hinge": 0.5713479253472221,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1,
+        "positions": {
+          "door_hinge": 0.7417649999999999,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.0833333333333333,
+        "positions": {
+          "door_hinge": 0.9121820746527777,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.1666666666666667,
+        "positions": {
+          "door_hinge": 1.0542678472222222,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.25,
+        "positions": {
+          "door_hinge": 1.1705978906249999,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.3333333333333333,
+        "positions": {
+          "door_hinge": 1.2637477777777777,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.4166666666666667,
+        "positions": {
+          "door_hinge": 1.3362930815972223,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.5,
+        "positions": {
+          "door_hinge": 1.390809375,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.5833333333333333,
+        "positions": {
+          "door_hinge": 1.4298722309027776,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.6666666666666667,
+        "positions": {
+          "door_hinge": 1.4560572222222221,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.75,
+        "positions": {
+          "door_hinge": 1.4719399218749998,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.8333333333333333,
+        "positions": {
+          "door_hinge": 1.4800959027777778,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 1.9166666666666667,
+        "positions": {
+          "door_hinge": 1.483100737847222,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      },
+      {
+        "time_seconds": 2,
+        "positions": {
+          "door_hinge": 1.4835299999999998,
+          "knob_large_1_spin": 0,
+          "knob_large_2_spin": 0,
+          "knob_small_1_spin": 0,
+          "knob_small_2_spin": 0,
+          "rack_slide": 0,
+          "tray_slide": 0
+        }
+      }
+    ],
+    "position_units": {
+      "door_hinge": "rad",
+      "knob_large_1_spin": "rad",
+      "knob_large_2_spin": "rad",
+      "knob_small_1_spin": "rad",
+      "knob_small_2_spin": "rad",
+      "rack_slide": "m",
+      "tray_slide": "m"
+    }
+  },
+  "camera_trajectory": {
+    "fps": 12,
+    "keyframes": [
+      {
+        "time_seconds": 0,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.08333333333333333,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.16666666666666666,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.25,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.3333333333333333,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.4166666666666667,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.5,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.5833333333333334,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.6666666666666666,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.75,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.8333333333333334,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 0.9166666666666666,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.0833333333333333,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.1666666666666667,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.25,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.3333333333333333,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.4166666666666667,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.5,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.5833333333333333,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.6666666666666667,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.75,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.8333333333333333,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 1.9166666666666667,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      },
+      {
+        "time_seconds": 2,
+        "world_from_camera": [
+          [
+            -0.8067315929880886,
+            -0.17409670100217847,
+            0.5646897161938219,
+            1.15
+          ],
+          [
+            0.5909180458193006,
+            -0.23767984397688707,
+            0.770924221238522,
+            1.5510724887786775
+          ],
+          [
+            -3.6183294668550774e-17,
+            0.9556142686603633,
+            0.2946207214924288,
+            0.44099999099969855
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "sensor_width_mm": 36,
+        "focal_length_mm": 27.81820887197805
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:5204/",
+  "browser": "Microsoft Edge headless via Playwright",
+  "checks": {
+    "parsedSampleJointCount": 6,
+    "reachablePoseChanged": true,
+    "unreachablePoseUnchanged": true,
+    "visibleFailure": true,
+    "undoRedo": true,
+    "selectedKeyframePersisted": true,
+    "keyframeUndoRedo": true,
+    "prismaticMetreValue": 0.11995012431667926,
+    "prismaticTargetMetres": 0.12,
+    "prismaticErrorMetres": 0.00004987568332073811,
+    "prismaticRange": {
+      "min": 0,
+      "max": 0.18,
+      "step": 0.001
+    },
+    "mobile390NoHorizontalOverflow": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": []
+}

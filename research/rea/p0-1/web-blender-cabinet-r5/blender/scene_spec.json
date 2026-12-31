@@ -1,0 +1,4765 @@
+{
+  "asset": {
+    "angle_unit": "rad",
+    "asset_id": "heron-t0059-cabinet",
+    "asset_type": "urdf",
+    "coordinate_system": "ros_rep_103_x_forward_y_left_z_up",
+    "length_unit": "m",
+    "mesh_uris": [
+      "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb"
+    ],
+    "metadata": {
+      "asset_root": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models"
+    },
+    "name": "carcass",
+    "provenance": {
+      "confidence": null,
+      "generator": null,
+      "generator_version": null,
+      "notes": null,
+      "source_hash": "sha256:8e4acdb52224d559d115342cbd199ac3ec6d58a37eb981726f3cb770f834724d",
+      "source_type": "observed",
+      "source_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb"
+    },
+    "source_sha256": "8e4acdb52224d559d115342cbd199ac3ec6d58a37eb981726f3cb770f834724d",
+    "source_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb"
+  },
+  "camera_trajectory": {
+    "fps": 12.0,
+    "keyframes": [
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.0,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.08333333333333333,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.16666666666666666,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.25,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.3333333333333333,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.4166666666666667,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.5,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.5833333333333334,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.6666666666666666,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.75,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.8333333333333334,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 0.9166666666666666,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.0,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.0833333333333333,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.1666666666666667,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.25,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.3333333333333333,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.4166666666666667,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.5,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.5833333333333333,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.6666666666666667,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.75,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.8333333333333333,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 1.9166666666666667,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "focal_length_mm": 27.81820887197805,
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "sensor_width_mm": 36.0,
+        "time_seconds": 2.0,
+        "world_from_camera": [
+          [
+            0.9323060101058854,
+            -0.07124578397894489,
+            0.35458361748065853,
+            0.4499999925494194
+          ],
+          [
+            0.36167043495486934,
+            0.18365579870128024,
+            -0.9140377695056976,
+            -1.2959999983548187
+          ],
+          [
+            -2.2145927025685588e-17,
+            0.9804053171360406,
+            0.19699089860036595,
+            0.04900001287460339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "confidence": null,
+      "generator": null,
+      "generator_version": null,
+      "notes": null,
+      "source_hash": null,
+      "source_type": "computed",
+      "source_uri": "internal://unspecified"
+    }
+  },
+  "duration_seconds": 2.0,
+  "fps": 12.0,
+  "intent": {
+    "action": null,
+    "constraints": [],
+    "language": "zh-CN",
+    "prompt": "carcass 工作台镜头：2s @ 12fps，8 个可动关节",
+    "provenance": {
+      "confidence": null,
+      "generator": null,
+      "generator_version": null,
+      "notes": null,
+      "source_hash": null,
+      "source_type": "computed",
+      "source_uri": "internal://unspecified"
+    },
+    "subject": null
+  },
+  "joint_trajectory": {
+    "fps": 12.0,
+    "position_units": {
+      "drawer_r1c1_slide": "m",
+      "drawer_r1c2_slide": "m",
+      "drawer_r2c1_slide": "m",
+      "drawer_r2c2_slide": "m",
+      "drawer_r3c1_slide": "m",
+      "drawer_r3c2_slide": "m",
+      "drawer_r4c1_slide": "m",
+      "drawer_r4c2_slide": "m"
+    },
+    "provenance": {
+      "confidence": null,
+      "generator": null,
+      "generator_version": null,
+      "notes": null,
+      "source_hash": null,
+      "source_type": "computed",
+      "source_uri": "internal://unspecified"
+    },
+    "samples": [
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.0,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.0,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 5.208333333333333e-05,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.08333333333333333,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.00041666666666666664,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.16666666666666666,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.00140625,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.25,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.003333333333333333,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.3333333333333333,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.006510416666666668,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.4166666666666667,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.01125,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.5,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.01786458333333334,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.5833333333333334,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.026666666666666665,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.6666666666666666,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.037968749999999996,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.75,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.05208333333333334,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.8333333333333334,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.06932291666666665,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.9166666666666666,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.09,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.0,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.11067708333333331,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.0833333333333333,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.12791666666666668,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.1666666666666667,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.14203125,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.25,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.15333333333333332,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.3333333333333333,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.16213541666666667,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.4166666666666667,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.16874999999999998,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.5,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.1734895833333333,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.5833333333333333,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.17666666666666667,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.6666666666666667,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.17859375,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.75,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.17958333333333334,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.8333333333333333,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.17994791666666665,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.9166666666666667,
+        "velocities": {}
+      },
+      {
+        "accelerations": {},
+        "jerks": {},
+        "positions": {
+          "drawer_r1c1_slide": 0.18,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 2.0,
+        "velocities": {}
+      }
+    ]
+  },
+  "metadata": {
+    "render_engine": "CYCLES",
+    "render_samples": 16,
+    "resolution": [
+      640,
+      360
+    ],
+    "robomo_web": {
+      "effects": [],
+      "environment_preset": "minimal-white",
+      "physics_ir": {
+        "joints": {
+          "drawer_r1c1_slide": {
+            "id": "drawer_r1c1_slide",
+            "lowerLimit": {
+              "source": "urdf",
+              "value": 0
+            },
+            "name": "drawer_r1c1_slide",
+            "position": {
+              "source": "default",
+              "value": 0
+            },
+            "upperLimit": {
+              "source": "urdf",
+              "value": 0.18
+            },
+            "velocity": {
+              "source": "default",
+              "value": 0
+            },
+            "velocityLimit": {
+              "source": "default",
+              "value": 180
+            }
+          },
+          "drawer_r1c2_slide": {
+            "id": "drawer_r1c2_slide",
+            "lowerLimit": {
+              "source": "urdf",
+              "value": 0
+            },
+            "name": "drawer_r1c2_slide",
+            "position": {
+              "source": "default",
+              "value": 0
+            },
+            "upperLimit": {
+              "source": "urdf",
+              "value": 0.18
+            },
+            "velocity": {
+              "source": "default",
+              "value": 0
+            },
+            "velocityLimit": {
+              "source": "default",
+              "value": 180
+            }
+          },
+          "drawer_r2c1_slide": {
+            "id": "drawer_r2c1_slide",
+            "lowerLimit": {
+              "source": "urdf",
+              "value": 0
+            },
+            "name": "drawer_r2c1_slide",
+            "position": {
+              "source": "default",
+              "value": 0
+            },
+            "upperLimit": {
+              "source": "urdf",
+              "value": 0.18
+            },
+            "velocity": {
+              "source": "default",
+              "value": 0
+            },
+            "velocityLimit": {
+              "source": "default",
+              "value": 180
+            }
+          },
+          "drawer_r2c2_slide": {
+            "id": "drawer_r2c2_slide",
+            "lowerLimit": {
+              "source": "urdf",
+              "value": 0
+            },
+            "name": "drawer_r2c2_slide",
+            "position": {
+              "source": "default",
+              "value": 0
+            },
+            "upperLimit": {
+              "source": "urdf",
+              "value": 0.18
+            },
+            "velocity": {
+              "source": "default",
+              "value": 0
+            },
+            "velocityLimit": {
+              "source": "default",
+              "value": 180
+            }
+          },
+          "drawer_r3c1_slide": {
+            "id": "drawer_r3c1_slide",
+            "lowerLimit": {
+              "source": "urdf",
+              "value": 0
+            },
+            "name": "drawer_r3c1_slide",
+            "position": {
+              "source": "default",
+              "value": 0
+            },
+            "upperLimit": {
+              "source": "urdf",
+              "value": 0.18
+            },
+            "velocity": {
+              "source": "default",
+              "value": 0
+            },
+            "velocityLimit": {
+              "source": "default",
+              "value": 180
+            }
+          },
+          "drawer_r3c2_slide": {
+            "id": "drawer_r3c2_slide",
+            "lowerLimit": {
+              "source": "urdf",
+              "value": 0
+            },
+            "name": "drawer_r3c2_slide",
+            "position": {
+              "source": "default",
+              "value": 0
+            },
+            "upperLimit": {
+              "source": "urdf",
+              "value": 0.18
+            },
+            "velocity": {
+              "source": "default",
+              "value": 0
+            },
+            "velocityLimit": {
+              "source": "default",
+              "value": 180
+            }
+          },
+          "drawer_r4c1_slide": {
+            "id": "drawer_r4c1_slide",
+            "lowerLimit": {
+              "source": "urdf",
+              "value": 0
+            },
+            "name": "drawer_r4c1_slide",
+            "position": {
+              "source": "default",
+              "value": 0
+            },
+            "upperLimit": {
+              "source": "urdf",
+              "value": 0.18
+            },
+            "velocity": {
+              "source": "default",
+              "value": 0
+            },
+            "velocityLimit": {
+              "source": "default",
+              "value": 180
+            }
+          },
+          "drawer_r4c2_slide": {
+            "id": "drawer_r4c2_slide",
+            "lowerLimit": {
+              "source": "urdf",
+              "value": 0
+            },
+            "name": "drawer_r4c2_slide",
+            "position": {
+              "source": "default",
+              "value": 0
+            },
+            "upperLimit": {
+              "source": "urdf",
+              "value": 0.18
+            },
+            "velocity": {
+              "source": "default",
+              "value": 0
+            },
+            "velocityLimit": {
+              "source": "default",
+              "value": 180
+            }
+          }
+        },
+        "level": 2,
+        "links": {
+          "carcass": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "carcass",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "carcass"
+          },
+          "drawer_r1c1": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "drawer_r1c1",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "drawer_r1c1"
+          },
+          "drawer_r1c2": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "drawer_r1c2",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "drawer_r1c2"
+          },
+          "drawer_r2c1": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "drawer_r2c1",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "drawer_r2c1"
+          },
+          "drawer_r2c2": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "drawer_r2c2",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "drawer_r2c2"
+          },
+          "drawer_r3c1": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "drawer_r3c1",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "drawer_r3c1"
+          },
+          "drawer_r3c2": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "drawer_r3c2",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "drawer_r3c2"
+          },
+          "drawer_r4c1": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "drawer_r4c1",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "drawer_r4c1"
+          },
+          "drawer_r4c2": {
+            "centerOfMass": {
+              "source": "default",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "colliders": [],
+            "id": "drawer_r4c2",
+            "inertia": {
+              "source": "default",
+              "value": {
+                "ixx": 0,
+                "ixy": 0,
+                "ixz": 0,
+                "iyy": 0,
+                "iyz": 0,
+                "izz": 0
+              }
+            },
+            "mass": {
+              "source": "default",
+              "value": 0
+            },
+            "material": {
+              "source": "default",
+              "value": "aluminum"
+            },
+            "name": "drawer_r4c2"
+          }
+        },
+        "simulator": {
+          "engine": "builtin",
+          "gravity": [
+            0,
+            -9.81,
+            0
+          ],
+          "isRunning": false,
+          "timestep": 0.016666666666666666
+        },
+        "version": "1.0"
+      },
+      "root_trajectory": [],
+      "scene_objects": [],
+      "tracks": [
+        {
+          "color": "hsl(180, 80%, 60%)",
+          "enabled": true,
+          "id": "track-joint-drawer_r1c1_slide",
+          "keyframes": [
+            {
+              "easing": "linear",
+              "id": "closed",
+              "time": 0,
+              "value": 0
+            },
+            {
+              "easing": "easeInOut",
+              "id": "open",
+              "time": 2,
+              "value": 0.18
+            }
+          ],
+          "locked": false,
+          "name": "drawer_r1c1_slide",
+          "targetId": "drawer_r1c1_slide",
+          "type": "joint"
+        },
+        {
+          "color": "hsl(205, 80%, 60%)",
+          "enabled": true,
+          "id": "track-joint-drawer_r1c2_slide",
+          "keyframes": [],
+          "locked": false,
+          "name": "drawer_r1c2_slide",
+          "targetId": "drawer_r1c2_slide",
+          "type": "joint"
+        },
+        {
+          "color": "hsl(230, 80%, 60%)",
+          "enabled": true,
+          "id": "track-joint-drawer_r2c1_slide",
+          "keyframes": [],
+          "locked": false,
+          "name": "drawer_r2c1_slide",
+          "targetId": "drawer_r2c1_slide",
+          "type": "joint"
+        },
+        {
+          "color": "hsl(255, 80%, 60%)",
+          "enabled": true,
+          "id": "track-joint-drawer_r2c2_slide",
+          "keyframes": [],
+          "locked": false,
+          "name": "drawer_r2c2_slide",
+          "targetId": "drawer_r2c2_slide",
+          "type": "joint"
+        },
+        {
+          "color": "hsl(280, 80%, 60%)",
+          "enabled": true,
+          "id": "track-joint-drawer_r3c1_slide",
+          "keyframes": [],
+          "locked": false,
+          "name": "drawer_r3c1_slide",
+          "targetId": "drawer_r3c1_slide",
+          "type": "joint"
+        },
+        {
+          "color": "hsl(305, 80%, 60%)",
+          "enabled": true,
+          "id": "track-joint-drawer_r3c2_slide",
+          "keyframes": [],
+          "locked": false,
+          "name": "drawer_r3c2_slide",
+          "targetId": "drawer_r3c2_slide",
+          "type": "joint"
+        },
+        {
+          "color": "hsl(330, 80%, 60%)",
+          "enabled": true,
+          "id": "track-joint-drawer_r4c1_slide",
+          "keyframes": [],
+          "locked": false,
+          "name": "drawer_r4c1_slide",
+          "targetId": "drawer_r4c1_slide",
+          "type": "joint"
+        },
+        {
+          "color": "hsl(355, 80%, 60%)",
+          "enabled": true,
+          "id": "track-joint-drawer_r4c2_slide",
+          "keyframes": [],
+          "locked": false,
+          "name": "drawer_r4c2_slide",
+          "targetId": "drawer_r4c2_slide",
+          "type": "joint"
+        },
+        {
+          "color": "#8b5cf6",
+          "enabled": true,
+          "id": "track-camera-main",
+          "keyframes": [
+            {
+              "easing": "linear",
+              "id": "cam",
+              "time": 0,
+              "value": {
+                "fov": 40,
+                "position": [
+                  0.45,
+                  0.55,
+                  1.3
+                ],
+                "target": [
+                  0,
+                  0.3,
+                  0.14
+                ],
+                "up": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            }
+          ],
+          "locked": false,
+          "name": "Main Camera",
+          "targetId": "camera-main",
+          "type": "camera"
+        }
+      ],
+      "version": 1
+    }
+  },
+  "motion": {
+    "duration_seconds": 2.0,
+    "keyframes": [
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.0,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.0
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 5.208333333333333e-05,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.08333333333333333
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.00041666666666666664,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.16666666666666666
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.00140625,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.25
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.003333333333333333,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.3333333333333333
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.006510416666666668,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.4166666666666667
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.01125,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.5
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.01786458333333334,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.5833333333333334
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.026666666666666665,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.6666666666666666
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.037968749999999996,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.75
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.05208333333333334,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.8333333333333334
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.06932291666666665,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 0.9166666666666666
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.09,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.0
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.11067708333333331,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.0833333333333333
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.12791666666666668,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.1666666666666667
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.14203125,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.25
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.15333333333333332,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.3333333333333333
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.16213541666666667,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.4166666666666667
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.16874999999999998,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.5
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.1734895833333333,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.5833333333333333
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.17666666666666667,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.6666666666666667
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.17859375,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.75
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.17958333333333334,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.8333333333333333
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.17994791666666665,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 1.9166666666666667
+      },
+      {
+        "joint_positions": {
+          "drawer_r1c1_slide": 0.18,
+          "drawer_r1c2_slide": 0.0,
+          "drawer_r2c1_slide": 0.0,
+          "drawer_r2c2_slide": 0.0,
+          "drawer_r3c1_slide": 0.0,
+          "drawer_r3c2_slide": 0.0,
+          "drawer_r4c1_slide": 0.0,
+          "drawer_r4c2_slide": 0.0
+        },
+        "position_units": {
+          "drawer_r1c1_slide": "m",
+          "drawer_r1c2_slide": "m",
+          "drawer_r2c1_slide": "m",
+          "drawer_r2c2_slide": "m",
+          "drawer_r3c1_slide": "m",
+          "drawer_r3c2_slide": "m",
+          "drawer_r4c1_slide": "m",
+          "drawer_r4c2_slide": "m"
+        },
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "time_seconds": 2.0
+      }
+    ],
+    "kind": "joint_keyframes",
+    "loop": false,
+    "motion_id": "motion",
+    "provenance": {
+      "confidence": null,
+      "generator": null,
+      "generator_version": null,
+      "notes": null,
+      "source_hash": null,
+      "source_type": "user_supplied",
+      "source_uri": "internal://robomo-web/timeline"
+    },
+    "segments": []
+  },
+  "provenance": {
+    "confidence": null,
+    "generator": null,
+    "generator_version": null,
+    "notes": null,
+    "source_hash": null,
+    "source_type": "computed",
+    "source_uri": "internal://unspecified"
+  },
+  "rig": {
+    "angle_unit": "rad",
+    "asset_id": "heron-t0059-cabinet",
+    "coordinate_system": "ros_rep_103_x_forward_y_left_z_up",
+    "joints": [
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_unit": "unit_vector",
+        "child": "drawer_r1c1",
+        "joint_type": "prismatic",
+        "limit": {
+          "acceleration": null,
+          "acceleration_unit": null,
+          "effort": null,
+          "effort_unit": "unspecified",
+          "jerk": null,
+          "jerk_unit": null,
+          "lower": 0.0,
+          "position_unit": "m",
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "upper": 0.18,
+          "velocity": null,
+          "velocity_unit": "m/s"
+        },
+        "mimic": null,
+        "name": "drawer_r1c1_slide",
+        "origin": {
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xyz_m": [
+            -0.11800000071525574,
+            -0.12600000202655792,
+            0.36500000953674316
+          ]
+        },
+        "parent": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        }
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_unit": "unit_vector",
+        "child": "drawer_r1c2",
+        "joint_type": "prismatic",
+        "limit": {
+          "acceleration": null,
+          "acceleration_unit": null,
+          "effort": null,
+          "effort_unit": "unspecified",
+          "jerk": null,
+          "jerk_unit": null,
+          "lower": 0.0,
+          "position_unit": "m",
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "upper": 0.18,
+          "velocity": null,
+          "velocity_unit": "m/s"
+        },
+        "mimic": null,
+        "name": "drawer_r1c2_slide",
+        "origin": {
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xyz_m": [
+            0.11800000071525574,
+            -0.12600000202655792,
+            0.36500000953674316
+          ]
+        },
+        "parent": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        }
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_unit": "unit_vector",
+        "child": "drawer_r2c1",
+        "joint_type": "prismatic",
+        "limit": {
+          "acceleration": null,
+          "acceleration_unit": null,
+          "effort": null,
+          "effort_unit": "unspecified",
+          "jerk": null,
+          "jerk_unit": null,
+          "lower": 0.0,
+          "position_unit": "m",
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "upper": 0.18,
+          "velocity": null,
+          "velocity_unit": "m/s"
+        },
+        "mimic": null,
+        "name": "drawer_r2c1_slide",
+        "origin": {
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xyz_m": [
+            -0.11800000071525574,
+            -0.12600000202655792,
+            0.12349999696016312
+          ]
+        },
+        "parent": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        }
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_unit": "unit_vector",
+        "child": "drawer_r2c2",
+        "joint_type": "prismatic",
+        "limit": {
+          "acceleration": null,
+          "acceleration_unit": null,
+          "effort": null,
+          "effort_unit": "unspecified",
+          "jerk": null,
+          "jerk_unit": null,
+          "lower": 0.0,
+          "position_unit": "m",
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "upper": 0.18,
+          "velocity": null,
+          "velocity_unit": "m/s"
+        },
+        "mimic": null,
+        "name": "drawer_r2c2_slide",
+        "origin": {
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xyz_m": [
+            0.11800000071525574,
+            -0.12600000202655792,
+            0.12349999696016312
+          ]
+        },
+        "parent": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        }
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_unit": "unit_vector",
+        "child": "drawer_r3c1",
+        "joint_type": "prismatic",
+        "limit": {
+          "acceleration": null,
+          "acceleration_unit": null,
+          "effort": null,
+          "effort_unit": "unspecified",
+          "jerk": null,
+          "jerk_unit": null,
+          "lower": 0.0,
+          "position_unit": "m",
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "upper": 0.18,
+          "velocity": null,
+          "velocity_unit": "m/s"
+        },
+        "mimic": null,
+        "name": "drawer_r3c1_slide",
+        "origin": {
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xyz_m": [
+            -0.11800000071525574,
+            -0.12600000202655792,
+            -0.12200000137090683
+          ]
+        },
+        "parent": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        }
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_unit": "unit_vector",
+        "child": "drawer_r3c2",
+        "joint_type": "prismatic",
+        "limit": {
+          "acceleration": null,
+          "acceleration_unit": null,
+          "effort": null,
+          "effort_unit": "unspecified",
+          "jerk": null,
+          "jerk_unit": null,
+          "lower": 0.0,
+          "position_unit": "m",
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "upper": 0.18,
+          "velocity": null,
+          "velocity_unit": "m/s"
+        },
+        "mimic": null,
+        "name": "drawer_r3c2_slide",
+        "origin": {
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xyz_m": [
+            0.11800000071525574,
+            -0.12600000202655792,
+            -0.12200000137090683
+          ]
+        },
+        "parent": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        }
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_unit": "unit_vector",
+        "child": "drawer_r4c1",
+        "joint_type": "prismatic",
+        "limit": {
+          "acceleration": null,
+          "acceleration_unit": null,
+          "effort": null,
+          "effort_unit": "unspecified",
+          "jerk": null,
+          "jerk_unit": null,
+          "lower": 0.0,
+          "position_unit": "m",
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "upper": 0.18,
+          "velocity": null,
+          "velocity_unit": "m/s"
+        },
+        "mimic": null,
+        "name": "drawer_r4c1_slide",
+        "origin": {
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xyz_m": [
+            -0.11800000071525574,
+            -0.12600000202655792,
+            -0.3605000078678131
+          ]
+        },
+        "parent": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        }
+      },
+      {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis_unit": "unit_vector",
+        "child": "drawer_r4c2",
+        "joint_type": "prismatic",
+        "limit": {
+          "acceleration": null,
+          "acceleration_unit": null,
+          "effort": null,
+          "effort_unit": "unspecified",
+          "jerk": null,
+          "jerk_unit": null,
+          "lower": 0.0,
+          "position_unit": "m",
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "upper": 0.18,
+          "velocity": null,
+          "velocity_unit": "m/s"
+        },
+        "mimic": null,
+        "name": "drawer_r4c2_slide",
+        "origin": {
+          "provenance": {
+            "confidence": null,
+            "generator": null,
+            "generator_version": null,
+            "notes": null,
+            "source_hash": null,
+            "source_type": "computed",
+            "source_uri": "internal://unspecified"
+          },
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xyz_m": [
+            0.11800000071525574,
+            -0.12600000202655792,
+            -0.3605000078678131
+          ]
+        },
+        "parent": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        }
+      }
+    ],
+    "length_unit": "m",
+    "links": [
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.5030000060796738,
+              0.28450000286102295,
+              1.003000020980835
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "carcass_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                -7.450580596923828e-09,
+                0.004749998450279236,
+                0.000500023365020752
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "carcass",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_carcass#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      },
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.20820000022649765,
+              0.2759999930858612,
+              0.21919998805969954
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "drawer_r1c1_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                -3.725290298461914e-09,
+                0.12500000197906047,
+                -1.6298145055770874e-08
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "drawer_r1c1",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_drawer_r1c1#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      },
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.20820000022649765,
+              0.2759999930858612,
+              0.21919998805969954
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "drawer_r1c2_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                3.725290298461914e-09,
+                0.12500000197906047,
+                -1.6298145055770874e-08
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "drawer_r1c2",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_drawer_r1c2#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      },
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.20820000022649765,
+              0.2759999930858612,
+              0.21920000296086073
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "drawer_r2c1_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                -3.725290298461914e-09,
+                0.12500000197906047,
+                4.190951585769653e-09
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "drawer_r2c1",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_drawer_r2c1#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      },
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.20820000022649765,
+              0.2759999930858612,
+              0.21920000296086073
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "drawer_r2c2_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                3.725290298461914e-09,
+                0.12500000197906047,
+                4.190951585769653e-09
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "drawer_r2c2",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_drawer_r2c2#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      },
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.20820000022649765,
+              0.2759999930858612,
+              0.21920000296086073
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "drawer_r3c1_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                -3.725290298461914e-09,
+                0.12500000197906047,
+                -1.3969838619232178e-09
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "drawer_r3c1",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_drawer_r3c1#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      },
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.20820000022649765,
+              0.2759999930858612,
+              0.21920000296086073
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "drawer_r3c2_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                3.725290298461914e-09,
+                0.12500000197906047,
+                -1.3969838619232178e-09
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "drawer_r3c2",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_drawer_r3c2#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      },
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.20820000022649765,
+              0.2759999930858612,
+              0.21919998805969954
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "drawer_r4c1_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                -3.725290298461914e-09,
+                0.12500000197906047,
+                1.3504177331924438e-08
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "drawer_r4c1",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_drawer_r4c1#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      },
+      {
+        "collisions": [
+          {
+            "box_size_m": [
+              0.20820000022649765,
+              0.2759999930858612,
+              0.21919998805969954
+            ],
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "box",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": null,
+            "name": "drawer_r4c2_aabb",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                3.725290298461914e-09,
+                0.12500000197906047,
+                1.3504177331924438e-08
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ],
+        "name": "drawer_r4c2",
+        "provenance": {
+          "confidence": null,
+          "generator": null,
+          "generator_version": null,
+          "notes": null,
+          "source_hash": null,
+          "source_type": "computed",
+          "source_uri": "internal://unspecified"
+        },
+        "visuals": [
+          {
+            "box_size_m": null,
+            "cylinder_length_m": null,
+            "cylinder_radius_m": null,
+            "kind": "mesh",
+            "material_name": null,
+            "mesh_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mesh_uri": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/public/models/heron-t0059-cabinet.glb",
+            "name": "glb:plus_drawer_r4c2#0",
+            "origin": {
+              "provenance": {
+                "confidence": null,
+                "generator": null,
+                "generator_version": null,
+                "notes": null,
+                "source_hash": null,
+                "source_type": "computed",
+                "source_uri": "internal://unspecified"
+              },
+              "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "xyz_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "provenance": {
+              "confidence": null,
+              "generator": null,
+              "generator_version": null,
+              "notes": null,
+              "source_hash": null,
+              "source_type": "computed",
+              "source_uri": "internal://unspecified"
+            },
+            "rgba": null,
+            "sphere_radius_m": null
+          }
+        ]
+      }
+    ],
+    "metadata": {},
+    "provenance": {
+      "confidence": null,
+      "generator": "robomo-web",
+      "generator_version": null,
+      "notes": null,
+      "source_hash": null,
+      "source_type": "computed",
+      "source_uri": "internal://robomo-web/rig"
+    },
+    "rig_id": "heron-t0059-cabinet-rig",
+    "robot_name": "carcass",
+    "root_link_names": [
+      "carcass"
+    ]
+  },
+  "schema_version": "1.0.0",
+  "shot": {
+    "azimuth_rad": 0.0,
+    "duration_seconds": 2.0,
+    "elevation_rad": 0.0,
+    "end_position_m": null,
+    "focal_length_mm": 50.0,
+    "follow_offset_m": [
+      0.0,
+      -3.0,
+      1.0
+    ],
+    "kind": "static",
+    "orbit_radius_m": null,
+    "orbit_sweep_rad": 6.283185307179586,
+    "position_m": null,
+    "provenance": {
+      "confidence": null,
+      "generator": null,
+      "generator_version": null,
+      "notes": null,
+      "source_hash": null,
+      "source_type": "computed",
+      "source_uri": "internal://unspecified"
+    },
+    "sensor_width_mm": 36.0,
+    "shot_id": "shot",
+    "start_position_m": null,
+    "target_link": null,
+    "target_xyz_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

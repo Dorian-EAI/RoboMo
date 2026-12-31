@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "origin": "http://127.0.0.1:55085/",
+  "asset": "public/models/microduck/microduck.urdf",
+  "timings": {
+    "pageReadyMs": 2266,
+    "importMs": 43,
+    "editMs": 13,
+    "exportMs": 16202,
+    "totalMs": 25698
+  },
+  "edit": {
+    "joint": "left_hip_yaw",
+    "low": -13.999983081747711,
+    "high": 19.00001387251587,
+    "jointKeyframes": 3,
+    "cameraKeyframes": 5,
+    "duration": 10
+  },
+  "camera": {
+    "keyframes": 5,
+    "first": {
+      "time": 0,
+      "position": [
+        0,
+        0.6,
+        1.8
+      ],
+      "fov": 45
+    },
+    "last": {
+      "time": 0.4583333333333333,
+      "position": [
+        -0.2666666666666675,
+        0.6,
+        1.533333333333333
+      ],
+      "fov": 45
+    },
+    "moved": true
+  },
+  "export": {
+    "frameCountText": "12",
+    "saveCalls": [
+      {
+        "filename": "robomo-1796297361778.mp4",
+        "byteLength": 47349
+      }
+    ],
+    "stream": {
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "24/1",
+      "duration": "0.500000",
+      "nb_read_frames": "12"
+    }
+  },
+  "video": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/golden-path-r1/golden-path.mp4",
+  "errors": []
+}

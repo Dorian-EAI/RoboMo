@@ -1,0 +1,60 @@
+{
+  "repository": "https://github.com/nepfaff/scenesmith",
+  "revision": "67cc408fd38334b4a926efef45e284302ed5055b",
+  "commit_date": "2026-05-20T00:41:23Z",
+  "commit_message": "Support image tool outputs in chat completions",
+  "snapshot_root": "/tmp/robomo-rea-scenesmith-BNnd",
+  "purpose": "Bounded source sample for Antara visual-asset routing, rigid/articulated separation, canonicalization, physical metadata, collision geometry, validation, and bounded retries.",
+  "files": [
+    {
+      "path": "scenesmith/agent_utils/articulated_physics_analyzer.py",
+      "bytes": 16559,
+      "sha256": "a16442de040d42aa8e210c559ca09f2a999e2aac5dade73fa0f4839712306d2c"
+    },
+    {
+      "path": "scenesmith/agent_utils/articulated_retrieval_server/dataclasses.py",
+      "bytes": 6440,
+      "sha256": "9cbb7b4c78ba0ae592c6559a1e77ed7df33c6ffe2c3b4474eb1db3704e9e9791"
+    },
+    {
+      "path": "scenesmith/agent_utils/articulated_retrieval_server/retrieval.py",
+      "bytes": 8193,
+      "sha256": "f76f9444cb37531ef6c38d5611d20594a5a39f74046cce06c9278e179b9938ca"
+    },
+    {
+      "path": "scenesmith/agent_utils/asset_manager.py",
+      "bytes": 91229,
+      "sha256": "a046c5b67a30e2aeb8e0612cab56d8bd3ecaf1d1829118a176a9ce25b52fd72a"
+    },
+    {
+      "path": "scenesmith/agent_utils/asset_router/dataclasses.py",
+      "bytes": 3929,
+      "sha256": "06f42e0289ba87841cc0b35b4eeb46bd00e4e49818825218778c6f3730dba5c9"
+    },
+    {
+      "path": "scenesmith/agent_utils/asset_router/router.py",
+      "bytes": 73247,
+      "sha256": "f9f44271bfd46434ebe1295107090cec196faae128ce9d582e477aaad1e53591"
+    },
+    {
+      "path": "scenesmith/agent_utils/mesh_canonicalization.py",
+      "bytes": 2834,
+      "sha256": "76891c676a94647953529d9ea6be471bf409943d770a4f42574f02fd394166b8"
+    },
+    {
+      "path": "scenesmith/agent_utils/mesh_physics_analyzer.py",
+      "bytes": 12834,
+      "sha256": "084ce3b1b40da7e6e36f5b8b071711ccd4d7832b5f42666010801634b4fdbfa4"
+    },
+    {
+      "path": "scenesmith/agent_utils/sdf_generator.py",
+      "bytes": 18644,
+      "sha256": "fc407fe320efb1c4e5293cc7738c57b13c8962f5f1fc438a450d7f35fa50167e"
+    }
+  ],
+  "limitations": [
+    "This is a nine-file mechanism sample, not a complete application graph.",
+    "Unselected imports and dependencies are not analyzed implicitly by REA.",
+    "Runtime placement behavior is not verified by this source-only pass."
+  ]
+}

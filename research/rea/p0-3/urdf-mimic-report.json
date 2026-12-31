@@ -1,0 +1,18 @@
+{
+  "schema": "robomo.rea.p0-3-3.urdf-mimic/1.0",
+  "engine": "@mujoco/mujoco 3.12.0",
+  "visualOnly": false,
+  "scope": "URDF mimic parsing, independent-DOF reduction, Three FK, IK and MuJoCo joint equality",
+  "mujoco": {
+    "driverRadians": 0.39999958546409503,
+    "followerRadians": 0.8999991025166709,
+    "chainRadians": -0.3999995914118886,
+    "followerResidual": 6.841151911629595e-8,
+    "chainResidual": 4.015355314912483e-8
+  },
+  "passed": true,
+  "assertions": {
+    "passed": 22,
+    "failed": 0
+  }
+}

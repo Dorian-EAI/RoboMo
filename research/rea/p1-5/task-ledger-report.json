@@ -1,0 +1,197 @@
+{
+  "schema": "robomo.model-task-ledger-evidence/1.0",
+  "scope": "durable-task-artifact-and-qa-navigation",
+  "syntheticFixtures": true,
+  "realApiCalled": false,
+  "realCredentialsRead": false,
+  "deterministic": true,
+  "assertions": {
+    "persistedBeforeRequest": true,
+    "awaitsRequiredArtifact": true,
+    "verifiedArtifactSucceeds": true,
+    "qaFrameJointAndVersion": true,
+    "qaEvidencePersisted": true,
+    "failureTerminalLocked": true,
+    "lateSuccessEvidenceOnly": true,
+    "duplicateReceiptIdempotent": true,
+    "partialArtifactFailure": true,
+    "createUnknownNoAutoRetry": true
+  },
+  "success": {
+    "status": "succeeded",
+    "operationId": "op-success",
+    "requestSha256": "f9f58655d5f11a0622b42ee23da7ba6ddf3867cd55b5d97bc8ff1be979550907",
+    "artifactSha256": "33c9ef7924f811da216c6e3ce35496e6afb37d7a456fafc6bd8b77fff7e4dc50",
+    "model": {
+      "name": "synthetic",
+      "model": "fixture-model",
+      "version": "1.0.0"
+    },
+    "qa": {
+      "available": true,
+      "frameIndex": 24,
+      "timeSeconds": 1,
+      "endFrameIndex": 30,
+      "jointId": "door_hinge",
+      "objectId": "cabinet-door"
+    },
+    "scene": {
+      "projectId": "project-1",
+      "revision": 3,
+      "assetId": "scene-v1",
+      "assetSha256": "63201a1d81cb9cd4cbfd6669427cf991675b18a675df101c6dbd30ace272d631",
+      "snapshotSha256": "4a2e104b84b728aaefbceaa22153ffd490aea1db77da157c463c0e47115d25e9",
+      "durationSeconds": 2,
+      "fps": 24,
+      "frameCount": 49
+    }
+  },
+  "failure": {
+    "status": "failed"
+  },
+  "cancellation": {
+    "schema": "robomo.model-task-ledger/1.0",
+    "id": "cancelled",
+    "capability": "model.generate",
+    "provider": {
+      "name": "synthetic",
+      "model": "fixture-model",
+      "version": "1.0.0"
+    },
+    "requestKey": "request-cancelled",
+    "creationSha256": "05a8e454581f3b06764d2a244a5fee857275b5067bb235c3a61b258dd1eadc9f",
+    "requestSha256": "f9f58655d5f11a0622b42ee23da7ba6ddf3867cd55b5d97bc8ff1be979550907",
+    "recordSha256": "1d2042bda1fd535eabda55c80c42c4130f0f0d936084491a4d184d31994bd2bb",
+    "request": {
+      "prompt": "synthetic cabinet",
+      "seed": 7
+    },
+    "scene": {
+      "projectId": "project-1",
+      "revision": 3,
+      "assetId": "scene-v1",
+      "assetSha256": "63201a1d81cb9cd4cbfd6669427cf991675b18a675df101c6dbd30ace272d631"
+    },
+    "inputs": [
+      {
+        "id": "scene-input",
+        "role": "scene",
+        "uri": "scene.glb",
+        "sha256": "eee475da7d6fe76d90852dfa97de0e1f047cb72d7d0134552245b7cda9a9fb68"
+      }
+    ],
+    "expectedArtifacts": [
+      {
+        "id": "model",
+        "kind": "glb",
+        "mediaType": "model/gltf-binary",
+        "required": true
+      }
+    ],
+    "operationId": "op-cancelled",
+    "status": "cancelled",
+    "progress": 1,
+    "cancellation": {
+      "kind": "acknowledged",
+      "requestId": "cancel-1",
+      "reason": "user stop",
+      "requestedAt": 400
+    },
+    "providerTerminal": {
+      "state": "succeeded",
+      "receiptSha256": "178313d83b4ff1556a3b6571f4510a38631745a423380265bf99716e3a61fd99",
+      "observedAt": 600
+    },
+    "artifactIds": [],
+    "createdAt": 400,
+    "updatedAt": 400,
+    "revision": 6
+  },
+  "duplicate": {
+    "firstRevision": 3,
+    "secondRevision": 3
+  },
+  "partialArtifact": {
+    "status": "failed",
+    "artifact": "rejected"
+  },
+  "createUnknown": {
+    "status": "create-unknown"
+  },
+  "qaEvidence": {
+    "schema": "robomo.model-task-qa-evidence/1.0",
+    "id": "qa-door",
+    "taskId": "success",
+    "taskRevision": 4,
+    "requestSha256": "f9f58655d5f11a0622b42ee23da7ba6ddf3867cd55b5d97bc8ff1be979550907",
+    "recordSha256": "680e747822467aeaabd7101b1925b0c2402a4b25f2d9a0b4322f3cd43544eb1d",
+    "operationId": "op-success",
+    "provider": {
+      "name": "synthetic",
+      "model": "fixture-model",
+      "version": "1.0.0"
+    },
+    "scene": {
+      "projectId": "project-1",
+      "revision": 3,
+      "assetId": "scene-v1",
+      "assetSha256": "63201a1d81cb9cd4cbfd6669427cf991675b18a675df101c6dbd30ace272d631",
+      "snapshotSha256": "4a2e104b84b728aaefbceaa22153ffd490aea1db77da157c463c0e47115d25e9",
+      "durationSeconds": 2,
+      "fps": 24,
+      "frameCount": 49
+    },
+    "navigation": {
+      "available": true,
+      "frameIndex": 24,
+      "timeSeconds": 1,
+      "endFrameIndex": 30,
+      "jointId": "door_hinge",
+      "objectId": "cabinet-door"
+    },
+    "issue": {
+      "id": "issue-door",
+      "type": "joint_limit",
+      "severity": "error",
+      "joint": "door_hinge",
+      "object": "cabinet-door",
+      "timeRange": [
+        1.01,
+        1.25
+      ],
+      "message": "door exceeds limit"
+    },
+    "reportSha256": "84e54b091c7b5c0c39e13feb9c76ce4ee360a83d4e52583cb38c088dbf7d5d5a",
+    "inputs": [
+      {
+        "id": "scene-input",
+        "role": "scene",
+        "uri": "scene.glb",
+        "sha256": "eee475da7d6fe76d90852dfa97de0e1f047cb72d7d0134552245b7cda9a9fb68"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "model",
+        "kind": "glb",
+        "mediaType": "model/gltf-binary",
+        "sha256": "33c9ef7924f811da216c6e3ce35496e6afb37d7a456fafc6bd8b77fff7e4dc50",
+        "byteLength": 72
+      }
+    ],
+    "generatedAt": 1300,
+    "visualOnly": true,
+    "engineeringValidation": false
+  },
+  "limitations": [
+    "synthetic provider and bytes only; no real model API or production UI integration",
+    "IndexedDB adapter is exercised separately by the browser smoke; this core report uses the same interface with memory storage",
+    "QA navigation is an evidence locator, not proof of visual correctness or engineering validity",
+    "remote cancellation acknowledgement does not imply the provider stopped; late terminal receipts remain evidence-only"
+  ],
+  "coreSha256": {
+    "src/ai/core/task-ledger.ts": "fddbc21620da657b8d0883f0b7125f0a33eaaee8c57bdbbaf72182e3ba2ed492",
+    "src/ai/core/qa-evidence.ts": "de6b37b9d31f5f302ef407b2492bc77a90d4e3f90d5fc9aa448d5cf95cbc8fa0",
+    "src/ai/core/task-ledger-indexeddb.ts": "319879fafbf2b302c0c27bca75ac5734ba4183c0696e29f06f4310d89db9b462"
+  }
+}

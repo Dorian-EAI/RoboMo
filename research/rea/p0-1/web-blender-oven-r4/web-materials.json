@@ -1,0 +1,602 @@
+{
+  "schema": "robomo.heron-oven.materials/1.0",
+  "visualOnly": true,
+  "engineeringValidation": false,
+  "sourceSha256": "424edae65401837c764815dcef52c2bd9bd77b72f3326595b58fae5a6dd280b6",
+  "meshCount": 29,
+  "materialCount": 29,
+  "materials": [
+    {
+      "name": "door_glass",
+      "useCount": 1,
+      "baseColor": [
+        0.02500000037252903,
+        0.03500000014901161,
+        0.03999999910593033
+      ],
+      "metallic": 0.019999999552965164,
+      "roughness": 0.03500000014901161,
+      "opacity": 0.054999999701976776,
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "cool_silver",
+      "useCount": 1,
+      "baseColor": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.11999999731779099,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black.203",
+      "useCount": 1,
+      "baseColor": [
+        0.009999999776482582,
+        0.008999999612569809,
+        0.013000000268220901
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.18000000715255737,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "markings_door_frame.025",
+      "useCount": 1,
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.550000011920929,
+      "roughness": 0.3400000035762787,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": {
+        "width": 1024,
+        "height": 640,
+        "pixelSha256": "f8a3754963376af133233f70f0b37826623cf74de196470dfbb2553ac3f59e25",
+        "channel": 1,
+        "colorSpace": "srgb"
+      }
+    },
+    {
+      "name": "photo_black_matte.005",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte.006",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte.007",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte.008",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "radial_knob_silver",
+      "useCount": 1,
+      "baseColor": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.09000000357627869,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "brushed_silver.001",
+      "useCount": 1,
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte.001",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "radial_knob_silver.001",
+      "useCount": 1,
+      "baseColor": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.09000000357627869,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "brushed_silver.002",
+      "useCount": 1,
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte.002",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "radial_knob_silver.002",
+      "useCount": 1,
+      "baseColor": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.09000000357627869,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "brushed_silver.003",
+      "useCount": 1,
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte.003",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "radial_knob_silver.003",
+      "useCount": 1,
+      "baseColor": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.09000000357627869,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "brushed_silver.004",
+      "useCount": 1,
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte.004",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "brushed_silver",
+      "useCount": 1,
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "cool_silver.001",
+      "useCount": 1,
+      "baseColor": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.11999999731779099,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "cool_silver.002",
+      "useCount": 1,
+      "baseColor": [
+        0.699999988079071,
+        0.7300000190734863,
+        0.7599999904632568
+      ],
+      "metallic": 0.8199999928474426,
+      "roughness": 0.11999999731779099,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black_matte.749",
+      "useCount": 1,
+      "baseColor": [
+        0.02199999988079071,
+        0.019999999552965164,
+        0.026000000536441803
+      ],
+      "metallic": 0,
+      "roughness": 0.3199999928474426,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "photo_black.202",
+      "useCount": 1,
+      "baseColor": [
+        0.009999999776482582,
+        0.008999999612569809,
+        0.013000000268220901
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.18000000715255737,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "bright_cavity_silver.040",
+      "useCount": 1,
+      "baseColor": [
+        0.699999988079071,
+        0.7200000286102295,
+        0.7400000095367432
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.20000000298023224,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "brushed_silver.548",
+      "useCount": 1,
+      "baseColor": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3700000047683716
+      ],
+      "metallic": 0.6800000071525574,
+      "roughness": 0.20000000298023224,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": null
+    },
+    {
+      "name": "markings_carcass.037",
+      "useCount": 1,
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.550000011920929,
+      "roughness": 0.3400000035762787,
+      "opacity": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "texture": {
+        "width": 1024,
+        "height": 614,
+        "pixelSha256": "f7f2131586e071cca6b37aa16a6b7d2cedc6645bcfef3e5d8ba22848cf0b50bc",
+        "channel": 1,
+        "colorSpace": "srgb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "blender.log": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/blender/blender.log",
+      "sha256": "f3d436c53d39d7ad2f65cb1bbfecd830b204771c284354f10516466d2439c459"
+    },
+    "build_scene.py": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/blender/build_scene.py",
+      "sha256": "4afdd4c6193fa90bfe0e5c3bd342a56ce81f8bd3ebdd707b6000bfb3336c5970"
+    },
+    "preview.mp4": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/blender/preview.mp4",
+      "sha256": "f1b8e7691c571ff2fdda1f23e327835f97b68ce7bc1f67863ad51b087b5bb084"
+    },
+    "qa_report.json": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/blender/qa_report.json",
+      "sha256": "61fff256adb9b2248e801c236c44e996d8c526fcb83ddfde56c4313d112f1471"
+    },
+    "scene.blend": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/blender/scene.blend",
+      "sha256": "4226a4682adcc53fc00d0fc68841060a12d81d046b0c471df5dc6d49a11cd1a9"
+    },
+    "scene_spec.json": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/blender/scene_spec.json",
+      "sha256": "c5c90e905914b4f2271d3b22aea32815b95deb0d2ba893c1338eb726dba2cd9d"
+    }
+  },
+  "blender": {
+    "binary": "/Applications/Blender.app/Contents/MacOS/Blender",
+    "status": "completed"
+  },
+  "compiler": {
+    "name": "robomotion-agent",
+    "version": "0.1.0"
+  },
+  "inputs": {
+    "scene_spec": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-glb-r3/scene_spec.json",
+      "sha256": "1427b70414de283a49df49746092d73748df516c6790f8f804f1b27254a059f1"
+    }
+  },
+  "manifest_version": "1.0.0",
+  "qa_passed": true,
+  "scene_fingerprint": "2ad0fd737a7910a43a6035c5938e095941405d18730043029116efb9fc9a09d1"
+}

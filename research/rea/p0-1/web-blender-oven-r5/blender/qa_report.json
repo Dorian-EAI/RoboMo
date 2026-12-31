@@ -1,0 +1,295 @@
+{
+  "checked_duration_seconds": 2.0,
+  "checked_frames": 25,
+  "issues": [
+    {
+      "code": "joint.velocity_limit_missing",
+      "details": {
+        "risk": "high",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "door_hinge",
+      "message": "Velocity safety is UNKNOWN for joint 'door_hinge': no finite limit is declared.",
+      "path": "$.rig.joints.door_hinge.limit.velocity",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.acceleration_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "door_hinge",
+      "message": "Acceleration safety is UNKNOWN for joint 'door_hinge': no finite limit is declared.",
+      "path": "$.rig.joints.door_hinge.limit.acceleration",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.jerk_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "door_hinge",
+      "message": "Jerk safety is UNKNOWN for joint 'door_hinge': no finite limit is declared.",
+      "path": "$.rig.joints.door_hinge.limit.jerk",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.velocity_limit_missing",
+      "details": {
+        "risk": "high",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_large_1_spin",
+      "message": "Velocity safety is UNKNOWN for joint 'knob_large_1_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_large_1_spin.limit.velocity",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.acceleration_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_large_1_spin",
+      "message": "Acceleration safety is UNKNOWN for joint 'knob_large_1_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_large_1_spin.limit.acceleration",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.jerk_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_large_1_spin",
+      "message": "Jerk safety is UNKNOWN for joint 'knob_large_1_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_large_1_spin.limit.jerk",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.velocity_limit_missing",
+      "details": {
+        "risk": "high",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_large_2_spin",
+      "message": "Velocity safety is UNKNOWN for joint 'knob_large_2_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_large_2_spin.limit.velocity",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.acceleration_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_large_2_spin",
+      "message": "Acceleration safety is UNKNOWN for joint 'knob_large_2_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_large_2_spin.limit.acceleration",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.jerk_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_large_2_spin",
+      "message": "Jerk safety is UNKNOWN for joint 'knob_large_2_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_large_2_spin.limit.jerk",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.velocity_limit_missing",
+      "details": {
+        "risk": "high",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_small_1_spin",
+      "message": "Velocity safety is UNKNOWN for joint 'knob_small_1_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_small_1_spin.limit.velocity",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.acceleration_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_small_1_spin",
+      "message": "Acceleration safety is UNKNOWN for joint 'knob_small_1_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_small_1_spin.limit.acceleration",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.jerk_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_small_1_spin",
+      "message": "Jerk safety is UNKNOWN for joint 'knob_small_1_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_small_1_spin.limit.jerk",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.velocity_limit_missing",
+      "details": {
+        "risk": "high",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_small_2_spin",
+      "message": "Velocity safety is UNKNOWN for joint 'knob_small_2_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_small_2_spin.limit.velocity",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.acceleration_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_small_2_spin",
+      "message": "Acceleration safety is UNKNOWN for joint 'knob_small_2_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_small_2_spin.limit.acceleration",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.jerk_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "knob_small_2_spin",
+      "message": "Jerk safety is UNKNOWN for joint 'knob_small_2_spin': no finite limit is declared.",
+      "path": "$.rig.joints.knob_small_2_spin.limit.jerk",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.velocity_limit_missing",
+      "details": {
+        "risk": "high",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "rack_slide",
+      "message": "Velocity safety is UNKNOWN for joint 'rack_slide': no finite limit is declared.",
+      "path": "$.rig.joints.rack_slide.limit.velocity",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.acceleration_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "rack_slide",
+      "message": "Acceleration safety is UNKNOWN for joint 'rack_slide': no finite limit is declared.",
+      "path": "$.rig.joints.rack_slide.limit.acceleration",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.jerk_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "rack_slide",
+      "message": "Jerk safety is UNKNOWN for joint 'rack_slide': no finite limit is declared.",
+      "path": "$.rig.joints.rack_slide.limit.jerk",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.velocity_limit_missing",
+      "details": {
+        "risk": "high",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "tray_slide",
+      "message": "Velocity safety is UNKNOWN for joint 'tray_slide': no finite limit is declared.",
+      "path": "$.rig.joints.tray_slide.limit.velocity",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.acceleration_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "tray_slide",
+      "message": "Acceleration safety is UNKNOWN for joint 'tray_slide': no finite limit is declared.",
+      "path": "$.rig.joints.tray_slide.limit.acceleration",
+      "severity": "warning"
+    },
+    {
+      "code": "joint.jerk_limit_missing",
+      "details": {
+        "risk": "medium",
+        "status": "unknown"
+      },
+      "frame_index": null,
+      "joint_name": "tray_slide",
+      "message": "Jerk safety is UNKNOWN for joint 'tray_slide': no finite limit is declared.",
+      "path": "$.rig.joints.tray_slide.limit.jerk",
+      "severity": "warning"
+    },
+    {
+      "code": "collision.approximate_not_run",
+      "details": {
+        "approximate": true,
+        "method": "primitive bounding spheres"
+      },
+      "frame_index": null,
+      "joint_name": null,
+      "message": "Collision status is UNKNOWN: the approximate primitive bounding-sphere check was not run.",
+      "path": "$.rig.links",
+      "severity": "warning"
+    }
+  ],
+  "metrics": {
+    "collision_check_approximate": true,
+    "collision_check_complete": false,
+    "collision_method": "primitive_bounding_sphere_approximate",
+    "collision_status": "unknown",
+    "derivative_limit_status": "unknown",
+    "expected_inclusive_frames": 25,
+    "joints_missing_acceleration_limits": 7,
+    "joints_missing_jerk_limits": 7,
+    "joints_missing_velocity_limits": 7,
+    "max_abs_acceleration": 4.079707500000037,
+    "max_abs_jerk": 48.95649000000074,
+    "max_abs_velocity": 2.045004895833335,
+    "overall_status": "passed_with_unknowns"
+  },
+  "passed": true,
+  "provenance": {
+    "confidence": null,
+    "generator": null,
+    "generator_version": null,
+    "notes": null,
+    "source_hash": null,
+    "source_type": "computed",
+    "source_uri": "internal://unspecified"
+  }
+}

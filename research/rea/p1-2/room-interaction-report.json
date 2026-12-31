@@ -1,0 +1,5259 @@
+{
+  "schema": "robomo.room-interaction-evidence/1.0",
+  "scope": "kinematic-layout",
+  "syntheticFixtures": true,
+  "deterministic": true,
+  "sweepMethod": "sampled-obb-with-lipschitz-inflation",
+  "collisionMetric": "SAT separation lower bound; negative values are approximate OBB overlap",
+  "failurePositionSemantics": "sample base, proxy center, or grasp point; not an exact contact point",
+  "limitations": [
+    "synthetic fixtures only; not HERON or arbitrary real-room evidence",
+    "OBB proxies and conservative interval envelopes; not mesh-accurate collision",
+    "straight translated robot-base route with constant yaw only",
+    "position IK reachability only; no arm swept-collision, dynamics, grasping, or Real2Sim proof"
+  ],
+  "assertions": [
+    {
+      "scenarioId": "normal",
+      "passed": true,
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "expectedFailedStages": [],
+      "actualFailedStages": []
+    },
+    {
+      "scenarioId": "door-blocked",
+      "passed": true,
+      "expectedStatus": "failed",
+      "actualStatus": "failed",
+      "expectedFailedStages": [
+        "door-sweep"
+      ],
+      "actualFailedStages": [
+        "door-sweep"
+      ]
+    },
+    {
+      "scenarioId": "approach-blocked",
+      "passed": true,
+      "expectedStatus": "failed",
+      "actualStatus": "failed",
+      "expectedFailedStages": [
+        "approach"
+      ],
+      "actualFailedStages": [
+        "approach"
+      ]
+    },
+    {
+      "scenarioId": "base-relocated-reachable",
+      "passed": true,
+      "expectedStatus": "passed",
+      "actualStatus": "passed",
+      "expectedFailedStages": [],
+      "actualFailedStages": []
+    },
+    {
+      "scenarioId": "base-relocated-unreachable",
+      "passed": true,
+      "expectedStatus": "failed",
+      "actualStatus": "failed",
+      "expectedFailedStages": [
+        "grasp-ik"
+      ],
+      "actualFailedStages": [
+        "grasp-ik"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "schema": "robomo.room-interaction-result/1.0",
+      "scenarioId": "normal",
+      "scope": "kinematic-layout",
+      "sweepMethod": "sampled-obb-with-lipschitz-inflation",
+      "success": true,
+      "status": "passed",
+      "checks": [
+        {
+          "stage": "input",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        },
+        {
+          "stage": "placement",
+          "passed": true,
+          "sampleCount": 2,
+          "minSeparationLowerBound": 0.5999999999999999,
+          "issues": []
+        },
+        {
+          "stage": "door-sweep",
+          "passed": true,
+          "sampleCount": 65,
+          "minSeparationLowerBound": 0.5234703435831736,
+          "issues": []
+        },
+        {
+          "stage": "approach",
+          "passed": true,
+          "sampleCount": 65,
+          "minSeparationLowerBound": 0.3900000000000001,
+          "issues": []
+        },
+        {
+          "stage": "grasp-ik",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        }
+      ],
+      "robotPath": [
+        {
+          "position": [
+            0.06,
+            0,
+            1.9
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.890625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8812499999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.871875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8624999999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.853125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.84375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8343749999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.825
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8156249999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.80625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.796875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7874999999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.778125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7687499999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.759375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.75
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7406249999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.73125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.721875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.703125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6937499999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.684375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.675
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.665625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.65625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.646875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.628125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.61875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.609375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.590625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.58125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.571875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.5625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.553125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.54375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.534375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.525
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.515625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.50625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.496875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.4875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.478125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.46875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.459375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.45
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.440625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.43125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.421875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.4125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.403125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.39375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.384375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.365625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3562500000000002
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.346875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.328125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.31875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3093750000000002
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3
+          ],
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "graspPointWorld": [
+        0.06,
+        0.6,
+        0.37000000000000005
+      ],
+      "solvedJointPositions": {
+        "shoulder_joint": 0.5110157474417636,
+        "elbow_joint": 1.5551105979139552
+      },
+      "ikErrorMetres": 0.00012438770145375936,
+      "finalJointValue": 1.5707963267948966,
+      "failures": []
+    },
+    {
+      "schema": "robomo.room-interaction-result/1.0",
+      "scenarioId": "door-blocked",
+      "scope": "kinematic-layout",
+      "sweepMethod": "sampled-obb-with-lipschitz-inflation",
+      "success": false,
+      "status": "failed",
+      "checks": [
+        {
+          "stage": "input",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        },
+        {
+          "stage": "placement",
+          "passed": true,
+          "sampleCount": 2,
+          "minSeparationLowerBound": 0.35000000000000003,
+          "issues": []
+        },
+        {
+          "stage": "door-sweep",
+          "passed": false,
+          "sampleCount": 65,
+          "minSeparationLowerBound": -0.05820630459106231,
+          "issues": [
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "SAT 分离下界 24.1 mm 小于要求",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 51,
+              "jointValue": 1.2517283229146832,
+              "position": [
+                0.3520231321459906,
+                0.49999999999999994,
+                0.4903255247187134
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": 0.024139324709876633
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "SAT 分离下界 17.6 mm 小于要求",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 52,
+              "jointValue": 1.2762720155208536,
+              "position": [
+                0.35645696816616307,
+                0.49999999999999994,
+                0.4909578007494315
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": 0.017576541052167285
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "SAT 分离下界 10.9 mm 小于要求",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 53,
+              "jointValue": 1.3008157081270237,
+              "position": [
+                0.3609049856283815,
+                0.49999999999999994,
+                0.4914810745674262
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": 0.010945756217990724
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "SAT 分离下界 4.3 mm 小于要求",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 54,
+              "jointValue": 1.325359400733194,
+              "position": [
+                0.3653645052132488,
+                0.49999999999999994,
+                0.4918950309721159
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": 0.0042509643441898115
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 55,
+              "jointValue": 1.3499030933393643,
+              "position": [
+                0.36983284067291927,
+                0.49999999999999994,
+                0.49219942061164124
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.0025038018769448778
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 56,
+              "jointValue": 1.3744467859455345,
+              "position": [
+                0.3743073004491938,
+                0.49999999999999994,
+                0.49239406013306536
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.009314473626818823
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 57,
+              "jointValue": 1.3989904785517047,
+              "position": [
+                0.378785189294814,
+                0.49999999999999994,
+                0.4924788322928185
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.016176948411437395
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 58,
+              "jointValue": 1.423534171157875,
+              "position": [
+                0.38326380989697834,
+                0.49999999999999994,
+                0.4924536860273215
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.023087092532594708
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 59,
+              "jointValue": 1.4480778637640452,
+              "position": [
+                0.3877404645021024,
+                0.49999999999999994,
+                0.49231863648374435
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.03004074357785902
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 60,
+              "jointValue": 1.4726215563702154,
+              "position": [
+                0.39221245654084497,
+                0.49999999999999994,
+                0.4920737650108823
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.037033712927854505
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 61,
+              "jointValue": 1.4971652489763858,
+              "position": [
+                0.39667709225242054,
+                0.49999999999999994,
+                0.49171921911015426
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.044061788279328745
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 62,
+              "jointValue": 1.521708941582556,
+              "position": [
+                0.40113168230721996,
+                0.49999999999999994,
+                0.4912552123467536
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.051120736182486685
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 63,
+              "jointValue": 1.5462526341887264,
+              "position": [
+                0.4055735434267619,
+                0.49999999999999994,
+                0.49068202422100415
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.05820630459106231
+            },
+            {
+              "stage": "door-sweep",
+              "code": "sweep-obstacle",
+              "message": "代理包围盒相交",
+              "instanceId": "cabinet-target",
+              "obstacleId": "door-stop",
+              "sampleIndex": 64,
+              "jointValue": 1.5707963267948966,
+              "position": [
+                0.41,
+                0.49999999999999994,
+                0.49000000000000005
+              ],
+              "positionKind": "moving-proxy-center",
+              "distance": -0.05765711271179646
+            }
+          ]
+        },
+        {
+          "stage": "approach",
+          "passed": true,
+          "sampleCount": 65,
+          "minSeparationLowerBound": 0.37531250000000016,
+          "issues": []
+        },
+        {
+          "stage": "grasp-ik",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        }
+      ],
+      "robotPath": [
+        {
+          "position": [
+            0.06,
+            0,
+            1.9
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.890625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8812499999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.871875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8624999999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.853125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.84375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8343749999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.825
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8156249999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.80625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.796875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7874999999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.778125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7687499999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.759375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.75
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7406249999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.73125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.721875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.703125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6937499999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.684375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.675
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.665625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.65625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.646875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.628125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.61875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.609375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.590625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.58125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.571875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.5625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.553125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.54375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.534375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.525
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.515625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.50625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.496875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.4875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.478125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.46875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.459375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.45
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.440625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.43125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.421875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.4125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.403125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.39375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.384375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.365625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3562500000000002
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.346875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.328125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.31875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3093750000000002
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3
+          ],
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "graspPointWorld": [
+        0.06,
+        0.6,
+        0.37000000000000005
+      ],
+      "solvedJointPositions": {
+        "shoulder_joint": 0.5110157474417636,
+        "elbow_joint": 1.5551105979139552
+      },
+      "ikErrorMetres": 0.00012438770145375936,
+      "finalJointValue": 1.5707963267948966,
+      "failures": [
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "SAT 分离下界 24.1 mm 小于要求",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 51,
+          "jointValue": 1.2517283229146832,
+          "position": [
+            0.3520231321459906,
+            0.49999999999999994,
+            0.4903255247187134
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": 0.024139324709876633
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "SAT 分离下界 17.6 mm 小于要求",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 52,
+          "jointValue": 1.2762720155208536,
+          "position": [
+            0.35645696816616307,
+            0.49999999999999994,
+            0.4909578007494315
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": 0.017576541052167285
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "SAT 分离下界 10.9 mm 小于要求",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 53,
+          "jointValue": 1.3008157081270237,
+          "position": [
+            0.3609049856283815,
+            0.49999999999999994,
+            0.4914810745674262
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": 0.010945756217990724
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "SAT 分离下界 4.3 mm 小于要求",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 54,
+          "jointValue": 1.325359400733194,
+          "position": [
+            0.3653645052132488,
+            0.49999999999999994,
+            0.4918950309721159
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": 0.0042509643441898115
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 55,
+          "jointValue": 1.3499030933393643,
+          "position": [
+            0.36983284067291927,
+            0.49999999999999994,
+            0.49219942061164124
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.0025038018769448778
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 56,
+          "jointValue": 1.3744467859455345,
+          "position": [
+            0.3743073004491938,
+            0.49999999999999994,
+            0.49239406013306536
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.009314473626818823
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 57,
+          "jointValue": 1.3989904785517047,
+          "position": [
+            0.378785189294814,
+            0.49999999999999994,
+            0.4924788322928185
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.016176948411437395
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 58,
+          "jointValue": 1.423534171157875,
+          "position": [
+            0.38326380989697834,
+            0.49999999999999994,
+            0.4924536860273215
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.023087092532594708
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 59,
+          "jointValue": 1.4480778637640452,
+          "position": [
+            0.3877404645021024,
+            0.49999999999999994,
+            0.49231863648374435
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.03004074357785902
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 60,
+          "jointValue": 1.4726215563702154,
+          "position": [
+            0.39221245654084497,
+            0.49999999999999994,
+            0.4920737650108823
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.037033712927854505
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 61,
+          "jointValue": 1.4971652489763858,
+          "position": [
+            0.39667709225242054,
+            0.49999999999999994,
+            0.49171921911015426
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.044061788279328745
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 62,
+          "jointValue": 1.521708941582556,
+          "position": [
+            0.40113168230721996,
+            0.49999999999999994,
+            0.4912552123467536
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.051120736182486685
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 63,
+          "jointValue": 1.5462526341887264,
+          "position": [
+            0.4055735434267619,
+            0.49999999999999994,
+            0.49068202422100415
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.05820630459106231
+        },
+        {
+          "stage": "door-sweep",
+          "code": "sweep-obstacle",
+          "message": "代理包围盒相交",
+          "instanceId": "cabinet-target",
+          "obstacleId": "door-stop",
+          "sampleIndex": 64,
+          "jointValue": 1.5707963267948966,
+          "position": [
+            0.41,
+            0.49999999999999994,
+            0.49000000000000005
+          ],
+          "positionKind": "moving-proxy-center",
+          "distance": -0.05765711271179646
+        }
+      ]
+    },
+    {
+      "schema": "robomo.room-interaction-result/1.0",
+      "scenarioId": "approach-blocked",
+      "scope": "kinematic-layout",
+      "sweepMethod": "sampled-obb-with-lipschitz-inflation",
+      "success": false,
+      "status": "failed",
+      "checks": [
+        {
+          "stage": "input",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        },
+        {
+          "stage": "placement",
+          "passed": true,
+          "sampleCount": 2,
+          "minSeparationLowerBound": 0.5999999999999999,
+          "issues": []
+        },
+        {
+          "stage": "door-sweep",
+          "passed": true,
+          "sampleCount": 65,
+          "minSeparationLowerBound": 0.5234703435831736,
+          "issues": []
+        },
+        {
+          "stage": "approach",
+          "passed": false,
+          "sampleCount": 65,
+          "minSeparationLowerBound": -0.1875,
+          "issues": [
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "SAT 分离下界 5.3 mm 小于要求",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 0,
+              "position": [
+                0.06,
+                0,
+                1.9
+              ],
+              "positionKind": "base-sample",
+              "distance": 0.005312499999999887
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 1,
+              "position": [
+                0.06,
+                0,
+                1.890625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.004062500000000024
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 2,
+              "position": [
+                0.06,
+                0,
+                1.8812499999999999
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.013437500000000158
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 3,
+              "position": [
+                0.06,
+                0,
+                1.871875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.02281250000000007
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 4,
+              "position": [
+                0.06,
+                0,
+                1.8624999999999998
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.0321875000000002
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 5,
+              "position": [
+                0.06,
+                0,
+                1.853125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.04156250000000011
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 6,
+              "position": [
+                0.06,
+                0,
+                1.84375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.050937500000000024
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 7,
+              "position": [
+                0.06,
+                0,
+                1.8343749999999999
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.06031250000000016
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 8,
+              "position": [
+                0.06,
+                0,
+                1.825
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.06968750000000007
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 9,
+              "position": [
+                0.06,
+                0,
+                1.8156249999999998
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.0790625000000002
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 10,
+              "position": [
+                0.06,
+                0,
+                1.80625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.08843750000000011
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 11,
+              "position": [
+                0.06,
+                0,
+                1.796875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.09781250000000002
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 12,
+              "position": [
+                0.06,
+                0,
+                1.7874999999999999
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.10718750000000016
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 13,
+              "position": [
+                0.06,
+                0,
+                1.778125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.11656250000000007
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 14,
+              "position": [
+                0.06,
+                0,
+                1.7687499999999998
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1259375000000002
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 15,
+              "position": [
+                0.06,
+                0,
+                1.759375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1353125000000001
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 16,
+              "position": [
+                0.06,
+                0,
+                1.75
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.14468750000000002
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 17,
+              "position": [
+                0.06,
+                0,
+                1.7406249999999999
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.15406250000000016
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 18,
+              "position": [
+                0.06,
+                0,
+                1.73125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.16343750000000007
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 19,
+              "position": [
+                0.06,
+                0,
+                1.721875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.17281249999999998
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 20,
+              "position": [
+                0.06,
+                0,
+                1.7125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1821875000000001
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 21,
+              "position": [
+                0.06,
+                0,
+                1.703125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 22,
+              "position": [
+                0.06,
+                0,
+                1.6937499999999999
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 23,
+              "position": [
+                0.06,
+                0,
+                1.684375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 24,
+              "position": [
+                0.06,
+                0,
+                1.675
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 25,
+              "position": [
+                0.06,
+                0,
+                1.665625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 26,
+              "position": [
+                0.06,
+                0,
+                1.65625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 27,
+              "position": [
+                0.06,
+                0,
+                1.646875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 28,
+              "position": [
+                0.06,
+                0,
+                1.6375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 29,
+              "position": [
+                0.06,
+                0,
+                1.628125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 30,
+              "position": [
+                0.06,
+                0,
+                1.61875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 31,
+              "position": [
+                0.06,
+                0,
+                1.609375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 32,
+              "position": [
+                0.06,
+                0,
+                1.6
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 33,
+              "position": [
+                0.06,
+                0,
+                1.590625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 34,
+              "position": [
+                0.06,
+                0,
+                1.58125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 35,
+              "position": [
+                0.06,
+                0,
+                1.571875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 36,
+              "position": [
+                0.06,
+                0,
+                1.5625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 37,
+              "position": [
+                0.06,
+                0,
+                1.553125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 38,
+              "position": [
+                0.06,
+                0,
+                1.54375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 39,
+              "position": [
+                0.06,
+                0,
+                1.534375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 40,
+              "position": [
+                0.06,
+                0,
+                1.525
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 41,
+              "position": [
+                0.06,
+                0,
+                1.515625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 42,
+              "position": [
+                0.06,
+                0,
+                1.50625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 43,
+              "position": [
+                0.06,
+                0,
+                1.496875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1875
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 44,
+              "position": [
+                0.06,
+                0,
+                1.4875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1821874999999999
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 45,
+              "position": [
+                0.06,
+                0,
+                1.478125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.17281249999999976
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 46,
+              "position": [
+                0.06,
+                0,
+                1.46875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.16343749999999985
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 47,
+              "position": [
+                0.06,
+                0,
+                1.459375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.15406249999999994
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 48,
+              "position": [
+                0.06,
+                0,
+                1.45
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1446874999999998
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 49,
+              "position": [
+                0.06,
+                0,
+                1.440625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.1353124999999999
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 50,
+              "position": [
+                0.06,
+                0,
+                1.43125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.12593749999999976
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 51,
+              "position": [
+                0.06,
+                0,
+                1.421875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.11656249999999985
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 52,
+              "position": [
+                0.06,
+                0,
+                1.4125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.10718749999999994
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 53,
+              "position": [
+                0.06,
+                0,
+                1.403125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.0978124999999998
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 54,
+              "position": [
+                0.06,
+                0,
+                1.39375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.08843749999999989
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 55,
+              "position": [
+                0.06,
+                0,
+                1.384375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.07906249999999976
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 56,
+              "position": [
+                0.06,
+                0,
+                1.375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.06968749999999985
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 57,
+              "position": [
+                0.06,
+                0,
+                1.365625
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.060312499999999936
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 58,
+              "position": [
+                0.06,
+                0,
+                1.3562500000000002
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.050937500000000024
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 59,
+              "position": [
+                0.06,
+                0,
+                1.346875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.04156249999999989
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 60,
+              "position": [
+                0.06,
+                0,
+                1.3375
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.03218749999999976
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 61,
+              "position": [
+                0.06,
+                0,
+                1.328125
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.022812499999999847
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 62,
+              "position": [
+                0.06,
+                0,
+                1.31875
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.013437499999999936
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "代理包围盒相交",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 63,
+              "position": [
+                0.06,
+                0,
+                1.3093750000000002
+              ],
+              "positionKind": "base-sample",
+              "distance": -0.004062500000000024
+            },
+            {
+              "stage": "approach",
+              "code": "approach-obstacle",
+              "message": "SAT 分离下界 5.3 mm 小于要求",
+              "obstacleId": "route-barrier",
+              "sampleIndex": 64,
+              "position": [
+                0.06,
+                0,
+                1.3
+              ],
+              "positionKind": "base-sample",
+              "distance": 0.005312500000000109
+            }
+          ]
+        },
+        {
+          "stage": "grasp-ik",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        }
+      ],
+      "robotPath": [
+        {
+          "position": [
+            0.06,
+            0,
+            1.9
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.890625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8812499999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.871875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8624999999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.853125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.84375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8343749999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.825
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.8156249999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.80625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.796875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7874999999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.778125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7687499999999998
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.759375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.75
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7406249999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.73125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.721875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.7125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.703125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6937499999999999
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.684375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.675
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.665625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.65625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.646875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.628125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.61875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.609375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.6
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.590625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.58125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.571875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.5625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.553125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.54375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.534375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.525
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.515625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.50625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.496875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.4875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.478125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.46875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.459375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.45
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.440625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.43125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.421875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.4125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.403125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.39375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.384375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.365625
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3562500000000002
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.346875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3375
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.328125
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.31875
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3093750000000002
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "position": [
+            0.06,
+            0,
+            1.3
+          ],
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "graspPointWorld": [
+        0.06,
+        0.6,
+        0.37000000000000005
+      ],
+      "solvedJointPositions": {
+        "shoulder_joint": 0.5110157474417636,
+        "elbow_joint": 1.5551105979139552
+      },
+      "ikErrorMetres": 0.00012438770145375936,
+      "finalJointValue": 1.5707963267948966,
+      "failures": [
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "SAT 分离下界 5.3 mm 小于要求",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 0,
+          "position": [
+            0.06,
+            0,
+            1.9
+          ],
+          "positionKind": "base-sample",
+          "distance": 0.005312499999999887
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 1,
+          "position": [
+            0.06,
+            0,
+            1.890625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.004062500000000024
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 2,
+          "position": [
+            0.06,
+            0,
+            1.8812499999999999
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.013437500000000158
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 3,
+          "position": [
+            0.06,
+            0,
+            1.871875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.02281250000000007
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 4,
+          "position": [
+            0.06,
+            0,
+            1.8624999999999998
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.0321875000000002
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 5,
+          "position": [
+            0.06,
+            0,
+            1.853125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.04156250000000011
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 6,
+          "position": [
+            0.06,
+            0,
+            1.84375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.050937500000000024
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 7,
+          "position": [
+            0.06,
+            0,
+            1.8343749999999999
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.06031250000000016
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 8,
+          "position": [
+            0.06,
+            0,
+            1.825
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.06968750000000007
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 9,
+          "position": [
+            0.06,
+            0,
+            1.8156249999999998
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.0790625000000002
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 10,
+          "position": [
+            0.06,
+            0,
+            1.80625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.08843750000000011
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 11,
+          "position": [
+            0.06,
+            0,
+            1.796875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.09781250000000002
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 12,
+          "position": [
+            0.06,
+            0,
+            1.7874999999999999
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.10718750000000016
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 13,
+          "position": [
+            0.06,
+            0,
+            1.778125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.11656250000000007
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 14,
+          "position": [
+            0.06,
+            0,
+            1.7687499999999998
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1259375000000002
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 15,
+          "position": [
+            0.06,
+            0,
+            1.759375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1353125000000001
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 16,
+          "position": [
+            0.06,
+            0,
+            1.75
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.14468750000000002
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 17,
+          "position": [
+            0.06,
+            0,
+            1.7406249999999999
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.15406250000000016
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 18,
+          "position": [
+            0.06,
+            0,
+            1.73125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.16343750000000007
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 19,
+          "position": [
+            0.06,
+            0,
+            1.721875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.17281249999999998
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 20,
+          "position": [
+            0.06,
+            0,
+            1.7125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1821875000000001
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 21,
+          "position": [
+            0.06,
+            0,
+            1.703125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 22,
+          "position": [
+            0.06,
+            0,
+            1.6937499999999999
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 23,
+          "position": [
+            0.06,
+            0,
+            1.684375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 24,
+          "position": [
+            0.06,
+            0,
+            1.675
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 25,
+          "position": [
+            0.06,
+            0,
+            1.665625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 26,
+          "position": [
+            0.06,
+            0,
+            1.65625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 27,
+          "position": [
+            0.06,
+            0,
+            1.646875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 28,
+          "position": [
+            0.06,
+            0,
+            1.6375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 29,
+          "position": [
+            0.06,
+            0,
+            1.628125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 30,
+          "position": [
+            0.06,
+            0,
+            1.61875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 31,
+          "position": [
+            0.06,
+            0,
+            1.609375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 32,
+          "position": [
+            0.06,
+            0,
+            1.6
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 33,
+          "position": [
+            0.06,
+            0,
+            1.590625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 34,
+          "position": [
+            0.06,
+            0,
+            1.58125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 35,
+          "position": [
+            0.06,
+            0,
+            1.571875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 36,
+          "position": [
+            0.06,
+            0,
+            1.5625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 37,
+          "position": [
+            0.06,
+            0,
+            1.553125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 38,
+          "position": [
+            0.06,
+            0,
+            1.54375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 39,
+          "position": [
+            0.06,
+            0,
+            1.534375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 40,
+          "position": [
+            0.06,
+            0,
+            1.525
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 41,
+          "position": [
+            0.06,
+            0,
+            1.515625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 42,
+          "position": [
+            0.06,
+            0,
+            1.50625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 43,
+          "position": [
+            0.06,
+            0,
+            1.496875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1875
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 44,
+          "position": [
+            0.06,
+            0,
+            1.4875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1821874999999999
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 45,
+          "position": [
+            0.06,
+            0,
+            1.478125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.17281249999999976
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 46,
+          "position": [
+            0.06,
+            0,
+            1.46875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.16343749999999985
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 47,
+          "position": [
+            0.06,
+            0,
+            1.459375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.15406249999999994
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 48,
+          "position": [
+            0.06,
+            0,
+            1.45
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1446874999999998
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 49,
+          "position": [
+            0.06,
+            0,
+            1.440625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.1353124999999999
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 50,
+          "position": [
+            0.06,
+            0,
+            1.43125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.12593749999999976
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 51,
+          "position": [
+            0.06,
+            0,
+            1.421875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.11656249999999985
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 52,
+          "position": [
+            0.06,
+            0,
+            1.4125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.10718749999999994
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 53,
+          "position": [
+            0.06,
+            0,
+            1.403125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.0978124999999998
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 54,
+          "position": [
+            0.06,
+            0,
+            1.39375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.08843749999999989
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 55,
+          "position": [
+            0.06,
+            0,
+            1.384375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.07906249999999976
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 56,
+          "position": [
+            0.06,
+            0,
+            1.375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.06968749999999985
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 57,
+          "position": [
+            0.06,
+            0,
+            1.365625
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.060312499999999936
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 58,
+          "position": [
+            0.06,
+            0,
+            1.3562500000000002
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.050937500000000024
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 59,
+          "position": [
+            0.06,
+            0,
+            1.346875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.04156249999999989
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 60,
+          "position": [
+            0.06,
+            0,
+            1.3375
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.03218749999999976
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 61,
+          "position": [
+            0.06,
+            0,
+            1.328125
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.022812499999999847
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 62,
+          "position": [
+            0.06,
+            0,
+            1.31875
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.013437499999999936
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "代理包围盒相交",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 63,
+          "position": [
+            0.06,
+            0,
+            1.3093750000000002
+          ],
+          "positionKind": "base-sample",
+          "distance": -0.004062500000000024
+        },
+        {
+          "stage": "approach",
+          "code": "approach-obstacle",
+          "message": "SAT 分离下界 5.3 mm 小于要求",
+          "obstacleId": "route-barrier",
+          "sampleIndex": 64,
+          "position": [
+            0.06,
+            0,
+            1.3
+          ],
+          "positionKind": "base-sample",
+          "distance": 0.005312500000000109
+        }
+      ]
+    },
+    {
+      "schema": "robomo.room-interaction-result/1.0",
+      "scenarioId": "base-relocated-reachable",
+      "scope": "kinematic-layout",
+      "sweepMethod": "sampled-obb-with-lipschitz-inflation",
+      "success": true,
+      "status": "passed",
+      "checks": [
+        {
+          "stage": "input",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        },
+        {
+          "stage": "placement",
+          "passed": true,
+          "sampleCount": 2,
+          "minSeparationLowerBound": 0.5999999999999999,
+          "issues": []
+        },
+        {
+          "stage": "door-sweep",
+          "passed": true,
+          "sampleCount": 65,
+          "minSeparationLowerBound": 0.5234703435831736,
+          "issues": []
+        },
+        {
+          "stage": "approach",
+          "passed": true,
+          "sampleCount": 65,
+          "minSeparationLowerBound": 0.2548515983701869,
+          "issues": []
+        },
+        {
+          "stage": "grasp-ik",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        }
+      ],
+      "robotPath": [
+        {
+          "position": [
+            0.9,
+            0,
+            1.7
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.6875
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.675
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.6624999999999999
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.65
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.6375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.625
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.6125
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.5999999999999999
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.5875
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.575
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.5625
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.55
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.5375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.525
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.5125
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.5
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.4875
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.475
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.4625
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.45
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.4375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.425
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.4125
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.4
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.3875
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.3625
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.35
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.3375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.325
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.3125
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.3
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.2875
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.275
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.2625
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.25
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.2375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.225
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.2125
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.2
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.1875
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.175
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.1625
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.15
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.1375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.125
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.1125
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.1
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.0875
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.075
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.0625
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.05
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.0375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.025
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1.0125000000000002
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            1
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            0.9875
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            0.975
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            0.9625
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            0.9500000000000001
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            0.9375
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            0.925
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            0.9125
+          ],
+          "yaw": 2.5787244207416826
+        },
+        {
+          "position": [
+            0.9,
+            0,
+            0.9
+          ],
+          "yaw": 2.5787244207416826
+        }
+      ],
+      "graspPointWorld": [
+        0.06,
+        0.6,
+        0.37000000000000005
+      ],
+      "solvedJointPositions": {
+        "shoulder_joint": 0.5850460703409945,
+        "elbow_joint": 1.431413998721112
+      },
+      "ikErrorMetres": 0.001676358855437767,
+      "finalJointValue": 1.5707963267948966,
+      "failures": []
+    },
+    {
+      "schema": "robomo.room-interaction-result/1.0",
+      "scenarioId": "base-relocated-unreachable",
+      "scope": "kinematic-layout",
+      "sweepMethod": "sampled-obb-with-lipschitz-inflation",
+      "success": false,
+      "status": "failed",
+      "checks": [
+        {
+          "stage": "input",
+          "passed": true,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": []
+        },
+        {
+          "stage": "placement",
+          "passed": true,
+          "sampleCount": 2,
+          "minSeparationLowerBound": 0.5999999999999999,
+          "issues": []
+        },
+        {
+          "stage": "door-sweep",
+          "passed": true,
+          "sampleCount": 65,
+          "minSeparationLowerBound": 0.5234703435831736,
+          "issues": []
+        },
+        {
+          "stage": "approach",
+          "passed": true,
+          "sampleCount": 65,
+          "minSeparationLowerBound": 0.34669713659903645,
+          "issues": []
+        },
+        {
+          "stage": "grasp-ik",
+          "passed": false,
+          "sampleCount": 1,
+          "minSeparationLowerBound": null,
+          "issues": [
+            {
+              "stage": "grasp-ik",
+              "code": "unreachable",
+              "message": "目标不可达或未收敛（末端误差 557.0 mm）",
+              "position": [
+                0.06,
+                0.6,
+                0.37000000000000005
+              ],
+              "positionKind": "grasp-point"
+            }
+          ]
+        }
+      ],
+      "robotPath": [
+        {
+          "position": [
+            1.9,
+            0,
+            1.7
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.6875
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.675
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.6624999999999999
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.65
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.6375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.625
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.6125
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.5999999999999999
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.5875
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.575
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.5625
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.55
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.5375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.525
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.5125
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.5
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.4875
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.475
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.4625
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.45
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.4375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.425
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.4125
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.4
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.3875
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.3625
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.35
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.3375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.325
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.3125
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.3
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.2875
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.275
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.2625
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.25
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.2375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.225
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.2125
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.2
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.1875
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.175
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.1625
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.15
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.1375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.125
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.1125
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.1
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.0875
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.075
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.0625
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.05
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.0375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.025
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1.0125000000000002
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            1
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            0.9875
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            0.975
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            0.9625
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            0.9500000000000001
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            0.9375
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            0.925
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            0.9125
+          ],
+          "yaw": 2.861140917562757
+        },
+        {
+          "position": [
+            1.9,
+            0,
+            0.9
+          ],
+          "yaw": 2.861140917562757
+        }
+      ],
+      "graspPointWorld": [
+        0.06,
+        0.6,
+        0.37000000000000005
+      ],
+      "solvedJointPositions": null,
+      "ikErrorMetres": 0.5569735135976379,
+      "finalJointValue": 1.5707963267948966,
+      "failures": [
+        {
+          "stage": "grasp-ik",
+          "code": "unreachable",
+          "message": "目标不可达或未收敛（末端误差 557.0 mm）",
+          "position": [
+            0.06,
+            0.6,
+            0.37000000000000005
+          ],
+          "positionKind": "grasp-point"
+        }
+      ]
+    }
+  ]
+}

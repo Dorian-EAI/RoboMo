@@ -1,0 +1,72 @@
+{
+  "contract_version": "1.0",
+  "source_scene": {
+    "spec_sha256": "5f3a542890fe6eac5686fd41cd40ca40eba2f65cff1ef29ebb766440903ae109",
+    "fps": 12,
+    "duration_seconds": 2,
+    "joint_trajectory_sha256": "185b09153e78ab4686ff18fac1c2f104d72972d257084cdbf503c3b1d969adc8"
+  },
+  "video": {
+    "rgb_path": "placeholder://rgb.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 16,
+    "frames": 93
+  },
+  "controls": {
+    "depth": {
+      "control_path": "placeholder://depth.mp4",
+      "encoding": "linear_metric",
+      "near_m": 0.05,
+      "far_m": 10.0,
+      "control_weight": 0.5
+    },
+    "seg": {
+      "control_path": "placeholder://seg.mp4",
+      "palette_sha256": "4d35a7ef235de87a6076d10c033d7287220bbbc03d68a5b1fe18082466562c44",
+      "id_source": "SceneSpec.rig.links[].name",
+      "control_weight": 1.0
+    },
+    "mask": {
+      "control_path": "placeholder://mask.mp4",
+      "convention": "white=use_control,black=ignore"
+    }
+  },
+  "camera_audit": {
+    "coordinate_system": "ros_rep_103_x_forward_y_left_z_up",
+    "world_from_camera": [
+      [
+        1,
+        0,
+        0,
+        0.45
+      ],
+      [
+        0,
+        1,
+        0,
+        1.3
+      ],
+      [
+        0,
+        0,
+        1,
+        0.55
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "sensor_width_mm": 36,
+    "focal_length_mm": 27.82
+  },
+  "provenance": {
+    "real_model_output": false,
+    "model_version": "Cosmos-Transfer2.5-2B (not executed)",
+    "sample_sha256": "",
+    "notes": "合成契约样件；占位控制视频，不包含真实模型输出。"
+  }
+}

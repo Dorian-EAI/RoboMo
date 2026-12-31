@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "url": "http://localhost:5204/",
+  "browser": "Microsoft Edge headless via Playwright",
+  "checks": {
+    "xmlMimicParsed": {
+      "joint": "driver",
+      "multiplier": 2,
+      "offset": 0.1
+    },
+    "threePoseRadians": {
+      "driver": 0.4,
+      "follower": 0.9,
+      "chain": -0.4
+    },
+    "workbenchJoints": [
+      "driver"
+    ],
+    "workbenchJointStateKeys": [
+      "driver"
+    ],
+    "timelineJointTracks": [
+      "driver"
+    ],
+    "renderedJointRows": [
+      "driver"
+    ],
+    "mobile390NoHorizontalOverflow": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": []
+}

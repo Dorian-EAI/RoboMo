@@ -1,0 +1,47 @@
+{
+  "schema": "robomo.rea-batch5-decisions/1.0",
+  "date": "2026-11-29",
+  "real_model_or_api_called": false,
+  "items": [
+    {
+      "id": "cosmos3-nano-sim-transfer",
+      "version": "V1.0 (2026-10-20)",
+      "model_parameters_b": 16,
+      "evidence_class": "R",
+      "inputs": ["control_video: depth|seg|edge|blur", "text prompt"],
+      "output": "MP4 or streamed frames, up to 600 frames, 480p, 30 fps",
+      "hardware": ["NVIDIA Blackwell", "NVIDIA Hopper"],
+      "license": "OpenMDW1.1",
+      "decision": "conditional-adopt",
+      "gate": "rewrite P1-4 control contract to 480p/30fps; obtain one real fixed-version output",
+      "conflict_with_p1_4": "P1-4 assumed Transfer 2.5 720p/16fps/93-frame chunks; Cosmos 3 Transfer uses 480p/30fps/up to 600 frames"
+    },
+    {
+      "id": "isaac-lab",
+      "evidence_class": "R",
+      "workflows": {
+        "direct": ["_pre_physics_step", "_apply_action", "_get_observations", "_get_rewards", "_get_dones", "_reset_idx"],
+        "manager": ["process action", "physics step", "render if gui", "rewards and terminations", "reset terminated", "compute observations", "return obs/reward/terminated/truncated/extras"]
+      },
+      "example_manipulation_task": "SO-101 vial-placement (manager-based)",
+      "decision": "defer-backend",
+      "gate": "same drawer task yields a better-supported contact or success criterion than MuJoCo, or batched data generation is required"
+    },
+    {
+      "id": "tripo-v3",
+      "evidence_class": "R",
+      "chain": [
+        "POST /v3/generation/{text-to-model|image-to-model|multiview-to-model}",
+        "POST /v3/animations/rig-check",
+        "POST /v3/animations/rig",
+        "POST /v3/animations/retarget",
+        "GET /v3/tasks/{task_id}",
+        "POST /v3/tasks/list"
+      ],
+      "task_statuses": ["queued", "running", "success", "failed", "cancelled", "banned", "expired", "unknown"],
+      "cancel_endpoint_documented": false,
+      "decision": "visual-asset-only",
+      "gate": "one real generation-to-animation sample with F26 visual/geometry validation; cancellation semantics remain Unknown"
+    }
+  ]
+}

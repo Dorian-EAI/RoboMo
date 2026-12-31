@@ -1,0 +1,39 @@
+{
+  "schema": "robomo.rea.p0-3.browser-acceptance/1.0",
+  "date": "2026-11-25",
+  "url": "http://localhost:5204/",
+  "browser": "Microsoft Edge headless via playwright-core",
+  "goldenPath": {
+    "urdf": "known_drawer",
+    "robotMode": "urdf",
+    "physicsLevel": 5,
+    "jointCount": 2,
+    "drawerUpperLimitMeters": 0.18,
+    "muJoCoRunning": true,
+    "status": "真实物理运行中 · 关节 2 · 动态物体 0 · 播放头位姿为伺服目标",
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "failurePath": {
+    "mutation": "delete drawer.inertial",
+    "physicsLevel": 2,
+    "missingFields": ["mass", "inertia"],
+    "muJoCoStarted": false,
+    "message": "drawer 缺少可用质量，无法编译真实动力学"
+  },
+  "desktop": {
+    "viewport": [1440, 900],
+    "scrollWidth": 1440,
+    "horizontalOverflow": false,
+    "canvas": { "x": 281, "y": 52, "width": 878, "height": 668 },
+    "screenshot": "mujoco-desktop.png"
+  },
+  "mobile": {
+    "viewport": [390, 844],
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "canvas": { "x": 281, "y": 52, "width": 0, "height": 612 },
+    "screenshot": "mujoco-mobile.png",
+    "limitation": "现有双侧栏布局在 390px 视口压缩中间画布至 0 宽；本轮未修改响应式样式，不能据此声称移动端预览可用。"
+  }
+}

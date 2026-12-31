@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "browser": "Microsoft Edge headless",
+  "realProviderCalled": false,
+  "refreshResume": {
+    "id": "meshy-tt3d-50bdb0b6fb12c906f048079cf5f506b441f21e8971519b7a8e1ae9fb94812bfc",
+    "status": "succeeded",
+    "bytes": 80,
+    "creates": 0,
+    "polls": 2
+  },
+  "persistedArtifactRestore": {
+    "status": "succeeded",
+    "bytes": 80,
+    "tasks": 1
+  },
+  "secretsPersisted": false,
+  "errors": []
+}

@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "blender.log": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/blender/blender.log",
+      "sha256": "f71122e47e9749769ddfdbc162034b2c04382b2a9b16cdef4f5040c9c098d18e"
+    },
+    "build_scene.py": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/blender/build_scene.py",
+      "sha256": "f82fdb011c16145dc62582e95aab207ccc17e302a0dc6fd6e1a04f9256d6bd49"
+    },
+    "preview.mp4": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/blender/preview.mp4",
+      "sha256": "fff0fbbce0adcb3bdbd4a49992002f6d399f90d1834ca341337c01c43cb1e093"
+    },
+    "qa_report.json": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/blender/qa_report.json",
+      "sha256": "61252015b00a827b19b3c56e379629f1208798620156fa41e325617363e53dd9"
+    },
+    "scene.blend": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/blender/scene.blend",
+      "sha256": "1adeba391bb00da597841e310e55a266ef88d0ec6a7e03d04e0e56d23bd59b8e"
+    },
+    "scene_spec.json": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/blender/scene_spec.json",
+      "sha256": "577b934111df5565a19cb8e59dc4ccba792b35651e487455cce8f4e5a124428f"
+    }
+  },
+  "blender": {
+    "binary": "/Applications/Blender.app/Contents/MacOS/Blender",
+    "status": "completed"
+  },
+  "compiler": {
+    "name": "robomotion-agent",
+    "version": "0.1.0"
+  },
+  "inputs": {
+    "scene_spec": {
+      "path": "/Users/dorian/Documents/troe_projects2/robomo/research/rea/p0-1/web-blender-oven-r5/scene_spec.json",
+      "sha256": "ad62d837b3fb220c10d4897642d40f4facb5409f74d5b1a89fdecfe9f11419f1"
+    }
+  },
+  "manifest_version": "1.0.0",
+  "qa_passed": true,
+  "scene_fingerprint": "7dbd0046848e84d3cd616eb438cb09b94f52ab0f07f29adf0238f70b760c6a79"
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robomo.local/contracts/cosmos-bridge/1.0",
+  "title": "Robomo Cosmos Sim-Transfer bridge input contract 1.0",
+  "type": "object",
+  "required": ["contract_version", "source_scene", "video", "controls", "camera_audit", "provenance"],
+  "properties": {
+    "contract_version": { "const": "1.0" },
+    "source_scene": {
+      "type": "object",
+      "required": ["spec_sha256", "fps", "duration_seconds", "joint_trajectory_sha256"],
+      "properties": {
+        "spec_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "joint_trajectory_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": ["rgb_path", "width", "height", "fps", "frames"],
+      "properties": {
+        "rgb_path": { "type": "string" },
+        "width": { "const": 1280 },
+        "height": { "const": 720 },
+        "fps": { "const": 16 },
+        "frames": { "type": "integer", "minimum": 93 }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "required": ["depth", "seg"],
+      "properties": {
+        "depth": {
+          "type": "object",
+          "required": ["control_path", "encoding", "near_m", "far_m", "control_weight"],
+          "properties": {
+            "control_path": { "type": "string" },
+            "encoding": { "const": "linear_metric" },
+            "near_m": { "type": "number", "exclusiveMinimum": 0 },
+            "far_m": { "type": "number", "exclusiveMinimum": 0 },
+            "control_weight": { "type": "number", "minimum": 0 }
+          }
+        },
+        "seg": {
+          "type": "object",
+          "required": ["control_path", "palette_sha256", "id_source", "control_weight"],
+          "properties": {
+            "control_path": { "type": "string" },
+            "palette_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "id_source": { "const": "SceneSpec.rig.links[].name" },
+            "control_weight": { "type": "number", "minimum": 0 }
+          }
+        },
+        "edge": { "type": "object", "additionalProperties": true },
+        "vis": { "type": "object", "additionalProperties": true },
+        "mask": {
+          "type": "object",
+          "required": ["control_path", "convention"],
+          "properties": {
+            "control_path": { "type": "string" },
+            "convention": { "const": "white=use_control,black=ignore" }
+          }
+        }
+      }
+    },
+    "camera_audit": {
+      "type": "object",
+      "description": "审计用，不是 Cosmos 模型输入：Transfer 2.5 官方 spec 没有相机 JSON 字段。",
+      "required": ["coordinate_system", "world_from_camera", "sensor_width_mm", "focal_length_mm"],
+      "properties": {
+        "coordinate_system": { "type": "string" },
+        "world_from_camera": { "type": "array", "minItems": 1 },
+        "sensor_width_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "focal_length_mm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["real_model_output", "model_version", "sample_sha256"],
+      "properties": {
+        "real_model_output": { "type": "boolean", "const": false },
+        "model_version": { "type": "string" },
+        "sample_sha256": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

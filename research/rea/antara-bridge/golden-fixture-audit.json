@@ -1,0 +1,61 @@
+{
+  "scope": "Read-only audit of the existing Antara golden transition fixture and current refined GLB. This is not a render or engineering-validation run.",
+  "fixture": {
+    "path": "/Users/dorian/Documents/troe_projects2/robomo/RM/robomo/demo/antara_space_transition_frames.json",
+    "schema": "antara.transition.frames/1.0",
+    "sha256": "ce204a2fb2be6fd953c10c022970d89327e394327f41b0a933f8472964b43291",
+    "assets": 7,
+    "frames": 576,
+    "fps": 24,
+    "declaredFrameCount": 576,
+    "lastFrameTime": 23.9583
+  },
+  "contractAudit": {
+    "duplicateAssetIds": 0,
+    "duplicateFrameIds": 0,
+    "frameIdSetErrors": [],
+    "frameIndexErrors": 0,
+    "nonFiniteValues": [],
+    "frameCountMatches": true,
+    "monotonicVideoTime": true,
+    "monotonicSimTime": true,
+    "allVertexTimesStrictlyMonotonic": true,
+    "stepVertexEndpointMaxDeltaSeconds": 0.00044836911460777173,
+    "strictOneMicrosecondEndpointToleranceFailures": [1, 2],
+    "timingNote": "Step t0/t1 and vertex time use different decimal precision. A product contract must define canonical precision and a tolerance instead of relying on an unstated 1e-6 comparison."
+  },
+  "poseAudit": {
+    "firstFrameBaseMaxErrIncludingYaw": 0.0,
+    "lastFramePlanToMaxErrIncludingYaw": 0.0,
+    "polylineAndYawMaxErr": {
+      "x": 7.434926823091104e-6,
+      "z": 7.446269977506859e-6,
+      "yaw": 4.6293893969817645e-5
+    },
+    "measuredMovingFrameTransitions": 568,
+    "labeledMovingFrames": 565,
+    "note": "Measured motion uses pose deltas, while the existing renderer QA counts state labels. The product gate should use measured motion and retain the labeled ratio only as diagnostics."
+  },
+  "refinedGlbAudit": {
+    "path": "/Users/dorian/Documents/troe_projects2/space/Antara/data/out/deform_studio_warm/refined.glb",
+    "sha256": "aabcdebf5328e3c6065ac2325912e2aa4f17cd0c94a09b8b0c6cc169756e95d9",
+    "bytes": 490216,
+    "nodes": 76,
+    "meshes": 68,
+    "materials": 21,
+    "sidecarAssetCount": 7,
+    "sidecarIdsMatchFrameAssetSet": true,
+    "missingOrAmbiguousSidecarNodes": [],
+    "environmentRootNodes": [
+      "floor",
+      "wall_S_0",
+      "wall_S_1",
+      "wall_w_E",
+      "wall_w_N",
+      "wall_w_W"
+    ],
+    "cameraNodes": [],
+    "lightNodes": [],
+    "note": "The current video renderer imports the full GLB and separately builds the room. Environment partitioning is therefore required to prevent duplicate floor/wall geometry."
+  }
+}

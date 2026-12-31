@@ -1,0 +1,1332 @@
+{
+  "schema": "robomo.joint-candidate-evidence/1.0",
+  "scope": "synthetic-world-correspondence-kinematic-candidates",
+  "syntheticFixtures": true,
+  "realImageInference": false,
+  "engineeringValidation": false,
+  "deterministic": true,
+  "coreSha256": "bf5515193e97906aff0f669f6835e6baf459572ee27afeff630274c848c666d2",
+  "assertions": {
+    "deterministic": true,
+    "observationsUnchanged": true,
+    "hingeSingleCandidate": true,
+    "hingeAxisAccuracy": true,
+    "hingePivotAccuracy": true,
+    "hingeRangeAccuracy": true,
+    "hingeWorldFit": true,
+    "hingeReprojection": true,
+    "prismaticSingleCandidate": true,
+    "prismaticAxisAccuracy": true,
+    "prismaticRangeAccuracy": true,
+    "prismaticWorldFit": true,
+    "prismaticReprojection": true,
+    "prismaticOutlierExcluded": true,
+    "twoPrismaticOutliersExcluded": true,
+    "collinearPrismaticObservable": true,
+    "overshootUnwrapped": true,
+    "lowMotionAmbiguityPreserved": true,
+    "outlierExcluded": true,
+    "occlusionIntersectionRecorded": true,
+    "noMotionRejected": true,
+    "halfTurnRejected": true,
+    "reprojectionSamplesComplete": true,
+    "candidatesRemainNonExecutable": true,
+    "noRealImageInferenceClaim": true
+  },
+  "limitations": [
+    "输入是已完成运动分件、跨帧对应与米制世界坐标恢复的合成点轨迹；不执行图像分割、深度估计、相机标定或真实图像推断。",
+    "只输出观测区间内的旋转/滑动运动学候选，不生成 URDF/SDF、质量惯量、碰撞体或可执行机构。",
+    "旋转轴符号、枢轴沿轴位置与滑动原点沿轴位置仍存在观测歧义；人工确认不授予工程执行能力。",
+    "当前回归证明已知参数合成夹具上的数值行为，不证明任意真实机器人、网格级接触或物理可执行性。"
+  ],
+  "fixtures": [
+    {
+      "name": "synthetic-door-hinge",
+      "truth": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "pivot": [
+          0,
+          0.9,
+          0
+        ],
+        "values": [
+          0,
+          0.35,
+          0.7
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "inferred",
+        "observation": {
+          "sourceId": "synthetic-door-hinge",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 12,
+          "droppedPointIds": []
+        },
+        "candidates": [
+          {
+            "id": "candidate-revolute-1",
+            "axis": [
+              -0.00018190711752522212,
+              0.9999999667658086,
+              0.00018269696843958256
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 0.7000089684380194,
+              "unit": "rad",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.5,
+                "value": 0.3500458846658551
+              },
+              {
+                "timeSeconds": 1,
+                "value": 0.7000089684380194
+              }
+            ],
+            "fit": {
+              "method": "robust-hinge-linear-fit",
+              "rmseMetres": 0.00012254092986807685,
+              "maxResidualMetres": 0.0002034880061365327,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-2",
+                "point-3",
+                "point-4",
+                "point-5",
+                "point-6",
+                "point-7",
+                "point-8",
+                "point-9",
+                "point-10",
+                "point-11"
+              ],
+              "outlierPointIds": []
+            },
+            "reprojection": {
+              "projectedSamples": 36,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0.011559110788930415,
+              "maxPixels": 0.031946019830907744
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign"
+            ],
+            "type": "revolute",
+            "pivot": [
+              0.00004251607105135918,
+              0.8999262376610935,
+              0.00000753213755786419
+            ],
+            "pivotConstraint": "stationary-point",
+            "stationaryPointId": "point-0",
+            "pivotLineUnobservable": false
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": {
+        "type": "revolute",
+        "axisErrorDegrees": 0.014771690165048645,
+        "pivotErrorMetres": 0.000085470650136752,
+        "rangeLowerError": 0,
+        "rangeUpperError": 0.00000896843801945213,
+        "replay": {
+          "sampleCount": 36,
+          "maxErrorMetres": 0.00032948689904858486,
+          "rmseMetres": 0.00012254092986807685
+        }
+      }
+    },
+    {
+      "name": "synthetic-drawer-slide",
+      "truth": {
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "values": [
+          0,
+          0.08,
+          0.16
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "inferred",
+        "observation": {
+          "sourceId": "synthetic-drawer-slide",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 12,
+          "droppedPointIds": []
+        },
+        "candidates": [
+          {
+            "id": "candidate-prismatic-1",
+            "axis": [
+              0.00011307224513114972,
+              -0.00010143524200754141,
+              0.9999999884627796
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 0.16004868239772105,
+              "unit": "m",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.4,
+                "value": 0.08002413212310834
+              },
+              {
+                "timeSeconds": 0.8,
+                "value": 0.16004868239772105
+              }
+            ],
+            "fit": {
+              "method": "robust-translation-fit",
+              "rmseMetres": 0.00008207909909435425,
+              "maxResidualMetres": 0.00011585178386720317,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-2",
+                "point-3",
+                "point-4",
+                "point-5",
+                "point-6",
+                "point-7",
+                "point-8",
+                "point-9",
+                "point-10",
+                "point-11"
+              ],
+              "outlierPointIds": []
+            },
+            "reprojection": {
+              "projectedSamples": 36,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0.007020918553044725,
+              "maxPixels": 0.015031044183351484
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign",
+              "joint-origin-line"
+            ],
+            "type": "prismatic",
+            "referencePointAtStart": [
+              -0.00001981184259056597,
+              0.31999860447932343,
+              -0.0000190249633602798
+            ],
+            "jointOriginLineUnobservable": true
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": {
+        "type": "prismatic",
+        "axisErrorDegrees": 0.00870338560188675,
+        "pivotErrorMetres": null,
+        "rangeLowerError": 0,
+        "rangeUpperError": 0.00004868239772104488,
+        "replay": {
+          "sampleCount": 36,
+          "maxErrorMetres": 0.0001459513218282966,
+          "rmseMetres": 0.00008207909909435425
+        }
+      }
+    },
+    {
+      "name": "synthetic-drawer-slide-1-outliers",
+      "truth": {
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "values": [
+          0,
+          0.08,
+          0.16
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "inferred",
+        "observation": {
+          "sourceId": "synthetic-drawer-slide-1-outliers",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 12,
+          "droppedPointIds": []
+        },
+        "candidates": [
+          {
+            "id": "candidate-prismatic-1",
+            "axis": [
+              0.00009115760268699281,
+              -0.0001406221054960111,
+              0.9999999859578574
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 0.16005107540006505,
+              "unit": "m",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.4,
+                "value": 0.08002569192699976
+              },
+              {
+                "timeSeconds": 0.8,
+                "value": 0.16005107540006505
+              }
+            ],
+            "fit": {
+              "method": "robust-translation-fit",
+              "rmseMetres": 0.00008233161311160818,
+              "maxResidualMetres": 0.00011893924610971007,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-3",
+                "point-4",
+                "point-5",
+                "point-6",
+                "point-7",
+                "point-8",
+                "point-9",
+                "point-10",
+                "point-11"
+              ],
+              "outlierPointIds": [
+                "point-2"
+              ]
+            },
+            "reprojection": {
+              "projectedSamples": 33,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0.006866338938475112,
+              "maxPixels": 0.01534867043393137
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign",
+              "joint-origin-line"
+            ],
+            "type": "prismatic",
+            "referencePointAtStart": [
+              -0.007292275267680256,
+              0.3381828810908409,
+              -0.000017078168256716294
+            ],
+            "jointOriginLineUnobservable": true
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": {
+        "type": "prismatic",
+        "axisErrorDegrees": 0.009601836790022343,
+        "pivotErrorMetres": null,
+        "rangeLowerError": 0,
+        "rangeUpperError": 0.00005107540006504818,
+        "replay": {
+          "sampleCount": 33,
+          "maxErrorMetres": 0.0001504926480241599,
+          "rmseMetres": 0.00008233161311160818
+        }
+      }
+    },
+    {
+      "name": "synthetic-drawer-slide-2-outliers",
+      "truth": {
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "values": [
+          0,
+          0.08,
+          0.16
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "inferred",
+        "observation": {
+          "sourceId": "synthetic-drawer-slide-2-outliers",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 12,
+          "droppedPointIds": []
+        },
+        "candidates": [
+          {
+            "id": "candidate-prismatic-1",
+            "axis": [
+              0.0001315927693996213,
+              -0.00009906825620750757,
+              0.9999999864344118
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 0.1600411139504708,
+              "unit": "m",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.4,
+                "value": 0.08001893381984505
+              },
+              {
+                "timeSeconds": 0.8,
+                "value": 0.1600411139504708
+              }
+            ],
+            "fit": {
+              "method": "robust-translation-fit",
+              "rmseMetres": 0.00008055438486959282,
+              "maxResidualMetres": 0.00011695937241524564,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-3",
+                "point-4",
+                "point-6",
+                "point-7",
+                "point-8",
+                "point-9",
+                "point-10",
+                "point-11"
+              ],
+              "outlierPointIds": [
+                "point-2",
+                "point-5"
+              ]
+            },
+            "reprojection": {
+              "projectedSamples": 30,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0.006329953279784627,
+              "maxPixels": 0.01495019068999324
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign",
+              "joint-origin-line"
+            ],
+            "type": "prismatic",
+            "referencePointAtStart": [
+              -0.000021265387285496208,
+              0.3399980339807309,
+              -0.000011673160035163166
+            ],
+            "jointOriginLineUnobservable": true
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": {
+        "type": "prismatic",
+        "axisErrorDegrees": 0.009437499585437477,
+        "pivotErrorMetres": null,
+        "rangeLowerError": 0,
+        "rangeUpperError": 0.00004111395047079469,
+        "replay": {
+          "sampleCount": 30,
+          "maxErrorMetres": 0.0001489056642943859,
+          "rmseMetres": 0.00008055438486959281
+        }
+      }
+    },
+    {
+      "name": "synthetic-collinear-drawer-slide",
+      "truth": {
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "values": [
+          0,
+          0.08,
+          0.16
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "inferred",
+        "observation": {
+          "sourceId": "synthetic-collinear-drawer-slide",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 4,
+          "droppedPointIds": []
+        },
+        "candidates": [
+          {
+            "id": "candidate-prismatic-1",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 0.16,
+              "unit": "m",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.4,
+                "value": 0.08
+              },
+              {
+                "timeSeconds": 0.8,
+                "value": 0.16
+              }
+            ],
+            "fit": {
+              "method": "robust-translation-fit",
+              "rmseMetres": 0,
+              "maxResidualMetres": 0,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-2",
+                "point-3"
+              ],
+              "outlierPointIds": []
+            },
+            "reprojection": {
+              "projectedSamples": 12,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0,
+              "maxPixels": 0
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign",
+              "joint-origin-line"
+            ],
+            "type": "prismatic",
+            "referencePointAtStart": [
+              0,
+              0.5,
+              0
+            ],
+            "jointOriginLineUnobservable": true
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": {
+        "type": "prismatic",
+        "axisErrorDegrees": 0,
+        "pivotErrorMetres": null,
+        "rangeLowerError": 0,
+        "rangeUpperError": 0,
+        "replay": {
+          "sampleCount": 12,
+          "maxErrorMetres": 0,
+          "rmseMetres": 0
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-motion-ambiguity",
+      "truth": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "pivot": [
+          0,
+          0.5,
+          0
+        ],
+        "values": [
+          0,
+          0.01,
+          0.02
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "ambiguous",
+        "observation": {
+          "sourceId": "synthetic-low-motion-ambiguity",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 10,
+          "droppedPointIds": []
+        },
+        "candidates": [
+          {
+            "id": "candidate-revolute-1",
+            "axis": [
+              -0.0004025497862666983,
+              0.999996339120824,
+              0.002675761315901927
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 0.02001421627045049,
+              "unit": "rad",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.5,
+                "value": 0.01002625200611636
+              },
+              {
+                "timeSeconds": 1,
+                "value": 0.02001421627045049
+              }
+            ],
+            "fit": {
+              "method": "robust-hinge-linear-fit",
+              "rmseMetres": 0.00006808103329744233,
+              "maxResidualMetres": 0.00007835624287883554,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-2",
+                "point-3",
+                "point-4",
+                "point-5",
+                "point-6",
+                "point-7",
+                "point-8",
+                "point-9"
+              ],
+              "outlierPointIds": []
+            },
+            "reprojection": {
+              "projectedSamples": 30,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0.006695087960676356,
+              "maxPixels": 0.011518605610558398
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign"
+            ],
+            "type": "revolute",
+            "pivot": [
+              0.00004998110907617957,
+              0.4999776402343763,
+              0.000002941585145890713
+            ],
+            "pivotConstraint": "stationary-point",
+            "stationaryPointId": "point-0",
+            "pivotLineUnobservable": false
+          },
+          {
+            "id": "candidate-prismatic-1",
+            "axis": [
+              0.0799079486081637,
+              -0.007977037859671167,
+              0.9967703279172292
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": -0.0032616477740683,
+              "upper": 0,
+              "unit": "m",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.5,
+                "value": -0.0016458660809520298
+              },
+              {
+                "timeSeconds": 1,
+                "value": -0.0032616477740683
+              }
+            ],
+            "fit": {
+              "method": "robust-translation-fit",
+              "rmseMetres": 0.001726812054701971,
+              "maxResidualMetres": 0.00211925611278869,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-2",
+                "point-3",
+                "point-4",
+                "point-5",
+                "point-6",
+                "point-7",
+                "point-8",
+                "point-9"
+              ],
+              "outlierPointIds": []
+            },
+            "reprojection": {
+              "projectedSamples": 30,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0.15467633257847238,
+              "maxPixels": 0.35027406228589203
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign",
+              "joint-origin-line"
+            ],
+            "type": "prismatic",
+            "referencePointAtStart": [
+              0.16199562993236355,
+              0.44598997031795806,
+              -0.011984058420527726
+            ],
+            "jointOriginLineUnobservable": true
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。",
+          "当前观测同时支持旋转与滑动模型，必须人工确认或补充几何/遮挡证据。"
+        ]
+      },
+      "metrics": {
+        "type": "revolute",
+        "axisErrorDegrees": 0.1550352523680129,
+        "pivotErrorMetres": 0.000054833596511649776,
+        "rangeLowerError": 0,
+        "rangeUpperError": 0.000014216270450489316,
+        "replay": {
+          "sampleCount": 30,
+          "maxErrorMetres": 0.00010720475607899967,
+          "rmseMetres": 0.00006808103329744233
+        }
+      }
+    },
+    {
+      "name": "synthetic-door-hinge-one-outlier",
+      "truth": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "pivot": [
+          0,
+          0.9,
+          0
+        ],
+        "values": [
+          0,
+          0.35,
+          0.7
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "inferred",
+        "observation": {
+          "sourceId": "synthetic-door-hinge-one-outlier",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 12,
+          "droppedPointIds": []
+        },
+        "candidates": [
+          {
+            "id": "candidate-revolute-1",
+            "axis": [
+              0.0000910343887105492,
+              0.9999999955261663,
+              0.000025698392520207032
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 0.6999765601198596,
+              "unit": "rad",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.5,
+                "value": 0.3500071333091593
+              },
+              {
+                "timeSeconds": 1,
+                "value": 0.6999765601198596
+              }
+            ],
+            "fit": {
+              "method": "robust-hinge-linear-fit",
+              "rmseMetres": 0.00011732676074258599,
+              "maxResidualMetres": 0.00019132484689405856,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-2",
+                "point-3",
+                "point-4",
+                "point-6",
+                "point-7",
+                "point-8",
+                "point-9",
+                "point-10",
+                "point-11"
+              ],
+              "outlierPointIds": [
+                "point-5"
+              ]
+            },
+            "reprojection": {
+              "projectedSamples": 33,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0.01182512485816479,
+              "maxPixels": 0.03314000746862651
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign"
+            ],
+            "type": "revolute",
+            "pivot": [
+              0.00004251607105135918,
+              0.8999262376610935,
+              0.00000753213755786419
+            ],
+            "pivotConstraint": "stationary-point",
+            "stationaryPointId": "point-0",
+            "pivotLineUnobservable": false
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": {
+        "type": "revolute",
+        "axisErrorDegrees": 0.005419728747360539,
+        "pivotErrorMetres": 0.000085470650136752,
+        "rangeLowerError": 0,
+        "rangeUpperError": -0.000023439880140307956,
+        "replay": {
+          "sampleCount": 33,
+          "maxErrorMetres": 0.00029539669973045876,
+          "rmseMetres": 0.000117326760742586
+        }
+      }
+    },
+    {
+      "name": "synthetic-door-hinge-occluded",
+      "truth": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "pivot": [
+          0,
+          0.9,
+          0
+        ],
+        "values": [
+          0,
+          0.35,
+          0.7
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "inferred",
+        "observation": {
+          "sourceId": "synthetic-door-hinge-occluded",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 11,
+          "droppedPointIds": [
+            "point-4"
+          ]
+        },
+        "candidates": [
+          {
+            "id": "candidate-revolute-1",
+            "axis": [
+              -0.00018190711752522212,
+              0.9999999667658086,
+              0.00018269696843958256
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 0.6999987994293755,
+              "unit": "rad",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 0.5,
+                "value": 0.35004869642999337
+              },
+              {
+                "timeSeconds": 1,
+                "value": 0.6999987994293755
+              }
+            ],
+            "fit": {
+              "method": "robust-hinge-linear-fit",
+              "rmseMetres": 0.00012685457913358926,
+              "maxResidualMetres": 0.00020374930967086548,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-2",
+                "point-3",
+                "point-5",
+                "point-6",
+                "point-7",
+                "point-8",
+                "point-9",
+                "point-10",
+                "point-11"
+              ],
+              "outlierPointIds": []
+            },
+            "reprojection": {
+              "projectedSamples": 33,
+              "unprojectableSamples": 0,
+              "rmsePixels": 0.011939899712842001,
+              "maxPixels": 0.031901667504057145
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign"
+            ],
+            "type": "revolute",
+            "pivot": [
+              0.00004251607105135918,
+              0.8999262376610935,
+              0.00000753213755786419
+            ],
+            "pivotConstraint": "stationary-point",
+            "stationaryPointId": "point-0",
+            "pivotLineUnobservable": false
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": {
+        "type": "revolute",
+        "axisErrorDegrees": 0.014771690165048645,
+        "pivotErrorMetres": 0.000085470650136752,
+        "rangeLowerError": 0,
+        "rangeUpperError": -0.0000012005706244710979,
+        "replay": {
+          "sampleCount": 33,
+          "maxErrorMetres": 0.0003300470628609345,
+          "rmseMetres": 0.00012685457913358926
+        }
+      }
+    },
+    {
+      "name": "synthetic-static-no-motion",
+      "truth": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "pivot": [
+          0,
+          0.5,
+          0
+        ],
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": false,
+        "status": "insufficient",
+        "observation": {
+          "sourceId": "synthetic-static-no-motion",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 3,
+          "commonPointCount": 6,
+          "droppedPointIds": []
+        },
+        "candidates": [],
+        "failures": [
+          {
+            "code": "no-motion",
+            "message": "观测区间内没有可辨识的相对运动"
+          }
+        ],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": null
+    },
+    {
+      "name": "synthetic-half-turn-unobservable-axis",
+      "truth": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "pivot": [
+          0,
+          0.5,
+          0
+        ],
+        "values": [
+          0,
+          3.141592653589793
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": false,
+        "status": "insufficient",
+        "observation": {
+          "sourceId": "synthetic-half-turn-unobservable-axis",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 2,
+          "commonPointCount": 5,
+          "droppedPointIds": []
+        },
+        "candidates": [],
+        "failures": [
+          {
+            "code": "no-plausible-candidate",
+            "message": "观测无法在容差内由单一旋转或滑动模型解释"
+          }
+        ],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": null
+    },
+    {
+      "name": "synthetic-door-hinge-over-half-turn",
+      "truth": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "pivot": [
+          0,
+          0.5,
+          0
+        ],
+        "values": [
+          0,
+          1.5707963267948966,
+          3.141592653589793,
+          4.1887902047863905
+        ]
+      },
+      "observationUnchanged": true,
+      "report": {
+        "schema": "robomo.joint-candidates/1.0",
+        "success": true,
+        "status": "inferred",
+        "observation": {
+          "sourceId": "synthetic-door-hinge-over-half-turn",
+          "sourceKind": "synthetic-world-tracks",
+          "coordinateSystem": "right-handed-metre-y-up",
+          "frameCount": 4,
+          "commonPointCount": 6,
+          "droppedPointIds": []
+        },
+        "candidates": [
+          {
+            "id": "candidate-revolute-1",
+            "axis": [
+              -2.7755575615628914e-17,
+              1,
+              1.3877787807814457e-17
+            ],
+            "axisSignAmbiguous": true,
+            "range": {
+              "lower": 0,
+              "upper": 4.1887902047863905,
+              "unit": "rad",
+              "observedOnly": true
+            },
+            "samples": [
+              {
+                "timeSeconds": 0,
+                "value": 0
+              },
+              {
+                "timeSeconds": 1,
+                "value": 1.5707963267948963
+              },
+              {
+                "timeSeconds": 2,
+                "value": 3.141592653589793
+              },
+              {
+                "timeSeconds": 3,
+                "value": 4.1887902047863905
+              }
+            ],
+            "fit": {
+              "method": "robust-hinge-linear-fit",
+              "rmseMetres": 2.8469202979060756e-17,
+              "maxResidualMetres": 5.551115123125783e-17,
+              "inlierPointIds": [
+                "point-0",
+                "point-1",
+                "point-2",
+                "point-3",
+                "point-4",
+                "point-5"
+              ],
+              "outlierPointIds": []
+            },
+            "reprojection": {
+              "projectedSamples": 24,
+              "unprojectableSamples": 0,
+              "rmsePixels": 2.7005286006162447e-15,
+              "maxPixels": 1.1102230246251565e-14
+            },
+            "confirmation": {
+              "status": "unconfirmed"
+            },
+            "executionReady": false,
+            "engineeringValidation": false,
+            "uncertainties": [
+              "axis-sign"
+            ],
+            "type": "revolute",
+            "pivot": [
+              0,
+              0.5,
+              0
+            ],
+            "pivotConstraint": "stationary-point",
+            "stationaryPointId": "point-0",
+            "pivotLineUnobservable": false
+          }
+        ],
+        "failures": [],
+        "realImageInference": false,
+        "limitations": [
+          "输入必须已完成运动分件、跨帧对应与米制世界坐标恢复；本模块不做图像分割、深度估计或相机标定。",
+          "输出是观测区间内的运动学候选，不是 URDF/SDF、物理参数、碰撞体或可执行机构。",
+          "旋转轴符号与未观测的枢轴线/滑动原点线位置存在固有歧义。"
+        ]
+      },
+      "metrics": {
+        "type": "revolute",
+        "axisErrorDegrees": 0,
+        "pivotErrorMetres": 0,
+        "rangeLowerError": 0,
+        "rangeUpperError": 0,
+        "replay": {
+          "sampleCount": 24,
+          "maxErrorMetres": 1.1102230246251565e-16,
+          "rmseMetres": 2.8469202979060756e-17
+        }
+      }
+    }
+  ]
+}
