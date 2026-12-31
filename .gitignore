@@ -16,3 +16,19 @@ RM/plan.md
 
 # 资产下载缓存（原始样件见 assets/models）
 .asset-cache/
+
+# Python 缓存（RM/robomotion 已有自己的 .gitignore，这里兜底 RM/robomo/demo 等位置）
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 构建缓存与工具临时文件（可随时重新生成）
+*.tsbuildinfo
+vite.config.ts.timestamp-*
+.trae-html-share-packages/
+
+# 派生证据超过 GitHub 单文件 100MB 上限，仅留本地
+research/rea/antara-bridge/robomo-model3d.evidence.json
+
+# Blender 自动备份
+*.blend1
