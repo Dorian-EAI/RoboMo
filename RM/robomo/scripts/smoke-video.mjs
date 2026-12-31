@@ -33,7 +33,7 @@ try {
     ? route.continue() : route.abort());
   await page.goto(origin);
   await page.locator('.welcome-overlay').getByTitle('关闭').click();
-  const projectPicker = page.locator('input[accept$=".stl"][multiple]');
+  const projectPicker = page.locator('input[type="file"][multiple][accept*=".stl"]');
   const uploadJSON = (name, data) => projectPicker.setInputFiles({
     name, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)),
   });
